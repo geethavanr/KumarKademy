@@ -5,5 +5,5 @@ cd "$(dirname "$0")/.."
 d=$(mktemp -d); cp site/index.html "$d/"; touch "$d/.nojekyll"
 export GIT_INDEX_FILE="$d/.idx"
 git --work-tree="$d" add -f index.html .nojekyll
-c=$(git commit-tree "$(git write-tree)" -p "$(git rev-parse origin/gh-pages)" -m "Built site for GitHub Pages")
+c=$(git commit-tree "$(git write-tree)" -p "$(git fetch -q origin gh-pages && git rev-parse FETCH_HEAD)" -m "Built site for GitHub Pages")
 git push origin "$c:refs/heads/gh-pages"
