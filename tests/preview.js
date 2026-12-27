@@ -3,7 +3,7 @@ const path=require('path'),fs=require('fs');const { chromium } = require('playwr
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:900}});const errors=[],bad=[];p.on('pageerror',x=>errors.push(x.message));
 const check=(ok,w)=>{if(!ok)bad.push(w)},go=async h=>{await p.evaluate(h=>location.hash=h,h);await p.waitForTimeout(400)},shot=n=>p.screenshot({path:path.join(out,n+'.png')});
 await p.goto(u+'#home');await p.evaluate(()=>localStorage.setItem('kk-done','{"0-0":2}'));await p.reload();
-const pickRole=async r=>{await p.click('#menu summary');await p.selectOption('#role',r);await p.waitForTimeout(300)};
+const pickRole=async r=>{await p.evaluate(()=>location.hash='grown');await p.waitForTimeout(300);await p.selectOption('#role',r);await p.waitForTimeout(300)};
 const pass=async()=>{const n=(await p.textContent('#view form, #view .card')).match(/What is (\d+) × (\d+)/);await p.fill('#view form input',String(n[1]*n[2]));await p.press('#view form input','Enter');await p.waitForTimeout(900)};
 for(const r of ['parent','teacher']){await pickRole(r);await pass();check((await p.textContent('#view h1')).startsWith(r==='parent'?'For parents':'Lessons and answers'),r+' view');if(r==='teacher'){await p.click('summary >> nth=1');await shot(r)}else await shot(r)}
 await pickRole('student');check(await p.locator('.hero').count()===1,'student home');

@@ -121,8 +121,7 @@ button.egg.loose{min-width:0;min-height:46px;padding:0;touch-action:none;cursor:
 .decor{position:relative;text-align:center;font-size:56px;line-height:1}
 .questmap svg,.duel svg{width:100%;height:auto;display:block}.land{cursor:pointer;color:var(--fg)}.duel svg svg{width:160px;height:200px}.bar{height:14px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--warm)}.team button{display:grid;justify-items:center;gap:4px}.team svg{width:64px;height:80px}.team button[aria-pressed=true]{outline:4px solid var(--warm)}.resto{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 16px),120vh);aspect-ratio:900/620;border-radius:22px;overflow:hidden;border:3px solid var(--line)}.resto>svg{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}.resto .friend,.resto .broken,.resto .door{cursor:pointer}.resto .table>:not(.friend){pointer-events:none}.alarm{animation:alarm .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes alarm{50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.alarm{animation:none}}
 .screen{display:block;width:100%;max-width:min(360px,56vh);margin:8px auto;border-radius:20px;touch-action:none}
-header nav{position:relative;align-items:center;margin-left:auto}.menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 16px;display:flex;align-items:center;border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:800}
-.menu summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:6px;width:min(260px,80vw);max-height:70vh;overflow:auto;padding:10px;background:var(--card);border:2px solid var(--accent);border-radius:16px}
+header nav{align-items:center;margin-left:auto}
 .choose label{display:flex;gap:8px;align-items:center;font-weight:700}.choose select{font:700 17px var(--body);min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--fg)}
 .unit summary{cursor:pointer;font:600 20px var(--head);display:flex;justify-content:space-between;gap:10px;min-height:32px}.unit summary span{font-size:16px;white-space:nowrap}.unit[open] summary{margin-bottom:12px}
 .preview{display:flex;justify-content:center}.preview svg{width:200px;height:200px}
@@ -152,13 +151,49 @@ header nav{position:relative;align-items:center;margin-left:auto}.menu summary{l
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
 @media print{header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
-.menu>div{display:grid;grid-template-columns:1fr 1fr;width:min(340px,92vw);align-content:start}.menu>div h4{grid-column:1/-1;margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}.menu>div .btn{justify-content:flex-start;gap:6px;font-size:15px;padding:0 10px;min-height:46px;display:flex;align-items:center}.menu>div label,.menu>div #mode{grid-column:1/-1}
-@media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}.menu summary{padding:0 10px}}
+@media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
+
+/* ---- child-friendly look: large, round, chunky ---- */
+body{font-size:19px}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.btn,button{border-radius:18px;min-height:56px;font-size:18px;box-shadow:0 4px 0 var(--line);justify-content:center}
+.btn:active,button:active{translate:0 3px;box-shadow:0 1px 0 var(--line)}
+.card{border-radius:24px;border-width:3px}
+h1{font-size:34px}
+header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;justify-content:center}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;justify-content:center;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:3px solid var(--line)}
+#dock a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:18px;text-decoration:none;color:var(--fg);font:600 15px var(--head);border:3px solid transparent}
+#dock a[aria-current]{background:var(--bg);border-color:var(--accent)}
+#dock .art{width:40px;height:40px}
+.welcome{flex-direction:row!important;align-items:center;justify-content:center}.welcome>svg{width:120px;height:150px;flex:none}.welcome p{margin:6px 0 0;font-weight:800}
+.hear{align-self:center}
+.big-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.big-tiles a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border-radius:28px;background:var(--tile);color:#fff;text-decoration:none;font:600 24px var(--head);text-align:center;box-shadow:0 6px 0 #0003}
+.big-tiles a:active{translate:0 4px;box-shadow:0 2px 0 #0003}
+.big-tiles .art{width:92px;height:92px;background:#fff;border-radius:50%;padding:14px;box-sizing:border-box}
+.small-tiles a{font-size:20px;padding:12px 8px}.small-tiles .art{width:66px;height:66px;padding:10px}
+@media(min-width:700px){.big-tiles:not(.small-tiles){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chips button{flex:1 1 auto;font-size:18px;min-width:0}.chips button[aria-pressed=true]{background:var(--accent);color:var(--on);outline:none}
+.unit h2{display:flex;justify-content:space-between;gap:8px;font-size:22px;margin-bottom:12px}.unit h2 span{white-space:nowrap;font-size:17px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.path a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--fg);text-align:center;font-size:14px;font-weight:700;line-height:1.25}
+.path i{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 30px var(--head);font-style:normal;background:var(--bg);border:4px solid var(--accent);color:var(--accent);box-shadow:0 5px 0 var(--line)}
+.path .won i{background:#ffd43b;border-color:#e67700;color:#7a4100}.path .now i{background:var(--accent);color:var(--on);animation:glow .9s ease-in-out infinite alternate}
+.path i .art{width:40px;height:40px}
+@media(max-width:360px){.path i{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){.path .now i{animation:none}}
+.card h3{font-size:26px}.row button{min-height:72px;min-width:96px;font-size:28px}.row.chips button,.row.acts button,.row.rooms button,.row.shoptabs button{min-height:56px;font-size:18px}
+.advbar{bottom:104px}#nudge{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.list .btn .small{margin-left:auto}
+@media(max-width:520px){header nav{gap:6px}#backbtn,#helpbtn,#soundbtn,#grownbtn{min-width:48px}}
+.row.chips[data-scroll]{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;min-width:0}.row.chips[data-scroll] button{flex:none}
+@media(max-width:520px){.wrap{gap:12px}.welcome>svg{width:84px;height:104px}.welcome h1{font-size:28px}.big-tiles{gap:10px}.big-tiles a{padding:10px 6px;gap:4px;font-size:22px;border-radius:24px}.big-tiles .art{width:70px;height:70px;padding:10px}.small-tiles a{font-size:18px;padding:8px 6px}.small-tiles .art{width:48px;height:48px;padding:7px}}
 </style>
 <div class="wrap">
-<header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><details class="menu" id="menu"><summary aria-label="Menu">☰<span class="wide"> Menu</span></summary><div><h4>Learn</h4><a class="btn" href="#home">🏠 Lessons</a><a class="btn" href="#read">📖 Story time</a><a class="btn" href="#words">📚 My words</a><a class="btn" href="#watch">✨ Watch</a><h4>Play</h4><a class="btn" href="#games">🎮 Games</a><a class="btn" href="#arcade">🕹️ Arcade</a><a class="btn" href="#shop">🍦 Shop</a><a class="btn" href="#strips">✏️ K Strips</a><a class="btn" href="#helper">🧒 My helper</a><h4>Grown-ups</h4><a class="btn" href="#report">📊 Progress</a><a class="btn" href="#worksheets">✏️ Worksheets</a><a class="btn" href="#about">❓ About</a><a class="btn" href="#login">🔑 Log in</a><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></div></details></nav></header>
+<header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
 <main id="view"></main>
 </div>
+<nav id="dock" aria-label="Places"></nav>
 <script>
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[r(0,a.length-1)];
@@ -332,7 +367,7 @@ function fresh(key,make,sig=x=>String(x)){
 function question(box,q,id,done,quiz,label){
   box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
   const msg=box.querySelector('p');let first=true,over=false,misses=0;
-  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h)}
+  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h);const at=run;setTimeout(()=>{if(pal.sound&&at===run&&h.isConnected&&!over)speak(q.say)},600)}
   q.c.forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
     if(over)return;const ok=c===q.a;record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
@@ -743,7 +778,8 @@ function quizStory(n,after){
   };show();
 }
 function hub(){
-  el('<h1>Play and practise</h1>');
+  el('<h1>Play</h1>');
+  el(`<div class="big-tiles">${tile('arcade','arcade','Arcade','#5f3dc4')}${tile('read','stories','Stories','#0b7285')}${tile('watch','watch','Watch','#1c7ed6')}${tile('strips','strips','Comics','#364fc7')}${tile('words','words','My words','#087f5b')}${tile('helper','helper','My helper','#c2255c')}</div>`);
   el('<h2>Think and solve</h2>');el('<div class="tiles"><a href="#problems"><span aria-hidden="true">🧩</span>Story problems</a><a href="#facts"><span aria-hidden="true">⏱️</span>Quick facts</a><a href="#code"><span aria-hidden="true">🤖</span>Code the path</a></div>');
   el('<h2>Games</h2>');
   el('<div class="tiles"><a href="#game"><span aria-hidden="true">🛍️</span>Button shop</a><a href="#balloons"><span aria-hidden="true">🎈</span>Balloon pop</a><a href="#eggs"><span aria-hidden="true">🥚</span>Fill the ten</a><a href="#train"><span aria-hidden="true">🚂</span>Pattern train</a><a href="#shapes"><span aria-hidden="true">🔺</span>Shape hunt</a><a href="#coins"><span aria-hidden="true">🐷</span>Piggy bank</a><a href="#spell"><span aria-hidden="true">🔤</span>Word builder</a><a href="#rhyme"><span aria-hidden="true">🎵</span>Rhyme time</a></div>');
@@ -1217,6 +1253,39 @@ function encounter(n){
     if(pal.sound)speak(again?'Great job.':'You made a new friend! Great job.');box.scrollIntoView({block:'nearest'})};
   ask_();
 }
+/* ---- the children's screens: big pictures, one or two words ---- */
+const ART={
+  home:'<path d="M6 30 32 8l26 22v26H6Z" fill="#ffd43b"/><path d="M2 32 32 6l30 26" stroke="#e8590c" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="36" width="14" height="20" rx="3" fill="#a5673f"/>',
+  learn:'<path d="M32 16C24 8 12 8 4 12v40c8-4 20-4 28 4 8-8 20-8 28-4V12c-8-4-20-4-28 4Z" fill="#fff" stroke="#1864ab" stroke-width="5" stroke-linejoin="round"/><path d="M32 16v40M11 23h13M11 32h13M40 23h13M40 32h13" stroke="#4dabf7" stroke-width="4" stroke-linecap="round"/>',
+  play:'<rect x="4" y="16" width="56" height="34" rx="17" fill="#ff922b"/><path d="M18 25v16M10 33h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="43" cy="29" r="5" fill="#fff"/><circle cx="50" cy="39" r="5" fill="#ffd43b"/>',
+  quest:'<path d="M4 14 22 8l20 6 18-6v42l-18 6-20-6-18 6Z" fill="#8ce99a" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round"/><path d="M12 42q10-22 20-10t18-12" stroke="#e8590c" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/><path d="m46 10 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffd43b" stroke="#e67700"/>',
+  shop:'<path d="M18 30h28L32 62Z" fill="#e8a33d"/><circle cx="32" cy="22" r="17" fill="#f783ac"/><circle cx="32" cy="7" r="6" fill="#e03131"/>',
+  stories:'<rect x="10" y="6" width="44" height="52" rx="6" fill="#b197fc"/><path d="M18 6v52" stroke="#fff" stroke-width="4"/><path d="m38 18 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffd43b"/>',
+  words:'<rect x="4" y="12" width="56" height="40" rx="8" fill="#63e6be"/><text x="32" y="42" font-size="26" font-weight="900" text-anchor="middle" fill="#0b5c45">ABC</text>',
+  watch:'<rect x="4" y="10" width="56" height="44" rx="10" fill="#4dabf7"/><path d="M25 21v22l19-11Z" fill="#fff"/>',
+  arcade:'<rect x="12" y="34" width="40" height="24" rx="6" fill="#845ef7"/><path d="M32 36V20" stroke="#495057" stroke-width="6"/><circle cx="32" cy="14" r="11" fill="#fa5252"/><circle cx="43" cy="46" r="4" fill="#ffd43b"/>',
+  strips:'<rect x="4" y="10" width="26" height="44" rx="4" fill="#fff" stroke="#364fc7" stroke-width="4"/><rect x="34" y="10" width="26" height="44" rx="4" fill="#fff" stroke="#364fc7" stroke-width="4"/><circle cx="17" cy="34" r="8" fill="#ffa94d"/><path d="M40 24h14v12h-6l-4 7v-7h-4Z" fill="#ffd43b"/>',
+  helper:'<circle cx="32" cy="34" r="24" fill="#ffa94d"/><path d="M12 22 14 4l16 10ZM52 22 50 4 34 14Z" fill="#e8590c"/><circle cx="23" cy="32" r="4" fill="#212529"/><circle cx="41" cy="32" r="4" fill="#212529"/><path d="M23 43q9 9 18 0" stroke="#212529" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  trophy:'<path d="M18 8h28v18a14 14 0 0 1-28 0ZM28 38h8v10h-8ZM18 48h28v8H18Z" fill="#fab005"/><path d="M18 14H8q0 14 12 16M46 14h10q0 14-12 16" stroke="#fab005" stroke-width="5" fill="none"/>'};
+const art=k=>`<svg class="art" viewBox="0 0 64 64" aria-hidden="true">${ART[k]}</svg>`;
+const PLACES=[['start','home','Home'],['home','learn','Learn'],['games','play','Play'],['quest','quest','Quest'],['cafe','shop','Shop']];
+const tile=(h,k,n,c)=>`<a href="#${h}" style="--tile:${c}">${art(k)}<span>${n}</span></a>`;
+function hear(text){const b=el('<button type="button" class="hear">🔊 Hear it</button>');b.onclick=()=>speak(text);return b}
+function startPage(){
+  const me=pal.name?pal:{kind:'cat'};
+  el(`<section class="welcome">${figure(me,HATS[purse.on.hat]||'','wave')}<div><h1></h1><p>⭐ ${earned(1)+earned(2)} · 🪙 <span class="coincount">${purse.coins}</span></p></div></section>`).querySelector('h1').textContent=pal.name?`Hi! I am ${pal.name}.`:'Hi there!';
+  hear('Tap a picture to start.');
+  el(`<div class="big-tiles">${tile('home','learn','Learn','#1c7ed6')}${tile('games','play','Play','#e8590c')}${tile('quest','quest','Quest','#2b8a3e')}${tile('cafe','shop','My shop','#c2255c')}</div>`);
+  el(`<div class="big-tiles small-tiles">${tile('helper','helper','My helper','#5f3dc4')}${tile('read','stories','Stories','#0b7285')}</div>`);
+}
+function grownPage(){
+  el('<h1>For grown-ups</h1>');
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
+  const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
+  const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
+  mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
+}
 function home(){
   let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
@@ -1224,17 +1293,17 @@ function home(){
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
   el(`<section><h1>${course(mine[3])}</h1></section>`);
-  const picks=el(`<div class="row choose"><label>Grade <select id="gradepick"><option value="1">Grade 1</option><option value="2">Grade 2</option></select></label>${g===1?`<label>Subject <select id="subjectpick">${COURSES.filter(c=>c[2]===1).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label>`:''}</div>`);
-  const choose=(id,value,key)=>{const x=picks.querySelector(id);if(!x)return;x.value=value;x.onchange=()=>{try{localStorage.setItem(key,x.value);if(key==='kk-subject')localStorage.setItem('kk-grade',1)}catch(e){}render()}};
-  choose('#gradepick',String(g),'kk-grade');choose('#subjectpick',subject,'kk-subject');
+  const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const grades=el(`<div class="row chips" role="group" aria-label="Grade">${[1,2].map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
+  grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
+  if(g===1){const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===1).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
+    subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);set('kk-grade',1);render()})}
   if(pal.name&&g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
-  hero(g);
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
-  el(`<a class="btn solid next" href="#quest"><span aria-hidden="true">✨</span> Sparkle Quest · Level ${questLevel()}</a>`);
-  const openUnit=nx?nx[0]:units_[0];
-  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<details class="card unit"${u===openUnit?' open':''}><summary>${unitNo(u)}. ${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></summary><div class="list">${units[u][1].map((l,b)=>`<a class="btn" href="#lesson-${u}-${b}"><span>${l[0]}</span><span>${starred(u+'-'+b)?'⭐':'▶'}</span></a>`).join('')}<a class="btn solid" href="#quiz-${u}">Unit quiz</a></div></details>`)});
+  hero(g);
+  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
@@ -1734,10 +1803,6 @@ function watch(){
   card.querySelector('button').onclick=go;voice.onclick=()=>{pal.sound=!pal.sound;keep();label();go()};pick(0);
 }
 /* ---- front pages ---- */
-function startPage(){
-  el(`<section class="card hero" style="text-align:center"><h1>Welcome to KumarKademy</h1><p>Free lessons and games for young elementary school kids. Nothing to set up.</p><div class="row" style="justify-content:center"><a class="btn solid" href="#home">Start learning</a><a class="btn" href="#parent">I am a parent</a></div></section>`);
-  el('<div class="tiles"><a href="#helper">🧒<br>Set up a helper</a><a href="#shop">🍦<br>Restaurant</a><a href="#strips">✏️<br>K Strips</a><a href="#about">❓<br>About</a><a href="#login">🔑<br>Log in</a></div>');
-}
 function aboutPage(){
   el('<h1>About KumarKademy</h1>');
   el('<section class="card"><h2>Who runs it</h2><p>Hi, I am Geethavan Rajakumar, a computer engineering student at Toronto Metropolitan University. I have tutored students since 2022, and I started KumarKademy and run it.</p></section>');
@@ -1801,9 +1866,7 @@ function render(){
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
-    el(`<div class="video"><b>▶ Video goes here</b><span>${l[1]}</span></div>`);
-    
-    el(`<section class="card"><h2>Read</h2><p>${l[2]}</p></section>`);
+    const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
     el(`<h2>Practice</h2>`);el('<p class="starline"></p>').textContent=starText(u+'-'+i);const box=el('<section class="card"></section>');
     let turn=0;const next=()=>{const L=turn++%3;question(box,fresh(u+'-'+i+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),u+'-'+i,next)};next();
     el(`<div><a class="btn solid" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
@@ -1863,6 +1926,8 @@ function render(){
     worksheets();
   }else if(h==='strips'){
     kstrips();
+  }else if(h==='grown'){
+    grownPage();
   }else if(h==='about'){
     aboutPage();
   }else if(h==='login'){
@@ -1897,22 +1962,18 @@ function render(){
   }
   adventureBar(h);
 }
-const mode=document.getElementById('mode'),root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
-const label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark'};
 try{const t=localStorage.getItem('kk-theme');if(t)root.dataset.theme=t}catch(e){}
-mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
-const soundBtn=document.createElement('button');soundBtn.type='button';soundBtn.id='soundbtn';mode.after(soundBtn);
-const soundLabel=()=>{soundBtn.textContent=pal.sound?'Sound on':'Sound off';soundBtn.setAttribute('aria-pressed',pal.sound)};soundLabel();
-document.getElementById('menu').addEventListener('toggle',soundLabel);
+const soundBtn=document.getElementById('soundbtn');
+const soundLabel=()=>{soundBtn.innerHTML=pal.sound?'🔊':'🔇';soundBtn.setAttribute('aria-label',pal.sound?'Sound is on':'Sound is off');soundBtn.setAttribute('aria-pressed',pal.sound);drawIcons(soundBtn)};
 soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
-sys.addEventListener('change',label);new MutationObserver(label).observe(root,{attributeFilter:['data-theme']});label();
-const menu=document.getElementById('menu');
-addEventListener('hashchange',()=>menu.open=false);
-addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
-addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+/* the bottom bar: five places, a picture and one word each */
+document.getElementById('dock').innerHTML=PLACES.map(([h,k,n])=>`<a href="#${h}" data-k="${k}">${art(k)}<span>${n}</span></a>`).join('');
+const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^quest/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
+  document.querySelectorAll('#dock a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))};
+addEventListener('hashchange',dockNow);dockNow();soundLabel();drawIcons(document.querySelector('header'));
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;
-{const sel=document.getElementById('role');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();document.getElementById('menu').open=false;setRole(r_);if(r_==='student')sel.value=r_};addEventListener('hashchange',()=>sel.value=roleNow())}
 // Back goes to the page you came from, or to lessons if this was the first page opened
 let moved=0;addEventListener('hashchange',()=>moved++);
 document.getElementById('backbtn').onclick=()=>{if(moved)history.back();else location.hash='home'};

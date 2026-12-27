@@ -61,3 +61,6 @@ In the restaurant, move characters with SVG `transform` attributes from `request
 ## Corner view
 
 The restaurant floor is a 600 by 600 square. `P(u,v)` puts a floor point on screen and `UV(x,y)` goes back. Walls and floor are drawn flat and leaned with `wallL`, `wallR` and `flat`; furniture is made with `block`. Quest: `LANDS`, `questMap`, `encounter`, saved in `kk-quest`; check with `tests/quest.js`.
+## Navigation
+
+`PLACES` and `ART` draw the bottom bar (`#dock`) and the home tiles (`tile`). `startPage` is home, `home` is Learn, `hub` is Play, `grownPage` holds the grown-up links, the role picker and light or dark.
