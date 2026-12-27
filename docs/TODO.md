@@ -27,3 +27,6 @@
 - [ ] Halves, fair shares and estimating for grade 1
 - [ ] Symmetry and direction words
 - [ ] Printable worksheets
+- [ ] Accounts, then friends (parent approves) and K Strips sharing (teacher approves); teacher view of a school's K Strips
+- [ ] Videos on each lesson (parent links already go to the lesson)
+- [ ] Draw the remaining picture emojis (story and word pictures) as simple art

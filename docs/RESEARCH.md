@@ -1,4 +1,4 @@
-# What other teaching resources do, compared with Kumarkademy
+# What other teaching resources do, compared with KumarKademy
 
 Researched 26 December 2026. Read through web pages and summaries; no paper workbooks or full books were read.
 

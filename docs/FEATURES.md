@@ -31,3 +31,7 @@
 - Helpers have full bodies, blinking eyes and a shirt or collar colour.
 - Ice cream shop is an empty room to fill: walls, floor, seats, tables, counter, lights, extras, hats. Gold is the most expensive.
 - Watch the numbers move reads its captions aloud (device voice); fixed adding running on top of taking away.
+- Start, About, Log in (no accounts yet) and Worksheets pages; Back button. Addresses: #start #home #shop #strips #about #login #worksheets.
+- K Strips: three-panel comic maker with characters, poses, feelings, speech bubbles, stickers, backgrounds and a pen. Saved on the device only.
+- Characters: dog and cat breeds, hair styles, glasses, shirt designs (some cost coins), sizes, poses and feelings.
+- Parents see weak lessons with a link to each.

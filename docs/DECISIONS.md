@@ -6,3 +6,6 @@
 - Kids' safety: no chat, no names or photos between friends, a grown-up approves. No real money in games.
 - Database idea: SQL, likely Supabase (free tier with logins). Store as little as possible: random ID, helper, stars. Parents hold the login.
 - He records the videos on his iPad and may record voice lines.
+- Name is written KumarKademy. Logo: two Ks (content/logo.svg).
+- Comics are called K Strips. Sharing, when accounts exist, needs a teacher's approval (to stop bullying). Friends need a parent's approval. Teachers approve only students.
+- Simple drawn icons, not emojis, for buttons and menus. Keep screens uncluttered and easy to get around.

@@ -1,4 +1,4 @@
-# Kumarkademy
+# KumarKademy
 
 A free learning website for kids, grades 1 and 2 so far (math, plus grade 1 English). It runs in any browser on a computer, iPad or tablet. Not online yet.
 

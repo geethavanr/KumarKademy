@@ -1,6 +1,6 @@
 # Context for Claude
 
-Owner: Geethavan Rajakumar. Product name is **Kumarkademy**, spelled with a K.
+Owner: Geethavan Rajakumar. Product name is **KumarKademy**, written KumarKademy, with a capital K in Kumar and in Kademy.
 He often works by voice: keep replies short and plain.
 
 Read `docs/FEATURES.md`, `docs/CODE.md`, `docs/DECISIONS.md` and `docs/TODO.md` before changing things.
