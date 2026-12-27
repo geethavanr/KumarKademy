@@ -192,6 +192,7 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 @media(max-width:520px){header nav{gap:6px}#backbtn,#helpbtn,#soundbtn,#grownbtn{min-width:48px}}
 .row.chips[data-scroll]{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;min-width:0}.row.chips[data-scroll] button{flex:none}
 @media(max-width:520px){.wrap{gap:12px}.welcome>svg{width:84px;height:104px}.welcome h1{font-size:28px}.big-tiles{gap:10px}.big-tiles a{padding:10px 6px;gap:4px;font-size:22px;border-radius:24px}.big-tiles .art{width:70px;height:70px;padding:10px}.small-tiles a{font-size:18px;padding:8px 6px}.small-tiles .art{width:48px;height:48px;padding:7px}}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.moves button{flex-direction:column;background:var(--move);border-color:#0003;color:#111;min-height:88px;padding:6px}.moves b{font:600 20px var(--head)}.moves span{font-size:14px}.duel svg{color:var(--fg)}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -1217,6 +1218,7 @@ function questMap(){
   el(`<section><h1>Sparkle Quest</h1><p>Pick a land. Answer questions to make friends with who lives there.</p></section>`);
   const lv=questLevel(),have=quest.xp%60;
   el(`<section class="card"><p><b>Level ${lv}</b> · ${quest.friends.length} of 12 friends</p><div class="bar" role="img" aria-label="${have} of 60 to the next level"><i style="width:${have/60*100}%"></i></div></section>`);
+  el(`<a class="btn arena${battleOpen()?' solid':''}" href="#battle">${battleOpen()?'⚔ Battle Arena':'🔒 Battle Arena · finish grade 1'}</a>`);
   const buddy=creatureInfo(quest.buddy),tall=innerWidth<600;
   const map=el(`<div class="questmap"><svg viewBox="${tall?'0 0 500 760':'0 0 900 470'}"><path d="${tall?'M130 110 370 140 370 380 130 350Z M130 350 130 590 370 620 370 380':'M190 150 450 95 710 150 710 350 450 300 190 350Z M450 95V300'}" fill="none" stroke="#e9c46a" stroke-width="12" stroke-dasharray="4 16" stroke-linecap="round"/>${LANDS.map((l,i)=>{const [x,y]=tall?[[130,110],[370,140],[130,350],[370,380],[130,590],[370,620]][i]:l.at,got=l.who.filter(c=>quest.friends.includes(c[0])).length,next=l.who.find(c=>!quest.friends.includes(c[0]))||l.who[0];
     return `<g class="land" data-i="${i}" role="button" tabindex="0" aria-label="${l.name}, ${got} of 2 friends">${island(x,y,112,l.top)}<g transform="translate(${x} ${y-24}) scale(.8)">${creature(next,got===2)}</g>${txt(x,y+96,27,l.name,'currentColor')}${txt(x,y+122,22,'●'.repeat(got)+'○'.repeat(2-got),'#e8590c')}</g>`}).join('')}</svg></div>`);
@@ -1289,6 +1291,40 @@ function grownPage(){
   const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
   mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
+}
+/* ---- Battle Arena: turns, like a card or pet game. Opens after grade 1. A harder question is a stronger move. Nobody gets hurt: energy runs out and you try again. ---- */
+const battleOpen=()=>unlimited()||inPreview()||graduated(1);
+const MOVES=[['Sparkle',1,0,'#ffd43b','Easy'],['Splash',2,1,'#4dabf7','Medium'],['Thunder',3,2,'#9775fa','Hard']];
+function battle(){
+  if(!battleOpen()){el('<h1>Battle Arena</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 1 to open the arena.</p></section>');hear('Finish grade 1 to open the arena.');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
+  const rival=pick(LANDS.flatMap(l=>l.who).filter(c=>c[0]!==quest.buddy)),buddy=creatureInfo(quest.buddy),me=run,me_=pal.name?pal:{kind:'cat'};
+  const full_=[5,6];let mine=full_[0],theirs=full_[1];
+  el(`<section><span class="small">Battle Arena · ${quest.wins||0} won</span><h1>${rival[0]} wants to battle!</h1></section>`);
+  const stage=el(`<div class="duel"><svg viewBox="40 0 780 410" role="img" aria-label="Battle with ${rival[0]}">${island(230,315,190,'#ffd8a8')}${island(670,150,150,'#d0bfff')}<g transform="translate(160 170)">${figure(me_,HATS[purse.on.hat]||'','stand').replace('<svg ','<svg width="160" height="200" ')}</g>${buddy?`<g transform="translate(345 300)">${creature(buddy,true)}</g>`:''}<g transform="translate(670 112)"><g class="wild">${creature(rival,false)}</g></g><g class="meters"></g><g class="magic"></g></svg></div>`);
+  const svg=stage.firstChild,wild=svg.querySelector('.wild'),magic=svg.querySelector('.magic');
+  const meter=(x,y,now,max,name)=>`<rect x="${x}" y="${y}" width="250" height="26" rx="13" fill="#fff" stroke="#495057" stroke-width="3"/><rect x="${x+4}" y="${y+4}" width="${242*now/max}" height="18" rx="9" fill="${now/max>.4?'#40c057':'#fa5252'}"/>${txt(x+125,y+54,24,name+' '+now+'/'+max,'currentColor')}`;
+  const meters=()=>svg.querySelector('.meters').innerHTML=meter(80,20,theirs,full_[1],rival[0])+meter(520,300,mine,full_[0],'You');meters();
+  const box=el('<section class="card" aria-live="polite"></section>');
+  const fly=(from,to,colour,size,then)=>{const t0=performance.now(),dur=calm.matches?1:700;
+    const step=now=>{if(me!==run)return;const k=Math.min(1,(now-t0)/dur);
+      magic.innerHTML=k<1?[0,1,2,3,4].map(i=>{const j=Math.max(0,k-i*.06);return `<circle cx="${from[0]+(to[0]-from[0])*j}" cy="${from[1]+(to[1]-from[1])*j-Math.sin(j*Math.PI)*110}" r="${size*7+8-i*3}" fill="${colour}" opacity="${1-i*.17}"/>`}).join(''):'';
+      if(k<1)requestAnimationFrame(step);else then()};requestAnimationFrame(step)};
+  const shake=node=>{if(calm.matches)return;const t0=performance.now(),base=node.getAttribute('transform')||'';const step=now=>{const k=(now-t0)/450;node.setAttribute('transform',k<1?`${base} translate(${Math.sin(k*30)*14} 0)`:base);if(k<1&&me===run)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const end=won=>{if(won){quest.wins=(quest.wins||0)+1;quest.xp+=20;keepQuest();earn(8);sfx('jingle')}
+    box.innerHTML=`<h2>${won?'You win!':'Good try!'}</h2><p>${won?'8 coins and 20 XP.':rival[0]+' won this one. Try again.'}</p><button type="button" class="solid">Battle again</button><a class="btn" href="#quest">Back to the map</a>`;
+    box.querySelector('button').onclick=()=>render();if(pal.sound)speak(won?'You win! Great job.':'Good try. Battle again.')};
+  const turn=note=>{box.innerHTML=`<h2>${note||'Pick your move'}</h2><div class="moves">${MOVES.map(([n,p,,c,d],i)=>`<button type="button" data-m="${i}" style="--move:${c}"><b>${n}</b><span>${d} · ${'★'.repeat(p)}</span></button>`).join('')}</div>`;
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>attack(MOVES[+b.dataset.m]))};
+  const attack=([name,power,L,colour])=>{
+    const u=pick([...gradeUnits(1),...gradeUnits(2)].slice(-7)),i=r(0,units[u][1].length-1),id=u+'-'+i,q=fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||''));
+    window.lastQ=q;question(box,q,id,()=>{},true,'Next');
+    box.querySelectorAll('.row button').forEach(b=>{const old=b.onclick;b.onclick=()=>{const had=box.querySelector(':scope>button:last-child');old();
+      const next=box.querySelector(':scope>button:last-child');if(!next||next===had||next.textContent!=='Next')return;
+      const ok=b.textContent===String(q.a);next.textContent=ok?`Cast ${name}`:`${rival[0]}'s turn`;
+      next.onclick=()=>{next.disabled=true;stage.scrollIntoView({block:'nearest'});
+        if(ok){sfx('yay');fly([300,230],[670,112],colour,power,()=>{theirs=Math.max(0,theirs-power);meters();shake(wild.parentNode);setTimeout(()=>{if(me===run)theirs?turn(`${name} hit!`):end(true)},500)})}
+        else{sfx('oops');fly([670,112],[240,240],'#868e96',1,()=>{mine=Math.max(0,mine-1);meters();setTimeout(()=>{if(me===run)mine?turn('Your turn again'):end(false)},500)})}}}})};
+  turn();
 }
 function home(){
   let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
@@ -1886,6 +1922,8 @@ function render(){
     questMap();
   }else if(/^quest-[0-5]$/.test(h)){
     encounter(+h.slice(6));
+  }else if(h==='battle'){
+    battle();
   }else if(h==='games'){
     hub();
   }else if(Object.values(SUBJECT_GAMES).some(c=>c.route===h)){
@@ -1974,7 +2012,7 @@ const soundLabel=()=>{soundBtn.innerHTML=pal.sound?'🔊':'🔇';soundBtn.setAtt
 soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
 /* the bottom bar: five places, a picture and one word each */
 document.getElementById('dock').innerHTML=PLACES.map(([h,k,n])=>`<a href="#${h}" data-k="${k}">${art(k)}<span>${n}</span></a>`).join('');
-const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^quest/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
+const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^(quest|battle)/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
   document.querySelectorAll('#dock a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))};
 addEventListener('hashchange',dockNow);dockNow();soundLabel();drawIcons(document.querySelector('header'));
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;
