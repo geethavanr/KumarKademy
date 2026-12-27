@@ -19,3 +19,7 @@ Open `site/index.html` in a browser. There is nothing to install and no server.
 | `docs/` | Features, code guide, decisions, to-do list |
 
 Start with `docs/CODE.md` to change something, or `docs/TODO.md` to see what is next.
+
+## Viewing it online (temporary)
+
+The `gh-pages` branch holds the built site. To turn it on: repository Settings, General, Change visibility, Public; then Settings, Pages, "Deploy from a branch", `gh-pages`, `/ (root)`. Address: https://geethavanr.github.io/KumarKademy/. To take it down, make the repository private again. After changes, run `scripts/build.py` then `scripts/publish_pages.sh` (only while he wants it online).
