@@ -34,3 +34,7 @@ New names that the aligner does not know go in the `add_word` list in that scrip
 ## Tests
     python3 scripts/build.py
     mkdir -p tests/out && node tests/adventure.js    # needs Playwright
+
+## Learning aids (block above `hub()` in src/index.html)
+
+`hint(q)`/`explain()` draw help from the question text; `problems()`, `facts()` (best scores in `kk-facts`), `code()` (`MAPS` are 5x5, S start, G goal, # rock) and `quizStory()` (`ASK_`, same order as `stories`). Check with `tests/learning.js`.

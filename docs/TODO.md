@@ -19,3 +19,11 @@
 - [ ] Math challenges between friends
 - [ ] Paid school plan
 - [ ] Decide on holiday themes for the notes website
+
+## From research (26 December)
+
+- [ ] Phonics and sound blending
+- [ ] Sight words
+- [ ] Halves, fair shares and estimating for grade 1
+- [ ] Symmetry and direction words
+- [ ] Printable worksheets

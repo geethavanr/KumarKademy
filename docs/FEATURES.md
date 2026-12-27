@@ -16,3 +16,9 @@
 - Progress is saved in the browser on one device. No accounts, no database.
 - Videos are placeholders. Game prompts use the device's built-in voice.
 - Not yet tried on a real iPad or with a child.
+
+## Added from research (see RESEARCH.md)
+
+- Wrong answers show picture help; a second miss shows the answer.
+- Story problems, Quick facts (one minute) and Code the path, under Menu, Games.
+- Two "think about it" questions after each story.
