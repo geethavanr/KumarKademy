@@ -58,3 +58,6 @@ A child's typed name is never spoken. Chimes and jingles are made in the browser
 Every lesson's question maker takes a level (0, 1, 2; none means any). Banks are written easiest first, so a level is a third of the list. Check with `tests/questions.js`.
 
 In the restaurant, move characters with SVG `transform` attributes from `requestAnimationFrame`. iPhones do not run CSS animations on an SVG inside an SVG. Check with `tests/actions.js`.
+## Corner view
+
+The restaurant floor is a 600 by 600 square. `P(u,v)` puts a floor point on screen and `UV(x,y)` goes back. Walls and floor are drawn flat and leaned with `wallL`, `wallR` and `flat`; furniture is made with `block`. Quest: `LANDS`, `questMap`, `encounter`, saved in `kk-quest`; check with `tests/quest.js`.

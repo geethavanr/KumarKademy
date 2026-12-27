@@ -40,3 +40,4 @@
 - Parents see weak lessons with a link to each.
 - **Difficulty climbs:** in a set of questions the first is an easy confidence builder, the next is harder and the third is the hardest. Unit quizzes and worksheets get harder as they go.
 - **Restaurant actions:** the room is one wide rectangle. Wave, Dance and Jump for your helper; High five, milkshake, cherry and dancing together with a friend at a table. The view zooms in while they move.
+- **Sparkle Quest** (ideas from Prodigy, with our own creatures and nothing to buy): a map of six lands seen from a corner. Three right answers, easy then harder, send sparkles and make a friend. XP and levels, 12 friends, one comes along. No fighting and no losing.

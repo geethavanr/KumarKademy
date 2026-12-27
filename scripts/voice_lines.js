@@ -41,6 +41,7 @@ const list=await p.evaluate(()=>{
   add("Hello! Thanks for visiting. Hi! It's me. You are doing great down there! This is a nice place to rest. High five! Smack! Slurp! That milkshake was so good. Yum! Thank you for the cherry. Watch my moves!");
   range(1,8,g=>{add(`I loved grade ${g} with you. Congratulations for graduating grade ${g}!`);if(g<3)add(`I still remember all ${gradeLessons(g).length} stars.`)});
   add('Adventure complete! Great job today.');
+  add('You made a new friend! Great job.');add('Great job.');
   Object.values(SUBJECT_GAMES).forEach(c=>c.items.forEach(([,thing,answer])=>add(`${thing}. ${c.ask} Yes! ${answer}.`)));
   Object.values(BREAKS).forEach(b=>add(`Let's fix the ${b.name}.`));add('All fixed! Great job.');
   return [...out.values()].map(s=>[hashOf(s),s,FRENCH.includes(s)?'fr':'']);
