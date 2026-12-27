@@ -37,6 +37,9 @@ const list=await p.evaluate(()=>{
   range(2,5,a=>range(2,5,z=>add(`Here are ${a} buttons. Here come ${z} more. Count them all. ${a} and ${z} make ${a+z}.`)));
   range(5,10,a=>range(1,4,z=>add(`Start with ${a} buttons. Take away ${z}. Count what is left. ${a} take away ${z} leaves ${a-z}.`)));
   range(2,4,a=>range(2,5,z=>{add(`Make ${a} groups with ${z} in each. ${a} groups of ${z} make ${a*z}.`);range(1,a,g=>add(`${g} ${g>1?'groups':'group'} of ${z} is ${g*z}.`))}));
+  BIG.forEach(([a,z])=>{const o=a%10+z%10;add(`Add ${a} and ${z}. Start with the ones. ${a%10} and ${z%10} make ${o}. Ten ones make one ten. Put the ${o%10} down and carry the 1 to the tens. Now add the tens. ${a} and ${z} make ${a+z}.`)});
+  add('Look at each letter. Now push them together.');READS.forEach(w=>{add(`This word is ${w}.`);[...w].forEach(c=>add(`${c}.`))});
+  add('Add the ones first. Put the ones down and carry the 1 to the tens. Add the ones first. Then add the tens.');
   // friends at the ice cream shop, graduation, adventure
   add("Hello! Thanks for visiting. Hi! It's me. You are doing great down there! This is a nice place to rest. High five! Smack! Slurp! That milkshake was so good. Yum! Thank you for the cherry. Watch my moves!");
   range(1,8,g=>{add(`I loved grade ${g} with you. Congratulations for graduating grade ${g}!`);if(g<3)add(`I still remember all ${gradeLessons(g).length} stars.`)});

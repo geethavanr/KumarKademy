@@ -1,7 +1,7 @@
 // Battle Arena: locked until grade 1 is done; then a win with right answers and a loss with wrong ones.
 const path=require('path'),fs=require('fs');const {chromium,devices}=require('playwright');
 (async()=>{const out=path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});const b=await chromium.launch(),bad=[],errors=[];
-const p=await (await b.newContext(devices['iPhone 13'])).newPage();p.on('pageerror',e=>errors.push(e.message));
+const p=await (await b.newContext({...devices['iPhone 13'],reducedMotion:'reduce'})).newPage({reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));
 const u='file://'+path.join(__dirname,'..','site','index.html');await p.goto(u+'#battle');await p.waitForTimeout(300);
 if(!(await p.textContent('#view')).includes('Locked'))bad.push('not locked');
 await p.evaluate(()=>{gradeLessons(1).forEach(id=>done[id]=3);localStorage.setItem('kk-done',JSON.stringify(done))});await p.reload();await p.waitForTimeout(300);

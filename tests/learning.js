@@ -1,6 +1,6 @@
 const path=require('path'),fs=require('fs');const { chromium } = require('playwright');
 (async()=>{const out=path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});const u='file://'+path.join(__dirname,'..','site','index.html');
-const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:900}});const errors=[],bad=[];p.on('pageerror',x=>errors.push(x.message));
+const b=await chromium.launch();const p=await b.newPage({reducedMotion:'reduce',viewport:{width:400,height:900}});const errors=[],bad=[];p.on('pageerror',x=>errors.push(x.message));
 const go=async h=>{await p.evaluate(h=>location.hash=h,h);await p.waitForTimeout(300)};const check=(ok,w)=>{if(!ok)bad.push(w)};
 await p.goto(u);
 // a wrong answer shows help, two show the answer
