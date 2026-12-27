@@ -1,0 +1,74 @@
+Kumarkademy voice lines
+Pause two seconds after each line. Say "again" if you mess up.
+
+Button shop
+1. A customer wants
+2. buttons. Drag or tap them into the bag.
+3. Thank you! That is exactly
+4. Level up! Your shop got bigger!
+5. Let's count them together.
+6. You have
+7. The customer wants
+8. We need more. Add
+9. That is too many. Take away
+
+Balloon pop
+10. There are
+11. balloons. Pop
+12. of them.
+13. You popped
+14. How many balloons are left?
+15. Yes!
+16. take away
+17. is
+18. Good try. Count again.
+
+Fill the ten
+19. The carton has
+20. eggs. Drag or tap eggs until there are ten.
+21. Ten! How many eggs did you put in?
+22. and
+23. make ten.
+
+Pattern train
+24. What goes in the last car?
+25. Yes! The train is off.
+26. Good try. Look again.
+
+Shape hunt
+27. Tap the circle.
+28. Tap the square.
+29. Tap the triangle.
+30. Tap the rectangle.
+31. Tap the hexagon.
+32. Yes! That is the circle.
+33. Yes! That is the square.
+34. Yes! That is the triangle.
+35. Yes! That is the rectangle.
+36. Yes! That is the hexagon.
+
+Piggy bank
+37. This costs
+38. cents. Tap coins to pay for it.
+39. That is too much. You have
+40. cents.
+41. Yes! You paid
+
+Help button
+42. Tap the big button to start your next lesson.
+43. Tap a picture to play.
+44. Pick a helper, then tap Open the shop.
+45. Tap a button to put it in the bag.
+46. Count the bag. Then tap Give buttons.
+47. Tap Next customer.
+48. Tap a balloon to pop it.
+49. Count the balloons left, then tap that number.
+50. Tap an egg to put it in the carton.
+51. Count the eggs you added, then tap that number.
+52. Tap a coin to put it in the piggy bank.
+53. Tap to watch it again.
+54. Tap Play again for another one.
+55. Read the question, then tap your answer.
+
+Numbers
+Count from 1 to 40, pausing after each number.

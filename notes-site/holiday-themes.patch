@@ -1,0 +1,232 @@
+diff --git a/src/components/Terminal.astro b/src/components/Terminal.astro
+index e6c012c..09defa9 100644
+--- a/src/components/Terminal.astro
++++ b/src/components/Terminal.astro
+@@ -3,6 +3,7 @@
+ // Visitors type a command (try "help") and get a short answer. No libraries, just a small script.
+ ---
+ 
++<div class="term-wrap">
+ <section class="term" aria-label="Mini terminal">
+   <div class="term-bar"><span></span><span></span><span></span><em>geethavan@tmu:~</em></div>
+   <div class="term-body" id="term-out">
+@@ -13,11 +14,12 @@
+     <input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal command" />
+   </form>
+ </section>
++</div>
+ 
+ <script>
+   // Each command maps to the text it prints. Add your own here.
+   const commands: Record<string, string> = {
+-    help: 'Commands: whoami, projects, notes, contact, github, clear',
++    help: 'Commands: whoami, projects, notes, contact, github, theme, clear',
+     whoami: "Geethavan Rajakumar, computer engineering student at TMU. Hardware and chip design.",
+     projects: 'New projects land this winter. See /projects/',
+     notes: 'My course notes live at /notes/',
+@@ -28,6 +30,19 @@
+   const form = document.getElementById('term-form') as HTMLFormElement;
+   const input = document.getElementById('term-in') as HTMLInputElement;
+ 
++  // theme christmas / halloween / easter / off / auto. Lasts until the tab is closed.
++  function theme(arg?: string): string {
++    const options = ['christmas', 'halloween', 'easter', 'off', 'auto'];
++    if (!arg || !options.includes(arg)) return `Usage: theme ${options.join(' | ')}`;
++    try {
++      if (arg === 'auto') sessionStorage.removeItem('season');
++      else sessionStorage.setItem('season', arg);
++    } catch {}
++    (window as any).applySeason();
++    if (arg !== 'auto') document.documentElement.dataset.season = arg;
++    return `theme set to ${arg}`;
++  }
++
+   form.addEventListener('submit', (e) => {
+     e.preventDefault();
+     const cmd = input.value.trim().toLowerCase();
+@@ -38,14 +53,16 @@
+     line.innerHTML = `<span class="prompt">$</span> `;
+     line.append(cmd);
+     const reply = document.createElement('p');
+-    reply.textContent = commands[cmd] ?? `command not found: ${cmd} (try "help")`;
++    const [name, arg] = cmd.split(/\s+/);
++    reply.textContent = name === 'theme' ? theme(arg) : commands[cmd] ?? `command not found: ${cmd} (try "help")`;
+     out.append(line, reply);
+     out.scrollTop = out.scrollHeight;
+   });
+ </script>
+ 
+ <style>
+-  .term { margin: 2rem 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.9rem; }
++  .term-wrap { position: relative; margin: 2rem 0; }
++  .term { position: relative; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.9rem; }
+   .term-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.75rem; background: var(--accent-soft); }
+   .term-bar span { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); opacity: 0.35; }
+   .term-bar em { margin-left: 0.5rem; font-style: normal; color: var(--muted); font-size: 0.8rem; }
+@@ -53,5 +70,5 @@
+   .term-body p { margin: 0 0 0.35rem; }
+   .term-body :global(.prompt), .term-line label { color: var(--accent); }
+   .term-line { display: flex; gap: 0.5rem; padding: 0.25rem 0.9rem 0.8rem; }
+-  .term-line input { flex: 1; background: none; border: 0; outline: none; color: inherit; font: inherit; caret-color: var(--accent); }
++  .term-line input { position: relative; z-index: 1; min-width: 0; flex: 1; background: none; border: 0; outline: none; color: inherit; font: inherit; caret-color: var(--accent); }
+ </style>
+diff --git a/src/layouts/BaseLayout.astro b/src/layouts/BaseLayout.astro
+index f79a695..e1f4c90 100644
+--- a/src/layouts/BaseLayout.astro
++++ b/src/layouts/BaseLayout.astro
+@@ -5,6 +5,8 @@
+ import Header from '../components/Header.astro';
+ import Footer from '../components/Footer.astro';
+ import '../styles/global.css';
++import '../styles/seasons.css';
++import { seasons } from '../seasons';
+ 
+ interface Props {
+   title: string;
+@@ -22,6 +24,30 @@ const fullTitle = title === 'Home' ? 'Geethavan Rajakumar' : `${title} · Geetha
+     <title>{fullTitle}</title>
+     <meta name="description" content={description} />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
++    <!-- Pick the season from today's date. A visitor's choice (terminal: theme ...) wins. -->
++    <script is:inline define:vars={{ seasons }}>
++      window.applySeason = () => {
++        const d = new Date();
++        const today = (d.getMonth() + 1) * 100 + d.getDate();
++        // Easter Sunday for this year (standard Gregorian formula).
++        const y = d.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100;
++        const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
++        const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
++        const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
++        const easter = Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1);
++        const fromEaster = (Date.UTC(y, d.getMonth(), d.getDate()) - easter) / 86400000;
++        const match = seasons.find((s) => {
++          if (s.easter) return fromEaster >= s.easter[0] && fromEaster <= s.easter[1];
++          const from = s.from[0] * 100 + s.from[1];
++          const to = s.to[0] * 100 + s.to[1];
++          return from <= to ? today >= from && today <= to : today >= from || today <= to;
++        });
++        let choice = null;
++        try { choice = sessionStorage.getItem('season'); } catch {}
++        document.documentElement.dataset.season = choice ?? match?.name ?? 'off';
++      };
++      window.applySeason();
++    </script>
+     <!-- Pick light or dark before the page paints, so it never flashes the wrong colour. -->
+     <script is:inline>
+       const saved = localStorage.getItem('theme');
+diff --git a/src/seasons.ts b/src/seasons.ts
+new file mode 100644
+index 0000000..612cde7
+--- /dev/null
++++ b/src/seasons.ts
+@@ -0,0 +1,9 @@
++// seasons.ts — when each seasonal look is on. No match means the normal site.
++// Dates are [month, day]. A range may wrap past New Year.
++// To add a season: add a line here, then style [data-season='name'] in styles/seasons.css.
++export const seasons = [
++  { name: 'christmas', from: [12, 1], to: [1, 6] },
++  { name: 'halloween', from: [10, 17], to: [10, 31] },
++  // Easter moves every year, so this one counts days from Easter Sunday.
++  { name: 'easter', easter: [-7, 1] },
++];
+diff --git a/src/styles/seasons.css b/src/styles/seasons.css
+new file mode 100644
+index 0000000..e3bfcfc
+--- /dev/null
++++ b/src/styles/seasons.css
+@@ -0,0 +1,95 @@
++/* seasons.css — extra styling that only applies when <html data-season="..."> is set. */
++
++/* ---------- Christmas ---------- */
++:root[data-season='christmas'] { --snow: #9db8d2; --cap: #c3d8ee; }
++:root[data-season='christmas'][data-theme='dark'] { --snow: #ffffff; --cap: #eef4ff; }
++
++/* Falling snow: repeating dots that slide down. One layer for the page, one in the terminal. */
++:root[data-season='christmas'] body::after,
++:root[data-season='christmas'] .term::after {
++  content: '';
++  position: absolute;
++  inset: 0;
++  pointer-events: none;
++  background-image:
++    radial-gradient(circle, var(--snow) 2px, transparent 2.5px),
++    radial-gradient(circle, var(--snow) 1.5px, transparent 2px),
++    radial-gradient(circle, var(--snow) 1px, transparent 1.5px);
++  background-size: 230px 230px, 170px 170px, 110px 110px;
++  background-position: 20px 0, 90px 40px, 50px 80px;
++  animation: snowfall 18s linear infinite;
++}
++:root[data-season='christmas'] body::after { position: fixed; z-index: 10; opacity: 0.45; }
++:root[data-season='christmas'] .term::after { opacity: 0.55; }
++@keyframes snowfall {
++  to { background-position: 20px 460px, 90px 380px, 50px 300px; }
++}
++
++/* Snow that slowly piles up on top of the terminal. */
++:root[data-season='christmas'] .term-wrap::before {
++  content: '';
++  position: absolute;
++  left: 8px;
++  right: 8px;
++  bottom: calc(100% - 3px);
++  height: 14px;
++  background: var(--cap);
++  pointer-events: none;
++  /* a lumpy top edge */
++  -webkit-mask: radial-gradient(14px at 50% 100%, #000 98%, transparent) 0 100% / 34px 100% repeat-x,
++    linear-gradient(#000 0 0) 0 100% / 100% 5px no-repeat;
++  mask: radial-gradient(14px at 50% 100%, #000 98%, transparent) 0 100% / 34px 100% repeat-x,
++    linear-gradient(#000 0 0) 0 100% / 100% 5px no-repeat;
++  transform-origin: bottom;
++  animation: pile 25s ease-out both;
++}
++@keyframes pile { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
++
++/* String lights along the title bar. */
++:root[data-season='christmas'] .term-bar::after {
++  content: '';
++  flex: 1;
++  align-self: flex-start;
++  height: 8px;
++  margin: -0.35rem 0 0 0.5rem;
++  background:
++    radial-gradient(circle, #e5484d 3px, transparent 3.5px) 0 0 / 72px 8px,
++    radial-gradient(circle, #f5a623 3px, transparent 3.5px) 18px 0 / 72px 8px,
++    radial-gradient(circle, #30a46c 3px, transparent 3.5px) 36px 0 / 72px 8px,
++    radial-gradient(circle, #3b82f6 3px, transparent 3.5px) 54px 0 / 72px 8px;
++  animation: twinkle 1.6s steps(2, jump-none) infinite;
++}
++@keyframes twinkle { 50% { opacity: 0.45; } }
++
++@media (prefers-reduced-motion: reduce) {
++  :root[data-season='christmas'] body::after,
++  :root[data-season='christmas'] .term::after { display: none; }
++  :root[data-season='christmas'] .term-wrap::before,
++  :root[data-season='christmas'] .term-bar::after { animation: none; }
++}
++
++/* ---------- Halloween and Easter ---------- */
++:root[data-season='halloween'] { --drift: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27200%27%20height%3D%27200%27%3E%3Cg%20transform%3D%27translate%2830%2040%29%20rotate%2815%29%27%3E%3Cpath%20d%3D%27M0-3L2-6L3-2C7-6%2011-5%2013%200C9-2%208%200%207%203C5%200%203%201%200%205C-3%201-5%200-7%203C-8%200-9-2-13%200C-11-5-7-6-3-2L-2-6Z%27%20fill%3D%27%238b5cf6%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28140%2090%29%20rotate%28-20%29%27%3E%3Cellipse%20rx%3D%278%27%20ry%3D%277%27%20fill%3D%27%23f76b15%27/%3E%3Cpath%20d%3D%27M-1-7h3v-4h-3z%27%20fill%3D%27%2346a758%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2875%20165%29%20rotate%288%29%27%3E%3Cpath%20d%3D%27M0-3L2-6L3-2C7-6%2011-5%2013%200C9-2%208%200%207%203C5%200%203%201%200%205C-3%201-5%200-7%203C-8%200-9-2-13%200C-11-5-7-6-3-2L-2-6Z%27%20fill%3D%27%238b5cf6%27/%3E%3C/g%3E%3C/svg%3E"); }
++:root[data-season='easter'] { --drift: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27200%27%20height%3D%27200%27%3E%3Cg%20transform%3D%27translate%2830%2040%29%20rotate%2815%29%27%3E%3Cpath%20d%3D%27M0-9C5-9%207-1%207%202C7%207%204%209%200%209C-4%209-7%207-7%202C-7-1-5-9%200-9Z%27%20fill%3D%27%23f48fb1%27/%3E%3Cpath%20d%3D%27M-7%202q3.5-3%207%200t7%200%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20fill%3D%27none%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28140%2090%29%20rotate%28-20%29%27%3E%3Cpath%20d%3D%27M0-9C5-9%207-1%207%202C7%207%204%209%200%209C-4%209-7%207-7%202C-7-1-5-9%200-9Z%27%20fill%3D%27%237cc4fa%27/%3E%3Cpath%20d%3D%27M-7%202q3.5-3%207%200t7%200%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20fill%3D%27none%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2875%20165%29%20rotate%288%29%27%3E%3Cpath%20d%3D%27M0-9C5-9%207-1%207%202C7%207%204%209%200%209C-4%209-7%207-7%202C-7-1-5-9%200-9Z%27%20fill%3D%27%23f5c542%27/%3E%3Cpath%20d%3D%27M-7%202q3.5-3%207%200t7%200%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20fill%3D%27none%27/%3E%3C/g%3E%3C/svg%3E"); }
++:root[data-season='halloween'] body::after,
++:root[data-season='easter'] body::after,
++:root[data-season='halloween'] .term::after,
++:root[data-season='easter'] .term::after {
++  content: '';
++  position: absolute;
++  inset: 0;
++  pointer-events: none;
++  background-image: var(--drift);
++  animation: drift 20s linear infinite;
++}
++:root[data-season='halloween'] body::after,
++:root[data-season='easter'] body::after { position: fixed; z-index: 10; opacity: 0.55; }
++:root[data-season='halloween'] .term::after,
++:root[data-season='easter'] .term::after { opacity: 0.5; }
++@keyframes drift { to { background-position: 200px 400px; } }
++@media (prefers-reduced-motion: reduce) {
++:root[data-season='halloween'] body::after,
++:root[data-season='easter'] body::after,
++:root[data-season='halloween'] .term::after,
++:root[data-season='easter'] .term::after { display: none; }
++}

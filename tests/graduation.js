@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async()=>{const d=require('path').join(__dirname,'out')+'/';const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:900}});const e=[];p.on('pageerror',x=>e.push(x.message));
+const u='file://'+require('path').join(__dirname,'..','site')+'/index.html';const w=()=>p.waitForTimeout(400);
+await p.goto(u+'#cafe');console.log(await p.textContent('.tables p'));
+await p.goto(u+'#helper');await w();await p.click('.pick button:has-text("Girl")');await p.fill('#pname','Maya');await p.click('text=Done');await w();
+await p.evaluate(()=>{const o={};gradeLessons(1).forEach(id=>o[id]=3);localStorage.setItem('kk-done',JSON.stringify(o))});await p.reload();await w();
+await p.click('text=Watch my graduation');await p.click('text=Start grade 2');await w();console.log(await p.evaluate(()=>location.hash));
+await p.click('.pick button:has-text("Robot")');await p.fill('#pname','Bolt');await p.click('text=Done');await w();console.log(await p.textContent('.hero h2'));
+await p.selectOption('#gradepick','1');console.log(await p.textContent('.hero h2'));
+await p.evaluate(()=>location.hash='cafe');await w();await p.click('.friend');await p.click('text=Share a milkshake');await p.waitForTimeout(1200);await p.screenshot({path:d+'cf.png'});console.log(await p.locator('.friend').allTextContents(),await p.textContent('.meaning p'),e);await b.close();})();

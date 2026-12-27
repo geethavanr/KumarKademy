@@ -1,0 +1,12 @@
+"""Puts the voice data into src/index.html and writes the finished pages to site/."""
+import pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+(root / "site").mkdir(exist_ok=True)
+HEAD = ('<!doctype html>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
+voice = (root / "src/voice.json").read_text()
+for name in ("index.html", "video-room.html"):
+    page = (root / "src" / name).read_text().replace("__VOICE__", voice, 1)
+    (root / "site" / name).write_text(HEAD + page)
+    print("built site/" + name)

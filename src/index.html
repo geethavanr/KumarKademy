@@ -1,0 +1,971 @@
+<title>Kumarkademy</title>
+<meta name="claude:search" content="Kumarkademy is a draft grade 1 math website with seven units, lesson pages with video placeholders and video scripts, practice questions, unit quizzes and a progress report. A kids' online math textbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* layout: top bar, one column, unit blocks with three lesson buttons each */
+:root{--bg:#f3f8fb;--card:#fff;--fg:#14242f;--muted:#4c5f6d;--line:#cfdee8;--accent:#0a6378;--on:#fff;--warm:#a84600;--ok:#1d6b3a;--head:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--card:#172630;--fg:#eaf3f8;--muted:#a9bdca;--line:#2d4352;--accent:#6fd0e6;--on:#08222b;--warm:#ffab66;--ok:#7edc9c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a21;--card:#172630;--fg:#eaf3f8;--muted:#a9bdca;--line:#2d4352;--accent:#6fd0e6;--on:#08222b;--warm:#ffab66;--ok:#7edc9c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:780px;margin:0 auto;padding-block:16px 48px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1,h2,h3,.logo{font-family:var(--head);font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+.logo{font-size:26px;color:var(--accent);text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn,button{font:800 16px var(--body);min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;box-sizing:border-box}
+.btn.solid{background:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+section,#view{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card p{margin:0}
+.list{display:flex;flex-direction:column;gap:8px}
+.list .btn{justify-content:space-between;gap:10px}
+.small{font-size:14px;color:var(--muted)}
+.video{aspect-ratio:16/9;max-width:100%;border:3px dashed var(--accent);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-sizing:border-box;background:var(--card)}
+.video b{font-family:var(--head);font-size:22px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;max-width:260px}
+.dots i{width:40px;height:40px;border-radius:50%;background:var(--warm)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{min-width:84px;justify-content:center;font-size:22px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+details p{margin:8px 0 0}
+.who{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.who{padding:10px 14px}.who svg{width:64px;height:64px}
+.pick button{flex-direction:column;justify-content:center;gap:4px}.pick svg{width:80px;height:80px}
+.pick button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+input{font:700 17px var(--body);min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);max-width:100%;box-sizing:border-box}
+.tray{display:grid;grid-template-columns:repeat(5,52px);gap:8px;justify-content:center}
+.tray button{width:52px;height:52px;min-width:0;padding:0;border-radius:50%;justify-content:center;border:3px dashed var(--line);font-size:18px}
+.tray button.in{border:3px solid var(--warm);background:var(--warm);color:var(--card)}
+.sub{font-size:20px;font-weight:800;text-align:center;min-height:64px}
+.swatch{align-items:center}.swatch b{min-width:60px}
+.swatch button{width:44px;min-width:0;height:44px;padding:0;border-radius:50%;border:3px solid var(--line)}
+.swatch button[aria-pressed="true"]{outline:4px solid var(--accent);outline-offset:2px}
+.eq{font-size:34px;font-weight:800;text-align:center;margin:0;min-height:48px}
+.stage{position:relative;width:216px;height:220px;margin:8px auto}
+.dot{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--warm);color:var(--card);font:800 18px/38px Nunito,sans-serif;text-align:center;transition:transform .9s ease,opacity .9s}
+.dot.two{background:var(--accent);color:var(--on)}.dot.gone{opacity:.15}
+.row>button[aria-pressed="true"]{outline:3px solid var(--accent)}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:16px;background:var(--accent);color:var(--on);text-decoration:none;font:600 20px var(--head);text-align:center}
+.tiles span{font-size:44px}
+.row button{min-height:60px}.list .btn{min-height:56px;align-items:center}
+.scene{display:flex;align-items:center;gap:12px;justify-content:center;overflow:hidden;padding:6px 0}
+.guest svg{width:96px;height:96px;display:block}
+.bubble{background:var(--card);border:2px solid var(--accent);border-radius:18px;padding:10px 16px;font-size:20px;font-weight:800}
+.jar,.pile{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;padding:12px;border-radius:20px}
+.jar{min-height:150px;border:4px solid var(--accent);border-top-style:dashed;background:var(--card)}
+.pile{border:2px dashed var(--line)}
+.row .coin,.coin{width:50px;height:50px;min-width:0;min-height:0;padding:0;border-radius:50%;justify-content:center;border:3px solid #0003;background:radial-gradient(circle at 38% 42%,#fff 3px,transparent 4px),radial-gradient(circle at 62% 42%,#fff 3px,transparent 4px),radial-gradient(circle at 38% 62%,#fff 3px,transparent 4px),radial-gradient(circle at 62% 62%,#fff 3px,transparent 4px),var(--c);color:#111;font-size:20px;text-shadow:0 0 4px #fff,0 0 4px #fff;touch-action:none;cursor:grab}
+.held{position:relative;z-index:5}
+.sky{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-content:center;min-height:260px;padding:16px;border-radius:20px;background:linear-gradient(#bfe6ff,#eefaff);overflow:hidden}
+.balloon{width:58px;height:92px;min-width:0;padding:0;border:0;background:none;position:relative;justify-content:center;font-size:40px;animation:bob 2s ease-in-out infinite alternate}
+.balloon::before{content:"";position:absolute;left:3px;top:0;width:52px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffffffaa 8%,var(--c) 9%)}
+.balloon::after{content:"";position:absolute;left:28px;top:64px;width:2px;height:28px;background:#555}
+.balloon.popped{animation:none}.balloon.popped::before,.balloon.popped::after{display:none}
+@keyframes bob{from{translate:0 -6px}to{translate:0 8px}}
+.carton{display:grid;grid-template-columns:repeat(5,minmax(0,60px));gap:6px;justify-content:center;padding:12px;border-radius:20px;background:#c89b6b}
+.carton span{aspect-ratio:1;border-radius:50%;background:#8d6540;display:flex;align-items:center;justify-content:center}
+.egg{display:block;width:36px;height:46px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,#f3e3c3);border:2px solid #b89c6d}
+button.egg.loose{min-width:0;min-height:46px;padding:0;touch-action:none;cursor:grab;animation:wob 1.6s ease-in-out infinite alternate}
+.chick{font-size:34px}
+@keyframes wob{from{rotate:-7deg}to{rotate:7deg}}
+.nest{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:12px}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:20;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.balloon,button.egg.loose{animation:none}}
+.board{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:130px;padding:14px;border-radius:20px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.car{font-size:40px;line-height:1.3}.gap{border:3px dashed var(--accent);border-radius:12px;min-width:52px;text-align:center}
+.picks button{min-width:84px;min-height:84px;justify-content:center;font-size:36px}.shape{width:56px;height:56px;fill:var(--warm)}
+.price{font-size:26px}
+.money{border-radius:50%;background:#d9dde2;color:#222;border:4px solid #8d949c}.picks .money{font-size:22px}
+.money.nickel{width:88px;height:88px}.picks .money.dime{width:76px;min-width:76px;height:76px;min-height:76px}.money.quarter{width:100px;height:100px}
+.ghost{position:fixed;margin:0;z-index:30;pointer-events:none}
+.next{justify-content:center;font-size:20px;min-height:64px;align-items:center;display:flex}
+#nudge[hidden]{display:none}
+#nudge{white-space:nowrap;position:fixed;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--accent);color:var(--on);max-width:calc(100% - 32px);box-shadow:0 6px 20px #0005}
+.glow{outline:5px solid #f5c518!important;outline-offset:3px;animation:glow .7s ease-in-out 6 alternate}
+@keyframes glow{to{scale:1.12}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}}
+.buddy{display:flex;justify-content:center}.buddy svg{width:100px;height:108px;overflow:visible;animation:breathe 1.8s ease-in-out infinite alternate}
+@keyframes breathe{to{translate:0 -7px}}
+#help{width:min(360px,calc(100% - 32px));border:3px solid var(--accent);border-radius:22px;background:var(--card);color:var(--fg);padding:16px;text-align:center}
+#help::backdrop{background:#0008}#help p{margin:8px 0}#help .x{float:right}
+.pic{clear:both;position:relative;height:120px}.pic .big{font-size:76px}.pic .finger{position:absolute;left:56%;top:62px;font-size:40px;animation:tapit 1s ease-in-out infinite alternate}
+@keyframes tapit{to{translate:-10px -18px}}
+@media (prefers-reduced-motion:reduce){.buddy svg,.pic .finger{animation:none}}
+.story{font-size:28px;line-height:2;font-weight:700}
+.story span{border-radius:8px;padding:2px 3px;cursor:pointer}
+.story .new{background:#ffe27a;color:#222}
+.story .now{background:var(--accent);color:var(--on);outline:3px solid var(--accent)}
+.meaning{text-align:center;align-items:center}.meaning .big{font-size:56px}
+.slots span{width:60px;height:68px;border-bottom:5px solid var(--accent);font:600 44px var(--head);display:flex;align-items:center;justify-content:center}
+.picks button small{display:block;font-size:20px}.picks button{touch-action:none}
+.hero .who{padding:0}.hero .who svg{width:88px;height:88px}progress{width:100%;height:18px;accent-color:#f5c518}
+.starline{margin:0;font-weight:800}
+#grad{width:min(380px,calc(100% - 32px));border:4px solid #f5c518;border-radius:24px;background:var(--card);color:var(--fg);text-align:center;padding:36px 16px 20px;overflow:hidden}
+#grad::backdrop{background:#000a}.walker svg{width:170px;height:190px;overflow:visible}.scroll{font-size:54px}
+.row>a.btn{display:flex;align-items:center}
+.cafe{position:relative;overflow:hidden;border-radius:24px;min-height:300px;padding:40px 10px 16px;background:linear-gradient(#a9d8ff,#ffe8c9);color:#222}
+.cloud{position:absolute;font-size:64px;opacity:.85;animation:drift 14s ease-in-out infinite alternate}.cloud.a{left:4%;top:0}.cloud.b{right:8%;top:24px;animation-delay:-5s}.cloud.c{left:30%;bottom:-18px;font-size:96px;animation-delay:-9s}
+@keyframes drift{to{translate:40px 0}}
+.tables{position:relative;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-end;min-height:240px;text-align:center}
+.tables p{width:100%;font-weight:800}
+.friend,.row button.friend{display:flex;flex-direction:column;align-items:center;border:0;background:none;color:#222;padding:0;position:relative;font-size:16px}
+.friend svg{width:110px;height:124px;overflow:visible;animation:breathe 2.4s ease-in-out infinite alternate}
+.table{display:block;width:130px;height:16px;border-radius:50%;background:#9a6b45;box-shadow:0 8px 0 -3px #7a5233;margin-bottom:12px}
+.friend .cup,.cup{font-size:30px;margin-top:-26px;align-self:flex-end;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.cloud,.friend svg{animation:none}}
+.code{font:800 20px/1.4 ui-monospace,monospace;user-select:all;overflow-wrap:anywhere}.meaning input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}
+.card progress{width:100%}
+.adventure,button.adventure{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:18px;font-size:20px;border-radius:22px}.adventure span{font-size:40px}.adventure small{font-size:14px;font-weight:600}
+.advbar{position:sticky;bottom:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border:3px solid var(--accent);border-radius:18px;padding:10px 14px;font-weight:700}
+.list button.ware{display:flex;justify-content:space-between;gap:8px;width:100%}button.ware:disabled{opacity:.5}
+.cafe.cloth .table{background:#d64545;box-shadow:0 8px 0 -3px #a52f2f}.cafe.gold .table{background:#f5c518;box-shadow:0 8px 0 -3px #b08d00}
+.decor{position:relative;text-align:center;font-size:56px;line-height:1}
+.screen{display:block;width:100%;max-width:min(360px,56vh);margin:8px auto;border-radius:20px;touch-action:none}
+header nav{position:relative;align-items:center;margin-left:auto}.menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 16px;display:flex;align-items:center;border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:800}
+.menu summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:6px;width:min(260px,80vw);max-height:70vh;overflow:auto;padding:10px;background:var(--card);border:2px solid var(--accent);border-radius:16px}
+.choose label{display:flex;gap:8px;align-items:center;font-weight:700}.choose select{font:700 17px var(--body);min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--fg)}
+.unit summary{cursor:pointer;font:600 20px var(--head);display:flex;justify-content:space-between;gap:10px;min-height:32px}.unit summary span{font-size:16px;white-space:nowrap}.unit[open] summary{margin-bottom:12px}
+.preview{display:flex;justify-content:center}.preview svg{width:200px;height:200px}
+.paints{gap:14px}.paints .swatch b{width:100%}.paints .swatch button{height:44px;min-height:44px;flex:none;box-sizing:border-box}.paints .swatch button.word{width:auto;border-radius:12px;padding:0 12px}
+</style>
+<div class="wrap">
+<header><a class="logo" href="#home">Kumarkademy</a><nav><button id="helpbtn" type="button">❓ Help</button><details class="menu" id="menu"><summary>☰ Menu</summary><div><a class="btn" href="#home">🏠 Lessons</a><a class="btn" href="#games">🎮 Play games</a><a class="btn" href="#arcade">🕹️ Arcade</a><a class="btn" href="#cafe">🍦 Ice cream shop</a><a class="btn" href="#read">📖 Story time</a><a class="btn" href="#words">📚 My words</a><a class="btn" href="#watch">✨ Watch numbers</a><a class="btn" href="#helper">🧒 Choose my helper</a><a class="btn" href="#report">👪 Parents</a><button id="mode" type="button"></button></div></details></nav></header>
+<main id="view"></main>
+</div>
+<script>
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[r(0,a.length-1)];
+const near=n=>{const s=new Set([n]);while(s.size<3){const x=n+pick([-10,-2,-1,1,2,10]);if(x>=0)s.add(x)}return [...s].sort((a,b)=>a-b)};
+const num=(q,a,dots)=>({q,a,c:near(a),dots});
+const word=(q,a,c)=>({q,a,c});
+// lesson: [title, video description, reading, hook, show, try, gen]
+const bank=list=>()=>{const v=list[Math.floor(Math.random()*list.length)],[q,a,...o]=typeof v==='string'?v.split('|'):v;return{q,a,c:[a,...o].sort(()=>Math.random()-.5),say:q.replace(/___/g,' blank ').replace(/_$/,'')}};
+const units=[
+['Numbers to 50',[
+['How many buttons?','Counting a big pile by making a group of ten first.','To count a big group, make a ten, then count on.','I spilled my buttons! How many are there?','Fill a ten frame, then count 10, 20, 21, 22, 23.','One full frame and 6 more. How many?',()=>{const n=r(5,18);return num('How many dots?',n,n)}],
+['Tens and ones','Bundling sticks into tens to read numbers up to 50.','34 means 3 tens and 4 ones.','I have 34 sticks. Is there a faster way than counting every one?','Tie three bundles of ten and leave 4 loose.','Show me 27 with bundles.',()=>{const t=r(1,4),o=r(0,9);return num(t+' tens and '+o+' ones makes?',t*10+o)}],
+['Skip counting','Counting by 2s, 5s and 10s using pairs of socks and hands.','Skip counting means jumping by the same amount each time.','How many fingers are on four hands?','Jump 5, 10, 15, 20 on a number line.','Count the socks by 2s up to 12.',()=>{const s=pick([2,5,10]),k=r(1,4);return num('What comes next? '+[0,1,2].map(i=>(k+i)*s).join(', ')+', ...',(k+3)*s)}]]],
+['Adding and taking away',[
+['Putting together','Two groups of apples become one.','Adding means putting groups together.','I have 3 apples and you give me 2.','Push the groups together and count on from 3.','What is 4 + 3?',()=>{const a=r(1,6),b=r(1,4);return num(a+' + '+b+' = ?',a+b)}],
+['Taking away','Birds fly off a fence, and we count who is left.','Subtracting means taking some away.','Seven birds sit on a fence. Two fly away.','Cross out 2 birds and count the rest.','What is 6 take away 4?',()=>{const a=r(5,10),b=r(1,4);return num(a+' − '+b+' = ?',a-b)}],
+['Number line jumps','A frog jumps along a number line to add up to 20.','Jump right to add. Jump left to take away.','Our frog is on 8. He jumps 5 more.','Draw five small jumps from 8 and land on 13.','Start on 12 and jump back 3.',()=>{const a=r(6,14),b=r(2,6);return num('Start on '+a+', jump '+b+' forward. Where are you?',a+b)}]]],
+['Patterns',[
+['What comes next?','Clapping and colour patterns that repeat.','A pattern repeats in the same order.','Clap, clap, stomp. Clap, clap, stomp. What now?','Circle the part that repeats.','Red, blue, red, blue. What is next?',()=>{const [a,b]=pick([['red','blue'],['circle','square'],['clap','stomp'],['sun','moon'],['up','down'],['cat','dog']]),u=pick([[a,b],[a,a,b],[a,b,b]]),n=r(5,7),q=[...Array(n)].map((_,i)=>u[i%u.length]);return word(q.join(', ')+', ...?',u[n%u.length],[a,b])}],
+['Growing patterns','Block towers that get one taller each time.','Some patterns grow by the same amount.','My towers keep getting taller. How tall is the next one?','Build 1, 2, 3 blocks and show the plus one.','Towers of 2, 4, 6. What is next?',()=>{const s=r(1,3),d=r(1,3);return num([0,1,2].map(i=>s+i*d).join(', ')+', ...?',s+3*d)}],
+['Find the missing part','A hidden number under a sticker.','Both sides of = must be the same amount.','A sticker is covering a number. What is it?','Balance a scale: 3 and what makes 5?','4 + what makes 9?',()=>{const a=r(1,6),b=r(1,5);return num(a+' + ? = '+(a+b),b)}]]],
+['Shapes and position',[
+['Flat shapes','Hunting for circles, triangles and rectangles at home.','Count sides and corners to name a shape.','Can you find a shape hiding in this room?','Trace each side and count it.','How many sides does a square have?',()=>{const [s,n]=pick([['triangle',3],['square',4],['rectangle',4],['hexagon',6],['pentagon',5],['octagon',8]]);return num('How many sides does a '+s+' have?',n)}],
+['Solid shapes','Which solids roll, slide or stack.','Solid shapes can roll, slide or stack.','Will a can roll? Will a box?','Test a ball, a can and a box.','Which one rolls every way?',bank(["Which one rolls every way?|ball|box|can", "Which is shaped like a box?|cube|ball|cone", "Which has a point at the top?|cone|cube|ball", "Which can roll and also stack?|can|ball|cone", "What shape is a soup can?|cylinder|cube|sphere", "What shape is a marble?|sphere|cube|cone", "What shape is a dice?|cube|sphere|cylinder", "What shape is a party hat?|cone|cube|sphere", "Which one cannot roll?|box|ball|can"])],
+['Where is it?','Following a treasure map with above, below, left and right.','Words like above and beside tell where things are.','The treasure is somewhere on my map.','Move a token: up, then right.','The cat is under the table. Where is the table?',bank(["The hat is on your head. Your head is ___ the hat.|below|above|beside", "The cat is under the table. The table is ___ the cat.|above|below|behind", "The sky is ___ the trees.|above|below|inside", "Your shoes are ___ your socks.|outside|inside|above", "The fish is ___ the bowl.|inside|above|beside", "Your feet are ___ your knees.|below|above|behind", "Two chairs sit side by side. One is ___ the other.|beside|under|inside", "You cannot see the ball past the box. It is ___ the box.|behind|above|on"])]]],
+['Measuring and time',[
+['Longer or shorter','Measuring a pencil with paper clips.','Line up the ends before you compare.','Which pencil is longer?','Line up clips with no gaps.','Which is longer, 5 clips or 8 clips?',()=>{const a=r(3,7),b=a+r(1,4);return num('Which is longer: '+a+' clips or '+b+' clips? Pick the number.',b)}],
+['Heavy and full','Using a balance and cups to compare.','Heavy things pull a balance down. Capacity is how much fits inside.','Which is heavier, an apple or a feather?','Put each on a balance, then fill two cups.','Which holds more, a spoon or a bucket?',bank(["Which holds more?|bucket|spoon|cup", "Which holds more?|bathtub|mug|bowl", "Which holds less?|spoon|jug|pot", "Which is heaviest?|car|book|sock", "Which is heaviest?|elephant|dog|mouse", "Which is lightest?|feather|brick|shoe", "Which is lightest?|leaf|chair|apple", "A balance tips down on the left. Which side is heavier?|left|right|neither"])],
+['The calendar','Days of the week and finding a birthday.','A week has 7 days.','How many sleeps until the weekend?','Point to today and count forward.','What day comes after Monday?',()=>{const d=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],i=r(0,6),n=d[(i+1)%7];return word('What day comes after '+d[i]+'?',n,[d[i],n,d[(i+2)%7]])}]]],
+['Data and chance',[
+['Sort and tally','Sorting toys and keeping count with tally marks.','A tally mark stands for one thing. Group them in fives.','My toys are all mixed up!','Sort by colour, then tally each pile.','Draw the tally for 7.',()=>{const n=r(1,8);return num(n+' groups of five tallies and 1 more is?',n*5+1)}],
+['Picture graphs','A family fruit survey drawn as a graph.','A picture graph shows how many of each.','Which fruit does my family like most?','Stack one picture per vote.','Which column is tallest?',()=>{const a=r(2,5),b=a+r(1,3);return num('Apples: '+a+' votes. Bananas: '+b+' votes. How many votes altogether?',a+b)}],
+['Likely or not','Deciding if things are certain, possible or impossible.','Some things are certain, some are possible and some are impossible.','Could a fish ride a bike?','Sort picture cards into three boxes.','Will the sun come up tomorrow?',bank(["A dog will lay a chicken egg.|impossible|certain|possible", "It will rain this week.|possible|certain|impossible", "The sun will come up tomorrow.|certain|possible|impossible", "A fish will ride a bike.|impossible|possible|certain", "You will see a red car today.|possible|certain|impossible", "After Monday comes Tuesday.|certain|possible|impossible", "A rock will talk.|impossible|certain|possible", "Someone will laugh today.|possible|certain|impossible"])]]],
+['Money',[
+['Meet the coins','Canadian nickel, dime and quarter.','A nickel is 5¢, a dime is 10¢ and a quarter is 25¢.','What is in my piggy bank?','Show each coin beside its value.','Which coin is worth 10¢?',bank(["Which coin is worth 5¢?|nickel|dime|quarter", "Which coin is worth 10¢?|dime|nickel|quarter", "Which coin is worth 25¢?|quarter|nickel|dime", "Which coin is the smallest?|dime|nickel|quarter", "Which coin is worth the most?|quarter|dime|nickel", "How many cents is a nickel?|5|10|25", "How many cents is a dime?|10|5|25", "How many cents is a quarter?|25|10|5"])],
+['Counting coins','Adding dimes and nickels up to 50¢.','Count the dimes by 10s, then the nickels by 5s.','Do I have enough for a sticker?','Count 10, 20, 25, 30.','How much is 2 dimes and 1 nickel?',()=>{const d=r(1,4),n=r(0,1);return num(d+' dimes and '+n+' nickels is how many cents?',d*10+n*5)}],
+['Play store','Buying a snack with toy coins and bills.','Pay the price shown on the tag.','Welcome to my store!','Pick coins that match a price tag.','Pay 15¢ two different ways.',()=>{const a=pick([5,10,15,20]),b=pick([5,10,25]);return num('A sticker is '+a+'¢ and a pencil is '+b+'¢. Total cents?',a+b)}]]]
+
+,["Numbers to 200",[
+["Hundreds, tens and ones","Building numbers up to 200 with blocks.","145 is 1 hundred, 4 tens and 5 ones.","How could we count 145 blocks fast?","Stack ten tens into a hundred.","What number is 1 hundred, 2 tens and 6 ones?",()=>{const t=r(0,9),o=r(0,9);return num('1 hundred, '+t+' tens and '+o+' ones makes?',100+t*10+o)}],
+["Which is bigger?","Comparing two numbers by hundreds, then tens.","Compare the hundreds first, then the tens, then the ones.","Who has more marbles, 132 or 123?","Line up the two numbers and compare each place.","Which is bigger, 89 or 98?",()=>{const a=r(20,190),b=a+r(1,9);return num('Which is bigger: '+a+' or '+b+'?',b)}],
+["Odd and even","Pairing socks to see what is left over.","Even numbers make pairs. Odd numbers have one left over.","I have 7 socks. Can they all find a partner?","Pair up counters, one row against another.","Is 12 odd or even?",()=>{const n=r(3,30);return word('Is '+n+' odd or even?',n%2?'odd':'even',['odd','even'])}]]]
+,["Adding and taking away to 100",[
+["Adding with tens","Adding two-digit numbers by tens, then ones.","Add the tens, add the ones, then put them together.","I have 34 stickers and get 25 more.","Jump by tens then ones on a number line.","What is 42 + 16?",()=>{const a=r(11,55),b=r(11,40);return num(a+' + '+b+' = ?',a+b)}],
+["Taking away with tens","Jumping back by tens, then ones.","Take away the tens first, then the ones.","There are 58 apples and we sell 23.","Jump back two tens, then three ones.","What is 47 take away 12?",()=>{const a=r(45,99),b=r(11,40);return num(a+' − '+b+' = ?',a-b)}],
+["Story problems","Finding whether a story adds or takes away.","Read the story, picture it, then choose add or take away.","Sam had some cards and lost a few.","Draw the story with boxes and dots.","Ana has 15 shells and finds 6. How many now?",()=>{const a=r(20,50),b=r(3,19);return pick([num('You have '+a+' marbles and find '+b+' more. How many now?',a+b),num('You have '+a+' marbles and give away '+b+'. How many are left?',a-b)])}]]]
+,["Equal groups and sharing",[
+["Equal groups","Plates of cookies with the same number on each.","3 groups of 4 is 4 + 4 + 4 = 12.","Every plate needs the same number of cookies.","Fill 3 plates with 4 and add them up.","What is 2 groups of 5?",()=>{const a=r(2,5),b=r(2,5);return num(a+' groups of '+b+' is?',a*b)}],
+["Arrays","Rows of seats and egg cartons.","An array has equal rows. Count by rows.","How many seats are in this theatre?","Build 3 rows of 5 and skip count.","4 rows of 2 is how many?",()=>{const a=r(2,4),b=r(2,6);return num(a+' rows of '+b+' chairs. How many chairs?',a*b)}],
+["Sharing fairly","Dealing treats to friends one at a time.","Sharing fairly means everyone gets the same amount.","12 grapes, 3 friends. How many each?","Deal one at a time until none are left.","Share 8 between 2 friends.",()=>{const f=r(2,4),e=r(2,5);return num('Share '+f*e+' grapes between '+f+' friends. How many each?',e)}]]]
+,["Patterns and equations",[
+["Number patterns","Finding the rule in a list of numbers.","Find how much it changes each step.","What is the secret rule?","Mark the jumps between numbers.","5, 10, 15, what is next?",()=>{const s=r(2,40),d=pick([2,5,10]);return num([0,1,2].map(i=>s+i*d).join(', ')+', ...?',s+3*d)}],
+["Both sides equal","Balancing a scale with two sums.","The equal sign means both sides are worth the same.","Is 4 + 3 the same as 5 + 2?","Put blocks on a balance.","6 + 2 = 5 + what?",()=>{const a=r(4,9),b=r(2,6),c=r(2,a);return num(a+' + '+b+' = '+c+' + ?',a+b-c)}],
+["Fact families","Three numbers that make four number sentences.","3, 5 and 8 make 3+5, 5+3, 8−3 and 8−5.","These three numbers are a family.","Write all four sentences.","If 6 + 4 = 10, what is 10 − 4?",()=>{const a=r(3,9),b=r(3,9);return num(a+' + '+b+' = '+(a+b)+', so '+(a+b)+' − '+b+' = ?',a)}]]]
+,["Shapes and symmetry",[
+["Sides and corners","Naming shapes by their sides.","A pentagon has 5 sides. A hexagon has 6.","How many corners does a stop sign have?","Count sides on each shape.","How many sides does a pentagon have?",()=>{const [n,k]=pick([['triangle',3],['square',4],['pentagon',5],['hexagon',6],['octagon',8]]);return num('How many sides does a '+n+' have?',k)}],
+["Matching halves","Folding paper to find a line of symmetry.","A line of symmetry splits a shape into matching halves.","Fold the butterfly. Do the wings match?","Fold a paper heart down the middle.","Which letter has matching halves, A or F?",()=>ask('Which letter has two matching halves?',pick(['A','M','T']),[pick(['F','G','J']),pick(['R','P','Q'])])],
+["Faces and edges","Looking at the flat faces of solids.","A cube has 6 faces, 12 edges and 8 corners.","How many flat sides does a dice have?","Turn a box and count each face.","How many faces does a cube have?",()=>pick([num('How many faces does a cube have?',6),num('How many corners does a cube have?',8),num('How many edges does a cube have?',12)])]]]
+,["Measuring and time",[
+["Centimetres and metres","Choosing a unit and using a ruler.","There are 100 centimetres in 1 metre.","Is a door 2 centimetres or 2 metres?","Start at zero on the ruler.","Would you measure a pencil in cm or m?",()=>{const [t,u]=pick([['a pencil','centimetres'],['a school bus','metres'],['your thumb','centimetres'],['a soccer field','metres']]);return word('What would you use to measure '+t+'?',u,['centimetres','metres'])}],
+["Telling time","Hour, half past and quarter past.","Quarter past is 15 minutes. Half past is 30.","When is snack time?","Move the minute hand around a clock.","What time is half past 3?",()=>{const h=r(1,10),[n,m]=pick([['half past','30'],['quarter past','15'],['quarter to','45']]);const a=(n==='quarter to'?h:h)+':'+m,x=n==='quarter to'?(h+1):h;return ask('What is '+n+' '+x+'?',h+':'+m,[x+':'+(m==='45'?'15':'45'),x+':00',(h+2)+':'+m])}],
+["Months and seasons","The order of the twelve months.","A year has 12 months and 4 seasons.","Which month is your birthday?","Point to each month on a calendar.","What month comes after March?",()=>{const m=['January','February','March','April','May','June','July','August','September','October','November','December'],i=r(0,9);return word('What month comes after '+m[i]+'?',m[i+1],[m[i],m[i+1],m[i+2]])}]]]
+,["Data, chance and money",[
+["Reading graphs","Comparing bars in a class survey.","Read each bar, then compare.","Which pet does our class like most?","Draw one block per vote.","Dogs 8, cats 5. How many more dogs?",()=>{const a=r(6,15),b=r(2,5);return num('Dogs: '+a+' votes. Cats: '+b+' votes. How many more for dogs?',a-b)}],
+["More or less likely","Spinners and marble bags.","What there is more of is more likely.","Which colour will I pull from the bag?","Fill a bag with 8 red and 2 blue.","8 red and 2 blue. Which is more likely?",()=>{const a=r(6,9),b=r(1,3),[x,y]=pick([['red','blue'],['blue','red']]);return word('A bag has '+a+' '+x+' and '+b+' '+y+' marbles. Which is more likely?',x,['red','blue'])}],
+["Making change","Paying with a loonie or a toonie.","A loonie is 100 cents. A toonie is 200 cents.","You pay with a loonie. What comes back?","Count up from the price to 100.","A toy costs 75 cents. What is the change from 1 dollar?",()=>{const p=pick([25,40,55,65,75,80,90]);return num('It costs '+p+'¢ and you pay 100¢. How much change?',100-p)}]]]
+,
+["Letters and sounds",[
+["First sounds","Matching a picture to the sound it starts with.","Every word starts with a sound.","What sound does sun start with?","Say sss and point to the sun.","What does ball start with?",bank([["What letter does 🌞 sun start with?", "s", "m", "t"], ["What letter does 🐱 cat start with?", "c", "d", "p"], ["What letter does 🐶 dog start with?", "d", "b", "g"], ["What letter does 🌙 moon start with?", "m", "n", "s"], ["What letter does 🐟 fish start with?", "f", "v", "h"], "What letter does 🍎 apple start with?|a|e|o", "What letter does 🐷 pig start with?|p|b|q", "What letter does 🦁 lion start with?|l|t|r", "What letter does 🌳 tree start with?|t|f|k", "What letter does 🥚 egg start with?|e|a|i"])],
+["Ending sounds","Listening for the last sound in a word.","Words end with a sound too.","Cat ends with what sound?","Stretch the word and hold the end.","What does dog end with?",bank([["What letter does 🐱 cat end with?", "t", "c", "a"], ["What letter does 🐶 dog end with?", "g", "d", "o"], ["What letter does 🚌 bus end with?", "s", "b", "u"], ["What letter does 🐷 pig end with?", "g", "p", "i"], "What letter does 🛏️ bed end with?|d|b|e", "What letter does 🌞 sun end with?|n|s|m", "What letter does 🥤 cup end with?|p|c|u", "What letter does 🦊 fox end with?|x|f|s", "What letter does ⭐ star end with?|r|t|s"])],
+["Big and small letters","Pairing capital letters with small ones.","Every letter has a big form and a small form.","Big B is looking for its partner.","Put B beside b.","Which small letter goes with G?",bank([["Which small letter goes with B?", "b", "d", "p"], ["Which small letter goes with D?", "d", "b", "q"], ["Which small letter goes with G?", "g", "q", "j"], ["Which small letter goes with R?", "r", "n", "v"], ["Which small letter goes with E?", "e", "a", "c"], "Which small letter goes with A?|a|o|d", "Which small letter goes with H?|h|n|k", "Which small letter goes with M?|m|w|n", "Which small letter goes with Q?|q|p|g", "Which small letter goes with F?|f|t|l"])]]],
+["Building words",[
+["Short a words","Blending sounds in cat, hat and bag.","Say each sound, then slide them together.","c, a, t. What word is that?","Slide a finger under each letter.","Blend h, a, t.",bank([["Which word matches 🐱?", "cat", "cot", "cut"], ["Which word matches 🎩?", "hat", "hot", "hit"], ["Which word matches 👜?", "bag", "big", "bug"], ["Which word matches 🦇?", "bat", "bit", "but"], "Which word matches 🗺️?|map|mop|mat", "Which word matches 🧢?|cap|cup|cop", "Which word matches 🐜?|ant|and|art", "Which word matches 🚐?|van|vat|fan"])],
+["Short i and o words","Reading pig, pin, dog and box.","Change the middle sound and the word changes.","Pig and peg sound close. Listen.","Swap the middle letter.","Blend d, o, g.",bank([["Which word matches 🐷?", "pig", "peg", "pug"], ["Which word matches 🐶?", "dog", "dig", "dug"], ["Which word matches 📦?", "box", "bax", "bix"], ["Which word matches 📌?", "pin", "pan", "pen"], "Which word matches 🦊?|fox|fix|fax", "Which word matches 🐸?|frog|frig|from", "Which word matches 👄?|lips|laps|lops", "Which word matches 🪵?|log|leg|lag"])],
+["Two letters, one sound","Meeting sh, ch and th.","sh, ch and th each make one sound.","Shh! Which two letters say that?","Hold up two fingers for one sound.","What does ship start with?",bank([["🚢 ship starts with?", "sh", "ch", "th"], ["🧀 cheese starts with?", "ch", "sh", "th"], ["👍 thumb starts with?", "th", "sh", "ch"], ["🐑 sheep starts with?", "sh", "th", "ch"], "🐚 shell starts with?|sh|ch|th", "🐔 chick starts with?|ch|sh|th", "3️⃣ three starts with?|th|sh|ch", "👞 shoe starts with?|sh|ch|th", "🪑 chair starts with?|ch|th|sh"])]]],
+["Words to know by sight",[
+["The, and, is","Spotting common words in short lines.","Some words we learn to read right away.","I see this word everywhere.","Point to \"the\" each time.","Find the word \"and\".",bank([["A cat ___ a dog.", "and", "is", "the"], ["The sun ___ hot.", "is", "and", "the"], ["I see ___ moon.", "the", "is", "and"], "___ sun is up.|The|And|Is", "Mom ___ Dad are here.|and|the|is", "This ___ fun.|is|the|and", "I can hop ___ run.|and|is|the"])],
+["I, see, my","Reading short lines about me.","I see my things.","What can you see from your chair?","Read \"I see my hat\" together.","Finish: I ___ a bird.",bank([["I ___ a bird 🐦.", "see", "my", "is"], ["This is ___ hat.", "my", "see", "I"], ["___ like apples.", "I", "my", "see"], "I see ___ dog.|my|I|see", "Can you ___ the star?|see|my|I", "___ am six.|I|my|see", "We ___ a bus.|see|my|I"])],
+["Can, we, go","Reading about things we can do.","We can read what we can do.","Can we go to the park?","Act out each line.","Finish: We ___ run.",bank([["We ___ run.", "can", "go", "we"], ["Let us ___ home.", "go", "can", "we"], ["___ can sing.", "We", "Go", "Can"], "___ you help me?|Can|Go|We", "Ready, set, ___!|go|we|can", "Can ___ play?|we|go|can", "I ___ read.|can|we|go"])]]],
+["Rhyming and syllables",[
+["Words that rhyme","Cat, hat and other words that sound alike at the end.","Rhyming words end with the same sound.","Cat, hat. What do you hear?","Clap when two words rhyme.","What rhymes with dog?",bank([["What rhymes with cat?", "hat", "cup", "dog"], ["What rhymes with dog?", "log", "pig", "sun"], ["What rhymes with sun?", "run", "sit", "sat"], ["What rhymes with bee?", "tree", "bed", "book"], "What rhymes with star?|car|sit|sun", "What rhymes with fox?|box|fan|fish", "What rhymes with cake?|lake|cat|cup", "What rhymes with moon?|spoon|man|mop"])],
+["Clapping parts","Counting the beats in a word.","Each clap is one part of the word.","How many claps in banana?","Clap ba, na, na.","Clap the word rabbit.",bank([["How many claps in 🍌 banana?", "3", "2", "1"], ["How many claps in 🐱 cat?", "1", "2", "3"], ["How many claps in 🐰 rabbit?", "2", "1", "3"], ["How many claps in 🦋 butterfly?", "3", "2", "4"], "How many claps in 🐶 dog?|1|2|3", "How many claps in 🍎 apple?|2|1|3", "How many claps in 🐘 elephant?|3|1|2", "How many claps in 🐼 panda?|2|3|4"])],
+["Opposites","Big and small, up and down.","Opposites mean very different things.","The opposite of big is...","Act it out with your arms.","What is the opposite of hot?",bank([["Opposite of hot?", "cold", "warm", "sun"], ["Opposite of up?", "down", "top", "high"], ["Opposite of big?", "small", "tall", "huge"], ["Opposite of happy?", "sad", "glad", "fun"], "Opposite of in?|out|on|at", "Opposite of day?|night|noon|sun", "Opposite of fast?|slow|quick|run", "Opposite of open?|shut|door|wide"])]]],
+["Sentences",[
+["Capitals and periods","Starting and ending a sentence.","A sentence starts with a capital and ends with a mark.","Something is wrong with this line.","Fix the first letter and add a period.","What goes at the end?",bank([["Which one is written correctly?", "The dog ran.", "the dog ran.", "The dog ran"], ["Which one is written correctly?", "I can hop.", "i can hop.", "I can hop"], ["Which one is written correctly?", "We see Sam.", "we see Sam.", "We see sam"], "Which one is written correctly?|My cat naps.|my cat naps.|My cat naps", "Which one is written correctly?|Ben has a kite.|ben has a kite.|Ben has a Kite", "Which one is written correctly?|It is hot.|it Is hot.|It is hot"])],
+["Asking sentences","Using a question mark.","A question asks something and ends with ?","Do you hear my voice go up?","Say a telling line, then an asking line.","Which mark ends \"Where is my hat\"?",bank([["Where is my hat_", "?", ".", ","], ["The hat is red_", ".", "?", ","], ["Can you jump_", "?", ".", ","], "Who is at the door_|?|.|,", "I like to swim_|.|?|,", "What is your name_|?|.|,", "We went home_|.|?|,"])],
+["Putting words in order","Making sense out of mixed words.","Word order changes the meaning.","These words got mixed up!","Move word cards into order.","Fix: ran dog The.",bank([["Which makes sense?", "The dog ran.", "Ran the dog.", "Dog the ran."], ["Which makes sense?", "I like milk.", "Milk I like.", "Like milk I."], ["Which makes sense?", "A frog can hop.", "Can a hop frog.", "Hop frog a can."], "Which makes sense?|The sun is hot.|Hot the is sun.|Sun hot the is.", "Which makes sense?|She has a ball.|Ball a has she.|Has ball she a.", "Which makes sense?|We read a book.|Book we a read.|Read book a we."])]]],
+["Reading stories",[
+["Who and where","Finding the character and setting.","A story has someone in it and a place.","Who is in our story today?","Read the line and circle who.","Where does the fish live?",bank([["Ben sits in a boat. Who is in the boat?", "Ben", "a fish", "Mom"], ["A frog sits on a log. Where is the frog?", "on a log", "in a bed", "on a bus"], ["Mia plays at the park. Where is Mia?", "at the park", "at home", "at school"], "A duck swims in a pond. Where is the duck?|in a pond|in a car|in a tree", "Grandpa bakes bread. Who bakes?|Grandpa|the dog|Sam", "A bee sits on a flower. Where is the bee?|on a flower|on a shoe|in a box", "Lily reads in bed. Who is reading?|Lily|Max|Dad"])],
+["What happened first?","Putting a story in order.","Stories have a beginning, middle and end.","Did she eat before she cooked?","Number three pictures.","What comes first, wake up or go to school?",bank([["Sam woke up, then ate. What did Sam do first?", "woke up", "ate", "slept"], ["Ana got a cup and then poured milk. What came first?", "got a cup", "poured milk", "drank"], ["The seed was planted, then it grew. What came last?", "it grew", "planted", "dug"], "Raj put on socks, then shoes. What came first?|socks|shoes|a hat", "Mia dug a hole, then planted a tree. What did she do first?|dug|planted|watered", "We washed our hands, then ate. What came last?|ate|washed|slept"])],
+["How do they feel?","Reading clues about feelings.","Clues tell us how someone feels.","Why is she smiling?","Match a face to the line.","He lost his toy. How does he feel?",bank([["Leo got a puppy! He feels?", "happy", "sad", "sleepy"], ["Nia lost her kite. She feels?", "sad", "happy", "silly"], ["Raj yawns and rubs his eyes. He feels?", "sleepy", "angry", "happy"], "Sam dropped his ice cream. He feels?|sad|proud|sleepy", "A loud bang made Ava jump. She feels?|scared|bored|hungry", "Omar won the race! He feels?|proud|sad|tired", "Zoe has not eaten all day. She feels?|hungry|sleepy|silly"])]]],
+["Writing",[
+["Spelling small words","Building words one letter at a time.","Say the word slowly and write each sound.","How do we write cat?","Tap one box for each sound.","Spell sun.",bank([["Which spells 🌞?", "sun", "son", "san"], ["Which spells 🐸?", "frog", "fog", "forg"], ["Which spells 🛏️?", "bed", "bad", "bde"], ["Which spells 🐝?", "bee", "be", "dee"], "Which spells 🐱?|cat|kat|caat", "Which spells 🐟?|fish|fich|fis", "Which spells ⭐?|star|stor|sar", "Which spells 🥛?|milk|mlik|mik"])],
+["Naming words","Nouns are people, places and things.","A naming word names a person, place or thing.","Point to something and name it.","Sort cards into people, places, things.","Is \"run\" a naming word?",bank([["Which word names a thing?", "ball", "run", "red"], ["Which word names a place?", "park", "jump", "big"], ["Which word names a person?", "teacher", "sing", "blue"], "Which word names a thing?|cup|go|soft", "Which word names a place?|school|run|tall", "Which word names a person?|nurse|jump|green", "Which word names an animal?|goat|eat|cold"])],
+["Action words","Verbs are things we do.","An action word tells what someone does.","Can you jump? Jump is an action.","Play act-it-out.","Which is an action: hop or hat?",bank([["Which is an action word?", "jump", "hat", "green"], ["Which is an action word?", "swim", "fish", "wet"], ["Which is an action word?", "read", "book", "long"], "Which is an action word?|clap|cup|pink", "Which is an action word?|dig|dog|big", "Which is an action word?|sing|song|soft", "Which is an action word?|kick|ball|round"])]]]
+];
+let stats={};try{stats=JSON.parse(localStorage.getItem('kk')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('kk',JSON.stringify(stats))}catch(e){}};
+const view=document.getElementById('view');
+const el=h=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;view.append(n);return n};
+const screens={"How many buttons?": [["A big messy pile of 23 buttons", "Oh no, I spilled my buttons! How many are there?"], ["Seven buttons in a row, a box under each", "Let's touch each one and count. One, two, three, four, five, six, seven."], ["A ten frame filling up", "Counting a big pile is hard. Let's fill a ten frame. Ten buttons makes one ten."], ["The pile with two full ten frames and 3 loose", "Ten, twenty. Then count on: twenty-one, twenty-two, twenty-three. I spilled 23!"], ["One full ten frame and one with 6", "Your turn. How many buttons now? Pause and count. (Wait 5 seconds.) Sixteen!"], ["One full ten frame", "Make a ten, then count on. See you next time!"]], "Tens and ones": [["A heap of 34 sticks", "I have 34 sticks. Is there a faster way than counting every one?"], ["Ten sticks tied with a band", "Count ten sticks and tie them up. This bundle is one ten."], ["Three bundles and 4 loose sticks", "Ten, twenty, thirty. Then thirty-one, two, three, four."], ["The number 34, the 3 over bundles and the 4 over sticks", "The 3 means three tens. The 4 means four ones."], ["Two bundles and 7 loose sticks", "Your turn. What number is this? (Wait 5 seconds.) Two tens and seven ones make 27."], ["34 = 3 tens and 4 ones", "Bundle ten, then count what is left over. Bye!"]], "Skip counting": [["Four hands held up", "How many fingers are on four hands?"], ["Each hand labelled 5, 10, 15, 20", "We can jump by fives. Five, ten, fifteen, twenty!"], ["A number line with jumps of 5", "Every jump is the same size. That is skip counting."], ["Six pairs of socks", "Socks come in twos. Two, four, six, eight, ten, twelve."], ["Coins or blocks in rows of ten: 10, 20, 30, ?", "Your turn. What comes after thirty? (Wait 5 seconds.) Forty!"], ["2s, 5s and 10s on three lines", "Skip counting means jumping by the same amount. Great jumping!"]], "Putting together": [["3 apples on one plate, 2 on another", "I have 3 apples and you give me 2. How many now?"], ["The plates slide together", "Adding means putting groups together."], ["3 apples circled, then count marks 4 and 5", "Start at three and count on: four, five."], ["3 + 2 = 5", "Three plus two equals five."], ["4 strawberries and 3 strawberries", "Your turn. What is 4 plus 3? (Wait 5 seconds.) Seven!"], ["4 + 3 = 7", "Put the groups together and count on. Well done!"]], "Taking away": [["7 birds on a fence", "Seven birds sit on a fence."], ["2 birds fly off", "Two fly away. How many are left?"], ["The 2 flown birds crossed out", "Taking away means some leave. Let's count who is still here."], ["7 − 2 = 5", "One, two, three, four, five. Seven take away two is five."], ["6 balloons, 4 popping", "Your turn. What is 6 take away 4? (Wait 5 seconds.) Two!"], ["6 − 4 = 2", "Take some away, then count what is left."]], "Number line jumps": [["A frog on 8 of a number line to 20", "Our frog is on 8. He wants to jump 5 more."], ["Five small jumps drawn one at a time", "One, two, three, four, five jumps. He lands on 13!"], ["8 + 5 = 13", "Jumping right adds. Eight plus five is thirteen."], ["The frog on 12, arrows pointing left", "Now he jumps back 3. Eleven, ten, nine."], ["The frog on 7, a question mark 4 jumps ahead", "Your turn. Start on 7 and jump 4 forward. (Wait 5 seconds.) Eleven!"], ["One arrow right for adding, one left for taking away", "Right to add, left to take away. Ribbit!"]], "What comes next?": [["Pictures: clap, clap, stomp, clap, clap, stomp", "Clap, clap, stomp. Clap, clap, stomp. Do it with me!"], ["An empty box at the end", "What comes next?"], ["The repeating part circled twice", "This part repeats: clap, clap, stomp. So next is clap."], ["Red, blue, red, blue shapes", "Look for the part that comes again and again."], ["Circle, square, circle, square, ?", "Your turn. What comes next? (Wait 5 seconds.) Circle!"], ["A pattern with its repeat circled", "Find the repeating part and you know what is next."]], "Growing patterns": [["Block towers of 1, 2 and 3", "My towers keep getting taller."], ["A new block glowing on each tower", "Each tower has one more block than the last."], ["A fourth tower being built", "So the next tower is 4 blocks tall."], ["Towers of 2, 4, 6", "These grow by two each time."], ["Towers of 2, 4, 6 and a question mark", "Your turn. How tall is the next tower? (Wait 5 seconds.) Eight!"], ["+1 and +2 arrows", "Find how much it grows, then add it again."]], "Find the missing part": [["3 + [sticker] = 5", "A sticker is covering a number. What is hiding?"], ["A balance with 3 blocks and 5 blocks", "The equal sign means both sides are the same, like a balance."], ["Blocks added one at a time to the 3 side", "Add one, that's four. Add one more, that's five. It balances!"], ["3 + 2 = 5 with the sticker peeled off", "We needed two. The missing part is 2."], ["4 + [sticker] = 9", "Your turn. 4 plus what makes 9? (Wait 5 seconds.) Five!"], ["A level balance", "Make both sides match to find the missing part."]], "Flat shapes": [["A room with a clock, door and roof picture", "Can you find a shape hiding in this room?"], ["A triangle, sides lighting up", "Count the sides. One, two, three. It's a triangle."], ["A square with corners dotted", "A square has 4 equal sides and 4 corners."], ["Rectangle and circle", "A rectangle has two long sides and two short ones. A circle has no corners."], ["A six-sided shape", "Your turn. How many sides? (Wait 5 seconds.) Six! It's a hexagon."], ["All the shapes together", "Count sides and corners to name a shape."]], "Solid shapes": [["A ball, a can and a box", "Will a can roll? Will a box?"], ["The ball rolling down a ramp", "A ball is a sphere. It rolls every way."], ["The can rolling, then standing", "A can is a cylinder. It rolls on its side and stacks on its ends."], ["The box sliding", "A box like this one is a cube. It slides and stacks."], ["A cone, an orange and a block", "Your turn. Which one rolls every way? (Wait 5 seconds.) The orange!"], ["Three labels: roll, slide, stack", "Solid shapes can roll, slide or stack. Try some at home."]], "Where is it?": [["A treasure map with a token", "The treasure is somewhere on my map. Let's find it."], ["The token moving up, with the word above", "Go up. Now I am above the pond."], ["The token moving down and sideways", "Below means under. Beside means next to."], ["Arrows: up one, then right one", "Up, then right. There is the treasure!"], ["A cat under a table", "Your turn. The cat is under the table. Where is the table? (Wait 5 seconds.) Above the cat!"], ["above, below, beside, behind", "These words tell us where things are."]], "Longer or shorter": [["Two pencils, not lined up", "Which pencil is longer? Careful, it's a trick!"], ["The pencil ends lined up at a start line", "Line up the ends first. Now we can compare."], ["Paper clips along one pencil, no gaps", "Measure with clips. No gaps and no overlaps."], ["Pencils marked 5 clips and 8 clips", "This one is 5 clips. That one is 8 clips. Eight is longer."], ["A spoon 4 clips long and a brush 6", "Your turn. Which is longer? (Wait 5 seconds.) The brush!"], ["A start line and clips", "Line up, then measure."]], "Heavy and full": [["An apple and a feather", "Which is heavier, an apple or a feather?"], ["A balance tipping down on the apple side", "The heavy side goes down."], ["A balance with two equal blocks", "If they weigh the same, it stays level."], ["A small cup and a big jug filled cup by cup", "Capacity is how much fits inside. This jug holds 4 cups."], ["A spoon and a bucket", "Your turn. Which holds more? (Wait 5 seconds.) The bucket!"], ["A balance and a cup", "Heavy pulls down. Full tells us how much fits."]], "The calendar": [["A calendar with a star on Saturday", "How many sleeps until the weekend?"], ["Seven days lighting up", "Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. Seven days!"], ["Wednesday circled", "Say today is Wednesday."], ["Jumps to Thursday, Friday, Saturday", "One, two, three sleeps until Saturday."], ["Monday with a question mark after it", "Your turn. What day comes after Monday? (Wait 5 seconds.) Tuesday!"], ["The week in a loop", "A week has seven days, then it starts again."]], "Sort and tally": [["A jumble of red and blue toys", "My toys are all mixed up!"], ["Toys moving into two piles by colour", "First we sort. Red here, blue there."], ["One tally mark per toy", "Draw one mark for each toy."], ["Four marks and a line across", "The fifth mark goes across. That makes a group of five."], ["One group of 5 tallies and 2 more", "Your turn. What number is this? (Wait 5 seconds.) Seven!"], ["Tallies for red and blue", "Sort, then tally in fives."]], "Picture graphs": [["A family holding fruit", "Which fruit does my family like most?"], ["Columns: apple, banana, grape", "Each person gets one picture in the graph."], ["3 apples, 5 bananas, 2 grapes stacked", "Three apples, five bananas, two grapes."], ["The banana column glowing", "The tallest column has the most. Bananas win!"], ["The graph with grapes and apples circled", "Your turn. How many apples and grapes altogether? (Wait 5 seconds.) Five!"], ["The full graph", "A picture graph shows how many of each."]], "Likely or not": [["A fish on a bike", "Could a fish ride a bike?"], ["Three boxes: certain, possible, impossible", "That is impossible. It cannot happen."], ["A rising sun", "The sun coming up tomorrow is certain. It will happen."], ["A rain cloud", "Rain this week is possible. It might happen."], ["A dog sitting on an egg", "Your turn. Can a dog lay a chicken egg? (Wait 5 seconds.) Impossible!"], ["The three boxes with pictures", "Certain, possible, impossible. You decide!"]], "Meet the coins": [["A piggy bank tipping over", "What is in my piggy bank?"], ["A nickel beside 5¢", "This is a nickel. It has a beaver. It is worth 5 cents."], ["A dime beside 10¢", "This is a dime. It is small and has a sailboat. It is worth 10 cents."], ["A quarter beside 25¢", "This is a quarter. It has a caribou. It is worth 25 cents."], ["All three coins, no labels", "Your turn. Which one is worth 10 cents? (Wait 5 seconds.) The dime!"], ["Coins with values", "The dime is the smallest, but it is worth more than the nickel."]], "Counting coins": [["A sticker with a 30¢ tag", "Do I have enough for this sticker?"], ["Two dimes", "Start with the dimes. Ten, twenty."], ["Two nickels added", "Now the nickels, by fives. Twenty-five, thirty."], ["30¢ next to the tag", "Thirty cents. I have just enough!"], ["Three dimes and one nickel", "Your turn. How much is this? (Wait 5 seconds.) Thirty-five cents!"], ["Dimes by 10, nickels by 5", "Dimes first, then nickels."]], "Play store": [["A little store with price tags", "Welcome to my store!"], ["An apple with a 15¢ tag", "The tag tells you the price. This apple is 15 cents."], ["A dime and a nickel", "One dime and one nickel pays for it."], ["Three nickels", "Three nickels pays for it too. Two ways!"], ["A pencil with a 20¢ tag", "Your turn. Which coins would you use? (Wait 5 seconds.) Two dimes is one way."], ["Thank you sign", "Pay the price on the tag. Come again!"]]};
+function ask(q,answer,others){return word(q,answer,[...new Set([answer,...others])].sort(()=>Math.random()-.5))}
+units.slice(14).forEach(u=>u[1].forEach(l=>{const ex=[];for(let i=0;i<60&&ex.length<2;i++){const q=l[6]();if(!ex.some(e=>e.q===q.q&&e.a===q.a))ex.push(q)}
+  const show=q=>q.q.replace(/___/g,'(blank)').replace(/_$/,' (mark)');
+  screens[l[0]]=[[l[1],l[3]],['The idea in big letters: '+l[2],l[2]],['Your hands doing the example',l[4]],[`${show(ex[0])} Choices: ${ex[0].c.join(' / ')}`,`Let's do one together. ${show(ex[0])} The answer is ${ex[0].a}`],[`${show(ex[1])} Choices: ${ex[1].c.join(' / ')}`,`Your turn. ${show(ex[1])} (Wait 5 seconds.) It is ${ex[1].a}`],[l[2],`${l[2]} Great work today. See you next time!`]]}));
+const script=l=>!screens[l[0]]?`<p><b>Hook:</b> ${l[3]}</p><p><b>Show:</b> ${l[4]}</p><p><b>Your turn (pause):</b> ${l[5]}</p><p><b>Recap:</b> ${l[2]}</p>`:screens[l[0]].map(([see,say],i)=>`<p><b>Page ${i+1}</b><br><span class="small">On screen: ${see}</span><br>Say: ${say}</p>`).join('');
+const record=(q,pick,ok)=>{try{const a=JSON.parse(localStorage.getItem('kk-log')||'[]');a.unshift({t:Date.now(),q,pick,ok});localStorage.setItem('kk-log',JSON.stringify(a.slice(0,20)))}catch(e){}};
+function fresh(key,make,sig=x=>String(x)){
+  let seen={};try{seen=JSON.parse(localStorage.getItem('kk-seen')||'{}')}catch(e){}
+  const last=seen[key]||[];let x=make();for(let i=0;i<30&&last.includes(sig(x));i++)x=make();
+  seen[key]=[sig(x),...last.filter(v=>v!==sig(x))].slice(0,3);try{localStorage.setItem('kk-seen',JSON.stringify(seen))}catch(e){}return x}
+function question(box,q,id,done,quiz){
+  box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
+  const msg=box.querySelector('p');let first=true,over=false;
+  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h)}
+  q.c.forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
+    if(over)return;const ok=c===q.a;record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
+    if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
+    msg.textContent=ok?'Yes, you got it!':quiz?'Good try. The answer is '+q.a+'.':'Let’s look again. Try another one.';
+    msg.style.color=ok?'var(--ok)':'var(--warm)';
+    touched(id);if(ok)playTime(20);if(ok&&!quiz)progress(id);
+    if(ok||quiz){over=true;const n=document.createElement('button');n.textContent='Next question';box.append(n);n.onclick=done}
+  }});
+}
+const body={cat:'<path d="M22 38 18 8l24 18zM78 38l4-30-24 18z" fill="#e8890c"/><circle cx="50" cy="55" r="36" fill="#f5a623"/><circle cx="37" cy="50" r="5" fill="#222"/><circle cx="63" cy="50" r="5" fill="#222"/><path d="M45 62h10l-5 6z" fill="#222"/><path d="M50 68q-5 7-11 2M50 68q5 7 11 2M30 64 6 60M30 71 8 76M70 64l24-4M70 71l22 5" stroke="#222" stroke-width="2.5" fill="none"/>',
+dog:'<circle cx="50" cy="54" r="35" fill="#c9904f"/><path d="M24 24C2 22 0 62 12 72s22-14 20-44zM76 24c22-2 24 38 12 48S66 58 68 28z" fill="#8a5a2b"/><ellipse cx="50" cy="70" rx="18" ry="14" fill="#fff3e2"/><circle cx="37" cy="50" r="5" fill="#222"/><circle cx="63" cy="50" r="5" fill="#222"/><ellipse cx="50" cy="63" rx="8" ry="6" fill="#222"/><path d="M50 69v6q-6 6-11 1M50 75q6 6 11 1" stroke="#222" stroke-width="3" fill="none"/>',
+robot:'<path d="M50 20V6" stroke="#567" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#e5484d"/><rect x="16" y="20" width="68" height="70" rx="14" fill="#8fb3c7"/><rect x="29" y="40" width="14" height="14" fill="#123"/><rect x="57" y="40" width="14" height="14" fill="#123"/><rect x="33" y="68" width="34" height="8" fill="#123"/>',
+boy:'<circle cx="50" cy="54" r="36" fill="#c98b62"/><path d="M13 52C10 4 90 4 87 52 70 26 40 40 13 52Z" fill="#2b1d16"/><circle cx="38" cy="56" r="5" fill="#222"/><circle cx="62" cy="56" r="5" fill="#222"/><path d="M38 72q12 11 24 0" stroke="#222" stroke-width="4" fill="none"/>',
+girl:'<circle cx="12" cy="66" r="13" fill="#2b1d16"/><circle cx="88" cy="66" r="13" fill="#2b1d16"/><circle cx="50" cy="54" r="36" fill="#c98b62"/><path d="M14 54C8 2 92 2 86 54 72 30 58 28 50 28S28 30 14 54Z" fill="#2b1d16"/><circle cx="17" cy="52" r="6" fill="#e5484d"/><circle cx="83" cy="52" r="6" fill="#e5484d"/><circle cx="38" cy="56" r="5" fill="#222"/><circle cx="62" cy="56" r="5" fill="#222"/><path d="M38 72q12 11 24 0" stroke="#222" stroke-width="4" fill="none"/>'};
+/* cats and dogs: coat, ears, markings and eyes, so a child can match their own pet */
+const PET={cat:{coat:'#f5a623',ears:'#e8890c'},dog:{coat:'#c9904f',ears:'#8a5a2b'}};
+const dark=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<105};
+function petArt(k){
+  const coat=pal.coat||pal.colour||PET[k].coat,ears=pal.ears||pal.colour||PET[k].ears,mark=pal.mark||'none',mc=pal.markc||'#f4f1ea',iris=pal.eyes||'#4a2f1c';
+  const line=dark(coat)?'#e8e4de':'#222',edge='stroke="#0005" stroke-width="1.5"';
+  const eye=x=>`<circle cx="${x}" cy="50" r="7" fill="#fff" ${edge}/><circle cx="${x}" cy="50" r="5" fill="${iris}"/><circle cx="${x}" cy="50" r="2.6" fill="#111"/><circle cx="${x+1.8}" cy="48" r="1.3" fill="#fff"/>`;
+  const marks=k2=>({
+    patch:`<ellipse cx="63" cy="47" rx="15" ry="17" fill="${mc}"/>`,
+    stripes:`<path d="M50 ${k2+2}v14M39 ${k2+5}l3 11M61 ${k2+5}l-3 11M17 50l13 3M83 50l-13 3" stroke="${mc}" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+    spots:`<g fill="${mc}"><circle cx="31" cy="34" r="7"/><circle cx="68" cy="31" r="5"/><circle cx="76" cy="62" r="6"/><circle cx="24" cy="68" r="4"/></g>`,
+    blaze:`<path d="M44 ${k2}h12l4 36 14 18q-24 22-48 0l14-18Z" fill="${mc}"/>`
+  })[mark]||'';
+  if(k==='cat')return `<path d="M22 38 18 8l24 18zM78 38l4-30-24 18z" fill="${ears}" ${edge}/><circle cx="50" cy="55" r="36" fill="${coat}" ${edge}/>${marks(20)}${eye(37)}${eye(63)}<path d="M45 62h10l-5 6z" fill="${mark==='blaze'&&!dark(mc)?'#d9687e':line}"/><path d="M50 68q-5 7-11 2M50 68q5 7 11 2" stroke="${mark==='blaze'&&!dark(mc)?'#222':line}" stroke-width="2.5" fill="none"/><path d="M30 64 6 60M30 71 8 76M70 64l24-4M70 71l22 5" stroke="#777" stroke-width="2.5" fill="none"/>`;
+  return `<circle cx="50" cy="54" r="35" fill="${coat}" ${edge}/>${marks(20)}<path d="M24 24C2 22 0 62 12 72s22-14 20-44zM76 24c22-2 24 38 12 48S66 58 68 28z" fill="${ears}" ${edge}/><ellipse cx="50" cy="70" rx="18" ry="14" fill="${mark==='blaze'?mc:'#fff3e2'}" ${edge}/>${eye(37)}${eye(63)}<ellipse cx="50" cy="63" rx="8" ry="6" fill="#222"/><path d="M50 69v6q-6 6-11 1M50 75q6 6 11 1" stroke="#222" stroke-width="3" fill="none"/>`;
+}
+const tint=k=>{if(k==='cat'||k==='dog')return petArt(k);let t=body[k];if(k==='boy'||k==='girl')return t.replaceAll('#c98b62',pal.skin).replaceAll('#2b1d16',pal.hair);return t.replace(/#f5a623|#8fb3c7|#c9904f/g,pal.colour||'$&').replace(/#e8890c|#8a5a2b/g,pal.colour||'$&').replace(/(<path d="M24 24[^>]*)\/>/,pal.colour?'$1 stroke="#222" stroke-width="3"/>':'$&')};
+const face=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${tint(k)}</svg>`;
+const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Light','#f3d0b5'],['Tan','#c98b62'],['Brown','#9a6240'],['Deep','#6b4028']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Purple','#7c4dce']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
+let pal={kind:'cat',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
+if(pal.kind==='animal')pal.kind='cat';if(!body[pal.kind])pal.kind='boy';
+const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
+const hush=()=>{try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
+const course=u=>['Grade 1 math','Grade 2 math','Grade 1 English'][Math.floor(u/7)];
+function speak(t,hook){hush();try{const u=new SpeechSynthesisUtterance(t.replace(/\p{Extended_Pictographic}/gu,''));const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+  const best=['Natural','Premium','Enhanced','Samantha','Google US English','Karen','Aria','Jenny'].map(n=>v.find(x=>x.name.includes(n))).find(Boolean);if(best)u.voice=best;u.rate=.92;u.pitch=1.1;if(hook)hook(u);speechSynthesis.speak(u)}catch(e){}}
+function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(pal.sound)speak(t);else hush()}
+let run=0;
+const HELPERS=[['cat','Cat'],['dog','Dog'],['robot','Robot'],['boy','Boy'],['girl','Girl']];
+const PARTS={cat:[['coat','Fur'],['ears','Ears'],['mark','Markings'],['markc','Marking colour'],['eyes','Eyes']],robot:[['colour','Colour']],boy:[['skin','Skin'],['hair','Hair']]};
+PARTS.dog=PARTS.cat;PARTS.girl=PARTS.boy;
+function setup(after){
+  view.innerHTML='';el('<h1>Select your helper</h1>');
+  const row=el('<div class="row pick"></div>');
+  HELPERS.forEach(([k,n])=>{const b=document.createElement('button');b.innerHTML=face(k)+n;b.setAttribute('aria-pressed',pal.kind===k);b.onclick=()=>{if(pal.kind!==k){pal.kind=k;['coat','ears','mark','markc','eyes','colour'].forEach(p=>delete pal[p])}dress(after)};row.append(b)});
+}
+function dress(after){
+  view.innerHTML='';const name=HELPERS.find(h=>h[0]===pal.kind)[1];
+  el(`<h1>Your ${name.toLowerCase()}</h1>`);
+  const stage=el('<div class="preview" role="img" aria-label="Your helper"></div>'),paints=el('<section class="card paints"></section>');
+  const now=key=>pal[key]||(PET[pal.kind]&&PET[pal.kind][key])||{mark:'none',markc:'#f4f1ea',eyes:'#4a2f1c'}[key];
+  function draw(){
+    stage.innerHTML=face(pal.kind);paints.innerHTML='';
+    PARTS[pal.kind].forEach(([key,label])=>{
+      if(key==='markc'&&now('mark')==='none')return;
+      const line=document.createElement('div');line.className='row swatch';line.innerHTML=`<b>${label}</b>`;
+      swatches[key][1].forEach(([n,v])=>{const c=document.createElement('button');c.type='button';c.setAttribute('aria-label',n+' '+label.toLowerCase());c.title=n;c.setAttribute('aria-pressed',now(key)===v);
+        if(key==='mark'){c.textContent=n;c.className='word'}else c.style.background=v;
+        c.onclick=()=>{pal[key]=v;draw()};line.append(c)});
+      paints.append(line)});
+  }
+  draw();
+  const f=el(`<form class="row"><input id="pname" maxlength="14" placeholder="Name your helper" aria-label="Helper name"><button class="btn solid">${after?'Done':'Open the shop'}</button></form>`);
+  f.querySelector('input').value=pal.name;
+  f.onsubmit=e=>{e.preventDefault();pal.name=f.querySelector('input').value.trim()||'Sam';keep();crew[gradeNow()]=looks(pal);keepCrew();after?after():shop()};
+  const back=el('<button type="button">◀ Pick a different helper</button>');back.onclick=()=>setup(after);
+}
+function shop(){
+  const me=++run;view.innerHTML='';
+  const level=1+Math.floor(pal.wins/3),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
+  el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name+"'s button shop";
+  const guest=pick(Object.keys(body).filter(k=>k!==pal.kind));
+  const scene=el(`<div class="scene"><div class="guest"><svg viewBox="0 0 100 100" aria-hidden="true">${body[guest]}</svg></div><div class="bubble">I want <b>${want}</b> buttons!</div></div>`),who=scene.firstChild;
+  anim(who,[{transform:'translateX(-220px) rotate(-12deg)'},{transform:'translateX(-110px) rotate(10deg)'},{transform:'none'}],900);
+  el('<p class="sub" id="sub" aria-live="polite"></p>');
+  const tray=el('<div class="jar" role="group" aria-label="Customer bag"></div>'),pile=el('<div class="pile"></div>');
+  const max=level<3?15:25,colours=['#e5484d','#0b7285','#f08c00','#2f9e44'];let locked=false;
+  const count=()=>tray.querySelectorAll('.coin').length;
+  for(let i=0;i<max;i++){const b=document.createElement('button');b.className='coin';b.style.setProperty('--c',colours[i%4]);b.setAttribute('aria-label','Button');pile.append(b);
+    const move=()=>{if(locked)return;const from=b.getBoundingClientRect(),into=b.parentNode===pile;(into?tray:pile).append(b);b.style.transform='';b.textContent='';flyFrom(b,from);say(String(count()));grab(b,into?pile:tray,move)};
+    grab(b,tray,move)}
+  const ask=`A customer wants ${want} buttons. Drag or tap them into the bag.`;
+  const bar=el('<div class="row" style="justify-content:center"><button class="solid btn">Give buttons</button><button>Hear it again</button><button></button><button>Change helper</button></div>');
+  const [give,again,mute,change]=bar.children;
+  mute.textContent=pal.sound?'Sound on':'Sound off';
+  mute.onclick=()=>{pal.sound=!pal.sound;keep();mute.textContent=pal.sound?'Sound on':'Sound off';hush()};
+  again.onclick=()=>say(ask);change.onclick=()=>{run++;hush();setup()};
+  give.onclick=()=>{
+    if(locked)return;const inn=[...tray.querySelectorAll('.coin')],n=inn.length,s=stats['0-0']||(stats['0-0']=[0,0]);s[1]++;record(`Button shop: give ${want} buttons`,n,n===want);
+    if(n===want){s[0]++;save();pal.wins++;keep();locked=true;give.disabled=true;party();anim(who,[{transform:'none'},{transform:'translateY(-30px)'},{transform:'none'},{transform:'translateY(-20px)'},{transform:'none'}],800);anim(tray,[{transform:'none'},{transform:'scale(1.08)'},{transform:'none'}],500);
+      say(pal.wins%3===0?`Level up! Your shop is now level ${1+pal.wins/3}.`:`Thank you! That is exactly ${want}.`);
+      const nx=document.createElement('button');nx.textContent='Next customer';nx.onclick=shop;bar.prepend(nx);nx.focus();return}
+    save();locked=true;say(`Let's count them together. You have ${n}. The customer wants ${want}.`);
+    let k=0;const step=()=>{if(me!==run)return;if(k<n){anim(inn[k],[{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],400);inn[k].textContent=++k;setTimeout(step,450)}else{locked=false;say(n<want?`We need more. Add ${want-n}.`:`That is too many. Take away ${n-want}.`)}};
+    setTimeout(step,pal.sound?3500:900);
+  };
+  say(ask);
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const anim=(e,frames,ms,opts)=>calm.matches?null:e.animate(frames,Object.assign({duration:ms,easing:'cubic-bezier(.3,.7,.4,1)'},opts));
+function party(){earn(1);
+  if(calm.matches)return;const c=['#f5a623','#5b9bd5','#4caf6d','#ec7fb0','#9775e8'];
+  for(let i=0;i<60;i++){const p=document.createElement('i');p.className='confetti';p.style.left=r(0,100)+'vw';p.style.background=c[i%5];document.body.append(p);
+    p.animate([{transform:'translateY(0) rotate(0)'},{transform:`translate(${r(-60,60)}px,105vh) rotate(${r(200,900)}deg)`}],{duration:r(1200,2400),delay:r(0,300),fill:'forwards'}).onfinish=()=>p.remove()}
+}
+/* tap or drag an item onto a target */
+function grab(item,target,done){
+  let x,y,moved=false;
+  item.onpointerdown=e=>{x=e.clientX;y=e.clientY;moved=false;item.setPointerCapture(e.pointerId);item.classList.add('held')};
+  item.onpointermove=e=>{if(!item.classList.contains('held'))return;const dx=e.clientX-x,dy=e.clientY-y;if(Math.hypot(dx,dy)>8)moved=true;item.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`};
+  item.onpointercancel=()=>{item.classList.remove('held');item.style.transform=''};
+  item.onpointerup=e=>{item.classList.remove('held');const b=target.getBoundingClientRect(),over=e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom;
+    if(!moved||over)done();else{anim(item,[{transform:item.style.transform},{transform:'none'}],300);item.style.transform=''}};
+  item.onclick=e=>{if(e.detail===0)done()};
+}
+function flyFrom(e,rect){const b=e.getBoundingClientRect();anim(e,[{transform:`translate(${rect.left-b.left}px,${rect.top-b.top}px)`},{transform:`translate(0,-30px) scale(1.25)`,offset:.75},{transform:'none'}],450)}
+function choices(box,answer,onRight,id,question){
+  box.innerHTML='';let first=true,over=false;
+  const set=[answer,answer+1,answer>1?answer-1:answer+2].sort(()=>Math.random()-.5);
+  set.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{
+    if(over)return;const ok=n===answer;record(question,n,ok);
+    if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
+    if(ok){over=true;onRight()}else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Count again.')}};box.append(b)});
+}
+function again(box,fn){const b=document.createElement('button');b.className='btn solid';b.textContent='Play again';b.onclick=fn;box.innerHTML='';box.append(b);b.focus()}
+function hub(){
+  el('<h1>Games</h1>');
+  el('<div class="tiles"><a href="#game"><span aria-hidden="true">🛍️</span>Button shop</a><a href="#balloons"><span aria-hidden="true">🎈</span>Balloon pop</a><a href="#eggs"><span aria-hidden="true">🥚</span>Fill the ten</a><a href="#train"><span aria-hidden="true">🚂</span>Pattern train</a><a href="#shapes"><span aria-hidden="true">🔺</span>Shape hunt</a><a href="#coins"><span aria-hidden="true">🐷</span>Piggy bank</a><a href="#spell"><span aria-hidden="true">🔤</span>Word builder</a><a href="#rhyme"><span aria-hidden="true">🎵</span>Rhyme time</a></div>');
+}
+function balloons(){
+  const me=++run;view.innerHTML='';const [n,take]=fresh('balloons',()=>[r(5,10),r(1,4)]),colours=['#e5484d','#5b9bd5','#4caf6d','#f5a623','#9775e8'];let popped=0;
+  el('<h1>Balloon pop</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  const sky=el('<div class="sky"></div>'),box=el('<div class="row" style="justify-content:center"></div>');
+  for(let i=0;i<n;i++){const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Balloon '+(i+1));b.style.setProperty('--c',colours[i%5]);b.style.animationDelay=-r(0,2000)+'ms';
+    b.onclick=()=>{if(popped===take||b.classList.contains('popped'))return;b.classList.add('popped');popped++;b.textContent='💥';
+      if(popped<take)say(String(popped));else{say(`You popped ${take}. How many balloons are left?`);
+        choices(box,n-take,()=>{say(`Yes! ${n} take away ${take} is ${n-take}.`);party();sky.querySelectorAll('.balloon:not(.popped)').forEach((x,i)=>anim(x,[{transform:'none'},{transform:'translateY(-500px)'}],1400,{delay:i*90,fill:'forwards'}));setTimeout(()=>me===run&&again(box,balloons),1500)},'1-1',`Balloon pop: ${n} take away ${take}`)}};
+    sky.append(b);anim(b,[{transform:'translateY(260px)',opacity:0},{transform:'none',opacity:1}],700,{delay:i*80,fill:'backwards'})}
+  say(`There are ${n} balloons. Pop ${take} of them.`);
+}
+function eggs(){
+  const me=++run;view.innerHTML='';const have=fresh('eggs',()=>r(3,8)),need=10-have;let added=0;
+  el('<h1>Fill the ten</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  const carton=el('<div class="carton" role="group" aria-label="Egg carton with ten spaces"></div>'),nest=el('<div class="nest"></div>'),box=el('<div class="row" style="justify-content:center"></div>');
+  for(let i=0;i<10;i++){const s=document.createElement('span');if(i<have)s.innerHTML='<b class="egg"></b>';carton.append(s)}
+  for(let i=0;i<need+2;i++){const b=document.createElement('button');b.className='egg loose';b.setAttribute('aria-label','Loose egg');
+    grab(b,carton,()=>{if(added===need)return;const from=b.getBoundingClientRect(),slot=carton.children[have+added];b.remove();slot.innerHTML='<b class="egg new"></b>';flyFrom(slot.firstChild,from);added++;
+      if(added<need)say(String(have+added));else{say('Ten! How many eggs did you put in?');nest.hidden=true;
+        choices(box,need,()=>{say(`Yes! ${have} and ${need} make 10.`);party();[...carton.children].forEach((x,i)=>setTimeout(()=>{if(me!==run)return;x.innerHTML='<b class="chick">🐥</b>';anim(x.firstChild,[{transform:'scale(0)'},{transform:'scale(1.4)'},{transform:'none'}],400)},i*140));setTimeout(()=>me===run&&again(box,eggs),1700)},'1-0',`Fill the ten: ${have} and how many make 10`)}});
+    nest.append(b)}
+  say(`The carton has ${have} eggs. Drag or tap eggs until there are ten.`);
+}
+/* three more grade 1 games */
+function round(title,stat,label,make,self){
+  const me=++run;view.innerHTML='';const g=make();
+  el(`<h1>${title}</h1>`);el('<p class="sub" id="sub" aria-live="polite"></p>');
+  const stage=el(`<div class="board">${g.show}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
+  let first=true,over=false;
+  [...stage.children].forEach((x,i)=>anim(x,[{transform:'translateX(300px)',opacity:0},{transform:'none',opacity:1}],500,{delay:i*110,fill:'backwards'}));
+  g.options.forEach(([value,html,name])=>{const b=document.createElement('button');b.innerHTML=html;if(name)b.setAttribute('aria-label',name);if(value===g.answer)b.dataset.right='1';
+    b.onclick=()=>{if(over)return;const ok=value===g.answer;record(`${title}: ${g.ask}`,name||value,ok);
+      if(first){const s=stats[stat]||(stats[stat]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
+      if(ok){over=true;party();anim(b,[{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],500);g.win&&g.win(stage);say(g.yes);setTimeout(()=>me===run&&again(next,self),900)}
+      else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Look again.')}};
+    row.append(b)});
+  say(g.ask);
+}
+const shapeSvg={circle:'<circle cx="30" cy="30" r="26"/>',square:'<rect x="6" y="6" width="48" height="48"/>',triangle:'<path d="M30 4 56 54H4Z"/>',rectangle:'<rect x="2" y="15" width="56" height="30"/>',hexagon:'<path d="M17 6h26l14 24-14 24H17L3 30Z"/>'};
+const shape=n=>`<svg class="shape" viewBox="0 0 60 60" aria-hidden="true">${shapeSvg[n]}</svg>`;
+function train(){round('Pattern train','2-0','',()=>{
+  const all=['🍎','🍌','🍇','⭐','🐸','🚗'].sort(()=>Math.random()-.5),kinds=pick([[0,1],[0,0,1],[0,1,2]]),seq=[...Array(7)].map((_,i)=>all[kinds[i%kinds.length]]),ans=seq[6];
+  return {show:'<span class="car">🚂</span>'+seq.slice(0,6).map(x=>`<span class="car">${x}</span>`).join('')+'<span class="car gap">?</span>',ask:'What goes in the last car?',answer:ans,yes:'Yes! The train is off.',
+    options:all.slice(0,3).sort(()=>Math.random()-.5).map(x=>[x,x]),win:s=>{s.querySelector('.gap').textContent=ans;[...s.children].forEach(c=>anim(c,[{transform:'none'},{transform:'translateX(-40px)'},{transform:'none'}],700))}}},train)}
+function shapes(){round('Shape hunt','3-0','',()=>{
+  const names=Object.keys(shapeSvg).sort(()=>Math.random()-.5).slice(0,3),ans=pick(names);
+  return {show:'<span class="car">🔍</span>',ask:`Tap the ${ans}.`,answer:ans,yes:`Yes! That is the ${ans}.`,options:names.map(n=>[n,shape(n),n])}},shapes)}
+function coins(){
+  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick([15,20,25,30,35,40]));let paid=0;
+  el('<h1>Piggy bank</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  const stage=el(`<div class="board"><span class="car">${pick(['🧸','🪀','🎨','🍪'])}</span><b class="price">${price}¢</b><span class="car pig">🐷</span><b class="price total">0¢</b></div>`),pig=stage.querySelector('.pig'),total=stage.querySelector('.total');
+  const row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
+  [[5,'nickel'],[10,'dime'],[25,'quarter']].forEach(([v,name])=>{const b=document.createElement('button');b.className='money '+name;b.textContent=v+'¢';b.setAttribute('aria-label',name+', '+v+' cents');b.dataset.v=v;
+    b.onclick=()=>{if(paid>=price)return;if(paid+v>price){anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say(`That is too much. You have ${paid} cents.`);return}
+      const ghost=b.cloneNode(true),a=b.getBoundingClientRect(),z=pig.getBoundingClientRect();ghost.className+=' ghost';ghost.style.left=a.left+'px';ghost.style.top=a.top+'px';document.body.append(ghost);
+      const f=anim(ghost,[{transform:'none'},{transform:`translate(${z.left-a.left}px,${z.top-a.top}px) scale(.4)`}],500);if(f)f.onfinish=()=>ghost.remove();else ghost.remove();
+      paid+=v;total.textContent=paid+'¢';anim(pig,[{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],300,{delay:450});
+      if(paid===price){party();say(`Yes! You paid ${price} cents.`);record(`Piggy bank: pay ${price}¢`,paid,true);const s=stats['6-2']||(stats['6-2']=[0,0]);s[0]++;s[1]++;save();setTimeout(()=>me===run&&again(next,coins),900)}else say(`${paid} cents.`)};
+    row.append(b)});
+  say(`This costs ${price} cents. Tap coins to pay for it.`);
+}
+/* the helper reacts and grows */
+const hat=()=>pal.wins>=6?'<path d="M24 24 28 2l13 12 9-14 9 14 13-12 4 22Z" fill="#f5c518" stroke="#8a6d00" stroke-width="2"/>':pal.wins>=3?'<path d="M50 0 68 26H32Z" fill="#e5484d"/><circle cx="50" cy="3" r="5" fill="#f5c518"/>':'';
+function cheer(t){
+  const h=location.hash.slice(1);if(!['game','balloons','eggs','train','shapes','coins','spell','rhyme'].includes(h))return;
+  let b=view.querySelector('.buddy');if(!b){if(h==='game'&&!view.querySelector('.who'))return;b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');b.innerHTML=`<svg viewBox="0 -8 100 108">${tint(pal.kind)}${hat()}</svg>`;view.append(b)}
+  const s=b.firstChild;
+  if(/^(Yes|Thank|Level)/.test(t))anim(s,[{transform:'none'},{transform:'translateY(-36px) rotate(-15deg)'},{transform:'translateY(0) scale(1.15,.85)'},{transform:'translateY(-28px) rotate(360deg)'},{transform:'none'}],1100);
+  else if(/^(Good try|That is too much|Let's count)/.test(t))anim(s,[{transform:'rotate(0)'},{transform:'rotate(-18deg)'},{transform:'rotate(18deg)'},{transform:'rotate(0)'}],600);
+  else anim(s,[{transform:'none'},{transform:'scale(1.12,.9)'},{transform:'none'}],250);
+}
+const guides={
+  home:[['🗺️',"Tap Today's adventure."],['☰','Tap Menu for games and more.'],['⭐','Finished lessons get a star.']],
+  games:[['👀','Look at the pictures.'],['👆','Tap the game you want.']],
+  game:[['🧒','The customer says how many buttons they want.'],['👜','Tap or drag that many into the bag.'],['✅','Tap Give buttons.']],
+  balloons:[['👂','See how many balloons to pop.'],['🎈','Tap that many balloons.'],['🔢','Count what is left and tap the number.']],
+  eggs:[['👀','Look at the empty spaces.'],['🥚','Tap eggs until the carton is full.'],['🔢','Tap how many you put in.']],
+  train:[['🚂','Say the pictures in order.'],['🔁','Find what repeats.'],['👆','Tap what goes in the last car.']],
+  shapes:[['👂','Listen for the shape.'],['📐','Count the sides.'],['👆','Tap that shape.']],
+  coins:[['🏷️','Look at the price.'],['🪙','Tap coins into the piggy bank.'],['🎯','Stop when the numbers match.']],
+  watch:[['👆','Pick adding, taking away or multiplying.'],['👀','Watch the dots move.']],
+  story:[['🔊','Tap Read to me and follow the lit word.'],['👆','Tap any word to hear it.'],['🟨','Tap a yellow word to learn it.']],
+  spell:[['🖼️','Look at the picture and listen.'],['🔤','Tap the first letter.'],['✅','Keep going until the word is built.']],
+  rhyme:[['👂','Say the word at the top.'],['🎵','Find the one that sounds the same at the end.'],['👆','Tap it.']],
+  other:[['📖','Read or tap Hear it.'],['🤔','Think about your answer.'],['👆','Tap it.']]};
+const help=document.createElement('dialog');help.id='help';help.innerHTML='<button class="x" aria-label="Close help">✕</button><div class="pic" aria-hidden="true"></div><p class="sub"></p><p class="small"></p><div class="row" style="justify-content:center"><button>Back</button><button class="btn solid">Next</button></div>';document.body.append(help);
+const [hx,hpic,htext,hstep,hrow]=help.children,[hback,hnext]=hrow.children;let slides=[],at=0;
+function slide(){const [p,t]=slides[at];hpic.innerHTML=`<span class="big">${p}</span><span class="finger">👆</span>`;htext.textContent=t;hstep.textContent=`Step ${at+1} of ${slides.length}`;hback.disabled=!at;hnext.textContent=at===slides.length-1?'Got it':'Next';speak(t)}
+function openHelp(){quiet();slides=guides[(location.hash.slice(1)||'home').replace(/-\d$/,'')]||guides.other;at=0;help.showModal();slide()}
+help.onclose=()=>{hush();wake();const [t]=target();if(t){t.classList.add('glow')}};
+hx.onclick=()=>help.close();hback.onclick=()=>{at--;slide()};hnext.onclick=()=>{if(at===slides.length-1)help.close();else{at++;slide()}};
+/* a gentle nudge when nobody has touched the screen for a while */
+const nudge=document.createElement('button');nudge.id='nudge';nudge.type='button';nudge.hidden=true;nudge.textContent='👆 Need help? Tap here';document.body.append(nudge);
+let idle;
+const quiet=()=>{clearTimeout(idle);nudge.hidden=true;document.querySelectorAll('.glow').forEach(x=>x.classList.remove('glow'))};
+const wake=()=>{quiet();const h=location.hash.slice(1)||'home';if(h!=='report'&&h!=='scripts')idle=setTimeout(()=>nudge.hidden=false,12000)};
+function target(){
+  const h=location.hash.slice(1)||'home',q=s=>view.querySelector(s);
+  const played=q('.btn.solid')&&q('.btn.solid').textContent==='Play again'&&q('.btn.solid');
+  if(played)return [played,'Tap Play again for another one.'];
+  if(h==='home')return [q('.next'),"Tap Today's adventure to start."];
+  if(h==='games')return [q('.tiles a'),'Tap a picture to play.'];
+  if(h==='game'){const want=q('.bubble b');if(!want)return [q('.pick button')&&q('form .btn'),'Pick a helper, then tap Open the shop.'];
+    const nx=[...view.querySelectorAll('button')].find(b=>b.textContent==='Next customer');if(nx)return [nx,'Tap Next customer.'];
+    return view.querySelectorAll('.jar .coin').length<+want.textContent?[q('.pile .coin'),'Tap a button to put it in the bag.']:[q('.btn.solid'),'Count the bag. Then tap Give buttons.']}
+  if(h==='balloons')return q('.row button')?[q('.row button'),'Count the balloons left, then tap that number.']:[q('.balloon:not(.popped)'),'Tap a balloon to pop it.'];
+  if(h==='eggs')return q('.row button')?[q('.row button'),'Count the eggs you added, then tap that number.']:[q('.loose'),'Tap an egg to put it in the carton.'];
+  if(h==='coins')return [q('.money'),'Tap a coin to put it in the piggy bank.'];
+  if(h==='read')return [q('.tiles a'),'Tap a story.'];
+  if(h.startsWith('story-'))return [q('.btn.solid'),'Tap Read to me.'];
+  if(h==='spell')return [q('.picks button'),'Tap the next letter in the word.'];
+  if(h==='rhyme')return [q('.picks button'),'Say each word, then tap the one that rhymes.'];
+  if(h==='helper')return [q('form .btn'),'Pick a helper, then tap Done.'];
+  if(h==='arcade')return [q('.screen')||q('.btn'),'Tap the game to start.'];
+  if(h.startsWith('cafe'))return [q('.friend')||q('.btn'),'Tap a friend to say hello.'];
+  if(h==='watch')return [q('.card .btn'),'Tap to watch it again.'];
+  return [q('.picks button, .card .row button, .card > button, .btn.solid'),'Read the question, then tap your answer.'];
+}
+nudge.onclick=openHelp;
+['pointerdown','keydown'].forEach(e=>addEventListener(e,x=>{if(x.target!==nudge)wake()},true));
+addEventListener('hashchange',wake);
+/* story time: the word being read lights up, new words go in the child's dictionary */
+const meanings={muddy:['🟤','Covered in wet, soft dirt.'],splash:['💦','To make water jump into the air.'],giggle:['😆','A small, happy laugh.'],nest:['🪺','A home a bird builds for its eggs.'],tiny:['🐜','Very, very small.'],hatch:['🐣','To break out of an egg.'],garden:['🌷','A place where plants are grown.'],seed:['🌱','A small thing that grows into a plant.'],patient:['⏳','Able to wait without getting upset.'],lost:['🗺️','When you cannot find something or your way.'],search:['🔍','To look carefully for something.'],cozy:['🛋️','Warm and comfy.'],enormous:['🐘','Very, very big.'],share:['🤝','To give some to someone else.'],grateful:['💛','Feeling thankful.'],storm:['⛈️','Weather with strong wind and rain.'],brave:['🦁','Doing something even when you feel scared.'],shelter:['⛺','A safe place to stay.']};
+/* recorded narration: Kokoro voice (Apache 2.0), word start times matched to the audio */
+const VOICE=__VOICE__;
+const player=new Audio();
+function playClip(key,text){hush();player.onplaying=player.onended=null;const d=VOICE.clip[key];if(!d){speak(text);return}player.src='data:audio/mpeg;base64,'+d;player.play().catch(()=>speak(text))}
+const stories=[
+['The muddy dog','🐶','Max is a small dog. He ran into a muddy puddle. Splash went the water! Mia began to giggle. Now Max needs a bath.'],
+['The bird nest','🐦','A bird made a nest in a tree. She put three tiny eggs in it. She sat on them to keep them warm. One day the eggs began to hatch.'],
+['Sam grows a flower','🌻','Sam has a little garden. He put a seed in the soil. He gave it water every day. Sam had to be patient. At last a yellow flower grew.'],
+['Where is Teddy?','🧸','Ana lost her teddy bear. She had to search the whole house. She looked under the bed. There was Teddy, all cozy in a sock.'],
+['The big apple','🍎','Ben found an enormous apple. It was too big to eat alone. He chose to share it with Lily. Lily felt grateful and they both smiled.'],
+['The brave little fox','🦊','A storm came to the forest. The little fox was brave. He led his sister to a shelter. They stayed dry until the sun came out.']];
+let vocab={};try{vocab=JSON.parse(localStorage.getItem('kk-words')||'{}')}catch(e){}
+const keepWords=()=>{try{localStorage.setItem('kk-words',JSON.stringify(vocab))}catch(e){}};
+const plain=w=>w.toLowerCase().replace(/[^a-z']/g,'');
+function learn(w,title){const v=vocab[w]||(vocab[w]={seen:[],known:false});if(!v.seen.includes(title))v.seen.push(title);keepWords()}
+function library(){
+  el('<h1>Story time</h1>');
+  el(`<div class="tiles">${stories.map((s,i)=>`<a href="#story-${i}"><span aria-hidden="true">${s[1]}</span>${s[0]}</a>`).join('')}</div>`);
+  el('<a class="btn" href="#words">📚 My words</a>');
+}
+function story(n){
+  const [title,pic,text]=stories[n];el(`<h1>${pic} ${title}</h1>`);
+  const page=el('<p class="card story"></p>'),card=el('<section class="card meaning" aria-live="polite"><p>Tap any word to hear it. Tap a yellow word to learn what it means.</p></section>');
+  const bar=el('<div class="row" style="justify-content:center"><button class="btn solid">🔊 Read to me</button><button>⏹ Stop</button></div>'),after=el('<div class="row" style="justify-content:center"><a class="btn" href="#read">More stories</a><a class="btn" href="#words">📚 My words</a></div>');
+  const spans=text.split(' ').map(w=>{const b=document.createElement('span');b.textContent=w;b.tabIndex=0;b.setAttribute('role','button');const k=plain(w);if(meanings[k])b.className='new';page.append(b,' ');
+    b.onclick=()=>{stop();b.classList.add('now');playClip(k,k);
+      if(meanings[k]){learn(k,title);card.innerHTML=`<div class="big">${meanings[k][0]}</div><h2>${k}</h2><p>${meanings[k][1]}</p><button type="button">🔊 Hear the meaning</button>`;card.querySelector('button').onclick=()=>playClip(`${k}. ${meanings[k][1]}`,`${k}. ${meanings[k][1]}`)}};
+    b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};return b});
+  let timer,turn=0;
+  const light=i=>spans.forEach((x,j)=>x.classList.toggle('now',i===j));
+  function stop(){turn++;clearTimeout(timer);light(-1);hush()}
+  function read(){
+    stop();const me=turn,here=run,starts=[];let at=0;spans.forEach(x=>{starts.push(at);at+=x.textContent.length+1});
+    const live=()=>me===turn&&here===run;
+    const done=()=>{if(!live())return;turn++;clearTimeout(timer);light(-1);spans.forEach(x=>{const k=plain(x.textContent);if(meanings[k])learn(k,title)});card.innerHTML='<div class="big">🌟</div><p>You read the whole story! Now tap the yellow words.</p>';party()};
+    const rec=VOICE.story[n];
+    const follow=()=>{if(!live()||player.paused)return;let i=rec.t.length-1;while(i>0&&rec.t[i]>player.currentTime+.05)i--;light(i);requestAnimationFrame(follow)};
+    player.src='data:audio/mpeg;base64,'+rec.a;player.onplaying=()=>requestAnimationFrame(follow);player.onended=()=>{player.onended=null;done()};
+    player.play().catch(()=>{if(live())card.innerHTML='<p>The sound did not start. Tap Read to me again.</p>'});
+  }
+  const [go,halt]=bar.children;go.onclick=read;halt.onclick=stop;
+}
+function words(){
+  el('<h1>📚 My words</h1>');const list=Object.keys(vocab).sort().filter(w=>meanings[w]);
+  if(!list.length){el('<p class="card">No words yet. Read a story and tap the yellow words.</p>');el('<a class="btn solid" href="#read">Story time</a>');return}
+  const tally=el('<p class="small"></p>'),count=()=>tally.textContent=`${list.length} words met · ${list.filter(w=>vocab[w].known).length} known`;count();
+  list.forEach(w=>{const c=el(`<section class="card"><h2>${meanings[w][0]} ${w}</h2><p>${meanings[w][1]}</p><p class="small"></p><div class="row"><button>🔊 Hear it</button><button></button></div></section>`);
+    c.querySelector('.small').textContent='Seen in: '+vocab[w].seen.join(', ');const [hear,know]=c.querySelectorAll('button');
+    const paint=()=>{know.textContent=vocab[w].known?'⭐ I know it':'I know it now';know.setAttribute('aria-pressed',vocab[w].known)};paint();
+    hear.onclick=()=>speak(`${w}. ${meanings[w][1]}`);know.onclick=()=>{vocab[w].known=!vocab[w].known;keepWords();paint();count()}});
+}
+/* two English games */
+function spell(){
+  const me=++run;view.innerHTML='';
+  const [word_,pic]=fresh('spell',()=>pick([['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
+  el('<h1>Word builder</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  el(`<div class="board"><span class="car">${pic}</span></div>`);
+  const slots=el(`<div class="board slots">${'<span></span>'.repeat(word_.length)}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
+  let at=0,missed=false;
+  const extra=[...'abcdefghijklmnopqrstuvwxyz'].filter(c=>!word_.includes(c)).sort(()=>Math.random()-.5).slice(0,2);
+  [...word_,...extra].sort(()=>Math.random()-.5).forEach(c=>{const b=document.createElement('button');b.textContent=c;
+    grab(b,slots,()=>{if(at===word_.length)return;
+      if(c!==word_[at]){missed=true;b.style.transform='';anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Listen: '+word_);return}
+      const from=b.getBoundingClientRect(),s=slots.children[at++];b.remove();s.textContent=c;flyFrom(s,from);
+      if(at<word_.length)say(c);else{const st=stats['20-0']||(stats['20-0']=[0,0]);st[1]++;if(!missed)st[0]++;save();record(`Word builder: spell ${word_}`,word_,!missed);party();say(`Yes! That spells ${word_}.`);setTimeout(()=>me===run&&again(next,spell),900)}});
+    row.append(b)});
+  say(`Spell the word ${word_}. Tap the letters in order.`);
+}
+function rhyme(){round('Rhyme time','17-0','',()=>{
+  const sets=[[['cat','🐱'],['hat','🎩']],[['dog','🐶'],['log','🪵']],[['bee','🐝'],['tree','🌳']],[['star','⭐'],['car','🚗']],[['fox','🦊'],['box','📦']],[['moon','🌙'],['spoon','🥄']],[['cake','🎂'],['snake','🐍']]];
+  const i=fresh('rhyme',()=>r(0,sets.length-1)),[first,match]=sets[i],others=sets.filter((_,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,2).map(x=>x[1]);
+  const card=([w,p])=>[w,`<span>${p}<small>${w}</small></span>`,w];
+  return {show:`<span class="car">${first[1]}</span><b class="price">${first[0]}</b>`,ask:`What rhymes with ${first[0]}?`,answer:match[0],yes:`Yes! ${first[0]} and ${match[0]} rhyme.`,options:[match,...others].sort(()=>Math.random()-.5).map(card)}},rhyme)}
+/* a star per finished lesson, a cap and gown moment per finished grade */
+let done={};try{done=JSON.parse(localStorage.getItem('kk-done')||'{}')}catch(e){}
+const NEED=3;
+const gradeUnits=g=>g===1?[0,1,2,3,4,5,6,14,15,16,17,18,19,20]:[7,8,9,10,11,12,13];
+const gradeLessons=g=>gradeUnits(g).flatMap(u=>[0,1,2].map(i=>u+'-'+i));
+const starred=id=>(done[id]||0)>=NEED;
+const earned=g=>gradeLessons(g).filter(starred).length;
+const starText=id=>starred(id)?'⭐ You earned a star for this lesson!':'⭐'.repeat(done[id]||0)+'☆'.repeat(NEED-(done[id]||0))+' Get '+(NEED-(done[id]||0))+' right to earn a lesson star.';
+function progress(id){
+  if(starred(id))return;done[id]=(done[id]||0)+1;try{localStorage.setItem('kk-done',JSON.stringify(done))}catch(e){}
+  const line=view.querySelector('.starline');if(line)line.textContent=starText(id);
+  if(starred(id)){party();const g=gradeUnits(1).includes(+id.split('-')[0])?1:2;if(earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
+}
+const cap='<g class="cap"><path d="M50 -2 92 14 50 30 8 14Z" fill="#1b1f2a"/><path d="M30 24v12q20 10 40 0V24L50 32Z" fill="#1b1f2a"/><path d="M50 14 82 20v18" stroke="#f5c518" stroke-width="2.5" fill="none"/><circle cx="82" cy="40" r="4" fill="#f5c518"/></g>';
+const stage=document.createElement('dialog');stage.id='grad';document.body.append(stage);
+function graduate(g){
+  if(!crew[g]){crew[g]=looks(pal);keepCrew()}
+  const mine=pal;pal={...pal,...crew[g]};
+  const name=pal.name||'Your helper';
+  stage.innerHTML=`<div class="walker"><svg viewBox="0 -12 100 112" aria-hidden="true">${tint(pal.kind)}${cap}</svg></div><div class="scroll" aria-hidden="true">📜</div><h2></h2><p></p><div class="row" style="justify-content:center"></div>`;
+  stage.querySelector('h2').textContent=`Congratulations for graduating grade ${g}!`;
+  stage.querySelector('p').textContent=`${name} collected all ${gradeLessons(g).length} stars.`;
+  const row=stage.querySelector('.row');
+  pal=mine;
+  const button=(text,solid,fn)=>{const b=document.createElement('button');b.textContent=text;if(solid)b.className='btn solid';b.onclick=()=>{stage.close();fn&&fn()};row.append(b)};
+  if(g===1)button('Start grade 2',true,()=>{try{localStorage.setItem('kk-grade',2)}catch(e){}location.hash=crew[2]?'home':'helper'});
+  if(crew[g]&&graduated(g))button('☁️ Visit the ice cream shop',false,()=>{location.hash='cafe'});
+  button('Close',g!==1);
+  quiet();stage.showModal();
+  anim(stage.querySelector('.walker'),[{transform:'translateX(-260px) rotate(-12deg)'},{transform:'translateX(-120px) rotate(12deg)'},{transform:'translateX(-40px) rotate(-8deg)'},{transform:'none'}],1600);
+  anim(stage.querySelector('.cap'),[{transform:'translateY(-120px) rotate(-30deg)',opacity:0},{transform:'translateY(-120px)',opacity:0,offset:.6},{transform:'translateY(6px)',opacity:1,offset:.9},{transform:'none',opacity:1}],2600);
+  anim(stage.querySelector('.scroll'),[{transform:'scale(0) rotate(-180deg)'},{transform:'scale(0)',offset:.7},{transform:'none'}],3200);
+  setTimeout(party,calm.matches?0:2500);setTimeout(()=>stage.open&&speak(`Congratulations for graduating grade ${g}!`),calm.matches?0:2600);
+}
+function hero(g){
+  const n=earned(g),all=gradeLessons(g).length;
+  const c=el(`<section class="card hero"><div class="who">${face(pal.kind)}<div><h2></h2><p>⭐ ${n} of ${all} stars · 🪙 <span class="coincount">${purse.coins}</span></p></div></div><progress max="${all}" value="${n}" aria-label="Grade ${g} stars"></progress><div class="row"></div></section>`);
+  c.querySelector('h2').textContent=pal.name?`${pal.name}'s grade ${g}`:`Grade ${g}`;
+  if(n===all){const b=document.createElement('button');b.textContent='🎓 Watch my graduation';b.onclick=()=>graduate(g);c.querySelector('.row').append(b)}
+}
+/* today's adventure: learn, play, then a few questions */
+let today=null;try{today=JSON.parse(localStorage.getItem('kk-today')||'null')}catch(e){}
+if(today&&today.day!==new Date().toDateString())today=null;
+const keepToday=()=>{try{localStorage.setItem('kk-today',JSON.stringify(today))}catch(e){}};
+const gameFor=u=>u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
+const stepHash=()=>today.step===0?`lesson-${today.u}-${today.i}`:today.step===1?gameFor(today.u):today.step===2?'today-quiz':'today-done';
+const go_=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
+// next lesson in order, with a refresher when an old one has not been practised for a while
+let last_={};try{last_=JSON.parse(localStorage.getItem('kk-last')||'{}')}catch(e){}
+const DAY=864e5,keepLast=()=>{try{localStorage.setItem('kk-last',JSON.stringify(last_))}catch(e){}};
+function touched(id){last_[id]=Date.now();keepLast()}
+function adventurePlan(flat){
+  const key=([u,b])=>u+'-'+b,done_=flat.filter(x=>starred(key(x)));
+  done_.forEach(x=>{if(!last_[key(x)])last_[key(x)]=Date.now()});keepLast();
+  const due=done_.filter(x=>{const s=stats[key(x)],weak=s&&s[1]&&s[0]/s[1]<.7;return Date.now()-last_[key(x)]>=(weak?1:3)*DAY}).sort((a,b)=>last_[key(a)]-last_[key(b)]);
+  const next_=flat.find(x=>!starred(key(x)));
+  let wasReview=false;try{wasReview=localStorage.getItem('kk-review')==='1'}catch(e){}
+  if(due.length&&!(wasReview&&next_))return {lesson:due[0],review:true};
+  if(next_)return {lesson:next_,review:false};
+  return {lesson:done_.slice().sort((a,b)=>last_[key(a)]-last_[key(b)])[0],review:true};
+}
+function adventureButton(flat){
+  const on=today&&today.step<3,done=today&&today.step===3,plan=adventurePlan(flat);
+  const what=on?`Step ${today.step+1} of 3`:(plan.review?'🔁 Refresher: ':'New: ')+plan.lesson[2];
+  const b=el(`<button class="solid adventure next"><span aria-hidden="true">🗺️</span><b>${on?"Keep going on today's adventure":done?'Go on another adventure':"Today's adventure"}</b><small>${what}</small></button>`);
+  b.onclick=()=>{if(!on){const [u,i]=plan.lesson;today={day:new Date().toDateString(),u,i,step:0,review:plan.review};keepToday();try{localStorage.setItem('kk-review',plan.review?'1':'0')}catch(e){}}go_(stepHash())};
+}
+function adventureBar(h){
+  if(!today||today.step>1||h!==stepHash())return;
+  const bar=el(`<div class="advbar"><span>Step ${today.step+1} of 3 · ${today.step?'Play':today.review?'Refresher':'Watch, read and try'}</span><button class="solid">${today.step?'Next: a few questions':'Next: play a game'} ▶</button></div>`);
+  bar.querySelector('button').onclick=()=>{today.step++;keepToday();go_(stepHash())};
+}
+function adventureQuiz(){
+  if(!today||today.step!==2){home();return}
+  const {u,i}=today,id=u+'-'+i;let n=0;
+  el(`<section><span class="small">Step 3 of 3</span><h1>A few questions</h1></section>`);const box=el('<section class="card"></section>');
+  const next=()=>{
+    if(n===5){today.step=3;keepToday();earn(5);go_('today-done');return}
+    n++;question(box,fresh(id,units[u][1][i][6],q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
+}
+function adventureDone(){
+  if(!today||today.step!==3){home();return}
+  el(`<section class="card hero" style="text-align:center">${face(pal.kind)}<h1>🎉 Adventure complete!</h1><p>You learned, played and answered. You earned 5 bonus coins!</p></section>`);
+  arcadeButton();
+  el('<a class="btn solid" href="#home">Back home</a>');
+  speak('Adventure complete! Great job today.');
+}
+/* arcade: real games, paid for with time earned in lessons */
+const MAXPLAY=900;let play=0,best={};try{play=Math.min(MAXPLAY,+localStorage.getItem('kk-play')||0);best=JSON.parse(localStorage.getItem('kk-best')||'{}')}catch(e){}
+const keepPlay=()=>{try{localStorage.setItem('kk-play',play);localStorage.setItem('kk-best',JSON.stringify(best))}catch(e){}};
+const clock=s=>{s=s<1?0:Math.ceil(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function playTime(s){play=Math.min(MAXPLAY,play+s);keepPlay();const c=view.querySelector('.playleft');if(c)c.textContent=clock(play)}
+// time on lessons counts too: one minute of play for every four spent learning, only while someone is active
+let lastTouch=Date.now();['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>lastTouch=Date.now(),{passive:true}));
+setInterval(()=>{if(!document.hidden&&Date.now()-lastTouch<60000&&/^#(lesson-|quiz-|today-quiz|story-)/.test(location.hash))playTime(.25)},1000);
+function arcadeButton(){el(`<a class="btn arcade" href="#arcade"><span>🕹️ Arcade · <b class="playleft">${clock(play)}</b> of game time</span></a>`)}
+function arcade(){
+  el('<h1>🕹️ Arcade</h1>');
+  el(`<p>Game time left: <b class="playleft">${clock(play)}</b></p>`);
+  if(play<1){el('<section class="card"><p>No game time yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
+  const tabs=el('<div class="row" style="justify-content:center"></div>'),info=el('<p class="sub" aria-live="polite"></p>');
+  const cv=el('<canvas class="screen" width="320" height="400" tabindex="0" aria-label="Game screen"></canvas>'),x=cv.getContext('2d'),me=run;
+  const hero_={cat:'🐱',dog:'🐶',robot:'🤖',boy:'👦',girl:'👧'}[pal.kind]||'🙂';
+  const art=new Image();art.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">${tint(pal.kind)}</svg>`);
+  const me_=(a,b)=>art.complete&&art.naturalWidth?x.drawImage(art,a-28,b-28,56,56):draw(hero_,a,b,44);
+  let game='catch',on=false,px=160,y=0,vy=0,things=[],score=0,lives=3,wait=0,last=0;
+  const draw=(e,a,b,size=34)=>{x.font=size+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,a,b)};
+  function paint(){
+    const sky=x.createLinearGradient(0,0,0,400);sky.addColorStop(0,'#a9d8ff');sky.addColorStop(1,'#ffe8c9');x.fillStyle=sky;x.fillRect(0,0,320,400);
+    if(game==='hop'){x.fillStyle='#6fbf73';x.fillRect(0,340,320,60);me_(60,316-y)}else me_(px,365);
+    things.forEach(t=>draw(t.e,t.x,t.y));
+    x.fillStyle='#14232b';x.font='bold 18px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText('Score '+score+(game==='catch'?'   '+'❤️'.repeat(lives):''),10,10);
+    if(!on){x.fillStyle='#000a';x.fillRect(0,150,320,90);x.fillStyle='#fff';x.textAlign='center';x.font='bold 22px sans-serif';x.fillText(play<1?"Time's up!":'Tap to start',160,170);x.font='15px sans-serif';x.fillText(play<1?'Do a lesson to earn more.':game==='catch'?'Catch stars. Dodge the rain clouds.':'Tap to jump over the rocks.',160,204)}
+  }
+  function end(){on=false;best[game]=Math.max(best[game]||0,score);keepPlay();info.textContent=`You scored ${score}. Best: ${best[game]}.`;paint()}
+  function reset(){on=false;px=160;y=vy=0;things=[];score=0;lives=3;wait=0;info.textContent=best[game]?`Best: ${best[game]}`:'';paint()}
+  function step(now){
+    if(!on||me!==run)return keepPlay();
+    const dt=Math.min(.05,(now-last)/1000);last=now;play=Math.max(0,play-dt);view.querySelectorAll('.playleft').forEach(c=>c.textContent=clock(play));
+    const fast=1+Math.min(score,40)/40;wait-=dt;
+    if(wait<=0){
+      if(game==='catch'){things.push({e:Math.random()<.72?'⭐':'🌧️',x:24+Math.random()*272,y:-20});wait=.8/fast}
+      else{things.push({e:'🪨',x:345,y:324});wait=(1.3+Math.random()*.9)/fast}
+    }
+    if(game==='catch'){
+      things.forEach(t=>t.y+=130*fast*dt);
+      things=things.filter(t=>{if(t.y>345&&t.y<395&&Math.abs(t.x-px)<34){if(t.e==='⭐')score++;else lives--;return false}return t.y<420});
+    }else{
+      vy-=1500*dt;y=Math.max(0,y+vy*dt);if(!y)vy=0;
+      things.forEach(t=>t.x-=150*fast*dt);
+      for(const t of things){if(Math.abs(t.x-60)<26&&y<30){lives=0}if(!t.done&&t.x<34){t.done=true;score++}}
+      things=things.filter(t=>t.x>-30);
+    }
+    if(lives<=0||play<=0)return end();
+    paint();requestAnimationFrame(step);
+  }
+  const start=()=>{if(play<1)return;reset();cv.scrollIntoView({block:'center'});on=true;last=performance.now();requestAnimationFrame(step)};
+  const at=e=>{const b=cv.getBoundingClientRect();px=Math.max(24,Math.min(296,(e.clientX-b.left)*320/b.width))};
+  const act=()=>{if(!on)start();else if(game==='hop'&&y===0)vy=520};
+  cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});act();if(game==='catch')at(e)};
+  cv.onpointermove=e=>{if(on&&game==='catch')at(e)};
+  cv.onkeydown=e=>{if([' ','ArrowUp','ArrowLeft','ArrowRight','Enter'].includes(e.key))e.preventDefault();if([' ','ArrowUp','Enter'].includes(e.key))act();if(game==='catch'&&e.key==='ArrowLeft')px=Math.max(24,px-30);if(game==='catch'&&e.key==='ArrowRight')px=Math.min(296,px+30)};
+  [['catch','⭐ Star catcher'],['hop','🪨 Rock hop']].forEach(([k,n],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{keepPlay();game=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));reset()};tabs.append(b)});
+  reset();art.onload=()=>{if(!on&&me===run)paint()};
+}
+function home(){
+  let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
+  let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
+  const g=k===2?2:1,english=g===1&&(sub==='english'||k===3);
+  if(crew[g])Object.assign(pal,crew[g]);
+  el(`<section><h1>Grade ${g} ${english?'English':'math'}</h1></section>`);
+  const picks=el(`<div class="row choose"><label>Grade <select id="gradepick"><option value="1">Grade 1</option><option value="2">Grade 2</option></select></label>${g===1?'<label>Subject <select id="subjectpick"><option value="math">Math</option><option value="english">English</option></select></label>':''}</div>`);
+  const choose=(id,value,key)=>{const x=picks.querySelector(id);if(!x)return;x.value=value;x.onchange=()=>{try{localStorage.setItem(key,x.value);if(key==='kk-subject')localStorage.setItem('kk-grade',1)}catch(e){}render()}};
+  choose('#gradepick',String(g),'kk-grade');choose('#subjectpick',english?'english':'math','kk-subject');
+  if(g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
+  hero(g);
+  const units_=g===2?gradeUnits(2):gradeUnits(1).filter(u=>english?u>=14:u<7);
+  const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
+  adventureButton(flat);
+  const openUnit=nx?nx[0]:units_[0];
+  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<details class="card unit"${u===openUnit?' open':''}><summary>${u%7+1}. ${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></summary><div class="list">${units[u][1].map((l,b)=>`<a class="btn" href="#lesson-${u}-${b}"><span>${l[0]}</span><span>${starred(u+'-'+b)?'⭐':'▶'}</span></a>`).join('')}<a class="btn solid" href="#quiz-${u}">Unit quiz</a></div></details>`)});
+}
+/* one helper per grade; graduates retire to an ice cream shop in the clouds */
+let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
+const looks=p=>({kind:p.kind,skin:p.skin,hair:p.hair,colour:p.colour,coat:p.coat,ears:p.ears,mark:p.mark,markc:p.markc,eyes:p.eyes,name:p.name});
+const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
+const gradeNow=()=>{try{return Math.min(2,+localStorage.getItem('kk-grade')||1)}catch(e){return 1}};
+const graduated=g=>earned(g)===gradeLessons(g).length;
+function portrait(p,extra){const mine=pal;pal=p;const art=tint(p.kind);pal=mine;return `<svg viewBox="0 -12 100 112" aria-hidden="true">${art}${extra||''}</svg>`}
+/* friend shops: a code carries only how the graduated helpers look, never a name */
+const KINDS=['cat','dog','robot','boy','girl'],LOOKS=['skin','hair','colour','coat','ears','mark','markc','eyes'];
+const starCount=g=>gradeLessons(g).filter(starred).length;
+function friendCode(){
+  return ['s'+starCount(1)+'.'+starCount(2),...[1,2].filter(g=>graduated(g)&&crew[g]).map(g=>{const p=crew[g];
+    return g+'.'+KINDS.indexOf(p.kind)+LOOKS.map(k=>{const i=swatches[k][1].findIndex(s=>s[1]===p[k]);return '.'+(i<0?'x':i.toString(36))}).join('')})].join('-');
+}
+function readCode(text){
+  const [first,...parts]=String(text).trim().toLowerCase().split('-'),n=/^s(\d{1,2})\.(\d{1,2})$/.exec(first);
+  if(!n||+n[1]>gradeLessons(1).length||+n[2]>gradeLessons(2).length)return null;
+  const out=[];out.stars=[+n[1],+n[2]];
+  for(const part of parts){
+    const m=/^([12])\.([0-4])((?:\.[x0-9a]){3,8})$/.exec(part);if(!m||out.some(f=>f[0]===+m[1]))return null;
+    const codes=m[3].slice(1).split('.');
+    const p={kind:KINDS[+m[2]],skin:'#c98b62',hair:'#2b1d16',colour:'',name:''};
+    LOOKS.forEach((k,i)=>{const s=swatches[k][1][parseInt(codes[i],36)];if(s)p[k]=s[1]});
+    out.push([+m[1],p]);
+  }
+  return out;
+}
+function grownUp(box,ok){
+  const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
+  box.innerHTML=`<p><b>Grown-up check.</b> What is ${a} × ${b}?</p><form class="row" style="justify-content:center"><input inputmode="numeric" aria-label="Answer" size="4"><button>Allow</button></form>`;
+  box.querySelector('form').onsubmit=e=>{e.preventDefault();if(+box.querySelector('input').value===a*b)ok();else box.querySelector('p').textContent='Please ask a grown-up to help.'};
+}
+function friendsBox(){
+  const c=el('<section class="card meaning"><h2>👫 Friends</h2><div></div></section>'),box=c.lastChild;
+  const start=()=>{box.innerHTML='<p>Visit a friend\'s ice cream shop. No chat, no names, no photos.</p><button>Open friends</button>';box.querySelector('button').onclick=()=>grownUp(box,open_)};
+  const open_=()=>{
+    const code=friendCode();
+    box.innerHTML='<p>Your shop code:</p><p class="code"></p>'+'<form class="row" style="justify-content:center"><input aria-label="Friend\'s shop code" placeholder="Friend\'s code" size="14"><button>Visit</button></form><p class="bad" role="status"></p>';
+    box.querySelector('.code').textContent=code;
+    box.querySelector('form').onsubmit=e=>{e.preventDefault();const f=readCode(box.querySelector('input').value);if(f){visiting=f;render()}else box.querySelector('.bad').textContent='That code did not work. Check it and try again.'};
+  };
+  start();
+}
+let visiting=null;
+function progressCard(stars){
+  const c=el('<section class="card"><h2>⭐ Your friend\'s progress</h2></section>');
+  stars.forEach((n,i)=>{const all=gradeLessons(i+1).length;c.insertAdjacentHTML('beforeend',`<p>Grade ${i+1}: ${n} of ${all} stars${n===all?' 🎓':''}</p><progress max="${all}" value="${n}" aria-label="Friend's grade ${i+1} stars"></progress>`)});
+  c.insertAdjacentHTML('beforeend','<p>From when your friend shared the code.</p>');
+}
+/* shop coins: earned by getting things right, spent on the shop. No real money. */
+let purse={coins:0,owned:[],on:{}};try{Object.assign(purse,JSON.parse(localStorage.getItem('kk-purse')||'{}'))}catch(e){}
+const keepPurse=()=>{try{localStorage.setItem('kk-purse',JSON.stringify(purse))}catch(e){}};
+function earn(n){purse.coins+=n;keepPurse();const c=view.querySelector('.coincount');if(c)c.textContent=purse.coins}
+const WARES=[
+  ['party','hat','🥳 Party hats',5],['crown','hat','👑 Crowns',15],['flower','hat','🌸 Flowers',8],
+  ['cloth','table','🟥 Red tablecloths',6],['gold','table','✨ Gold tables',20],
+  ['balloons','decor','🎈 Balloons',8],['rainbow','decor','🌈 A rainbow',12]];
+const HATS={party:'<path d="M50 -8 68 24H32Z" fill="#e5484d"/><circle cx="50" cy="-6" r="5" fill="#f5c518"/>',
+  crown:'<path d="M26 22 28 0l12 11 10-15 10 15 12-11 2 22Z" fill="#f5c518" stroke="#8a6d00" stroke-width="2"/>',
+  flower:'<text x="50" y="22" font-size="30" text-anchor="middle">🌸</text>'};
+function dressCafe(sky){
+  if(purse.on.table)sky.classList.add(purse.on.table);
+  if(purse.on.decor)sky.insertAdjacentHTML('afterbegin',`<div class="decor" aria-hidden="true">${purse.on.decor==='rainbow'?'🌈':'🎈🎈🎈'}</div>`);
+}
+function cafeShop(){
+  const c=el(`<section class="card"><h2>🛍️ Decorate the shop</h2><p>🪙 <b class="coincount">${purse.coins}</b> coins. Earn them by getting things right.</p><div class="list"></div></section>`),list=c.querySelector('.list');
+  WARES.forEach(([id,slot,name,price])=>{
+    const have=purse.owned.includes(id),on=purse.on[slot]===id,b=document.createElement('button');
+    b.innerHTML=`<span>${name}</span><span>${on?'✓ In use':have?'Use':'🪙 '+price}</span>`;b.className='ware';b.setAttribute('aria-pressed',on);
+    b.disabled=!have&&purse.coins<price;
+    b.onclick=()=>{if(!have){purse.coins-=price;purse.owned.push(id)}purse.on[slot]=on?'':id;keepPurse();const y=window.scrollY;render();window.scrollTo(0,y)};
+    list.append(b)});
+}
+function cafe(preview){
+  let friends=[1,2].filter(g=>graduated(g)&&crew[g]).map(g=>[g,crew[g]]);
+  if(preview)friends=[[1,looks(pal)]];
+  const away=visiting;visiting=null;
+  if(away)friends=away;
+  el(`<h1>☁️ ${away?"A friend's ice cream shop":'The ice cream shop'}</h1>`);
+  const sky=el('<div class="cafe"><span class="cloud a">☁️</span><span class="cloud b">☁️</span><span class="cloud c">☁️</span><div class="tables"></div></div>'),tables=sky.lastChild;
+  if(!friends.length){tables.innerHTML=`<div class="table"><span class="cup">🍦</span></div><p>${away?'Your friend has not graduated a grade yet.':'It is quiet up here. Graduate a grade and your helper will come to relax.'}</p>`;if(away)progressCard(away.stars);else{dressCafe(sky);cafeShop();friendsBox()}el('<a class="btn solid" href="#home">Back to my lessons</a>');return}
+  const talk=el('<section class="card meaning" aria-live="polite"><p>Tap a friend to say hello.</p></section>');
+  const treats=['🍦🥤','🥤🍨','🍧🥤','🥤🍦'];
+  if(!away)dressCafe(sky);
+  friends.forEach(([g,p],i)=>{
+    const name=away?'Friend':p.name||'Sam',b=document.createElement('button');b.className='friend';b.setAttribute('aria-label',`${name}, grade ${g} helper`);
+    b.innerHTML=`${portrait(p,!away&&HATS[purse.on.hat]||cap)}<span class="cup">${treats[i%4]}</span><span class="table"></span><b></b>`;b.querySelector('b').textContent=`${name} · Grade ${g}`;if(away)b.setAttribute('aria-label',`Friend's grade ${g} helper`);
+    const art=b.querySelector('svg');
+    const say_=(text,move)=>{talk.querySelector('p').textContent=text;speak(text);if(move)anim(art,move,900)};
+    b.onclick=()=>{
+      say_(away?'Hello! Thanks for visiting.':pick([`Hi! It's me, ${name}. I loved grade ${g} with you.`,`${name} waves. You are doing great down there!`,`This is a nice place to rest. I still remember all ${gradeLessons(g).length} stars.`]),[{transform:'none'},{transform:'translateY(-24px) rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'none'}]);
+      talk.querySelectorAll('.row').forEach(x=>x.remove());
+      const row=document.createElement('div');row.className='row';row.style.justifyContent='center';
+      [['✋ High five',`High five! Smack!`,[{transform:'none'},{transform:'scale(1.3) rotate(15deg)'},{transform:'none'}]],
+       ['🥤 Share a milkshake','Slurp! That milkshake was so good.',[{transform:'none'},{transform:'scale(.9,1.12)'},{transform:'scale(1.1,.9)'},{transform:'none'}]],
+       ['🍒 Add a cherry',`Yum! Thank you for the cherry.`,[{transform:'none'},{transform:'scale(1.15,.85)'},{transform:'scale(.9,1.1)'},{transform:'none'}]],
+       ['💃 Dance',`Watch my moves!`,[{transform:'none'},{transform:'translateX(-20px) rotate(-25deg)'},{transform:'translateX(20px) rotate(25deg)'},{transform:'rotate(360deg)'},{transform:'none'}]]
+      ].forEach(([label,text,move])=>{const c=document.createElement('button');c.textContent=label;c.onclick=()=>say_(text,move);row.append(c)});
+      talk.append(row)};
+    tables.append(b)});
+  if(away){progressCard(away.stars);const back=el('<button class="solid">Back to my shop</button>');back.onclick=()=>render()}
+  else{cafeShop();friendsBox()}
+  el('<a class="btn" href="#home">Back to my lessons</a>');
+}
+function watch(){
+  el('<h1>Watch the numbers move</h1>');
+  const bar=el('<div class="row"><button>Adding</button><button>Taking away</button><button>Multiplying</button></div>');
+  const card=el('<section class="card"><p class="eq" aria-hidden="true"></p><div class="stage" aria-hidden="true"></div><p class="sub" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="btn solid">Play again</button></div></section>');
+  const [eq,stage,cap]=card.children;let kind=0,a,b,me;
+  const wait=ms=>new Promise((ok,no)=>setTimeout(()=>me===run?ok():no('stop'),ms));
+  const dot=(x,y,c)=>{const d=document.createElement('i');d.className='dot '+(c||'');d.style.transform=`translate(${x}px,${y}px)`;stage.append(d);return d};
+  const move=(d,x,y)=>d.style.transform=`translate(${x}px,${y}px)`;
+  const tell=(e,t)=>{eq.textContent=e;cap.textContent=t};
+  async function count(list){for(let i=0;i<list.length;i++){list[i].textContent=i+1;await wait(450)}}
+  async function play(){
+    me=++run;stage.innerHTML='';
+    if(kind===0){
+      tell(`${a}`,`Here are ${a} buttons.`);const one=[...Array(a)].map((_,i)=>dot(i%5*44,0));await wait(1600);
+      tell(`${a} + ${b}`,`Here come ${b} more.`);const two=[...Array(b)].map((_,i)=>dot(i%5*44,160,'two'));await wait(1600);
+      two.forEach((d,i)=>{const k=a+i;move(d,k%5*44,Math.floor(k/5)*44)});await wait(1500);
+      cap.textContent='Count them all.';await count([...one,...two]);
+      tell(`${a} + ${b} = ${a+b}`,`${a} and ${b} make ${a+b}.`);
+    }else if(kind===1){
+      tell(`${a}`,`Start with ${a} buttons.`);const all=[...Array(a)].map((_,i)=>dot(i%5*44,Math.floor(i/5)*44));await wait(1800);
+      tell(`${a} − ${b}`,`Take away ${b}.`);
+      for(let i=0;i<b;i++){const k=a-1-i,d=all[k];d.classList.add('gone');move(d,k%5*44,170);await wait(700)}
+      cap.textContent='Count what is left.';await count(all.slice(0,a-b));
+      tell(`${a} − ${b} = ${a-b}`,`${a} take away ${b} leaves ${a-b}.`);
+    }else{
+      tell(`${a} × ${b}`,`Make ${a} groups with ${b} in each.`);await wait(1600);
+      for(let g=0;g<a;g++){const row=[...Array(b)].map((_,i)=>dot(i*44,190,g%2?'two':''));await wait(100);row.forEach((d,i)=>move(d,i*44,g*44));
+        cap.textContent=`${g+1} ${g?'groups':'group'} of ${b} is ${(g+1)*b}.`;await wait(1500)}
+      tell(`${a} × ${b} = ${a*b}`,`${a} groups of ${b} make ${a*b}.`);
+    }
+  }
+  const go=()=>play().catch(()=>{});
+  function pick(k){kind=k;[...bar.children].forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
+    if(k===0){a=r(2,5);b=r(2,5)}else if(k===1){a=r(5,10);b=r(1,4)}else{a=r(2,4);b=r(2,5)}go()}
+  [...bar.children].forEach((x,i)=>x.onclick=()=>pick(i));
+  card.querySelector('button').onclick=go;pick(0);
+}
+function render(){
+  const h=location.hash.slice(1)||'home';view.innerHTML='';window.scrollTo(0,0);run++;hush();
+  const L=h.match(/^lesson-(\d+)-(\d)$/),Q=h.match(/^quiz-(\d+)$/);
+  if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
+    const u=+L[1],i=+L[2],l=units[u][1][i];
+    el(`<section><span class="small">${course(u)} · Unit ${u%7+1}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
+    el(`<div class="video"><b>▶ Video goes here</b><span>${l[1]}</span></div>`);
+    
+    el(`<section class="card"><h2>Read</h2><p>${l[2]}</p></section>`);
+    el(`<h2>Practice</h2>`);el('<p class="starline"></p>').textContent=starText(u+'-'+i);const box=el('<section class="card"></section>');
+    const next=()=>question(box,fresh(u+'-'+i,l[6],q=>q.q+q.a+(q.dots||'')),u+'-'+i,next);next();
+    el(`<div><a class="btn solid" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
+  }else if(Q&&units[Q[1]]){
+    const u=+Q[1];let n=0,right=0;
+    el(`<h1>Quiz: ${units[u][0]}</h1>`);const box=el('<section class="card"></section>');
+    const next=()=>{
+      if(n===6){box.innerHTML='<h2>Quiz done!</h2><p>Great work. See how each skill went.</p><a class="btn solid" href="#report">See progress</a>';return}
+      const i=n%3,id=u+'-'+i;n++;question(box,fresh(id,units[u][1][i][6],q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
+  }else if(h==='game'){
+    pal.name?shop():setup();
+  }else if(h==='games'){
+    hub();
+  }else if(h==='balloons'){
+    balloons();
+  }else if(h==='eggs'){
+    eggs();
+  }else if(h==='train'){
+    train();
+  }else if(h==='shapes'){
+    shapes();
+  }else if(h==='coins'){
+    coins();
+  }else if(h==='read'){
+    library();
+  }else if(/^story-[0-5]$/.test(h)){
+    story(+h.slice(6));
+  }else if(h==='words'){
+    words();
+  }else if(h==='spell'){
+    spell();
+  }else if(h==='rhyme'){
+    rhyme();
+  }else if(h==='helper'){
+    setup(()=>{location.hash='home'});
+  }else if(h==='cafe'||h==='cafe-preview'){
+    cafe(h==='cafe-preview');
+  }else if(h==='today-quiz'){
+    adventureQuiz();
+  }else if(h==='today-done'){
+    adventureDone();
+  }else if(h==='arcade'){
+    arcade();
+  }else if(h==='watch'){
+    watch();
+  }else if(h==='report'){
+    el('<section><h1>For parents</h1><p class="small">See how your child is doing. This is saved on this device only.</p></section>');
+    const met=Object.keys(vocab);if(met.length)el(`<a class="card" href="#words" style="color:inherit;text-decoration:none"><b>Vocabulary</b><br>${met.length} new words met, ${met.filter(w=>vocab[w].known).length} known</a>`);
+    el('<h2>Skills</h2>');
+    let any=false;units.forEach((u,a)=>u[1].forEach((l,b)=>{const s=stats[a+'-'+b];if(!s)return;any=true;const ok=s[0]/s[1]>=.7;
+      el(`<a class="card" href="#lesson-${a}-${b}" style="color:inherit;text-decoration:none"><b>${l[0]}</b><br><span style="color:var(--${ok?'ok':'warm'})">${s[0]} of ${s[1]} right · ${ok?'Doing well':'Needs practice'}</span></a>`)}));
+    if(!any)el('<p class="card">Nothing yet. Try a lesson and your child\'s skills will show up here.</p>');
+    let log=[];try{log=JSON.parse(localStorage.getItem('kk-log')||'[]')}catch(e){}
+    if(log.length){el('<h2>Latest answers</h2>');const c=el('<section class="card"></section>');log.forEach(x=>{const d=document.createElement('p');d.textContent=`${x.ok?'✅':'❌'} ${x.q} Answered ${x.pick}. `;const t=document.createElement('span');t.className='small';t.textContent=new Date(x.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});d.append(t);c.append(d)})}
+    el('<button>🎓 Preview the graduation</button>').onclick=()=>graduate(1);
+    el('<a class="btn" href="#cafe-preview">☁️ Preview the ice cream shop</a>');
+    el('<a class="btn" href="#scripts">Video scripts (for the teacher)</a>');
+  }else if(h==='scripts'){
+    el('<h1>All video scripts</h1>');
+    units.forEach((u,a)=>u[1].forEach((l,b)=>el(`<details class="card"><summary>${course(a)} · ${a%7+1}.${b+1} ${l[0]}</summary>${script(l)}</details>`)));
+  }else{
+    home();
+  }
+  adventureBar(h);
+}
+const mode=document.getElementById('mode'),root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+const label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark'};
+try{const t=localStorage.getItem('kk-theme');if(t)root.dataset.theme=t}catch(e){}
+mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
+sys.addEventListener('change',label);new MutationObserver(label).observe(root,{attributeFilter:['data-theme']});label();
+const menu=document.getElementById('menu');
+addEventListener('hashchange',()=>menu.open=false);
+addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;
+</script>

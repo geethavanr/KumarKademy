@@ -1,0 +1,21 @@
+# To do
+
+## Yours
+- [ ] Record the voice lines in content/voice-lines-to-record.txt
+- [ ] Film the first video, "How many buttons?"
+- [ ] Have a kid try the site and note where they get stuck
+- [ ] Try the site and story voice on your iPad
+
+## Next to build
+- [ ] Review all of grade 1 together
+- [ ] Put voice clips and videos in when sent
+- [ ] Natural voice for the fixed game lines
+- [ ] Full video scripts for grade 2
+- [ ] Math grades 3 to 8 and kindergarten; English grade 2 and up
+
+## Later
+- [ ] Put the site online (on hold)
+- [ ] Accounts and database, live friend progress and high fives
+- [ ] Math challenges between friends
+- [ ] Paid school plan
+- [ ] Decide on holiday themes for the notes website
