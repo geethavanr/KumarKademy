@@ -22,3 +22,12 @@
 - Wrong answers show picture help; a second miss shows the answer.
 - Story problems, Quick facts (one minute) and Code the path, under Menu, Games.
 - Two "think about it" questions after each story.
+
+## Added 27 December
+
+- No helper until someone sets one up; it can be removed again.
+- "I am a" menu: Student, Parent, Teacher, Admin. Parent, teacher and admin ask a grown-up question first. This is not real security.
+- Admin unlocks everything with sample data and puts the child's progress back on leaving.
+- Helpers have full bodies, blinking eyes and a shirt or collar colour.
+- Ice cream shop is an empty room to fill: walls, floor, seats, tables, counter, lights, extras, hats. Gold is the most expensive.
+- Watch the numbers move reads its captions aloud (device voice); fixed adding running on top of taking away.

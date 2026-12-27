@@ -137,9 +137,30 @@ header nav{position:relative;align-items:center;margin-left:auto}.menu summary{l
 .problem{font-size:21px;font-weight:700}.things{font-size:28px;line-height:1.5;overflow-wrap:anywhere}.fact{font:700 48px var(--head);margin:8px 0}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:min(360px,52vh);width:100%;margin:0 auto}.grid span{aspect-ratio:1;background:var(--card);border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.grid svg{width:90%;height:90%}
 .steps{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:36px;font-size:24px}.steps .now{background:var(--accent);border-radius:8px}.pad button{font-size:28px;min-width:64px;min-height:64px}
+.figure{overflow:visible}.figure .blink,.pick .blink,.who .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.preview svg{width:210px;height:300px}
+.cafe{min-height:0;padding:8px 10px 18px;background:linear-gradient(#9fd2ff 0,#d9efff 46%,#f6d9b8 46%,#eec59a)}.shopfront{display:block;width:100%;max-width:560px;margin:0 auto}
+.tables{min-height:0;margin-top:-6px;gap:8px 22px}.friend svg.figure{width:120px;height:171px}
+.friend .table{width:140px;height:14px;background:#fff;box-shadow:0 7px 0 -2px #e6a9c2;margin:-22px 0 14px;position:relative;z-index:1}
+.friend .table:after{content:"";position:absolute;left:50%;top:14px;width:10px;height:28px;margin-left:-5px;background:#c99a6b;z-index:-1}
+.friend b{margin-top:18px;background:#fff;border-radius:99px;padding:3px 12px}
+.treat{position:absolute;bottom:8px;width:34px!important;height:43px!important;animation:none!important}.treat:first-child{left:6px}.treat:nth-child(2){right:6px}
+.cafe.cloth .friend .table{background:#d64545;box-shadow:0 7px 0 -2px #a52f2f}.cafe.gold .friend .table{background:#f5c518;box-shadow:0 7px 0 -2px #b08d00}
+.wares{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.wares button.ware{flex-direction:column;align-items:center;gap:4px;min-height:76px;justify-content:center}button.ware:disabled{opacity:.55}
+@media (prefers-reduced-motion:reduce){.blink{animation:none!important}}
+.who-am-i{display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:800}.who-am-i select{font:inherit;padding:8px;border-radius:10px}
+.sample{border-top:1px solid var(--line);padding:12px 0}.sample .ask{font-weight:800}summary{cursor:pointer}
+.cafe{padding:0 0 12px;min-height:0;background:var(--card);border:1px solid var(--line)}.room{display:block;width:100%;max-width:720px;margin:0 auto}
+.cafe{width:100%;max-width:720px;margin:0 auto}.tables{margin-top:-24%;gap:6px 14px;align-items:flex-end}
+.tables .friend,.tables .row button.friend{position:relative;width:150px;min-height:200px;justify-content:flex-end;color:var(--fg)}
+.friend svg.figure{width:112px;height:160px;position:relative;z-index:1;margin-bottom:22px}.friend .chair{position:absolute;bottom:40px;left:12px;width:126px;height:97px}
+.friend .set{position:absolute;bottom:26px;left:5px;width:140px;height:56px;z-index:2}.friend .set>svg:not(.treat){position:absolute;left:0;bottom:0;width:140px;height:56px}
+.friend .set .treat{bottom:40px}.friend b{position:relative;z-index:3;color:#222}
+.shoptabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.shoptabs button{min-height:44px;padding:8px 12px}.shoptabs button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.wares button.ware i{width:36px;height:36px;border-radius:10px;border:2px solid #0003}.wares button.ware{display:flex;width:100%}
 </style>
 <div class="wrap">
-<header><a class="logo" href="#home">Kumarkademy</a><nav><button id="helpbtn" type="button">❓ Help</button><details class="menu" id="menu"><summary>☰ Menu</summary><div><a class="btn" href="#home">🏠 Lessons</a><a class="btn" href="#games">🎮 Play games</a><a class="btn" href="#arcade">🕹️ Arcade</a><a class="btn" href="#cafe">🍦 Ice cream shop</a><a class="btn" href="#read">📖 Story time</a><a class="btn" href="#words">📚 My words</a><a class="btn" href="#watch">✨ Watch numbers</a><a class="btn" href="#helper">🧒 Choose my helper</a><a class="btn" href="#report">👪 Parents</a><button id="mode" type="button"></button></div></details></nav></header>
+<header><a class="logo" href="#home">Kumarkademy</a><nav><button id="helpbtn" type="button">❓ Help</button><details class="menu" id="menu"><summary>☰ Menu</summary><div><a class="btn" href="#home">🏠 Lessons</a><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><a class="btn" href="#games">🎮 Play games</a><a class="btn" href="#arcade">🕹️ Arcade</a><a class="btn" href="#cafe">🍦 Ice cream shop</a><a class="btn" href="#read">📖 Story time</a><a class="btn" href="#words">📚 My words</a><a class="btn" href="#watch">✨ Watch numbers</a><a class="btn" href="#helper">🧒 Choose my helper</a><a class="btn" href="#report">👪 Parents</a><button id="mode" type="button"></button></div></details></nav></header>
 <main id="view"></main>
 </div>
 <script>
@@ -285,12 +306,27 @@ function petArt(k){
     spots:`<g fill="${mc}"><circle cx="31" cy="34" r="7"/><circle cx="68" cy="31" r="5"/><circle cx="76" cy="62" r="6"/><circle cx="24" cy="68" r="4"/></g>`,
     blaze:`<path d="M44 ${k2}h12l4 36 14 18q-24 22-48 0l14-18Z" fill="${mc}"/>`
   })[mark]||'';
-  if(k==='cat')return `<path d="M22 38 18 8l24 18zM78 38l4-30-24 18z" fill="${ears}" ${edge}/><circle cx="50" cy="55" r="36" fill="${coat}" ${edge}/>${marks(20)}${eye(37)}${eye(63)}<path d="M45 62h10l-5 6z" fill="${mark==='blaze'&&!dark(mc)?'#d9687e':line}"/><path d="M50 68q-5 7-11 2M50 68q5 7 11 2" stroke="${mark==='blaze'&&!dark(mc)?'#222':line}" stroke-width="2.5" fill="none"/><path d="M30 64 6 60M30 71 8 76M70 64l24-4M70 71l22 5" stroke="#777" stroke-width="2.5" fill="none"/>`;
-  return `<circle cx="50" cy="54" r="35" fill="${coat}" ${edge}/>${marks(20)}<path d="M24 24C2 22 0 62 12 72s22-14 20-44zM76 24c22-2 24 38 12 48S66 58 68 28z" fill="${ears}" ${edge}/><ellipse cx="50" cy="70" rx="18" ry="14" fill="${mark==='blaze'?mc:'#fff3e2'}" ${edge}/>${eye(37)}${eye(63)}<ellipse cx="50" cy="63" rx="8" ry="6" fill="#222"/><path d="M50 69v6q-6 6-11 1M50 75q6 6 11 1" stroke="#222" stroke-width="3" fill="none"/>`;
+  const eyes_=`<g class="blink">${eye(37)}${eye(63)}</g>${cheeks}`;
+  if(k==='cat')return `<path d="M22 38 18 8l24 18zM78 38l4-30-24 18z" fill="${ears}" ${edge}/><circle cx="50" cy="55" r="36" fill="${coat}" ${edge}/>${marks(20)}${eyes_}<path d="M45 62h10l-5 6z" fill="${mark==='blaze'&&!dark(mc)?'#d9687e':line}"/><path d="M50 68q-5 7-11 2M50 68q5 7 11 2" stroke="${mark==='blaze'&&!dark(mc)?'#222':line}" stroke-width="2.5" fill="none"/><path d="M30 64 6 60M30 71 8 76M70 64l24-4M70 71l22 5" stroke="#777" stroke-width="2.5" fill="none"/>`;
+  return `<circle cx="50" cy="54" r="35" fill="${coat}" ${edge}/>${marks(20)}<path d="M24 24C2 22 0 62 12 72s22-14 20-44zM76 24c22-2 24 38 12 48S66 58 68 28z" fill="${ears}" ${edge}/><ellipse cx="50" cy="70" rx="18" ry="14" fill="${mark==='blaze'?mc:'#fff3e2'}" ${edge}/>${eyes_}<ellipse cx="50" cy="63" rx="8" ry="6" fill="#222"/><path d="M50 69v6q-6 6-11 1M50 75q6 6 11 1" stroke="#222" stroke-width="3" fill="none"/>`;
 }
+const eyes2=(y,x1=38,x2=62)=>`<g class="blink">${[x1,x2].map(x=>`<circle cx="${x}" cy="${y}" r="6.5" fill="#fff"/><circle cx="${x}" cy="${y}" r="5" fill="#2a1d16"/><circle cx="${x+1.8}" cy="${y-2}" r="1.8" fill="#fff"/>`).join('')}</g>`;
+const cheeks='<g fill="#e8546a" opacity=".35"><ellipse cx="27" cy="68" rx="7" ry="4.5"/><ellipse cx="73" cy="68" rx="7" ry="4.5"/></g>';
+body.boy=body.boy.replace(/<circle cx="38" cy="56"[^>]*\/><circle cx="62" cy="56"[^>]*\/>/,eyes2(56)+cheeks);
+body.girl=body.girl.replace(/<circle cx="38" cy="56"[^>]*\/><circle cx="62" cy="56"[^>]*\/>/,eyes2(56)+cheeks);
+body.robot='<path d="M50 20V6" stroke="#567" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#e5484d"/><rect x="7" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="83" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="16" y="20" width="68" height="70" rx="22" fill="#8fb3c7" stroke="#0004" stroke-width="1.5"/><rect x="24" y="36" width="52" height="42" rx="14" fill="#16273a"/><g class="blink" fill="#7df3ff"><circle cx="38" cy="53" r="6"/><circle cx="62" cy="53" r="6"/></g><path d="M40 66q10 8 20 0" stroke="#7df3ff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 30q8-6 20-5" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>';
 const tint=k=>{if(k==='cat'||k==='dog')return petArt(k);let t=body[k];if(k==='boy'||k==='girl')return t.replaceAll('#c98b62',pal.skin).replaceAll('#2b1d16',pal.hair);return t.replace(/#f5a623|#8fb3c7|#c9904f/g,pal.colour||'$&').replace(/#e8890c|#8a5a2b/g,pal.colour||'$&').replace(/(<path d="M24 24[^>]*)\/>/,pal.colour?'$1 stroke="#222" stroke-width="3"/>':'$&')};
 const face=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${tint(k)}</svg>`;
-const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Light','#f3d0b5'],['Tan','#c98b62'],['Brown','#9a6240'],['Deep','#6b4028']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Purple','#7c4dce']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
+// whole body for the big views; the head is the same drawing used everywhere else
+function figure(p,extra){
+  const mine=pal;pal={...pal,...p};const k=pal.kind,head=tint(k),top=pal.shirt||'#2f9e8f';
+  const furry=k==='cat'||k==='dog',limb=furry?pal.coat||pal.colour||PET[k].coat:k==='robot'?'#8fb3c7':pal.skin,edge='stroke="#0004" stroke-width="1.5"';pal=mine;
+  const tail=k==='cat'?`<path d="M68 118q30 2 24-30" stroke="${limb}" stroke-width="9" fill="none" stroke-linecap="round"/>`:k==='dog'?`<path d="M68 112q22-2 22-20" stroke="${limb}" stroke-width="10" fill="none" stroke-linecap="round"/>`:'';
+  const torso=furry?limb:k==='robot'?limb:top;
+  const front=furry?`<ellipse cx="50" cy="109" rx="13" ry="16" fill="#fff" opacity=".55"/><path d="M31 92q19 11 38 0" stroke="${top}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="100" r="4.5" fill="#f5c518" stroke="#8a6d00"/>`:k==='robot'?`<rect x="38" y="97" width="24" height="17" rx="4" fill="${top}"/><circle cx="44" cy="105" r="3" fill="#fff"/><circle cx="56" cy="105" r="3" fill="#f5c518"/>`:`<path d="M41 89q9 10 18 0z" fill="${limb}"/>`;
+  return `<svg class="figure" viewBox="-4 -12 108 154" aria-hidden="true">${tail}<g ${edge}><rect x="33" y="118" width="13" height="18" rx="6" fill="${furry||k==='robot'?limb:'#3b4a63'}"/><rect x="54" y="118" width="13" height="18" rx="6" fill="${furry||k==='robot'?limb:'#3b4a63'}"/><ellipse cx="38" cy="136" rx="10" ry="5.5" fill="${furry?limb:'#2b2f3a'}"/><ellipse cx="62" cy="136" rx="10" ry="5.5" fill="${furry?limb:'#2b2f3a'}"/><rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/></g>${front}<g stroke="${torso}" stroke-width="10" stroke-linecap="round" fill="none"><path d="M33 95 21 110"/><g class="arm"><path d="M67 95 79 110"/><circle cx="79" cy="111" r="6" fill="${limb}" stroke="#0004" stroke-width="1.5"/></g></g><circle cx="21" cy="111" r="6" fill="${limb}" ${edge}/><g class="head">${head}${extra||''}</g></svg>`;
+}
+const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Light','#f3d0b5'],['Tan','#c98b62'],['Brown','#9a6240'],['Deep','#6b4028']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Purple','#7c4dce']]],shirt:['Shirt or collar',[['Teal','#2f9e8f'],['Red','#e5484d'],['Blue','#3f78d0'],['Yellow','#f0a500'],['Pink','#ec7fb0'],['Purple','#7c4dce'],['Black','#2e2a28']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
 let pal={kind:'cat',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
 if(pal.kind==='animal')pal.kind='cat';if(!body[pal.kind])pal.kind='boy';
 const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
@@ -302,21 +338,21 @@ function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;chee
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
 const HELPERS=[['cat','Cat'],['dog','Dog'],['robot','Robot'],['boy','Boy'],['girl','Girl']];
-const PARTS={cat:[['coat','Fur'],['ears','Ears'],['mark','Markings'],['markc','Marking colour'],['eyes','Eyes']],robot:[['colour','Colour']],boy:[['skin','Skin'],['hair','Hair']]};
+const PARTS={cat:[['coat','Fur'],['ears','Ears'],['mark','Markings'],['markc','Marking colour'],['eyes','Eyes'],['shirt','Collar']],robot:[['colour','Colour'],['shirt','Panel']],boy:[['skin','Skin'],['hair','Hair'],['shirt','Shirt']]};
 PARTS.dog=PARTS.cat;PARTS.girl=PARTS.boy;
 function setup(after){
   view.innerHTML='';el('<h1>Select your helper</h1>');
   const row=el('<div class="row pick"></div>');
-  HELPERS.forEach(([k,n])=>{const b=document.createElement('button');b.innerHTML=face(k)+n;b.setAttribute('aria-pressed',!!pal.name&&pal.kind===k);b.onclick=()=>{if(pal.kind!==k){pal.kind=k;['coat','ears','mark','markc','eyes','colour'].forEach(p=>delete pal[p])}dress(after)};row.append(b)});
-  if(pal.name){const b=el('<button type="button">Remove my helper</button>');b.onclick=()=>{pal.name='';pal.kind='cat';['coat','ears','mark','markc','eyes','colour'].forEach(p=>delete pal[p]);keep();crew={};keepCrew();setup(after)}}
+  HELPERS.forEach(([k,n])=>{const b=document.createElement('button');b.innerHTML=face(k)+n;b.setAttribute('aria-pressed',!!pal.name&&pal.kind===k);b.onclick=()=>{if(pal.kind!==k){pal.kind=k;['coat','ears','mark','markc','eyes','colour','shirt'].forEach(p=>delete pal[p])}dress(after)};row.append(b)});
+  if(pal.name){const b=el('<button type="button">Remove my helper</button>');b.onclick=()=>{pal.name='';pal.kind='cat';['coat','ears','mark','markc','eyes','colour','shirt'].forEach(p=>delete pal[p]);keep();crew={};keepCrew();setup(after)}}
 }
 function dress(after){
   view.innerHTML='';const name=HELPERS.find(h=>h[0]===pal.kind)[1];
   el(`<h1>Your ${name.toLowerCase()}</h1>`);
   const stage=el('<div class="preview" role="img" aria-label="Your helper"></div>'),paints=el('<section class="card paints"></section>');
-  const now=key=>pal[key]||(PET[pal.kind]&&PET[pal.kind][key])||{mark:'none',markc:'#f4f1ea',eyes:'#4a2f1c'}[key];
+  const now=key=>pal[key]||(PET[pal.kind]&&PET[pal.kind][key])||{mark:'none',markc:'#f4f1ea',eyes:'#4a2f1c',shirt:'#2f9e8f',colour:pal.kind==='robot'?'#5b9bd5':''}[key];
   function draw(){
-    stage.innerHTML=face(pal.kind);paints.innerHTML='';
+    stage.innerHTML=figure(pal);paints.innerHTML='';
     PARTS[pal.kind].forEach(([key,label])=>{
       if(key==='markc'&&now('mark')==='none')return;
       const line=document.createElement('div');line.className='row swatch';line.innerHTML=`<b>${label}</b>`;
@@ -901,7 +937,7 @@ function home(){
 }
 /* one helper per grade; graduates retire to an ice cream shop in the clouds */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
-const looks=p=>({kind:p.kind,skin:p.skin,hair:p.hair,colour:p.colour,coat:p.coat,ears:p.ears,mark:p.mark,markc:p.markc,eyes:p.eyes,name:p.name});
+const looks=p=>({kind:p.kind,skin:p.skin,hair:p.hair,colour:p.colour,coat:p.coat,ears:p.ears,mark:p.mark,markc:p.markc,eyes:p.eyes,shirt:p.shirt,name:p.name});
 const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
 const gradeNow=()=>{try{return Math.min(2,+localStorage.getItem('kk-grade')||1)}catch(e){return 1}};
 const graduated=g=>earned(g)===gradeLessons(g).length;
@@ -952,25 +988,133 @@ function progressCard(stars){
 let purse={coins:0,owned:[],on:{}};try{Object.assign(purse,JSON.parse(localStorage.getItem('kk-purse')||'{}'))}catch(e){}
 const keepPurse=()=>{try{localStorage.setItem('kk-purse',JSON.stringify(purse))}catch(e){}};
 function earn(n){purse.coins+=n;keepPurse();const c=view.querySelector('.coincount');if(c)c.textContent=purse.coins}
+/* ---- the ice cream shop: an empty room the child fills with coins ---- */
+const SLOTS={walls:'Walls',floor:'Floor',seats:'Seats',tables:'Tables',counter:'Counter',lights:'Lights',extra:'Fun extras',hat:'Hats'};
+// [id, slot, name, price, colour]
 const WARES=[
-  ['party','hat','🥳 Party hats',5],['crown','hat','👑 Crowns',15],['flower','hat','🌸 Flowers',8],
-  ['cloth','table','🟥 Red tablecloths',6],['gold','table','✨ Gold tables',20],
-  ['balloons','decor','🎈 Balloons',8],['rainbow','decor','🌈 A rainbow',12]];
+  ['w-pink','walls','Pink paint',8,'#ffd6e7'],['w-mint','walls','Mint paint',8,'#cff3e3'],['w-stripe','walls','Candy stripes',20,'#ff9ebd'],['w-stars','walls','Starry night',40,'#2b3a75'],['w-brick','walls','Brick wall',60,'#c0654a'],['w-gold','walls','Gold walls',250,'#e9bc2f'],
+  ['f-wood','floor','Wood floor',10,'#b98555'],['f-check','floor','Checker floor',20,'#e5484d'],['f-blue','floor','Ocean tiles',35,'#4dabf7'],['f-cloud','floor','Cloud floor',60,'#eef6ff'],['f-gold','floor','Gold floor',250,'#e9bc2f'],
+  ['s-stool','seats','Stools',10,'#8a5a2b'],['s-chair','seats','Red chairs',25,'#d64545'],['s-booth','seats','Comfy booths',60,'#2f9e8f'],['s-gold','seats','Gold chairs',200,'#e9bc2f'],
+  ['t-wood','tables','Wood tables',10,'#9a6b45'],['t-pink','tables','Pink tables',20,'#f783ac'],['t-marble','tables','Marble tables',50,'#e7e9ee'],['t-gold','tables','Gold tables',200,'#e9bc2f'],
+  ['c-flavour','counter','Ice cream tubs',12,'#4dabf7'],['c-pink','counter','Candy counter',30,'#f06595'],['c-gold','counter','Gold counter',180,'#e9bc2f'],
+  ['l-string','lights','String lights',15,'#ffd43b'],['l-lamp','lights','Hanging lamps',30,'#2f9e8f'],['l-chand','lights','Chandelier',120,'#d0ebff'],
+  ['x-balloons','extra','🎈 Balloons',8],['x-plant','extra','🪴 Plants',10],['x-rainbow','extra','🌈 Rainbow',12],['x-window','extra','🪟 Sky window',20],['x-juke','extra','🎵 Jukebox',45],['x-fish','extra','🐠 Fish tank',70],
+  ['party','hat','🥳 Party hats',5],['flower','hat','🌸 Flowers',8],['crown','hat','👑 Crowns',15]];
+const chosen=slot=>WARES.find(w=>w[0]===purse.on[slot]&&w[1]===slot);
+const isOn=(id,slot)=>slot==='extra'?!!purse.on[id]:purse.on[slot]===id;
 const HATS={party:'<path d="M50 -8 68 24H32Z" fill="#e5484d"/><circle cx="50" cy="-6" r="5" fill="#f5c518"/>',
   crown:'<path d="M26 22 28 0l12 11 10-15 10 15 12-11 2 22Z" fill="#f5c518" stroke="#8a6d00" stroke-width="2"/>',
   flower:'<text x="50" y="22" font-size="30" text-anchor="middle">🌸</text>'};
-function dressCafe(sky){
-  if(purse.on.table)sky.classList.add(purse.on.table);
-  if(purse.on.decor)sky.insertAdjacentHTML('afterbegin',`<div class="decor" aria-hidden="true">${purse.on.decor==='rainbow'?'🌈':'🎈🎈🎈'}</div>`);
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const shine='<path d="M0 0h400v190H0Z" fill="url(#shine)"/>';
+function room(){
+  const w=purse.on.walls,f=purse.on.floor,c=purse.on.counter,l=purse.on.lights,x=id=>purse.on[id];
+  const wall=chosen('walls')?.[4]||'#e6e2dc',floor=chosen('floor')?.[4]||'#c9c4bd';
+  let s=`<svg class="room" viewBox="0 0 400 290" role="img" aria-label="Inside your ice cream shop"><defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="400" height="190" fill="${wall}"/>`;
+  if(w==='w-stripe')s+=many(10,i=>`<rect x="${i*40}" width="20" height="190" fill="#ffe3ec"/>`);
+  if(w==='w-stars')s+=many(26,i=>`<circle cx="${(i*67)%392+4}" cy="${(i*43)%180+6}" r="${i%3?1.6:3}" fill="#ffe066"/>`);
+  if(w==='w-brick')s+=many(10,row=>`<path d="M0 ${row*19}h400${many(10,i=>`M${i*44+(row%2?22:0)} ${row*19}v19`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
+  if(w==='w-gold')s+=many(8,i=>`<rect x="${i*50+6}" y="12" width="38" height="120" rx="6" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+shine;
+  s+=`<rect y="190" width="400" height="100" fill="${floor}"/>`;
+  if(f==='f-wood')s+=many(7,i=>`<path d="M0 ${200+i*15}h400" stroke="#8a5a2b" stroke-width="2"/><path d="M${(i*97)%360+20} ${200+i*15}v15" stroke="#8a5a2b" stroke-width="2"/>`);
+  if(f==='f-check')s+=many(5,row=>many(10,i=>(i+row)%2?'':`<rect x="${i*40}" y="${190+row*20}" width="40" height="20" fill="#fff"/>`));
+  if(f==='f-blue')s+=many(5,row=>`<path d="M0 ${190+row*20}h400${many(11,i=>`M${i*40} ${190+row*20}v20`)}" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
+  if(f==='f-cloud')s+=many(14,i=>`<ellipse cx="${(i*89)%400}" cy="${205+(i*37)%80}" rx="34" ry="12" fill="#fff"/>`);
+  if(f==='f-gold')s+=`<g transform="translate(0 190) scale(1 .53)">${shine}</g>`+many(9,i=>`<path d="M${i*50} 190 ${i*66-64} 290" stroke="#fff3bf" stroke-width="2"/>`);
+  s+='<rect y="187" width="400" height="6" fill="#0002"/>';
+  // the window and door frame stay even in an empty shop
+  if(x('x-window'))s+='<g><rect x="14" y="40" width="72" height="72" rx="8" fill="#a5d8ff" stroke="#fff" stroke-width="6"/><path d="M50 40v72M14 76h72" stroke="#fff" stroke-width="4"/><ellipse cx="34" cy="62" rx="14" ry="7" fill="#fff"/><ellipse cx="66" cy="92" rx="14" ry="7" fill="#fff"/></g>';
+  if(x('x-rainbow'))s+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${312+i*5} 108a${42-i*5} ${42-i*5} 0 0 1 ${84-i*10} 0" stroke="${k}" stroke-width="5" fill="none"/>`).join('');
+  const body_=chosen('counter')?.[4]||'#b9b2a8';
+  s+=`<rect x="104" y="64" width="192" height="42" rx="8" fill="#fff" stroke="#0003"/><text x="200" y="92" font-size="20" font-weight="800" text-anchor="middle" fill="#495057">ICE CREAM</text>`;
+  if(c)s+=`<g>${[['#f7a1c4',132],['#fff0b3',177],['#a5673f',223],['#a8e6cf',268]].map(([k,cx])=>`<circle cx="${cx}" cy="136" r="13" fill="${k}"/><circle cx="${cx-9}" cy="139" r="8" fill="${k}"/><circle cx="${cx+9}" cy="139" r="8" fill="${k}"/>`).join('')}</g>`;
+  s+=`<rect x="96" y="140" width="208" height="52" rx="6" fill="${body_}"/><rect x="90" y="136" width="220" height="10" rx="4" fill="${c==='c-gold'?'#fff3bf':'#fff'}" stroke="#0003"/>`;
+  if(c==='c-pink')s+=many(9,i=>`<rect x="${104+i*22}" y="148" width="10" height="42" fill="#fff" opacity=".75"/>`);
+  if(c==='c-gold')s+=`<g transform="translate(96 146) scale(.52 .24)">${shine}</g>`;
+  if(l==='l-string')s+='<path d="M0 14q50 26 100 0t100 0 100 0 100 0" stroke="#495057" fill="none"/>'+many(16,i=>`<circle cx="${i*26+10}" cy="${22+(i%2)*5}" r="5" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
+  if(l==='l-lamp')s+=[70,200,330].map(cx=>`<path d="M${cx} 0v28" stroke="#495057" stroke-width="3"/><path d="M${cx-20} 46a20 18 0 0 1 40 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="48" rx="12" ry="5" fill="#fff3bf"/>`).join('');
+  if(l==='l-chand')s+='<path d="M200 0v22M160 30q40 30 80 0M176 30q24 40 48 0" stroke="#e9bc2f" stroke-width="4" fill="none"/>'+[160,176,200,224,240].map((cx,i)=>`<circle cx="${cx}" cy="${i===2?52:30}" r="6" fill="#fff3bf" stroke="#e9bc2f"/><path d="M${cx} ${i===2?58:36}l-4 8 4 6 4-6Z" fill="#d0ebff" stroke="#74c0fc"/>`).join('');
+  if(x('x-balloons'))s+=[['#ff6b6b',318,126],['#74c0fc',338,114],['#ffd43b',332,140]].map(([k,cx,cy])=>`<path d="M330 190 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="11" ry="14" fill="${k}"/>`).join('');
+  if(x('x-plant'))s+=[24,306].map(px=>`<g transform="translate(${px} 160)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>`).join('');
+  if(x('x-juke'))s+='<g transform="translate(44 126)"><path d="M0 70V26a22 22 0 0 1 44 0v44Z" fill="#e03131"/><path d="M8 32a14 14 0 0 1 28 0v10H8Z" fill="#ffd43b"/><path d="M10 50h24M10 56h24M10 62h24" stroke="#fff" stroke-width="3"/></g>';
+  if(x('x-fish'))s+='<g transform="translate(318 152)"><rect width="64" height="38" rx="4" fill="#74c0fc" stroke="#495057" stroke-width="3"/><path d="M12 14l12 6-12 6 3-6Z M50 24l-12 6 12 6-3-6Z" fill="#ff922b"/><rect y="38" width="64" height="10" fill="#495057"/></g>';
+  return s+'</svg>';
 }
+// a chair behind the helper and a table in front; nothing until they are bought
+function chairArt(){
+  const s=chosen('seats');if(!s)return '';const k=s[4];
+  const shape=s[0]==='s-stool'?`<rect x="30" y="44" width="60" height="12" rx="6" fill="${k}"/><path d="M42 56 34 90M78 56l8 34" stroke="${k}" stroke-width="7"/>`
+   :s[0]==='s-booth'?`<rect x="4" y="4" width="112" height="70" rx="22" fill="${k}"/><path d="M30 10v50M60 10v50M90 10v50" stroke="#0003" stroke-width="3"/>`
+   :`<rect x="24" y="2" width="72" height="62" rx="${s[0]==='s-gold'?34:12}" fill="${k}" stroke="#0004" stroke-width="2"/><path d="M32 62v28M88 62v28" stroke="${k}" stroke-width="8"/>${s[0]==='s-gold'?'<circle cx="60" cy="10" r="6" fill="#e03131"/>':''}`;
+  return `<svg class="chair" viewBox="0 0 120 92" aria-hidden="true">${shape}</svg>`;
+}
+function tableArt(treats){
+  const t=chosen('tables');
+  return `<span class="set">${t?`<svg viewBox="0 0 140 56" aria-hidden="true"><path d="M70 16v32M48 52h44" stroke="${t[0]==='t-gold'?'#b08d00':'#6c5540'}" stroke-width="7"/><ellipse cx="70" cy="13" rx="62" ry="10" fill="${t[4]}" stroke="#0004" stroke-width="2"/></svg>`:''}${treats||''}</span>`;
+}
+const SUNDAE='<svg viewBox="0 0 40 50" class="treat" aria-hidden="true"><path d="M6 24h28l-8 18h-12z" fill="#cfefff" stroke="#5b8fb0"/><path d="M14 46h12M20 42v4" stroke="#5b8fb0" stroke-width="2.5"/><circle cx="14" cy="22" r="8" fill="#f7a1c4"/><circle cx="26" cy="22" r="8" fill="#a5673f"/><circle cx="20" cy="15" r="8" fill="#fff0b3"/><circle cx="20" cy="6" r="4" fill="#e03131"/></svg>';
+const SHAKE='<svg viewBox="0 0 40 50" class="treat" aria-hidden="true"><path d="M26 2 21 20" stroke="#e03131" stroke-width="4"/><path d="M9 16h22l-4 30H13z" fill="#f7a1c4" stroke="#b0577a"/><ellipse cx="20" cy="16" rx="12" ry="6" fill="#fff"/><path d="M11 28h18" stroke="#fff" stroke-width="3" opacity=".7"/></svg>';
+let shopTab='walls';
 function cafeShop(){
-  const c=el(`<section class="card"><h2>🛍️ Decorate the shop</h2><p>🪙 <b class="coincount">${purse.coins}</b> coins. Earn them by getting things right.</p><div class="list"></div></section>`),list=c.querySelector('.list');
-  WARES.forEach(([id,slot,name,price])=>{
-    const have=purse.owned.includes(id),on=purse.on[slot]===id,b=document.createElement('button');
-    b.innerHTML=`<span>${name}</span><span>${on?'✓ In use':have?'Use':'🪙 '+price}</span>`;b.className='ware';b.setAttribute('aria-pressed',on);
+  const c=el(`<section class="card"><h2>🛍️ Fix up your shop</h2><p>🪙 <b class="coincount">${purse.coins}</b> coins. Earn them by getting things right.</p><div class="shoptabs" role="group" aria-label="What to change"></div><div class="wares"></div></section>`);
+  const tabs=c.querySelector('.shoptabs'),list=c.querySelector('.wares');
+  Object.entries(SLOTS).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',k===shopTab);b.onclick=()=>{shopTab=k;again_()};tabs.append(b)});
+  const again_=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
+  WARES.filter(w=>w[1]===shopTab).forEach(([id,slot,name,price,col])=>{
+    const have=purse.owned.includes(id),on=isOn(id,slot),b=document.createElement('button');
+    b.innerHTML=`${col?`<i style="background:${col}"></i>`:''}<span>${name}</span><span>${on?'✓ In use':have?'Use':'🪙 '+price}</span>`;b.className='ware';b.setAttribute('aria-pressed',on);
     b.disabled=!have&&purse.coins<price;
-    b.onclick=()=>{if(!have){purse.coins-=price;purse.owned.push(id)}purse.on[slot]=on?'':id;keepPurse();const y=window.scrollY;render();window.scrollTo(0,y)};
+    b.onclick=()=>{if(!have){purse.coins-=price;purse.owned.push(id)}purse.on[slot==='extra'?id:slot]=on?'':slot==='extra'?1:id;keepPurse();again_()};
     list.append(b)});
+}
+const inPreview=()=>{try{return !!localStorage.getItem('kk-backup')}catch(e){return false}};
+const myKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('kk-')&&k!=='kk-backup');
+function startPreview(){
+  try{
+    if(!inPreview())localStorage.setItem('kk-backup',JSON.stringify(Object.fromEntries(myKeys().map(k=>[k,localStorage.getItem(k)]))));
+    const set=(k,v)=>localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
+    set('kk-done',Object.fromEntries([...gradeLessons(1),...gradeLessons(2)].map(id=>[id,NEED])));
+    const demo={kind:'dog',name:'Biscuit',coat:'#f4f1ea',ears:'#5c3a21',mark:'patch',markc:'#5c3a21'};
+    set('kk-pal',demo);set('kk-crew',{1:demo,2:{kind:'girl',name:'Maya',skin:'#c98b62',hair:'#2b1d16',shirt:'#7c4dce'}});
+    set('kk-purse',{coins:500,owned:[],on:{}});set('kk-role','admin');set('kk-play',String(MAXPLAY));
+    location.hash='preview';location.reload();
+  }catch(e){}
+}
+function endPreview(next){
+  try{const old=JSON.parse(localStorage.getItem('kk-backup'));myKeys().forEach(k=>localStorage.removeItem(k));Object.entries(old).forEach(([k,v])=>localStorage.setItem(k,v));localStorage.removeItem('kk-backup');if(next){localStorage.setItem('kk-role',next);location.hash=next==='student'?'home':next}else{localStorage.setItem('kk-role','student');location.hash='home'}location.reload()}catch(e){}
+}
+function preview(){
+  el('<h1>Admin</h1>');
+  if(!inPreview()){
+    el('<p>See everything with all of it unlocked. Your child\'s progress is saved and comes back when you leave.</p>');
+    const box=el('<section class="card"></section>');grownUp(box,startPreview);return;
+  }
+  el('<p>Everything is unlocked. Nothing you do here is kept.</p>');
+  el(`<div class="tiles">${[['home','🏠','Lessons'],['games','🎮','Games'],['arcade','🕹️','Arcade'],['cafe','🍦','Ice cream shop'],['helper','🧒','Helpers'],['read','📖','Stories'],['report','📊','Progress report'],['watch','✨','Watch numbers']].map(([h,e,n])=>`<a href="#${h}"><span aria-hidden="true">${e}</span>${n}</a>`).join('')}</div>`);
+  const b=el('<button class="solid">Leave admin</button>');b.onclick=()=>endPreview();
+}
+/* who is using it. A grown-up question guards the other views; this is not real security */
+const roleNow=()=>{try{return localStorage.getItem('kk-role')||'student'}catch(e){return 'student'}};
+function setRole(r_){
+  const go=()=>{if(inPreview())return endPreview(r_);try{localStorage.setItem('kk-role',r_)}catch(e){}const h=r_==='student'?'home':r_;if(location.hash==='#'+h)render();else location.hash=h};
+  if(r_==='student'||inPreview())return go();
+  view.innerHTML='';run++;hush();el(`<h1>${r_==='admin'?'Admin':r_==='parent'?'Parent':'Teacher'}</h1>`);
+  const box=el('<section class="card"></section>');grownUp(box,r_==='admin'?startPreview:go);
+}
+function parentView(){
+  el('<h1>For parents</h1>');el('<p>See how your child is doing, and try any problem yourself. You do not need to set anything up.</p>');
+  [1,2].forEach(g=>el(`<section class="card"><h2>Grade ${g}</h2><p>⭐ ${earned(g)} of ${gradeLessons(g).length} lesson stars</p><progress max="${gradeLessons(g).length}" value="${earned(g)}" aria-label="Grade ${g} stars"></progress></section>`));
+  el('<div class="tiles"><a href="#report"><span aria-hidden="true">📊</span>Progress report</a><a href="#teacher"><span aria-hidden="true">🔍</span>Problems and how to solve them</a><a href="#lesson-0-0"><span aria-hidden="true">✏️</span>Try a lesson</a><a href="#games"><span aria-hidden="true">🎮</span>Try the games</a></div>');
+}
+function teacherView(){
+  el('<h1>Lessons and answers</h1>');el('<p>Open a unit to see a sample problem from each lesson, the answer, and one way to solve it. Class lists are not built yet.</p>');
+  units.forEach((u,n)=>{
+    const d=el(`<details class="card"><summary><b>${course(n)} · ${u[0]}</b></summary></details>`);
+    u[1].forEach((l,i)=>{const q=l[6](),[pic,how]=hint(q),x=document.createElement('div');x.className='sample';
+      x.innerHTML=`<h3></h3><p class="ask"></p>${pic}<p class="how"></p><a href="#lesson-${n}-${i}">Open this lesson</a>`;
+      x.querySelector('h3').textContent=l[0];x.querySelector('.ask').textContent=`${q.say?'(Heard aloud: '+q.say+') ':''}${q.q}`;
+      x.querySelector('.how').textContent=`Answer: ${q.a}.${pic?' '+how:''}`;d.append(x)});
+  });
 }
 function cafe(preview){
   let friends=[1,2].filter(g=>graduated(g)&&crew[g]).map(g=>[g,crew[g]]);
@@ -978,15 +1122,17 @@ function cafe(preview){
   const away=visiting;visiting=null;
   if(away)friends=away;
   el(`<h1>☁️ ${away?"A friend's ice cream shop":'The ice cream shop'}</h1>`);
-  const sky=el('<div class="cafe"><span class="cloud a">☁️</span><span class="cloud b">☁️</span><span class="cloud c">☁️</span><div class="tables"></div></div>'),tables=sky.lastChild;
-  if(!friends.length){tables.innerHTML=`<div class="table"><span class="cup">🍦</span></div><p>${away?'Your friend has not graduated a grade yet.':'It is quiet up here. Graduate a grade and your helper will come to relax.'}</p>`;if(away)progressCard(away.stars);else{dressCafe(sky);cafeShop();friendsBox()}el('<a class="btn solid" href="#home">Back to my lessons</a>');return}
+  const sky=el(`<div class="cafe" style="background:${chosen('floor')?.[4]||'#c9c4bd'}">${room()}<div class="tables"></div></div>`),tables=sky.lastChild;
+  if(!friends.length){
+    if(!away)tables.innerHTML=(chairArt()||chosen('tables'))?[0,1].map(()=>`<div class="friend">${chairArt()}${tableArt()}</div>`).join(''):'';
+    el(`<p class="sub">${away?'Your friend has not graduated a grade yet.':'It is quiet up here. Graduate a grade and your helper will come to relax.'}</p>`);
+    if(away)progressCard(away.stars);else{cafeShop();friendsBox()}el('<a class="btn solid" href="#home">Back to my lessons</a>');return}
   const talk=el('<section class="card meaning" aria-live="polite"><p>Tap a friend to say hello.</p></section>');
-  const treats=['🍦🥤','🥤🍨','🍧🥤','🥤🍦'];
-  if(!away)dressCafe(sky);
+  const treats=[SUNDAE+SHAKE,SHAKE+SUNDAE];
   friends.forEach(([g,p],i)=>{
     const name=away?'Friend':p.name||'Sam',b=document.createElement('button');b.className='friend';b.setAttribute('aria-label',`${name}, grade ${g} helper`);
-    b.innerHTML=`${portrait(p,!away&&HATS[purse.on.hat]||cap)}<span class="cup">${treats[i%4]}</span><span class="table"></span><b></b>`;b.querySelector('b').textContent=`${name} · Grade ${g}`;if(away)b.setAttribute('aria-label',`Friend's grade ${g} helper`);
-    const art=b.querySelector('svg');
+    b.innerHTML=`${away?'':chairArt()}${figure(p,!away&&HATS[purse.on.hat]||cap)}${away?`<span class="set">${treats[i%2]}</span>`:tableArt(treats[i%2])}<b></b>`;b.querySelector('b').textContent=`${name} · Grade ${g}`;if(away)b.setAttribute('aria-label',`Friend's grade ${g} helper`);
+    const art=b.querySelector('.figure');
     const say_=(text,move)=>{talk.querySelector('p').textContent=text;speak(text);if(move)anim(art,move,900)};
     b.onclick=()=>{
       say_(away?'Hello! Thanks for visiting.':pick([`Hi! It's me, ${name}. I loved grade ${g} with you.`,`${name} waves. You are doing great down there!`,`This is a nice place to rest. I still remember all ${gradeLessons(g).length} stars.`]),[{transform:'none'},{transform:'translateY(-24px) rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'none'}]);
@@ -1006,39 +1152,43 @@ function cafe(preview){
 function watch(){
   el('<h1>Watch the numbers move</h1>');
   const bar=el('<div class="row"><button>Adding</button><button>Taking away</button><button>Multiplying</button></div>');
-  const card=el('<section class="card"><p class="eq" aria-hidden="true"></p><div class="stage" aria-hidden="true"></div><p class="sub" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="btn solid">Play again</button></div></section>');
-  const [eq,stage,cap]=card.children;let kind=0,a,b,me;
-  const wait=ms=>new Promise((ok,no)=>setTimeout(()=>me===run?ok():no('stop'),ms));
+  const card=el('<section class="card"><p class="eq" aria-hidden="true"></p><div class="stage" aria-hidden="true"></div><p class="sub" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="btn solid">Play again</button><button class="voice"></button></div></section>');
+  const [eq,stage,cap]=card.children;let kind=0,a,b;
   const dot=(x,y,c)=>{const d=document.createElement('i');d.className='dot '+(c||'');d.style.transform=`translate(${x}px,${y}px)`;stage.append(d);return d};
   const move=(d,x,y)=>d.style.transform=`translate(${x}px,${y}px)`;
-  const tell=(e,t)=>{eq.textContent=e;cap.textContent=t};
-  async function count(list){for(let i=0;i<list.length;i++){list[i].textContent=i+1;await wait(450)}}
+  const voice=card.querySelector('.voice'),label=()=>voice.textContent=pal.sound?'🔊 Voice on':'🔇 Voice off';label();
+  // every play has its own number, so an older animation stops instead of writing over the new one
   async function play(){
-    me=++run;stage.innerHTML='';
+    const me=++run,A=a,B=b;stage.innerHTML='';hush();
+    const wait=ms=>new Promise((ok,no)=>setTimeout(()=>me===run?ok():no('stop'),ms));
+    // show a caption, read it out, and move on only when both the time and the voice are done
+    const caption=async(t,ms)=>{cap.textContent=t;const said=pal.sound?new Promise(done=>{speak(t,u=>{u.onend=u.onerror=done});setTimeout(done,6000)}):0;await Promise.all([wait(ms),said]);if(me!==run)throw 'stop'};
+    const tell=(e,t,ms=900)=>{eq.textContent=e;return caption(t,ms)};
+    async function count(list){for(let i=0;i<list.length;i++){list[i].textContent=i+1;await wait(450)}}
     if(kind===0){
-      tell(`${a}`,`Here are ${a} buttons.`);const one=[...Array(a)].map((_,i)=>dot(i%5*44,0));await wait(1600);
-      tell(`${a} + ${b}`,`Here come ${b} more.`);const two=[...Array(b)].map((_,i)=>dot(i%5*44,160,'two'));await wait(1600);
-      two.forEach((d,i)=>{const k=a+i;move(d,k%5*44,Math.floor(k/5)*44)});await wait(1500);
-      cap.textContent='Count them all.';await count([...one,...two]);
-      tell(`${a} + ${b} = ${a+b}`,`${a} and ${b} make ${a+b}.`);
+      const first=tell(`${A}`,`Here are ${A} buttons.`,1600);const one=[...Array(A)].map((_,i)=>dot(i%5*44,0));await first;
+      const more=tell(`${A} + ${B}`,`Here come ${B} more.`,1600);const two=[...Array(B)].map((_,i)=>dot(i%5*44,160,'two'));await more;
+      two.forEach((d,i)=>{const k=A+i;move(d,k%5*44,Math.floor(k/5)*44)});await wait(1500);
+      await caption('Count them all.',300);await count([...one,...two]);
+      tell(`${A} + ${B} = ${A+B}`,`${A} and ${B} make ${A+B}.`);
     }else if(kind===1){
-      tell(`${a}`,`Start with ${a} buttons.`);const all=[...Array(a)].map((_,i)=>dot(i%5*44,Math.floor(i/5)*44));await wait(1800);
-      tell(`${a} − ${b}`,`Take away ${b}.`);
-      for(let i=0;i<b;i++){const k=a-1-i,d=all[k];d.classList.add('gone');move(d,k%5*44,170);await wait(700)}
-      cap.textContent='Count what is left.';await count(all.slice(0,a-b));
-      tell(`${a} − ${b} = ${a-b}`,`${a} take away ${b} leaves ${a-b}.`);
+      const first=tell(`${A}`,`Start with ${A} buttons.`,1800);const all=[...Array(A)].map((_,i)=>dot(i%5*44,Math.floor(i/5)*44));await first;
+      await tell(`${A} − ${B}`,`Take away ${B}.`);
+      for(let i=0;i<B;i++){const k=A-1-i,d=all[k];d.classList.add('gone');move(d,k%5*44,170);await wait(700)}
+      await caption('Count what is left.',300);await count(all.slice(0,A-B));
+      tell(`${A} − ${B} = ${A-B}`,`${A} take away ${B} leaves ${A-B}.`);
     }else{
-      tell(`${a} × ${b}`,`Make ${a} groups with ${b} in each.`);await wait(1600);
-      for(let g=0;g<a;g++){const row=[...Array(b)].map((_,i)=>dot(i*44,190,g%2?'two':''));await wait(100);row.forEach((d,i)=>move(d,i*44,g*44));
-        cap.textContent=`${g+1} ${g?'groups':'group'} of ${b} is ${(g+1)*b}.`;await wait(1500)}
-      tell(`${a} × ${b} = ${a*b}`,`${a} groups of ${b} make ${a*b}.`);
+      await tell(`${A} × ${B}`,`Make ${A} groups with ${B} in each.`,1600);
+      for(let g=0;g<A;g++){const row=[...Array(B)].map((_,i)=>dot(i*44,190,g%2?'two':''));await wait(100);row.forEach((d,i)=>move(d,i*44,g*44));
+        await caption(`${g+1} ${g?'groups':'group'} of ${B} is ${(g+1)*B}.`,1200)}
+      tell(`${A} × ${B} = ${A*B}`,`${A} groups of ${B} make ${A*B}.`);
     }
   }
   const go=()=>play().catch(()=>{});
   function pick(k){kind=k;[...bar.children].forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
     if(k===0){a=r(2,5);b=r(2,5)}else if(k===1){a=r(5,10);b=r(1,4)}else{a=r(2,4);b=r(2,5)}go()}
   [...bar.children].forEach((x,i)=>x.onclick=()=>pick(i));
-  card.querySelector('button').onclick=go;pick(0);
+  card.querySelector('button').onclick=go;voice.onclick=()=>{pal.sound=!pal.sound;keep();label();go()};pick(0);
 }
 function render(){
   const h=location.hash.slice(1)||'home';view.innerHTML='';window.scrollTo(0,0);run++;hush();
@@ -1092,6 +1242,12 @@ function render(){
     adventureDone();
   }else if(h==='arcade'){
     arcade();
+  }else if(h==='parent'){
+    parentView();
+  }else if(h==='teacher'){
+    teacherView();
+  }else if(h==='preview'){
+    preview();
   }else if(h==='problems'){
     problems();
   }else if(h==='facts'){
@@ -1131,4 +1287,5 @@ addEventListener('hashchange',()=>menu.open=false);
 addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;
+{const sel=document.getElementById('role');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();document.getElementById('menu').open=false;setRole(r_);if(r_==='student')sel.value=r_};addEventListener('hashchange',()=>sel.value=roleNow())}
 </script>
