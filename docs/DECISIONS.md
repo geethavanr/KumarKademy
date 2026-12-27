@@ -15,3 +15,4 @@
 - Questions should be at least a little challenging (27 Dec): no answers that give themselves away, wrong answers close to the right one, and each set climbs from easy to hardest.
 - Take ideas from Prodigy (27 Dec), but with original art and nothing locked behind payment. The restaurant is seen diagonally.
 - Everything must be super kid friendly (27 Dec): big pictures, few words, read aloud. There is no drop-down menu for children; grown-up pages sit behind the Grown-ups button.
+- He likes a battle option that opens after a certain grade (27 Dec). Set to after grade 1 until he says otherwise.
