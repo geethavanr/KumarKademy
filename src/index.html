@@ -1,4 +1,5 @@
 <title>KumarKademy</title>
+<meta name="claude:search" content="A free learning website for young elementary school kids, with math and reading lessons, games, a character maker, an ice cream shop to decorate, a comic maker called K Strips and printable worksheets.">
 <meta name="claude:search" content="KumarKademy is a draft grade 1 math website with seven units, lesson pages with video placeholders and video scripts, practice questions, unit quizzes and a progress report. A kids' online math textbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
@@ -1275,7 +1276,7 @@ function weakSpots(){
 /* printable worksheets with a separate answer page */
 let sheet='1-0-0';
 function worksheets(){
-  el('<div class="noprint"><h1>Worksheets</h1><p>Pick a skill, then print. The answers come on their own page.</p></div>');
+  el('<div class="noprint"><h1>Worksheets</h1><p>Pick a skill, then print. The answers come on their own page. If Print does nothing, open the site in your own browser.</p></div>');
   const bar=el('<div class="row noprint"><label>Skill <select class="skill"></select></label><button>New questions</button><button class="solid">Print</button></div>');
   const out=el('<div class="sheets"></div>'),sel=bar.querySelector('select');
   units.forEach((u,n)=>u[1].forEach((l,i)=>{const o=document.createElement('option');o.value=`x-${n}-${i}`;o.textContent=`${course(n)}: ${l[0]}`;sel.append(o)}));
