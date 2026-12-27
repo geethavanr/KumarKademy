@@ -9,4 +9,5 @@ voice = (root / "src/voice.json").read_text()
 for name in ("index.html", "video-room.html"):
     page = (root / "src" / name).read_text().replace("__VOICE__", voice, 1)
     (root / "site" / name).write_text(HEAD + page)
+    (root / "site" / ("preview-" + name)).write_text(page)  # same page, for the private preview link
     print("built site/" + name)

@@ -10,3 +10,4 @@ Read `docs/FEATURES.md`, `docs/CODE.md`, `docs/DECISIONS.md` and `docs/TODO.md` 
 - The learning site is separate from his notes website (geethavanr.github.io). Never push there without his yes.
 - Keep it very easy for a child and a parent to use.
 - Check changes in a browser at phone, tablet and desktop widths (`tests/`).
+- The repository is the source of truth. Make every change here, commit and push it, and show him only things that exist in the repository. Do not leave work only in a chat workspace. `site/` is built output and is committed.
