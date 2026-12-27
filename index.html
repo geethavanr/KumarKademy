@@ -200,6 +200,13 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .questmap svg,.duel svg{border-radius:26px;border:4px solid var(--line);box-shadow:0 8px 22px #0000002e;box-sizing:border-box}
 .duel svg{color:#212529}.duel svg svg{border:0;box-shadow:none;border-radius:0}
 .resto{background:radial-gradient(ellipse at 50% 55%,#fff0 30%,#1c366840),linear-gradient(#a5d8ff,#ffe8cc);box-shadow:0 10px 24px #00000030}
+.row button.correct,.row button.correct:disabled{background:#2f9e44;border-color:#2b8a3e;color:#fff;opacity:1}
+.row button.out{background:var(--line);border-color:var(--line);color:var(--fg);opacity:.4;box-shadow:none;cursor:default}
+.go-next{animation:pulse .7s ease-in-out infinite alternate;outline:4px solid #f5c518;outline-offset:2px}@keyframes pulse{to{scale:1.1}}
+@media (prefers-reduced-motion:reduce){.go-next{animation:none}}
+.column{width:150px;height:150px;display:block;margin:0 auto}.stage.wide{width:100%;max-width:400px;height:auto}.stage svg{width:100%;height:auto;display:block;overflow:visible}
+.stage .slide{transition:transform .8s ease,opacity .5s}
+@media (prefers-reduced-motion:reduce){.stage .slide{transition:none}}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -376,6 +383,9 @@ function fresh(key,make,sig=x=>String(x)){
   let seen={};try{seen=JSON.parse(localStorage.getItem('kk-seen')||'{}')}catch(e){}
   const last=seen[key]||[];let x=make();for(let i=0;i<30&&last.includes(sig(x));i++)x=make();
   seen[key]=[sig(x),...last.filter(v=>v!==sig(x))].slice(0,3);try{localStorage.setItem('kk-seen',JSON.stringify(seen))}catch(e){}return x}
+// green for the right answer with the others greyed; a wrong pick greys out by itself
+function marked(b,right){const out=x=>{x.disabled=true;x.classList.add('out')};
+  if(right){b.parentNode.querySelectorAll('button').forEach(x=>{if(x!==b)out(x)});b.classList.remove('out');b.classList.add('correct');b.disabled=true}else out(b)}
 function question(box,q,id,done,quiz,label){
   box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
   const msg=box.querySelector('p');let first=true,over=false,misses=0;
@@ -385,9 +395,10 @@ function question(box,q,id,done,quiz,label){
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
     msg.textContent=ok?'Yes, you got it!':quiz?'Good try. The answer is '+q.a+'.':'Let’s look again. Try another one.';
     msg.style.color=ok?'var(--ok)':'var(--warm)';
+    marked(b,ok);if(quiz&&!ok)[...b.parentNode.children].filter(x=>x.textContent===String(q.a)).forEach(x=>marked(x,true));
     if(!ok)explain(box,q,quiz?2:++misses);
     touched(id);if(ok)playTime(20);if(ok&&!quiz)progress(id);
-    if(ok||quiz){over=true;const n=document.createElement('button');n.textContent=label||'Next question';box.append(n);n.onclick=done}
+    if(ok||quiz){over=true;const n=document.createElement('button');n.className='go-next';n.textContent=label||'Next question';box.append(n);n.onclick=done}
   }});
 }
 /* ---- characters: one drawing function for every helper, with a mood; figure() adds the body and pose ---- */
@@ -642,7 +653,7 @@ function choices(box,answer,onRight,id,question){
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
     if(ok){over=true;onRight()}else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Count again.')}};box.append(b)});
 }
-function again(box,fn){const b=document.createElement('button');b.className='btn solid';b.textContent='Play again';b.onclick=fn;box.innerHTML='';box.append(b);b.focus()}
+function again(box,fn){const b=document.createElement('button');b.className='btn solid go-next';b.textContent='Play again';b.onclick=fn;box.innerHTML='';box.append(b);b.focus()}
 /* ---- learning aids: see docs/RESEARCH.md for why each one is here ---- */
 // number line with jumps, ten frames and tens blocks, drawn from the question itself
 function line(a,b){
@@ -653,6 +664,9 @@ function line(a,b){
 }
 const frames=n=>`<div class="frames" role="img" aria-label="${n} dots in ten frames">${Array.from({length:Math.max(1,Math.ceil(n/10))},(_,f)=>`<div class="frame">${Array.from({length:10},(_,i)=>`<i class="${f*10+i<n?'on':''}"></i>`).join('')}</div>`).join('')}</div>`;
 const blocks=(t,o)=>`<div class="blocks" role="img" aria-label="${t} tens and ${o} ones">${'<b></b>'.repeat(t)}<span>${'<i></i>'.repeat(o)}</span></div>`;
+// two numbers written one above the other, with the carried one shown above the tens
+function column(a,b){const t=Math.floor,o=a%10+b%10,c=o>9?1:0,d=(x,y,v,k)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${k||'currentColor'}">${v}</text>`;
+  return `<svg class="column" viewBox="0 0 150 150" role="img" aria-label="${a} plus ${b}, written in columns${c?', with 1 carried to the tens':''}" font-size="34" font-weight="800">${c?`<circle cx="72" cy="16" r="13" fill="#ffd43b"/><text x="72" y="23" font-size="20" text-anchor="middle" fill="#212529">1</text>`:''}${d(72,58,t(a/10))}${d(112,58,a%10)}${d(30,98,'+')}${d(72,98,t(b/10))}${d(112,98,b%10)}<path d="M20 108h112" stroke="currentColor" stroke-width="4"/>${d(112,142,o%10,'var(--ok)')}</svg>`}
 function hint(q){
   let m;const s=q.q;
   if(q.dots)return [frames(q.dots),'Fill one ten first. Then count on the rest.'];
@@ -660,6 +674,7 @@ function hint(q){
   if((m=s.match(/(\d+) \+ \? = (\d+)/))&&+m[2]<=30)return [line(+m[1],m[2]-m[1]),`Start at ${m[1]} and count the jumps to ${m[2]}.`];
   if(m=s.match(/(\d+) \+ (\d+) \+ (\d+)/))return [line(+m[1]+ +m[2],+m[3]),'Add the first two numbers. Then count on the last one.'];
   if((m=s.match(/(\d+) \+ (\d+)/))&&+m[1]+ +m[2]<=30)return [line(+m[1],+m[2]),`Start at ${m[1]} and jump forward ${m[2]}.`];
+  if((m=s.match(/(\d+) \+ (\d+)/))&&+m[1]>9&&+m[2]>9&&+m[1]+ +m[2]<100)return [column(+m[1],+m[2]),m[1]%10+m[2]%10>9?'Add the ones first. Put the ones down and carry the 1 to the tens.':'Add the ones first. Then add the tens.'];
   if((m=s.match(/(\d+) − (\d+)/))&&+m[1]<=30)return [line(+m[1],-m[2]),`Start at ${m[1]} and jump back ${m[2]}.`];
   if((m=s.match(/Start on (\d+), jump (\d+)/)))return [line(+m[1],+m[2]),'Count each jump as you go.'];
   return ['','Read it again, slowly. Which one fits best?'];
@@ -698,10 +713,10 @@ function problemRound(kind,n,first){
   box.querySelector('button').onclick=()=>speak(p.text);
   const msg=box.querySelectorAll('p')[2];
   near(p.a).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
-    if(over)return;const ok=c===p.a;record(p.text,c,ok);
+    if(over)return;const ok=c===p.a;record(p.text,c,ok);marked(b,ok);
     if(!ok){misses++;msg.textContent=misses>1?`Count the jumps. The answer is ${p.a}.`:'Good try. Use the number line.';box.querySelectorAll('.hint').forEach(x=>x.remove());const d=document.createElement('div');d.className='hint';d.innerHTML=line(...p.line);box.append(d);return}
     over=true;playTime(20);party();msg.textContent=`Yes! ${p.eq}`;
-    const next=document.createElement('button');next.className='solid';next.textContent='Next story';next.onclick=()=>problemRound(kind,n+1,first+(misses?0:1));box.append(next);
+    const next=document.createElement('button');next.className='solid go-next';next.textContent='Next story';next.onclick=()=>problemRound(kind,n+1,first+(misses?0:1));box.append(next);
   }});
 }
 /* quick facts: one minute, beat your own best. No clock pressure on lessons. */
@@ -785,9 +800,9 @@ function quizStory(n,after){
     box.innerHTML=`<h2>Think about it</h2><h3>${q}</h3><button type="button">🔊 Hear it</button><div class="row"></div><p aria-live="polite"></p>`;
     box.querySelector('button').onclick=()=>speak(q);const msg=box.querySelector('p');
     [a,...o].sort(()=>Math.random()-.5).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
-      if(over)return;record(q,c,c===a);
+      if(over)return;record(q,c,c===a);marked(b,c===a);
       if(c!==a){tried=true;msg.textContent='Look back at the story and try again.';return}
-      over=true;if(!tried)right++;playTime(10);msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx)}});
+      over=true;if(!tried)right++;playTime(10);msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid go-next';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx)}});
   };show();
 }
 function hub(){
@@ -832,7 +847,7 @@ function round(title,stat,label,make,self){
   let first=true,over=false;
   [...stage.children].forEach((x,i)=>anim(x,[{transform:'translateX(300px)',opacity:0},{transform:'none',opacity:1}],500,{delay:i*110,fill:'backwards'}));
   g.options.forEach(([value,html,name])=>{const b=document.createElement('button');b.innerHTML=html;if(name)b.setAttribute('aria-label',name);if(value===g.answer)b.dataset.right='1';
-    b.onclick=()=>{if(over)return;const ok=value===g.answer;record(`${title}: ${g.ask}`,name||value,ok);
+    b.onclick=()=>{if(over)return;const ok=value===g.answer;record(`${title}: ${g.ask}`,name||value,ok);marked(b,ok);
       if(first){const s=stats[stat]||(stats[stat]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
       if(ok){over=true;party();anim(b,[{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],500);g.win&&g.win(stage);say(g.yes);setTimeout(()=>me===run&&again(next,self),900)}
       else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Look again.')}};
@@ -1863,11 +1878,16 @@ function cafe(preview){
   else{cafeShop();friendsBox()}
   el('<a class="btn" href="#home">Back to my lessons</a>');
 }
+const BIG=[[15,16],[27,15],[38,24],[19,13],[26,17],[21,14]],READS=['cat','dog','sun','hat','pig','bed','map','bus'];
 function watch(){
   el('<h1>Watch the numbers move</h1>');
-  const bar=el('<div class="row"><button>Adding</button><button>Taking away</button><button>Multiplying</button></div>');
+  const bar=el('<div class="row"><button>Adding</button><button>Taking away</button><button>Multiplying</button><button>Bigger adding</button><button>Reading</button></div>');
   const card=el('<section class="card"><p class="eq" aria-hidden="true"></p><div class="stage" aria-hidden="true"></div><p class="sub" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="btn solid">Play again</button><button class="voice"></button></div></section>');
   const [eq,stage,cap]=card.children;let kind=0,a,b;
+  const sv=(x,y,inner,cls)=>`<g class="slide ${cls||''}" style="transform:translate(${x}px,${y}px)">${inner}</g>`;
+  const token=(c,t)=>`<circle r="17" fill="${c}"/><circle r="17" fill="url(#g-ball)"/>`+(t===undefined?'<circle cx="-4" r="3" fill="#0006"/><circle cx="5" r="3" fill="#0006"/>':`<text y="7" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">${t}</text>`);
+  const rod=c=>`<rect x="-9" y="-48" width="18" height="96" rx="8" fill="${c}"/><rect x="-9" y="-48" width="18" height="96" rx="8" fill="url(#g-shine)"/>`+[...Array(9)].map((_,i)=>`<path d="M-9 ${-38+i*9.6}h18" stroke="#fff" opacity=".6"/>`).join('');
+  const big=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="34" font-weight="800" fill="${c||'currentColor'}">${t}</text>`;
   const dot=(x,y,c)=>{const d=document.createElement('i');d.className='dot '+(c||'');d.style.transform=`translate(${x}px,${y}px)`;stage.append(d);return d};
   const move=(d,x,y)=>d.style.transform=`translate(${x}px,${y}px)`;
   const voice=card.querySelector('.voice'),label=()=>voice.textContent=pal.sound?'🔊 Voice on':'🔇 Voice off';label();
@@ -1879,7 +1899,36 @@ function watch(){
     const caption=async(t,ms)=>{cap.textContent=t;const said=pal.sound?Promise.race([speak(t),new Promise(done=>setTimeout(done,8000))]):0;await Promise.all([wait(ms),said]);if(me!==run)throw 'stop'};
     const tell=(e,t,ms=900)=>{eq.textContent=e;return caption(t,ms)};
     async function count(list){for(let i=0;i<list.length;i++){list[i].textContent=i+1;await wait(450)}}
-    if(kind===0){
+    stage.className='stage'+(kind>2?' wide':'');
+    if(kind===3){
+      const tA=Math.floor(A/10),tB=Math.floor(B/10),oA=A%10,oB=B%10,ones=oA+oB,c=ones>9?1:0;
+      const at=(i,row)=>[190+i%5*36,row+Math.floor(i/5)*36];
+      stage.innerHTML=`<svg viewBox="0 0 370 330"><text x="66" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">Tens</text><text x="262" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">Ones</text><path d="M140 10v210" stroke="currentColor" opacity=".25" stroke-width="3"/>
+        ${[...Array(tA)].map((_,i)=>sv(30+i*24,88,rod('#e8590c'))).join('')}${[...Array(tB)].map((_,i)=>sv(30+(tA+i)*24,88,rod('#1c7ed6'))).join('')}
+        ${[...Array(oA)].map((_,i)=>sv(...at(i,56),token('#e8590c'),'one')).join('')}${[...Array(oB)].map((_,i)=>sv(...at(i,138),token('#1c7ed6'),'one')).join('')}
+        <g class="carry"></g>${big(210,252,Math.floor(A/10))}${big(250,252,oA)}${big(165,292,'+')}${big(210,292,Math.floor(B/10))}${big(250,292,oB)}<path d="M150 300h125" stroke="currentColor" stroke-width="4"/><g class="sum"></g></svg>`;
+      const sum=stage.querySelector('.sum'),carry=stage.querySelector('.carry'),all=[...stage.querySelectorAll('.one')];
+      await tell(`${A} + ${B}`,`Add ${A} and ${B}. Start with the ones.`,1800);
+      all.forEach((d,i)=>{const [x,y]=at(i,66);move2(d,x,y)});await wait(1200);
+      await tell(`${oA} + ${oB} = ${ones}`,`${oA} and ${oB} make ${ones}.`,1400);
+      if(c){
+        const ten=all.slice(0,10);ten.forEach((d,i)=>move2(d,166,44+i*9));await caption('Ten ones make one ten.',1300);
+        ten.forEach(d=>d.style.opacity=0);carry.innerHTML=sv(166,88,rod('#2f9e44'),'new')+sv(250,218,token('#e8a200',1),'chip');await wait(500);
+        move2(carry.querySelector('.new'),30+(tA+tB)*24,88);move2(carry.querySelector('.chip'),210,208);
+        sum.innerHTML=big(250,328,ones%10,'var(--ok)');await caption(`Put the ${ones%10} down and carry the 1 to the tens.`,1800);
+      }else sum.innerHTML=big(250,328,ones,'var(--ok)');
+      sum.innerHTML+=big(210,328,tA+tB+c,'var(--ok)');
+      await tell(`${A} + ${B} = ${A+B}`,`Now add the tens. ${A} and ${B} make ${A+B}.`);
+    }else if(kind===4){
+      const word=READS[a],L=[...word],cols=['#e8590c','#2f9e44','#1c7ed6'];
+      stage.innerHTML=`<svg viewBox="0 0 370 230">${L.map((ch,i)=>sv(80+i*105,100,token(cols[i],ch),'letter')).join('')}<g class="pic"></g></svg>`;
+      const ls=[...stage.querySelectorAll('.letter')];ls.forEach(d=>d.querySelector('g,circle').parentNode.classList.add('big'));
+      await tell(word.toUpperCase().split('').join('  '),'Look at each letter.',1400);
+      for(let i=0;i<L.length;i++){move2(ls[i],80+i*105,66,2);await caption(`${L[i]}.`,700);move2(ls[i],80+i*105,100,1.5)}
+      await caption('Now push them together.',500);ls.forEach((d,i)=>move2(d,133+i*52,100,1.5));await wait(1000);
+      stage.querySelector('.pic').innerHTML=`<path d="M112 140q73 26 146 0" stroke="var(--ok)" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+      await tell(word,`This word is ${word}.`);
+    }else if(kind===0){
       const first=tell(`${A}`,`Here are ${A} buttons.`,1600);const one=[...Array(A)].map((_,i)=>dot(i%5*44,0));await first;
       const more=tell(`${A} + ${B}`,`Here come ${B} more.`,1600);const two=[...Array(B)].map((_,i)=>dot(i%5*44,160,'two'));await more;
       two.forEach((d,i)=>{const k=A+i;move(d,k%5*44,Math.floor(k/5)*44)});await wait(1500);
@@ -1898,9 +1947,10 @@ function watch(){
       tell(`${A} × ${B} = ${A*B}`,`${A} groups of ${B} make ${A*B}.`);
     }
   }
+  const move2=(d,x,y,k)=>d.style.transform=`translate(${x}px,${y}px) scale(${k||(d.classList.contains('letter')?1.5:1)})`;
   const go=()=>play().catch(()=>{});
   function pick(k){kind=k;[...bar.children].forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
-    if(k===0){a=r(2,5);b=r(2,5)}else if(k===1){a=r(5,10);b=r(1,4)}else{a=r(2,4);b=r(2,5)}go()}
+    if(k===0){a=r(2,5);b=r(2,5)}else if(k===1){a=r(5,10);b=r(1,4)}else if(k===2){a=r(2,4);b=r(2,5)}else if(k===3){[a,b]=BIG[r(0,BIG.length-1)]}else a=r(0,READS.length-1);go()}
   [...bar.children].forEach((x,i)=>x.onclick=()=>pick(i));
   card.querySelector('button').onclick=go;voice.onclick=()=>{pal.sound=!pal.sound;keep();label();go()};pick(0);
 }
@@ -1971,7 +2021,7 @@ function render(){
     const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
     el(`<h2>Practice</h2>`);el('<p class="starline"></p>').textContent=starText(u+'-'+i);const box=el('<section class="card"></section>');
     let turn=0;const next=()=>{const L=turn++%3;question(box,fresh(u+'-'+i+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),u+'-'+i,next)};next();
-    el(`<div><a class="btn solid" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
+    el(`<div><a class="btn solid go-next" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
   }else if(Q&&units[Q[1]]){
     const u=+Q[1];let n=0,right=0;
     el(`<h1>Quiz: ${units[u][0]}</h1>`);const box=el('<section class="card"></section>');
