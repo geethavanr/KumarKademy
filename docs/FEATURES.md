@@ -6,7 +6,10 @@
 - **Helpers:** cat, dog, robot, boy, girl, picked per grade. Cats and dogs have fur, ears, markings and eye colour.
 - **Ice cream shop:** graduated helpers relax here. Coins buy hats and decorations.
 - **Friends:** grown-up check, then a shop code. Shows looks and star counts only. No chat, names or photos. A snapshot, not live.
-- **Arcade:** Star catcher and Rock hop, paid for with game time earned by learning (20 s per right answer, 1 min per 4 min of lessons, 15 min cap).
+- **Arcade:** Star catcher, Rock hop, Scoop snake, Memory match and Scoop pop. Lives are earned by learning (3 right answers or 4 minutes of lessons earn one, up to 15). No timer. A mistake costs a life in the action games; a round costs one in the puzzle games.
+- **Restaurant:** a dining room and a kitchen the helper walks around. Things break, and a question from a lesson fixes them. Coins buy decorations. Graduated helpers sit at the tables.
+- **Subjects (grade 1):** math, English, phonics, science, social studies, health, arts and French (French words use a French voice). Each new subject has two units and one game. Graduation still counts math and English only.
+- **Admin:** unlimited coins and lives.
 - **English:** story time with recorded read-along, tap-a-word meanings, vocabulary list, Word builder, Rhyme time.
 - **Learning games:** button shop, balloons, eggs, pattern train, shapes, coins.
 - **For parents:** skills, latest answers, vocabulary, video scripts.
@@ -14,7 +17,7 @@
 
 ## Limits today
 - Progress is saved in the browser on one device. No accounts, no database.
-- Videos are placeholders. Game prompts use the device's built-in voice.
+- Videos are placeholders. Everything spoken uses the recorded story voice (brighter for praise), with chimes for right answers, a soft boop for misses and a jingle for big moments. Sound can be turned off in the Menu.
 - Not yet tried on a real iPad or with a child.
 
 ## Added from research (see RESEARCH.md)
@@ -30,7 +33,7 @@
 - Admin unlocks everything with sample data and puts the child's progress back on leaving.
 - Helpers have full bodies, blinking eyes and a shirt or collar colour.
 - Ice cream shop is an empty room to fill: walls, floor, seats, tables, counter, lights, extras, hats. Gold is the most expensive.
-- Watch the numbers move reads its captions aloud (device voice); fixed adding running on top of taking away.
+- Watch the numbers move reads its captions aloud (recorded voice); fixed adding running on top of taking away.
 - Start, About, Log in (no accounts yet) and Worksheets pages; Back button. Addresses: #start #home #shop #strips #about #login #worksheets.
 - K Strips: three-panel comic maker with characters, poses, feelings, speech bubbles, stickers, backgrounds and a pen. Saved on the device only.
 - Characters: dog and cat breeds, hair styles, glasses, shirt designs (some cost coins), sizes, poses and feelings.

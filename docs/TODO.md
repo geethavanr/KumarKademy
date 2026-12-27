@@ -9,7 +9,7 @@
 ## Next to build
 - [ ] Review all of grade 1 together
 - [ ] Put voice clips and videos in when sent
-- [ ] Natural voice for the fixed game lines
+- [x] Natural voice for everything spoken, plus sound effects
 - [ ] Full video scripts for grade 2
 - [ ] Math grades 3 to 8 and kindergarten; English grade 2 and up
 
@@ -30,3 +30,6 @@
 - [ ] Accounts, then friends (parent approves) and K Strips sharing (teacher approves); teacher view of a school's K Strips
 - [ ] Videos on each lesson (parent links already go to the lesson)
 - [ ] Draw the remaining picture emojis (story and word pictures) as simple art
+- [ ] Read through the new subject questions (phonics, science, social studies, health, arts, French)
+- [ ] Video scripts and videos for the new subjects
+- [ ] Later: parent and teacher logins with Google (Supabase). One parent login with a profile for each child; children switch with a picture tap, no password (liked on 27 Dec)

@@ -22,7 +22,7 @@
 
 ## Narration
 `src/voice.json` comes from `scripts/make_voice.py`: Kokoro (Apache 2.0, voice af_heart) for audio, pocketsphinx for word timings.
-To remake it after changing stories:
+That file holds the six stories and the dictionary words. To remake it after changing stories (delete `src/voice.json` first):
 
     pip install kokoro-onnx pocketsphinx    # also needs ffmpeg and node
     # put kokoro-v1.0.onnx and voices-v1.0.bin in models/, from
@@ -31,9 +31,22 @@ To remake it after changing stories:
 
 New names that the aligner does not know go in the `add_word` list in that script.
 
+Every other spoken line is a recording too, in `src/voice/0.js` to `63.js`, one clip per sentence. The device's voice is never used.
+After changing anything the site says, add the sentence to `scripts/voice_lines.js` if it is not picked up from the lesson data, then:
+
+    python3 scripts/build.py
+    node scripts/voice_lines.js > lines.json
+    python3 scripts/make_lines.py lines.json    # records only what is new
+    python3 scripts/build.py && node tests/voice.js
+
+A child's typed name is never spoken. Chimes and jingles are made in the browser by `sfx()`.
+
 ## Tests
     python3 scripts/build.py
     mkdir -p tests/out && node tests/adventure.js    # needs Playwright
+
+## Restaurant, arcade, subjects
+`restaurant()` draws both rooms (`diningArt`, `kitchenArt`, `BREAKS`). `GAMES` lists the arcade games. The newer subjects are pushed onto `units` with `bank()` questions; `COURSES` says which units are which subject, and `SUBJECT_GAMES` holds their games. Checks: `tests/arcade.js`, `tests/subjects.js`, `tests/shop.js`.
 
 ## Learning aids (block above `hub()` in src/index.html)
 

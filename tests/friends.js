@@ -8,4 +8,4 @@ await open();const code=await p.textContent('.code');console.log(code);
 await p.fill('.meaning:has(h2) input','nonsense');await p.click('button:text-is("Visit")');console.log(await p.textContent('.bad'));
 await p.fill('.meaning:has(h2) input','s42.5-1.0.x.x.1');await p.click('button:text-is("Visit")');await w();console.log(await p.textContent('h1'),await p.locator('.friend').allTextContents());
 await p.click('.friend');await p.click('text=High five');await w();console.log(await p.textContent('section.meaning p'));await p.screenshot({path:d+'fr.png'});
-await p.click('text=Back to my shop');await w();console.log(await p.textContent('h1'),e);await b.close()})();
+await p.click('text=Back to my restaurant');await w();console.log(await p.textContent('h1'),e);await b.close()})();

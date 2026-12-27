@@ -1,5 +1,5 @@
 <title>KumarKademy</title>
-<meta name="claude:search" content="A free learning website for young elementary school kids, with math and reading lessons, games, a character maker, an ice cream shop to decorate, a comic maker called K Strips and printable worksheets.">
+<meta name="claude:search" content="A free learning website for young elementary school kids, with math, reading and science lessons, arcade games, a restaurant to run, a character maker, an ice cream shop to decorate, a comic maker called K Strips and printable worksheets.">
 <meta name="claude:search" content="KumarKademy is a draft grade 1 math website with seven units, lesson pages with video placeholders and video scripts, practice questions, unit quizzes and a progress report. A kids' online math textbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
@@ -109,23 +109,17 @@ button.egg.loose{min-width:0;min-height:46px;padding:0;touch-action:none;cursor:
 #grad{width:min(380px,calc(100% - 32px));border:4px solid #f5c518;border-radius:24px;background:var(--card);color:var(--fg);text-align:center;padding:36px 16px 20px;overflow:hidden}
 #grad::backdrop{background:#000a}.walker svg{width:170px;height:190px;overflow:visible}.scroll{font-size:54px}
 .row>a.btn{display:flex;align-items:center}
-.cafe{position:relative;overflow:hidden;border-radius:24px;min-height:300px;padding:40px 10px 16px;background:linear-gradient(#a9d8ff,#ffe8c9);color:#222}
 .cloud{position:absolute;font-size:64px;opacity:.85;animation:drift 14s ease-in-out infinite alternate}.cloud.a{left:4%;top:0}.cloud.b{right:8%;top:24px;animation-delay:-5s}.cloud.c{left:30%;bottom:-18px;font-size:96px;animation-delay:-9s}
 @keyframes drift{to{translate:40px 0}}
-.tables{position:relative;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-end;min-height:240px;text-align:center}
-.tables p{width:100%;font-weight:800}
-.friend,.row button.friend{display:flex;flex-direction:column;align-items:center;border:0;background:none;color:#222;padding:0;position:relative;font-size:16px}
-.friend svg{width:110px;height:124px;overflow:visible;animation:breathe 2.4s ease-in-out infinite alternate}
 .table{display:block;width:130px;height:16px;border-radius:50%;background:#9a6b45;box-shadow:0 8px 0 -3px #7a5233;margin-bottom:12px}
-.friend .cup,.cup{font-size:30px;margin-top:-26px;align-self:flex-end;position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.cloud,.friend svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none}}
 .code{font:800 20px/1.4 ui-monospace,monospace;user-select:all;overflow-wrap:anywhere}.meaning input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}
 .card progress{width:100%}
 .adventure,button.adventure{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:18px;font-size:20px;border-radius:22px}.adventure span{font-size:40px}.adventure small{font-size:14px;font-weight:600}
 .advbar{position:sticky;bottom:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border:3px solid var(--accent);border-radius:18px;padding:10px 14px;font-weight:700}
 .list button.ware{display:flex;justify-content:space-between;gap:8px;width:100%}button.ware:disabled{opacity:.5}
-.cafe.cloth .table{background:#d64545;box-shadow:0 8px 0 -3px #a52f2f}.cafe.gold .table{background:#f5c518;box-shadow:0 8px 0 -3px #b08d00}
 .decor{position:relative;text-align:center;font-size:56px;line-height:1}
+.resto{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 16px),106vh);height:min(66vh,600px);min-height:380px;border-radius:22px;overflow:hidden;border:3px solid var(--line)}.resto>svg{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}.resto .friend,.resto .broken,.resto .door{cursor:pointer}.resto .table>:not(.friend){pointer-events:none}.alarm{animation:alarm .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes alarm{50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.alarm{animation:none}}
 .screen{display:block;width:100%;max-width:min(360px,56vh);margin:8px auto;border-radius:20px;touch-action:none}
 header nav{position:relative;align-items:center;margin-left:auto}.menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 16px;display:flex;align-items:center;border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:800}
 .menu summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:6px;width:min(260px,80vw);max-height:70vh;overflow:auto;padding:10px;background:var(--card);border:2px solid var(--accent);border-radius:16px}
@@ -141,23 +135,11 @@ header nav{position:relative;align-items:center;margin-left:auto}.menu summary{l
 .steps{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:36px;font-size:24px}.steps .now{background:var(--accent);border-radius:8px}.pad button{font-size:28px;min-width:64px;min-height:64px}
 .figure{overflow:visible}.figure .blink,.pick .blink,.who .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .preview svg{width:210px;height:300px}
-.cafe{min-height:0;padding:8px 10px 18px;background:linear-gradient(#9fd2ff 0,#d9efff 46%,#f6d9b8 46%,#eec59a)}.shopfront{display:block;width:100%;max-width:560px;margin:0 auto}
-.tables{min-height:0;margin-top:-6px;gap:8px 22px}.friend svg.figure{width:120px;height:171px}
-.friend .table{width:140px;height:14px;background:#fff;box-shadow:0 7px 0 -2px #e6a9c2;margin:-22px 0 14px;position:relative;z-index:1}
-.friend .table:after{content:"";position:absolute;left:50%;top:14px;width:10px;height:28px;margin-left:-5px;background:#c99a6b;z-index:-1}
-.friend b{margin-top:18px;background:#fff;border-radius:99px;padding:3px 12px}
 .treat{position:absolute;bottom:8px;width:34px!important;height:43px!important;animation:none!important}.treat:first-child{left:6px}.treat:nth-child(2){right:6px}
-.cafe.cloth .friend .table{background:#d64545;box-shadow:0 7px 0 -2px #a52f2f}.cafe.gold .friend .table{background:#f5c518;box-shadow:0 7px 0 -2px #b08d00}
 .wares{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.wares button.ware{flex-direction:column;align-items:center;gap:4px;min-height:76px;justify-content:center}button.ware:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){.blink{animation:none!important}}
 .who-am-i{display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:800}.who-am-i select{font:inherit;padding:8px;border-radius:10px}
 .sample{border-top:1px solid var(--line);padding:12px 0}.sample .ask{font-weight:800}summary{cursor:pointer}
-.cafe{padding:0 0 12px;min-height:0;background:var(--card);border:1px solid var(--line)}.room{display:block;width:100%;max-width:720px;margin:0 auto}
-.cafe{width:100%;max-width:720px;margin:0 auto}.tables{margin-top:-24%;gap:6px 14px;align-items:flex-end}
-.tables .friend,.tables .row button.friend{position:relative;width:150px;min-height:200px;justify-content:flex-end;color:var(--fg)}
-.friend svg.figure{width:112px;height:160px;position:relative;z-index:1;margin-bottom:22px}.friend .chair{position:absolute;bottom:40px;left:12px;width:126px;height:97px}
-.friend .set{position:absolute;bottom:26px;left:5px;width:140px;height:56px;z-index:2}.friend .set>svg:not(.treat){position:absolute;left:0;bottom:0;width:140px;height:56px}
-.friend .set .treat{bottom:40px}.friend b{position:relative;z-index:3;color:#222}
 .shoptabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.shoptabs button{min-height:44px;padding:8px 12px}.shoptabs button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
 .wares button.ware i{width:36px;height:36px;border-radius:10px;border:2px solid #0003}.wares button.ware{display:flex;width:100%}
 .ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em}.ic svg{width:100%!important;height:100%!important;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:none!important;overflow:visible}
@@ -277,18 +259,70 @@ let stats={};try{stats=JSON.parse(localStorage.getItem('kk')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('kk',JSON.stringify(stats))}catch(e){}};
 const view=document.getElementById('view');
 const el=h=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;view.append(n);return n};
+/* more grade 1 subjects. Each has two units of three lessons and one game. */
+units.push(
+["Sounds together",[
+["Blends at the start","Sliding two sounds together, as in frog and stop.","In a blend you can hear both sounds.","Say frog slowly. What two sounds start it?","Stretch the first two sounds, then finish the word.","Which word starts like stop?",bank(["Which word starts like stop?|star|top|sip","Which word starts like frog?|from|fog|rag","Which word starts like clap?|clock|cap|lap","Which word starts like drum?|drip|dim|rum","Which word starts like plan?|plug|pan|lan","Which word starts like tree?|trip|tip|rip","Which word starts like swim?|swing|sing|wing","Which word starts like black?|blue|back|lack"])],
+["Sounds at the end","Hearing ng, nk, ck and st at the end of words.","Listen to how a word finishes.","What do ring and song have in common?","Hold the last sound and point to it.","Which word ends like ring?",bank(["Which word ends like ring?|song|rip|sun","Which word ends like duck?|sock|dug|cup","Which word ends like nest?|fast|net|nap","Which word ends like pink?|sink|pin|pick","Which word ends like fish?|dish|fin|fit","Which word ends like bath?|math|bat|bag","Which word ends like lamp?|jump|lap|lamb chop","Which word ends like hand?|sand|ham|hat"])],
+["Change one sound","Making new words by swapping a letter.","Change one sound and you get a new word.","Can cat turn into hat?","Cover the first letter and put a new one there.","Change the c in cat to h.",bank(["Change the c in cat to h. What word?|hat|bat|cut","Change the d in dog to l. What word?|log|dig|leg","Change the p in pin to w. What word?|win|wig|pan","Change the m in map to c. What word?|cap|cup|mop","Change the s in sun to r. What word?|run|sit|ran","Change the h in hen to p. What word?|pen|pin|hat","Change the b in bed to r. What word?|red|rod|bad","Change the t in top to m. What word?|mop|map|tap"])]]],
+["Long and short",[
+["Long a and long i","The magic e that makes a vowel say its name.","An e at the end can make the vowel say its own name.","Add an e to cap. What happens?","Say cap, then cape.","Which word has a long a?",bank(["Which word has a long a sound?|cake|cat|cap","Which word has a long a sound?|rain|ran|ram","Which word has a long i sound?|bike|big|bin","Which word has a long i sound?|kite|kit|kid","Add an e to cap. What word?|cape|cop|cup","Add an e to pin. What word?|pine|pan|pen","Add an e to tap. What word?|tape|top|tip","Add an e to fin. What word?|fine|fan|fun"])],
+["Long o and long u","More words with a magic e.","Long vowels say their names.","What does hop become with an e?","Say hop, then hope.","Which word has a long o?",bank(["Which word has a long o sound?|home|hot|hop","Which word has a long o sound?|boat|box|bog","Which word has a long u sound?|cube|cub|cup","Which word has a long u sound?|flute|fun|fuss","Add an e to hop. What word?|hope|hip|hat","Add an e to cub. What word?|cube|cab|cob","Add an e to not. What word?|note|net|nut","Add an e to cut. What word?|cute|cat|cot"])],
+["Two vowels together","Vowel teams such as ee, oa and ai.","Two vowels side by side often make one long sound.","Why does boat have an o and an a?","Underline the vowel team.","Which word has two e letters?",bank(["Which word is spelled right?|tree|tre|trie","Which word is spelled right?|boat|bote|boet","Which word is spelled right?|rain|rane|rian","Which word is spelled right?|seed|sede|sied","Which word rhymes with coat?|goat|cot|cat","Which word rhymes with rain?|train|ran|run","Which word rhymes with feet?|seat|fit|fat","Which word rhymes with sleep?|sheep|slip|step"])]]],
+["Living things and senses",[
+["Living or not","Sorting plants, animals and objects.","Living things grow, need food and water, and can have young.","Is a rock alive? How do you know?","Put a plant, a toy and a fish in two groups.","Is a chair living?",bank(["Which one is living?|a tree|a chair|a spoon","Which one is living?|a frog|a rock|a ball","Which one is not living?|a toy car|a bee|a flower","Which one is not living?|a shoe|a worm|a puppy","What does a living thing need?|water|a battery|paint","What do plants use to make food?|sunlight|shoes|plastic","Which one can grow?|a seed|a coin|a cup","Which one has young?|a cat|a lamp|a book"])],
+["The five senses","Seeing, hearing, smelling, tasting and touching.","We learn about the world with five senses.","How do you know popcorn is ready?","Point to the body part for each sense.","Which part do you hear with?",bank(["What do you use to hear?|ears|eyes|nose","What do you use to see?|eyes|ears|hands","What do you use to smell?|nose|feet|ears","What do you use to taste?|tongue|elbow|eyes","What do you use to feel something soft?|skin|teeth|hair","Which sense tells you a bell rang?|hearing|smell|taste","Which sense tells you soup is salty?|taste|sight|hearing","Which sense tells you a rainbow is red?|sight|smell|touch"])],
+["Animal needs and homes","Where animals live and what keeps them alive.","Animals need food, water, air and shelter.","Where would a bird sleep?","Match each animal to its home.","Where does a fish live?",bank(["Where does a fish live?|in water|in a nest|in a hive","Where do bees live?|in a hive|in a pond|in a den","Where does a bird lay eggs?|in a nest|in a shell on the sand|in a stable","Where might a bear sleep all winter?|in a den|in a tree top|in the sea","What do all animals need?|air|a phone|a hat","Which animal lives on a farm?|cow|shark|penguin","Which animal can fly?|owl|horse|turtle","What covers a bird?|feathers|scales|bark"])]]],
+["Materials, energy and seasons",[
+["What is it made of","Wood, metal, glass, plastic and cloth.","Materials are chosen for what they can do.","Why is a window made of glass?","Touch five things and describe them.","What would you make a raincoat from?",bank(["What is a window made of?|glass|wool|paper","Which is best for a raincoat?|plastic|paper|sand","Which is soft and warm?|wool|metal|stone","Which comes from trees?|wood|glass|metal","Which would a magnet stick to?|a steel nail|a wood block|a paper cup","Which can you see through?|clear glass|a brick|a sock","Which bends easily?|a rubber band|a rock|a china plate","What can we recycle?|a tin can|a cloud|a puddle"])],
+["Energy around us","Sun, food and electricity make things happen.","Energy is what makes things move, light up or warm up.","Where does a lamp get its power?","List three things that use electricity.","What warms the Earth?",bank(["What gives the Earth light and heat?|the Sun|a chair|a river","What gives your body energy?|food|shoes|pillows","Which one uses electricity?|a lamp|a rock|a leaf","Which one makes light?|a flashlight|a spoon|a sock","How can you save energy?|turn off the lights|leave the tap on|open the fridge","What makes a kite move?|wind|paint|glue","Which one makes heat?|a stove|an ice cube|a pencil","What makes a toy car need batteries?|to move|to sleep|to grow"])],
+["Days and seasons","What changes from day to night and across the year.","There are four seasons, and each changes what we do.","What do you wear when it snows?","Draw one tree in all four seasons.","Which season comes after winter?",bank(["Which season comes after winter?|spring|fall|summer","Which season is usually the hottest?|summer|winter|spring","When do many leaves fall?|fall|summer|spring","When does it snow the most in Canada?|winter|summer|fall","When can you see the Sun?|in the day|at midnight|under the bed","What can you often see at night?|the Moon|a rainbow|your shadow in the sun","What should you wear in winter?|a warm coat|swim shorts|sandals","What do many birds do in fall?|fly south|grow leaves|hatch snow"])]]],
+["Me and my family",[
+["Roles and responsibilities","Jobs we do at home and at school.","A responsibility is something you are trusted to do.","What is your job at home?","Name one job at home and one at school.","What is a good job for a student?",bank(["Which is a student responsibility?|listening in class|driving the bus|cooking lunch for the school","Which is a good job at home?|putting toys away|fixing the roof|paying the bills","What should you do with your coat at school?|hang it up|leave it on the floor|hide it","How can you help at dinner?|set the table|leave the room|throw food","Who helps you learn at school?|a teacher|a pilot|a farmer","What can you do when a friend is sad?|be kind to them|laugh at them|walk away laughing","What should you do with a borrowed book?|give it back|keep it|rip it","What is a rule for lining up?|wait your turn|push to the front|shout"])],
+["Families and traditions","Families are different, and each has special days.","Every family is different and every family matters.","What does your family celebrate?","Draw your family doing something together.","Are all families the same?",bank(["Are all families the same?|no, they can be different|yes, always|only on Sunday","What is a tradition?|something a family does again and again|a kind of shoe|a type of rock","Who can be part of a family?|people who care for you|only dogs|only one person","When might a family have a cake?|on a birthday|to fix a car|to mow grass","What can you learn from a grandparent?|stories from long ago|nothing at all|only numbers","How can you show respect for another family?|listen and ask kindly|make fun of it|ignore them","What did children long ago not have?|tablets|families|food","What tells us about the past?|old photos|tomorrow|a blank page"])],
+["Changes as I grow","What you can do now that you could not do before.","People change and can do more as they grow.","Could a baby tie shoes?","Put baby, child and adult in order.","What comes after being a baby?",bank(["What comes after being a baby?|being a toddler|being a grandparent|being an egg","Which can a baby do?|cry|read a chapter book|ride a bike","Which can you probably do now?|get dressed|drive a car|fly a plane","Who is usually oldest?|a grandparent|a baby|a first grader","What happens to your shoes as you grow?|they get too small|they grow too|they melt","What did you need more as a baby?|help from adults|homework|keys","Which came first in your life?|being born|starting school|losing a tooth","What can help you remember being little?|photos|clouds|spoons"])]]],
+["My community",[
+["Community helpers","Firefighters, nurses, drivers and more.","Community helpers do jobs that keep people safe and well.","Who comes when there is a fire?","Match each helper to a tool.","Who helps sick people?",bank(["Who puts out fires?|a firefighter|a baker|a painter","Who helps you when you are sick?|a doctor|a bus driver|a farmer","Who grows food?|a farmer|a dentist|a mail carrier","Who brings letters?|a mail carrier|a chef|a nurse","Who checks your teeth?|a dentist|a firefighter|a builder","Who helps you find a book?|a librarian|a plumber|a pilot","Who fixes leaking pipes?|a plumber|a teacher|a singer","What number do you call in an emergency in Canada?|911|123|000"])],
+["Places and maps","The places in a neighbourhood and how a map shows them.","A map is a picture of a place seen from above.","How do you get to the park?","Draw your room as a map.","Where do you borrow books?",bank(["Where do you borrow books?|the library|the bakery|the fire hall","Where do you buy bread?|a bakery|a school|a bank","Where do children learn?|a school|a garage|a barn","Where can you play outside?|a park|a bank vault|an elevator","What does a map show?|where places are|how food tastes|what time it is","What colour is water on most maps?|blue|pink|black","Which way does the Sun rise?|east|down|inside","Where do sick people get care?|a hospital|a toy store|a theatre"])],
+["Rules and caring for places","Why we have rules and how to look after where we live.","Rules help people stay safe and be fair.","What if there were no traffic lights?","Make two rules for a game.","What does a red light mean?",bank(["What does a red light mean?|stop|go|dance","What does a green light mean?|go|stop|sleep","Where should litter go?|in the bin|on the grass|in the pond","Why do we have rules?|to keep people safe|to stop all fun|to make noise","Where should you cross the street?|at a crosswalk|between parked cars|anywhere you like","What helps the Earth?|recycling|littering|wasting water","What should you do on a playground slide?|take turns|push others|climb on people","Who can you ask if you are lost?|a police officer|a stranger in a car|nobody"])]]],
+["Healthy body",[
+["Healthy food","Foods that help you grow, and sometimes foods.","Eat many kinds of food, and drink water often.","What did you eat today that grew on a plant?","Draw a plate with vegetables, fruit, grains and protein.","Which is a vegetable?",bank(["Which is a vegetable?|carrot|candy|cookie","Which is a fruit?|apple|cheese|bread","Which is the best drink when you are thirsty?|water|pop|syrup","Which is a sometimes food?|candy|broccoli|banana","Which helps build strong bones?|milk|gum|chips","Which is a grain?|rice|egg|orange","When is breakfast?|in the morning|at midnight|after bed","What fills half of a healthy plate?|vegetables and fruit|cake|ketchup"])],
+["Keeping clean","Handwashing, teeth and sleep.","Clean hands and teeth help keep germs and cavities away.","How long should you wash your hands?","Sing a short song while washing.","When should you wash your hands?",bank(["When should you wash your hands?|before eating|only on Monday|never","What do you use to clean your teeth?|a toothbrush|a comb|a spoon","How often should you brush your teeth?|two times a day|once a month|once a year","What should you do when you sneeze?|cover with your elbow|sneeze on a friend|sneeze on food","What helps your body rest?|sleep|loud music all night|more candy","What goes on your hands with water?|soap|sand|jam","What helps wash germs away?|scrubbing with soap|a quick shake|wiping on your shirt","Should you share a toothbrush?|no|yes|only on Fridays"])],
+["Moving your body","Why active play is good for you.","Moving every day makes your heart and muscles strong.","What happens to your heart when you run?","Hop, then feel your heartbeat.","Which one gets your heart pumping?",bank(["Which gets your heart beating fast?|running|sleeping|sitting","Which muscle pumps blood?|the heart|the ear|the hair","What should you wear on a bike?|a helmet|a crown|slippers","What should you drink after playing hard?|water|hot sauce|oil","Which is active play?|skipping rope|watching a screen|napping","What should you do before a big run?|warm up|eat a huge meal|close your eyes","How often should children move?|every day|once a year|never","What helps you catch a ball?|watching the ball|looking away|sitting down"])]]],
+["Feelings and safety",[
+["Feelings","Naming feelings and calming down.","All feelings are OK. We can choose what we do with them.","How does your body feel when you are nervous?","Take three slow breaths.","What can help when you feel angry?",bank(["What can help you calm down?|slow breaths|hitting|yelling at a friend","How might you feel on your birthday?|excited|bored of cake|frozen","Who can you tell when you feel worried?|a grown-up you trust|nobody ever|a stranger online","A friend is crying. What can you do?|ask if they are OK|laugh|take their toy","Is it OK to feel sad?|yes, everyone does sometimes|no, never|only for babies","What can you do if you feel left out?|ask to join in|break the game|hide all day","What does a smile often show?|feeling happy|feeling hungry|feeling cold","How can you be a good friend?|take turns|always go first|call names"])],
+["Staying safe","Home, road and sun safety.","Stop and think, and ask a grown-up when you are unsure.","What should you do before crossing?","Practise stop, look and listen.","Is it safe to touch a hot stove?",bank(["What do you do before crossing a road?|stop, look and listen|run fast|close your eyes","Is it safe to touch a hot stove?|no|yes|only with one hand","What helps protect you from the sun?|sunscreen and a hat|butter|a sweater in July","Should you take medicine by yourself?|no, ask a grown-up|yes, any time|yes, if it looks like candy","What do you wear in a car?|a seatbelt|roller skates|a blindfold","What should you do if you find matches?|tell a grown-up|light one|hide them in bed","Who should you go home with?|a grown-up your family chose|any stranger|whoever has candy","Where should you swim?|with a grown-up watching|alone at night|in a deep river by yourself"])],
+["My body belongs to me","Saying no, and telling a trusted grown-up.","You can say no to a touch or a secret that feels wrong, and tell a grown-up.","Who are your trusted grown-ups?","Name three people you can tell.","What should you do with a secret that feels bad?",bank(["What can you say if you do not want a hug?|no thank you|nothing, you must|sorry, you win","What should you do with a secret that makes you feel bad?|tell a trusted grown-up|keep it forever|tell a stranger","Who is a trusted grown-up?|someone who keeps you safe|anyone at all|a stranger online","If one grown-up does not listen, what do you do?|tell another one|give up|keep quiet forever","Should you share your address with a stranger online?|no|yes|only if they are nice","Is it your fault if someone breaks a safety rule with you?|no, it is not|yes, always|sometimes if you are small","What can you do if something online scares you?|show a grown-up|keep watching|send it to friends","Can you say no to a grown-up to stay safe?|yes|never|only on weekends"])]]],
+["Colour and shape",[
+["Mixing colours","Primary colours and what they make together.","Red, yellow and blue can mix to make new colours.","What happens if blue meets yellow?","Mix two paints and name the result.","What do red and yellow make?",bank(["What do red and yellow make?|orange|green|purple","What do blue and yellow make?|green|orange|pink","What do red and blue make?|purple|green|brown","What do red and white make?|pink|black|yellow","Which is a primary colour?|blue|green|orange","Which is a warm colour?|red|blue|green","Which is a cool colour?|blue|orange|red","What makes a colour lighter?|adding white|adding black|adding sand"])],
+["Lines and shapes","Straight, curvy and zigzag lines in art.","Artists use lines and shapes to build pictures.","Can a line look excited?","Draw a zigzag, a wave and a straight line.","Which line looks like mountains?",bank(["Which line looks like mountain tops?|zigzag|straight and flat|a dot","Which line looks like ocean water?|wavy|square|zigzag corner","Which shape has no corners?|circle|square|triangle","Which shape looks like a slice of pizza?|triangle|circle|star","Which shape is good for a window?|square|heart|wave","What is a picture of yourself called?|a self-portrait|a map|a recipe","What do you call a picture of land and sky?|a landscape|a portrait|a list","What can you print with?|a sponge|a cloud|a sound"])],
+["Patterns in art","Repeating colours and shapes to decorate.","A pattern repeats.","Look at your shirt. Is there a pattern?","Stamp red, blue, red, blue.","What comes next, star, moon, star?",bank(["What comes next? Star, moon, star, moon.|star|moon twice|sun","What comes next? Red, red, blue, red, red.|blue|red|green","Which one is a pattern?|dot, line, dot, line|one big splash|a single star","Where might you see stripes?|on a zebra|on an egg|on the Moon","What do you do to make a pattern?|repeat|erase everything|use one dot","What can make a texture you can feel?|gluing on cloth|thinking|looking away","Which tool cuts paper safely?|child scissors|a kitchen knife|a saw","What holds paper pieces together?|glue|water|air"])]]],
+["Music and movement",[
+["Beat and rhythm","Clapping a steady beat and simple patterns.","The beat is the steady pulse in music.","Can you clap like a clock ticks?","Clap, clap, rest.","What is a rest in music?",bank(["What is a steady pulse in music called?|the beat|the paint|the page","What is a quiet moment in music called?|a rest|a nap|a hole","Which is fast?|running music|a slow lullaby|a yawn","Which song helps a baby sleep?|a lullaby|a marching song|a siren","What can you use as a drum?|a pot and spoon|a pillow feather|a sock","Music that is very soft is what?|quiet|loud|bright","What do you do with a rhythm?|clap it|eat it|paint it wet","Which is an instrument?|a piano|a chair|a ladder"])],
+["Instruments","Sorting instruments by how they make sound.","We hit, blow, shake or pluck to make sound.","How do you play a flute?","Act out four instruments.","Which one do you blow?",bank(["Which one do you blow into?|flute|drum|guitar","Which one do you hit?|drum|violin|trumpet","Which one has strings?|guitar|flute|tambourine","Which one do you shake?|maracas|piano|harp","Which one has black and white keys?|piano|drum|triangle","Which one rings when you tap it?|triangle|recorder|cello","What do you use to play a violin?|a bow|a hammer|a straw","What makes sound?|something shaking|something frozen still|a shadow"])],
+["Act and dance","Using your body and voice to tell a story.","Actors and dancers show feelings without only using words.","How would a sleepy bear walk?","Move like a tree in the wind.","How can you show surprise?",bank(["How can you show surprise?|open your eyes wide|close them and sleep|sit very still","How can you act like you are cold?|shiver|fan yourself|take off a hat","Who pretends to be someone else in a play?|an actor|a baker|a driver","Where do actors perform?|on a stage|in a sink|under a rug","What tells a story with body movement?|dance|a ruler|a spoon","How would you show a heavy box?|bend and go slowly|skip along|wave one finger","What do you wear to be a character?|a costume|a seatbelt|a bandage","What should the audience do during a show?|watch and listen|shout|run on stage"])]]],
+["Hello in French",[
+["Greetings","Saying hello, goodbye, please and thank you.","Bonjour means hello. Merci means thank you.","Do you know how to say hello in French?","Wave and say bonjour.","How do you say thank you?",bank(["Bonjour. What does it mean?|hello|goodbye|please","Merci. What does it mean?|thank you|hello|yes","Au revoir. What does it mean?|goodbye|good night|please","Oui. What does it mean?|yes|no|maybe","Non. What does it mean?|no|yes|thanks","Salut. What does it mean?|hi|sorry|water","Bonne nuit. What does it mean?|good night|good morning|thank you","How do you say thank you in French?|merci|bonjour|non"])],
+["Numbers one to five","Counting un, deux, trois, quatre, cinq.","French numbers one to five are un, deux, trois, quatre, cinq.","Can you count your fingers in French?","Count one hand aloud.","What number is trois?",bank(["Un. What does it mean?|one|two|five","Deux. What does it mean?|two|three|ten","Trois. What does it mean?|three|one|four","Quatre. What does it mean?|four|five|two","Cinq. What does it mean?|five|three|six","How do you say two in French?|deux|trois|un","How do you say five in French?|cinq|quatre|deux","How do you say one in French?|un|cinq|trois"])],
+["Colours","Naming colours in French.","Rouge is red and bleu is blue.","What colour is your shirt?","Point to something and name its colour.","What colour is rouge?",bank(["Rouge. What does it mean?|red|blue|green","Bleu. What does it mean?|blue|black|white","Vert. What does it mean?|green|red|pink","Jaune. What does it mean?|yellow|brown|grey","Noir. What does it mean?|black|white|blue","Blanc. What does it mean?|white|black|yellow","How do you say red in French?|rouge|vert|noir","How do you say blue in French?|bleu|jaune|blanc"])]]],
+["Words I use",[
+["Animals","Cat, dog, bird and fish in French.","Un chat is a cat and un chien is a dog.","What animal do you like?","Act out an animal and say its name.","What is un chat?",bank(["Un chat. What does it mean?|a cat|a dog|a cow","Un chien. What does it mean?|a dog|a cat|a bird","Un oiseau. What does it mean?|a bird|a fish|a frog","Un poisson. What does it mean?|a fish|a horse|a bear","Un cheval. What does it mean?|a horse|a pig|a duck","Une vache. What does it mean?|a cow|a sheep|a mouse","How do you say cat in French?|un chat|un chien|un poisson","How do you say dog in French?|un chien|un oiseau|une vache"])],
+["Food","Everyday foods in French.","Une pomme is an apple and du pain is bread.","What would you order?","Set a pretend table and name the food.","What is une pomme?",bank(["Une pomme. What does it mean?|an apple|a banana|a cake","Du pain. What does it mean?|bread|milk|cheese","Du lait. What does it mean?|milk|water|juice","De l'eau. What does it mean?|water|soup|bread","Du fromage. What does it mean?|cheese|butter|rice","Une banane. What does it mean?|a banana|an orange|an egg","How do you say apple in French?|une pomme|du pain|du lait","How do you say water in French?|de l'eau|du lait|du pain"])],
+["Family","Mum, dad, brother and sister in French.","Maman is mum and papa is dad.","Who is in your family?","Draw and label your family.","What is a soeur?",bank(["Maman. What does it mean?|mum|dad|aunt","Papa. What does it mean?|dad|uncle|baby","Un frère. What does it mean?|a brother|a sister|a friend","Une soeur. What does it mean?|a sister|a brother|a cousin","Un bébé. What does it mean?|a baby|a grandpa|a teacher","Un ami. What does it mean?|a friend|a stranger|a dog","How do you say mum in French?|maman|papa|ami","How do you say friend in French?|un ami|un frère|un bébé"])]]]);
+const FRENCH=["Au revoir.","Blanc.","Bleu.","Bonjour.","Bonne nuit.","Cinq.","De l'eau.","Deux.","Du fromage.","Du lait.","Du pain.","Jaune.","Maman.","Merci.","Noir.","Non.","Oui.","Papa.","Quatre.","Rouge.","Salut.","Trois.","Un ami.","Un bébé.","Un chat.","Un cheval.","Un chien.","Un frère.","Un oiseau.","Un poisson.","Un.","Une banane.","Une pomme.","Une soeur.","Une vache.","Vert."];
+const SUBJECT_GAMES={"phonics":{"route":"sound","name":"Sound it out","ask":"Which word starts with the same sound?","items":[["🐸","frog","from","dog"],["⭐","star","stop","top"],["🕐","clock","clap","sock"],["🌳","tree","trip","bee"],["🥁","drum","drip","gum"],["🔌","plug","plan","bug"]]},"science":{"route":"living","name":"Living or not","ask":"Is it living?","items":[["🌳","tree","living","not living"],["🪨","rock","not living","living"],["🐟","fish","living","not living"],["🪑","chair","not living","living"],["🌻","flower","living","not living"],["🚗","car","not living","living"],["🐝","bee","living","not living"],["⚽","ball","not living","living"]]},"social":{"route":"helper-job","name":"Who helps?","ask":"Who would help here?","items":[["🔥","fire","firefighter","baker","dentist"],["🦷","sore tooth","dentist","farmer","pilot"],["📚","find a book","librarian","plumber","chef"],["✉️","letter","mail carrier","nurse","painter"],["🌽","grow corn","farmer","dentist","librarian"],["🚰","leaky tap","plumber","singer","teacher"],["🤒","fever","doctor","builder","driver"]]},"health":{"route":"plate","name":"Every day or sometimes","ask":"Is it an every day food?","items":[["🥕","carrot","every day","sometimes"],["🍬","candy","sometimes","every day"],["🍎","apple","every day","sometimes"],["🍩","donut","sometimes","every day"],["🥛","milk","every day","sometimes"],["🍟","fries","sometimes","every day"],["🥦","broccoli","every day","sometimes"],["🥤","pop","sometimes","every day"]]},"arts":{"route":"paint","name":"Paint mixer","ask":"What colour do they make?","items":[["🔴🟡","red and yellow","orange","green","purple"],["🔵🟡","blue and yellow","green","orange","pink"],["🔴🔵","red and blue","purple","green","orange"],["🔴⚪","red and white","pink","brown","black"],["⚫⚪","black and white","grey","orange","green"]]},"french":{"route":"bonjour","name":"French match","ask":"What does it mean?","items":[["🐱","Un chat","cat","dog","fish"],["🐶","Un chien","dog","bird","cow"],["🍎","Une pomme","apple","bread","milk"],["👋","Bonjour","hello","goodbye","please"],["🙏","Merci","thank you","yes","no"],["🔴","Rouge","red","blue","green"],["💧","De l'eau","water","cheese","soup"],["🐴","Un cheval","horse","bear","pig"]]}};
 const screens={"How many buttons?": [["A big messy pile of 23 buttons", "Oh no, I spilled my buttons! How many are there?"], ["Seven buttons in a row, a box under each", "Let's touch each one and count. One, two, three, four, five, six, seven."], ["A ten frame filling up", "Counting a big pile is hard. Let's fill a ten frame. Ten buttons makes one ten."], ["The pile with two full ten frames and 3 loose", "Ten, twenty. Then count on: twenty-one, twenty-two, twenty-three. I spilled 23!"], ["One full ten frame and one with 6", "Your turn. How many buttons now? Pause and count. (Wait 5 seconds.) Sixteen!"], ["One full ten frame", "Make a ten, then count on. See you next time!"]], "Tens and ones": [["A heap of 34 sticks", "I have 34 sticks. Is there a faster way than counting every one?"], ["Ten sticks tied with a band", "Count ten sticks and tie them up. This bundle is one ten."], ["Three bundles and 4 loose sticks", "Ten, twenty, thirty. Then thirty-one, two, three, four."], ["The number 34, the 3 over bundles and the 4 over sticks", "The 3 means three tens. The 4 means four ones."], ["Two bundles and 7 loose sticks", "Your turn. What number is this? (Wait 5 seconds.) Two tens and seven ones make 27."], ["34 = 3 tens and 4 ones", "Bundle ten, then count what is left over. Bye!"]], "Skip counting": [["Four hands held up", "How many fingers are on four hands?"], ["Each hand labelled 5, 10, 15, 20", "We can jump by fives. Five, ten, fifteen, twenty!"], ["A number line with jumps of 5", "Every jump is the same size. That is skip counting."], ["Six pairs of socks", "Socks come in twos. Two, four, six, eight, ten, twelve."], ["Coins or blocks in rows of ten: 10, 20, 30, ?", "Your turn. What comes after thirty? (Wait 5 seconds.) Forty!"], ["2s, 5s and 10s on three lines", "Skip counting means jumping by the same amount. Great jumping!"]], "Putting together": [["3 apples on one plate, 2 on another", "I have 3 apples and you give me 2. How many now?"], ["The plates slide together", "Adding means putting groups together."], ["3 apples circled, then count marks 4 and 5", "Start at three and count on: four, five."], ["3 + 2 = 5", "Three plus two equals five."], ["4 strawberries and 3 strawberries", "Your turn. What is 4 plus 3? (Wait 5 seconds.) Seven!"], ["4 + 3 = 7", "Put the groups together and count on. Well done!"]], "Taking away": [["7 birds on a fence", "Seven birds sit on a fence."], ["2 birds fly off", "Two fly away. How many are left?"], ["The 2 flown birds crossed out", "Taking away means some leave. Let's count who is still here."], ["7 − 2 = 5", "One, two, three, four, five. Seven take away two is five."], ["6 balloons, 4 popping", "Your turn. What is 6 take away 4? (Wait 5 seconds.) Two!"], ["6 − 4 = 2", "Take some away, then count what is left."]], "Number line jumps": [["A frog on 8 of a number line to 20", "Our frog is on 8. He wants to jump 5 more."], ["Five small jumps drawn one at a time", "One, two, three, four, five jumps. He lands on 13!"], ["8 + 5 = 13", "Jumping right adds. Eight plus five is thirteen."], ["The frog on 12, arrows pointing left", "Now he jumps back 3. Eleven, ten, nine."], ["The frog on 7, a question mark 4 jumps ahead", "Your turn. Start on 7 and jump 4 forward. (Wait 5 seconds.) Eleven!"], ["One arrow right for adding, one left for taking away", "Right to add, left to take away. Ribbit!"]], "What comes next?": [["Pictures: clap, clap, stomp, clap, clap, stomp", "Clap, clap, stomp. Clap, clap, stomp. Do it with me!"], ["An empty box at the end", "What comes next?"], ["The repeating part circled twice", "This part repeats: clap, clap, stomp. So next is clap."], ["Red, blue, red, blue shapes", "Look for the part that comes again and again."], ["Circle, square, circle, square, ?", "Your turn. What comes next? (Wait 5 seconds.) Circle!"], ["A pattern with its repeat circled", "Find the repeating part and you know what is next."]], "Growing patterns": [["Block towers of 1, 2 and 3", "My towers keep getting taller."], ["A new block glowing on each tower", "Each tower has one more block than the last."], ["A fourth tower being built", "So the next tower is 4 blocks tall."], ["Towers of 2, 4, 6", "These grow by two each time."], ["Towers of 2, 4, 6 and a question mark", "Your turn. How tall is the next tower? (Wait 5 seconds.) Eight!"], ["+1 and +2 arrows", "Find how much it grows, then add it again."]], "Find the missing part": [["3 + [sticker] = 5", "A sticker is covering a number. What is hiding?"], ["A balance with 3 blocks and 5 blocks", "The equal sign means both sides are the same, like a balance."], ["Blocks added one at a time to the 3 side", "Add one, that's four. Add one more, that's five. It balances!"], ["3 + 2 = 5 with the sticker peeled off", "We needed two. The missing part is 2."], ["4 + [sticker] = 9", "Your turn. 4 plus what makes 9? (Wait 5 seconds.) Five!"], ["A level balance", "Make both sides match to find the missing part."]], "Flat shapes": [["A room with a clock, door and roof picture", "Can you find a shape hiding in this room?"], ["A triangle, sides lighting up", "Count the sides. One, two, three. It's a triangle."], ["A square with corners dotted", "A square has 4 equal sides and 4 corners."], ["Rectangle and circle", "A rectangle has two long sides and two short ones. A circle has no corners."], ["A six-sided shape", "Your turn. How many sides? (Wait 5 seconds.) Six! It's a hexagon."], ["All the shapes together", "Count sides and corners to name a shape."]], "Solid shapes": [["A ball, a can and a box", "Will a can roll? Will a box?"], ["The ball rolling down a ramp", "A ball is a sphere. It rolls every way."], ["The can rolling, then standing", "A can is a cylinder. It rolls on its side and stacks on its ends."], ["The box sliding", "A box like this one is a cube. It slides and stacks."], ["A cone, an orange and a block", "Your turn. Which one rolls every way? (Wait 5 seconds.) The orange!"], ["Three labels: roll, slide, stack", "Solid shapes can roll, slide or stack. Try some at home."]], "Where is it?": [["A treasure map with a token", "The treasure is somewhere on my map. Let's find it."], ["The token moving up, with the word above", "Go up. Now I am above the pond."], ["The token moving down and sideways", "Below means under. Beside means next to."], ["Arrows: up one, then right one", "Up, then right. There is the treasure!"], ["A cat under a table", "Your turn. The cat is under the table. Where is the table? (Wait 5 seconds.) Above the cat!"], ["above, below, beside, behind", "These words tell us where things are."]], "Longer or shorter": [["Two pencils, not lined up", "Which pencil is longer? Careful, it's a trick!"], ["The pencil ends lined up at a start line", "Line up the ends first. Now we can compare."], ["Paper clips along one pencil, no gaps", "Measure with clips. No gaps and no overlaps."], ["Pencils marked 5 clips and 8 clips", "This one is 5 clips. That one is 8 clips. Eight is longer."], ["A spoon 4 clips long and a brush 6", "Your turn. Which is longer? (Wait 5 seconds.) The brush!"], ["A start line and clips", "Line up, then measure."]], "Heavy and full": [["An apple and a feather", "Which is heavier, an apple or a feather?"], ["A balance tipping down on the apple side", "The heavy side goes down."], ["A balance with two equal blocks", "If they weigh the same, it stays level."], ["A small cup and a big jug filled cup by cup", "Capacity is how much fits inside. This jug holds 4 cups."], ["A spoon and a bucket", "Your turn. Which holds more? (Wait 5 seconds.) The bucket!"], ["A balance and a cup", "Heavy pulls down. Full tells us how much fits."]], "The calendar": [["A calendar with a star on Saturday", "How many sleeps until the weekend?"], ["Seven days lighting up", "Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. Seven days!"], ["Wednesday circled", "Say today is Wednesday."], ["Jumps to Thursday, Friday, Saturday", "One, two, three sleeps until Saturday."], ["Monday with a question mark after it", "Your turn. What day comes after Monday? (Wait 5 seconds.) Tuesday!"], ["The week in a loop", "A week has seven days, then it starts again."]], "Sort and tally": [["A jumble of red and blue toys", "My toys are all mixed up!"], ["Toys moving into two piles by colour", "First we sort. Red here, blue there."], ["One tally mark per toy", "Draw one mark for each toy."], ["Four marks and a line across", "The fifth mark goes across. That makes a group of five."], ["One group of 5 tallies and 2 more", "Your turn. What number is this? (Wait 5 seconds.) Seven!"], ["Tallies for red and blue", "Sort, then tally in fives."]], "Picture graphs": [["A family holding fruit", "Which fruit does my family like most?"], ["Columns: apple, banana, grape", "Each person gets one picture in the graph."], ["3 apples, 5 bananas, 2 grapes stacked", "Three apples, five bananas, two grapes."], ["The banana column glowing", "The tallest column has the most. Bananas win!"], ["The graph with grapes and apples circled", "Your turn. How many apples and grapes altogether? (Wait 5 seconds.) Five!"], ["The full graph", "A picture graph shows how many of each."]], "Likely or not": [["A fish on a bike", "Could a fish ride a bike?"], ["Three boxes: certain, possible, impossible", "That is impossible. It cannot happen."], ["A rising sun", "The sun coming up tomorrow is certain. It will happen."], ["A rain cloud", "Rain this week is possible. It might happen."], ["A dog sitting on an egg", "Your turn. Can a dog lay a chicken egg? (Wait 5 seconds.) Impossible!"], ["The three boxes with pictures", "Certain, possible, impossible. You decide!"]], "Meet the coins": [["A piggy bank tipping over", "What is in my piggy bank?"], ["A nickel beside 5¢", "This is a nickel. It has a beaver. It is worth 5 cents."], ["A dime beside 10¢", "This is a dime. It is small and has a sailboat. It is worth 10 cents."], ["A quarter beside 25¢", "This is a quarter. It has a caribou. It is worth 25 cents."], ["All three coins, no labels", "Your turn. Which one is worth 10 cents? (Wait 5 seconds.) The dime!"], ["Coins with values", "The dime is the smallest, but it is worth more than the nickel."]], "Counting coins": [["A sticker with a 30¢ tag", "Do I have enough for this sticker?"], ["Two dimes", "Start with the dimes. Ten, twenty."], ["Two nickels added", "Now the nickels, by fives. Twenty-five, thirty."], ["30¢ next to the tag", "Thirty cents. I have just enough!"], ["Three dimes and one nickel", "Your turn. How much is this? (Wait 5 seconds.) Thirty-five cents!"], ["Dimes by 10, nickels by 5", "Dimes first, then nickels."]], "Play store": [["A little store with price tags", "Welcome to my store!"], ["An apple with a 15¢ tag", "The tag tells you the price. This apple is 15 cents."], ["A dime and a nickel", "One dime and one nickel pays for it."], ["Three nickels", "Three nickels pays for it too. Two ways!"], ["A pencil with a 20¢ tag", "Your turn. Which coins would you use? (Wait 5 seconds.) Two dimes is one way."], ["Thank you sign", "Pay the price on the tag. Come again!"]]};
 function ask(q,answer,others){return word(q,answer,[...new Set([answer,...others])].sort(()=>Math.random()-.5))}
 units.slice(14).forEach(u=>u[1].forEach(l=>{const ex=[];for(let i=0;i<60&&ex.length<2;i++){const q=l[6]();if(!ex.some(e=>e.q===q.q&&e.a===q.a))ex.push(q)}
   const show=q=>q.q.replace(/___/g,'(blank)').replace(/_$/,' (mark)');
   screens[l[0]]=[[l[1],l[3]],['The idea in big letters: '+l[2],l[2]],['Your hands doing the example',l[4]],[`${show(ex[0])} Choices: ${ex[0].c.join(' / ')}`,`Let's do one together. ${show(ex[0])} The answer is ${ex[0].a}`],[`${show(ex[1])} Choices: ${ex[1].c.join(' / ')}`,`Your turn. ${show(ex[1])} (Wait 5 seconds.) It is ${ex[1].a}`],[l[2],`${l[2]} Great work today. See you next time!`]]}));
 const script=l=>!screens[l[0]]?`<p><b>Hook:</b> ${l[3]}</p><p><b>Show:</b> ${l[4]}</p><p><b>Your turn (pause):</b> ${l[5]}</p><p><b>Recap:</b> ${l[2]}</p>`:screens[l[0]].map(([see,say],i)=>`<p><b>Page ${i+1}</b><br><span class="small">On screen: ${see}</span><br>Say: ${say}</p>`).join('');
-const record=(q,pick,ok)=>{try{const a=JSON.parse(localStorage.getItem('kk-log')||'[]');a.unshift({t:Date.now(),q,pick,ok});localStorage.setItem('kk-log',JSON.stringify(a.slice(0,20)))}catch(e){}};
+const record=(q,pick,ok)=>{if(!ok)sfx('oops');try{const a=JSON.parse(localStorage.getItem('kk-log')||'[]');a.unshift({t:Date.now(),q,pick,ok});localStorage.setItem('kk-log',JSON.stringify(a.slice(0,20)))}catch(e){}};
 function fresh(key,make,sig=x=>String(x)){
   let seen={};try{seen=JSON.parse(localStorage.getItem('kk-seen')||'{}')}catch(e){}
   const last=seen[key]||[];let x=make();for(let i=0;i<30&&last.includes(sig(x));i++)x=make();
   seen[key]=[sig(x),...last.filter(v=>v!==sig(x))].slice(0,3);try{localStorage.setItem('kk-seen',JSON.stringify(seen))}catch(e){}return x}
-function question(box,q,id,done,quiz){
+function question(box,q,id,done,quiz,label){
   box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
   const msg=box.querySelector('p');let first=true,over=false,misses=0;
   if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h)}
@@ -299,7 +333,7 @@ function question(box,q,id,done,quiz){
     msg.style.color=ok?'var(--ok)':'var(--warm)';
     if(!ok)explain(box,q,quiz?2:++misses);
     touched(id);if(ok)playTime(20);if(ok&&!quiz)progress(id);
-    if(ok||quiz){over=true;const n=document.createElement('button');n.textContent='Next question';box.append(n);n.onclick=done}
+    if(ok||quiz){over=true;const n=document.createElement('button');n.textContent=label||'Next question';box.append(n);n.onclick=done}
   }});
 }
 /* ---- characters: one drawing function for every helper, with a mood; figure() adds the body and pose ---- */
@@ -396,11 +430,44 @@ const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey'
 let pal={kind:'cat',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
 if(pal.kind==='animal')pal.kind='cat';if(!body[pal.kind])pal.kind='boy';
 const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
-const hush=()=>{try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
-const course=u=>['Grade 1 math','Grade 2 math','Grade 1 English'][Math.floor(u/7)];
-function speak(t,hook){hush();try{const u=new SpeechSynthesisUtterance(t.replace(/\p{Extended_Pictographic}/gu,''));const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
-  const best=['Natural','Premium','Enhanced','Samantha','Google US English','Karen','Aria','Jenny'].map(n=>v.find(x=>x.name.includes(n))).find(Boolean);if(best)u.voice=best;u.rate=.92;u.pitch=1.1;if(hook)hook(u);speechSynthesis.speak(u)}catch(e){}}
-function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(pal.sound)speak(t);else hush()}
+let voiceTurn=0,stopWait;
+const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
+/* [subject, name, grade, first unit, number of units] */
+const COURSES=[['math','Math',1,0,7],['math','Math',2,7,7],['english','English',1,14,7],['phonics','Phonics',1,21,2],['science','Science',1,23,2],['social','Social studies',1,25,2],['health','Health',1,27,2],['arts','Arts',1,29,2],['french','French',1,31,2]];
+const courseOf=u=>COURSES.find(c=>u>=c[3]&&u<c[3]+c[4]);
+const course=u=>`Grade ${courseOf(u)[2]} ${courseOf(u)[1]==='Math'?'math':courseOf(u)[1]}`,unitNo=u=>u-courseOf(u)[3]+1;
+/* Every spoken line is a recording in voice/NN.js, one clip per sentence. scripts/voice_lines.js lists the sentences. */
+const sentences=t=>(t.replace(/[0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}|\uFE0F/gu,'').match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>/[a-z0-9]/i.test(x));
+const hashOf=x=>{let h=2166136261,g=5381;for(const c of x.toLowerCase()){const n=c.codePointAt(0);h=Math.imul(h^n,16777619)>>>0;g=(Math.imul(g,33)+n)>>>0}return h.toString(16).padStart(8,'0')+g.toString(16).padStart(8,'0')};
+const PACK={},packs={};window.VOICEPACK=(n,clips)=>Object.assign(PACK,clips);
+function clip(sentence){
+  const h=hashOf(sentence),n=parseInt(h.slice(0,4),16)%64;
+  packs[n]=packs[n]||new Promise(done=>{const tag=document.createElement('script');tag.src=`voice/${n}.js`;tag.onload=done;tag.onerror=()=>{delete packs[n];tag.remove();done()};document.head.append(tag)});
+  return packs[n].then(()=>PACK[h]);
+}
+function speak(t){
+  hush();const me=voiceTurn;
+  return (async()=>{
+    await new Promise(ok=>setTimeout(ok,Math.max(0,sfxUntil-Date.now()))); // let the chime finish first
+    for(const one of sentences(t)){
+      if(me!==voiceTurn)return;const d=await clip(one);if(me!==voiceTurn)return;if(!d)continue;
+      await new Promise(done=>{stopWait=done;player.onplaying=null;player.onended=player.onerror=done;player.src='data:audio/mpeg;base64,'+d;player.play().catch(done)});
+    }
+  })();
+}
+/* little sounds, made on the spot: a chime for right, a soft boop for a miss, a jingle for big moments */
+let actx,sfxUntil=0,sfxLast=0;
+const TUNES={yay:[[523,0],[659,.08],[784,.16],[1047,.24]],oops:[[294,0],[233,.13]],jingle:[[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64],[1319,.76]]};
+const audio=()=>{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();return actx};
+function sfx(kind){
+  if(!pal.sound||(kind!=='jingle'&&Date.now()-sfxLast<250))return;sfxLast=Date.now();
+  try{const c=audio();TUNES[kind].forEach(([f,at])=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=kind==='oops'?'sine':'triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.32)});
+    sfxUntil=Date.now()+(TUNES[kind].at(-1)[1]+.3)*1000}catch(e){}
+}
+/* phones and iPads only play sound after a tap, so the first tap switches it on */
+addEventListener('pointerdown',()=>{try{audio()}catch(e){}if(!player.src){player.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';player.play().catch(()=>{})}},{capture:true,once:true});
+function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(/^(Good try|That is too much)/.test(t))sfx('oops');if(pal.sound)return speak(t);hush()}
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
 const HELPERS=[['cat','Cat'],['dog','Dog'],['robot','Robot'],['boy','Boy'],['girl','Girl']];
@@ -450,8 +517,8 @@ function dress(after){
         Object.entries(key==='pose'?POSES:MOODS).forEach(([v,n])=>line.append(chip(n,(key==='pose'?tryPose:tryMood)===v,()=>{if(key==='pose'){tryPose=v;tryMood=v==='sleep'?'sleepy':v==='cover'?'crying':'happy'}else tryMood=v;draw()})));return}
       if(CHOICES[key]){const [label,list]=CHOICES[key];line.innerHTML=`<b>${label}</b>`;
         list.filter(([,v])=>!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
-          const c=chip(have?n:`${n} · 🪙 ${cost}`,o[key]===v,()=>{if(!owned(key,v)){purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()});c.disabled=!have&&purse.coins<cost;line.append(c)});
-        if(key==='design'){const m=document.createElement('p');m.className='small';m.textContent=`You have ${purse.coins} coins. Earn more by getting things right.`;line.append(m)}return}
+          const c=chip(have?n:`${n} · 🪙 ${cost}`,o[key]===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()});c.disabled=!have&&!unlimited()&&purse.coins<cost;line.append(c)});
+        if(key==='design'){const m=document.createElement('p');m.className='small';m.textContent=`You have ${unlimited()?'unlimited':purse.coins} coins. Earn more by getting things right.`;line.append(m)}return}
       const [label,list]=key==='mark'?['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze'],['Mask','mask'],['Calico','calico'],['Tuxedo','tuxedo'],['Saddle','saddle']]]:swatches[key];
       line.innerHTML=`<b>${label}</b>`;
       list.forEach(([n,v])=>{const c=chip('',o[key]===v,()=>{pal[key]=v;draw()},'');if(key==='mark'){c.textContent=n;c.className='word'}else{c.style.background=v;c.setAttribute('aria-label',n+' '+label.toLowerCase());c.title=n}line.append(c)});
@@ -485,18 +552,18 @@ function shop(){
   again.onclick=()=>say(ask);change.onclick=()=>{run++;hush();setup()};
   give.onclick=()=>{
     if(locked)return;const inn=[...tray.querySelectorAll('.coin')],n=inn.length,s=stats['0-0']||(stats['0-0']=[0,0]);s[1]++;record(`Button shop: give ${want} buttons`,n,n===want);
-    if(n===want){s[0]++;save();pal.wins++;keep();locked=true;give.disabled=true;party();anim(who,[{transform:'none'},{transform:'translateY(-30px)'},{transform:'none'},{transform:'translateY(-20px)'},{transform:'none'}],800);anim(tray,[{transform:'none'},{transform:'scale(1.08)'},{transform:'none'}],500);
+    if(n===want){s[0]++;save();pal.wins++;keep();locked=true;give.disabled=true;party(pal.wins%3===0?'jingle':'yay');anim(who,[{transform:'none'},{transform:'translateY(-30px)'},{transform:'none'},{transform:'translateY(-20px)'},{transform:'none'}],800);anim(tray,[{transform:'none'},{transform:'scale(1.08)'},{transform:'none'}],500);
       say(pal.wins%3===0?`Level up! Your shop is now level ${1+pal.wins/3}.`:`Thank you! That is exactly ${want}.`);
       const nx=document.createElement('button');nx.textContent='Next customer';nx.onclick=shop;bar.prepend(nx);nx.focus();return}
-    save();locked=true;say(`Let's count them together. You have ${n}. The customer wants ${want}.`);
+    save();locked=true;sfx('oops');const told=say(`Let's count them together. You have ${n}. The customer wants ${want}.`);
     let k=0;const step=()=>{if(me!==run)return;if(k<n){anim(inn[k],[{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],400);inn[k].textContent=++k;setTimeout(step,450)}else{locked=false;say(n<want?`We need more. Add ${want-n}.`:`That is too many. Take away ${n-want}.`)}};
-    setTimeout(step,pal.sound?3500:900);
+    if(told)Promise.race([told,new Promise(ok=>setTimeout(ok,8000))]).then(step);else setTimeout(step,900);
   };
   say(ask);
 }
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const anim=(e,frames,ms,opts)=>calm.matches?null:e.animate(frames,Object.assign({duration:ms,easing:'cubic-bezier(.3,.7,.4,1)'},opts));
-function party(){earn(1);
+function party(tune='yay'){sfx(tune);earn(1);
   if(calm.matches)return;const c=['#f5a623','#5b9bd5','#4caf6d','#ec7fb0','#9775e8'];
   for(let i=0;i<60;i++){const p=document.createElement('i');p.className='confetti';p.style.left=r(0,100)+'vw';p.style.background=c[i%5];document.body.append(p);
     p.animate([{transform:'translateY(0) rotate(0)'},{transform:`translate(${r(-60,60)}px,105vh) rotate(${r(200,900)}deg)`}],{duration:r(1200,2400),delay:r(0,300),fill:'forwards'}).onfinish=()=>p.remove()}
@@ -565,7 +632,7 @@ function problems(){
 }
 function problemRound(kind,n,first){
   view.innerHTML='';run++;hush();
-  if(n===5){el(`<section class="card"><h2>Round done!</h2><p>${first} of 5 right on the first try.</p></section>`);const row=el('<div class="row"></div>');again(row,()=>render());party();return}
+  if(n===5){setTimeout(()=>sfx('jingle'),300);el(`<section class="card"><h2>Round done!</h2><p>${first} of 5 right on the first try.</p></section>`);const row=el('<div class="row"></div>');again(row,()=>render());party();return}
   const k=kind==='mix'?pick(Object.keys(KINDS_)):kind,p=KINDS_[k].make();let misses=0,over=false;
   el(`<section><span class="small">Story ${n+1} of 5</span><h1>${KINDS_[k].name}</h1></section>`);
   const box=el(`<section class="card"><p class="problem">${p.text}</p><button type="button">🔊 Read it to me</button><p class="things" aria-hidden="true">${p.pic}</p><div class="row"></div><p aria-live="polite"></p></section>`);
@@ -600,8 +667,8 @@ function factRound(k){
     const [text,a,l]=f;box.innerHTML=`<p class="fact">${text}</p><div class="row" style="justify-content:center"></div>`;
     near(a).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.lastChild.append(b);b.onclick=()=>{
       if(locked||me!==run)return;
-      if(c===a){score++;show();ask_();return}
-      locked=true;box.insertAdjacentHTML('beforeend',`<div class="hint">${line(...l)}<p>${FACTS[k].tip} It is ${a}.</p></div><button class="solid">Next</button>`);box.lastChild.onclick=ask_;
+      if(c===a){sfx('yay');score++;show();ask_();return}
+      locked=true;sfx('oops');box.insertAdjacentHTML('beforeend',`<div class="hint">${line(...l)}<p>${FACTS[k].tip} It is ${a}.</p></div><button class="solid">Next</button>`);box.lastChild.onclick=ask_;
     }});
   }
   ask_();
@@ -637,7 +704,7 @@ function code(level){
         const n=document.createElement('button');n.className='solid';n.textContent=level+1<MAPS.length?'Next path':'Play again';n.onclick=()=>code((level+1)%MAPS.length);ctl.replaceChildren(n);return}
       if(i===plan.length)return stop('Not there yet. Change your steps and try again.');
       const [,dx,dy]=ARROWS[plan[i]],x=at[0]+dx,y=at[1]+dy;list(i);i++;
-      if(x<0||y<0||x>4||y>4||rows[y][x]==='#')return stop('Bonk! That way is blocked. Fix that step.');
+      if(x<0||y<0||x>4||y>4||rows[y][x]==='#')return sfx('oops'),stop('Bonk! That way is blocked. Fix that step.');
       at=[x,y];draw();setTimeout(step,420);
     };step();
   };
@@ -669,7 +736,11 @@ function hub(){
   el('<h2>Think and solve</h2>');el('<div class="tiles"><a href="#problems"><span aria-hidden="true">🧩</span>Story problems</a><a href="#facts"><span aria-hidden="true">⏱️</span>Quick facts</a><a href="#code"><span aria-hidden="true">🤖</span>Code the path</a></div>');
   el('<h2>Games</h2>');
   el('<div class="tiles"><a href="#game"><span aria-hidden="true">🛍️</span>Button shop</a><a href="#balloons"><span aria-hidden="true">🎈</span>Balloon pop</a><a href="#eggs"><span aria-hidden="true">🥚</span>Fill the ten</a><a href="#train"><span aria-hidden="true">🚂</span>Pattern train</a><a href="#shapes"><span aria-hidden="true">🔺</span>Shape hunt</a><a href="#coins"><span aria-hidden="true">🐷</span>Piggy bank</a><a href="#spell"><span aria-hidden="true">🔤</span>Word builder</a><a href="#rhyme"><span aria-hidden="true">🎵</span>Rhyme time</a></div>');
+  el(`<div class="tiles">${Object.entries(SUBJECT_GAMES).map(([k,c])=>`<a href="#${c.route}"><span aria-hidden="true">${c.items[0][0]}</span>${c.name}</a>`).join('')}</div>`);
 }
+function subjectGame(key){const c=SUBJECT_GAMES[key],first=COURSES.find(x=>x[0]===key)[3];
+  round(c.name,first+'-0','',()=>{const [pic,thing,answer,...wrong]=fresh(c.route,()=>pick(c.items),x=>x[1]);
+    return {show:`<span class="car">${pic}</span><b class="price">${thing}</b>`,ask:`${thing}. ${c.ask}`,answer,yes:`Yes! ${answer}.`,options:[answer,...wrong].sort(()=>Math.random()-.5).map(x=>[x,x])}},()=>subjectGame(key))}
 function balloons(){
   const me=++run;view.innerHTML='';const [n,take]=fresh('balloons',()=>[r(5,10),r(1,4)]),colours=['#e5484d','#5b9bd5','#4caf6d','#f5a623','#9775e8'];let popped=0;
   el('<h1>Balloon pop</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
@@ -734,7 +805,7 @@ function coins(){
 /* the helper reacts and grows */
 const hat=()=>pal.wins>=6?'<path d="M24 24 28 2l13 12 9-14 9 14 13-12 4 22Z" fill="#f5c518" stroke="#8a6d00" stroke-width="2"/>':pal.wins>=3?'<path d="M50 0 68 26H32Z" fill="#e5484d"/><circle cx="50" cy="3" r="5" fill="#f5c518"/>':'';
 function cheer(t){
-  const h=location.hash.slice(1);if(!['game','balloons','eggs','train','shapes','coins','spell','rhyme'].includes(h))return;
+  const h=location.hash.slice(1);if(!['game','balloons','eggs','train','shapes','coins','spell','rhyme',...Object.values(SUBJECT_GAMES).map(c=>c.route)].includes(h))return;
   let b=view.querySelector('.buddy');if(!b){if(!pal.name||(h==='game'&&!view.querySelector('.who')))return;b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');b.innerHTML=`<svg viewBox="0 -8 100 108">${tint(pal.kind)}${hat()}</svg>`;view.append(b)}
   const s=b.firstChild;
   if(/^(Yes|Thank|Level)/.test(t))anim(s,[{transform:'none'},{transform:'translateY(-36px) rotate(-15deg)'},{transform:'translateY(0) scale(1.15,.85)'},{transform:'translateY(-28px) rotate(360deg)'},{transform:'none'}],1100);
@@ -786,7 +857,7 @@ function target(){
   if(h==='arcade')return [q('.screen')||q('.btn'),'Tap the game to start.'];
   if(h==='problems'||h==='facts')return [q('.pick button, .row button'),'Tap one to start.'];
   if(h==='code')return [q('.pad button'),'Add arrows, then press Go.'];
-  if(h.startsWith('cafe'))return [q('.friend')||q('.btn'),'Tap a friend to say hello.'];
+  if(h.startsWith('cafe'))return [q('.broken')||q('.rooms button')||q('.btn'),'Tap the floor to walk. Tap a yellow mark to fix it.'];
   if(h==='watch')return [q('.card .btn'),'Tap to watch it again.'];
   return [q('.picks button, .card .row button, .card > button, .btn.solid'),'Read the question, then tap your answer.'];
 }
@@ -798,7 +869,7 @@ const meanings={muddy:['🟤','Covered in wet, soft dirt.'],splash:['💦','To m
 /* recorded narration: Kokoro voice (Apache 2.0), word start times matched to the audio */
 const VOICE=__VOICE__;
 const player=new Audio();
-function playClip(key,text){hush();player.onplaying=player.onended=null;const d=VOICE.clip[key];if(!d){speak(text);return}player.src='data:audio/mpeg;base64,'+d;player.play().catch(()=>speak(text))}
+function playClip(key,text){hush();const d=VOICE.clip[key];if(!d){speak(text);return}player.src='data:audio/mpeg;base64,'+d;player.play().catch(()=>speak(text))}
 const stories=[
 ['The muddy dog','🐶','Max is a small dog. He ran into a muddy puddle. Splash went the water! Mia began to giggle. Now Max needs a bath.'],
 ['The bird nest','🐦','A bird made a nest in a tree. She put three tiny eggs in it. She sat on them to keep them warm. One day the eggs began to hatch.'],
@@ -879,7 +950,7 @@ const starText=id=>starred(id)?'⭐ You earned a star for this lesson!':'⭐'.re
 function progress(id){
   if(starred(id))return;done[id]=(done[id]||0)+1;try{localStorage.setItem('kk-done',JSON.stringify(done))}catch(e){}
   const line=view.querySelector('.starline');if(line)line.textContent=starText(id);
-  if(starred(id)){party();const g=gradeUnits(1).includes(+id.split('-')[0])?1:2;if(earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
+  if(starred(id)){party();const u=+id.split('-')[0],g=gradeUnits(1).includes(u)?1:gradeUnits(2).includes(u)?2:0;if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
 }
 const cap='<g class="cap"><path d="M50 -2 92 14 50 30 8 14Z" fill="#1b1f2a"/><path d="M30 24v12q20 10 40 0V24L50 32Z" fill="#1b1f2a"/><path d="M50 14 82 20v18" stroke="#f5c518" stroke-width="2.5" fill="none"/><circle cx="82" cy="40" r="4" fill="#f5c518"/></g>';
 const stage=document.createElement('dialog');stage.id='grad';document.body.append(stage);
@@ -894,13 +965,13 @@ function graduate(g){
   pal=mine;
   const button=(text,solid,fn)=>{const b=document.createElement('button');b.textContent=text;if(solid)b.className='btn solid';b.onclick=()=>{stage.close();fn&&fn()};row.append(b)};
   if(g===1)button('Start grade 2',true,()=>{try{localStorage.setItem('kk-grade',2)}catch(e){}location.hash=crew[2]||!pal.name?'home':'helper'});
-  if(crew[g]&&graduated(g))button('☁️ Visit the ice cream shop',false,()=>{location.hash='cafe'});
+  if(crew[g]&&graduated(g))button('Visit your restaurant',false,()=>{location.hash='cafe'});
   button('Close',g!==1);
   quiet();stage.showModal();
   anim(stage.querySelector('.walker'),[{transform:'translateX(-260px) rotate(-12deg)'},{transform:'translateX(-120px) rotate(12deg)'},{transform:'translateX(-40px) rotate(-8deg)'},{transform:'none'}],1600);
   anim(stage.querySelector('.cap'),[{transform:'translateY(-120px) rotate(-30deg)',opacity:0},{transform:'translateY(-120px)',opacity:0,offset:.6},{transform:'translateY(6px)',opacity:1,offset:.9},{transform:'none',opacity:1}],2600);
   anim(stage.querySelector('.scroll'),[{transform:'scale(0) rotate(-180deg)'},{transform:'scale(0)',offset:.7},{transform:'none'}],3200);
-  setTimeout(party,calm.matches?0:2500);setTimeout(()=>stage.open&&speak(`Congratulations for graduating grade ${g}!`),calm.matches?0:2600);
+  setTimeout(()=>party('jingle'),calm.matches?0:2500);setTimeout(()=>stage.open&&speak(`Congratulations for graduating grade ${g}!`),calm.matches?0:2600);
 }
 function hero(g){
   const n=earned(g),all=gradeLessons(g).length;
@@ -913,7 +984,7 @@ function hero(g){
 let today=null;try{today=JSON.parse(localStorage.getItem('kk-today')||'null')}catch(e){}
 if(today&&today.day!==new Date().toDateString())today=null;
 const keepToday=()=>{try{localStorage.setItem('kk-today',JSON.stringify(today))}catch(e){}};
-const gameFor=u=>u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
+const gameFor=u=>u>=21?SUBJECT_GAMES[courseOf(u)[0]].route:u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
 const stepHash=()=>today.step===0?`lesson-${today.u}-${today.i}`:today.step===1?gameFor(today.u):today.step===2?'today-quiz':'today-done';
 const go_=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
 // next lesson in order, with a refresher when an old one has not been practised for a while
@@ -954,84 +1025,145 @@ function adventureDone(){
   el(`<section class="card hero" style="text-align:center">${pal.name?face(pal.kind):''}<h1>🎉 Adventure complete!</h1><p>You learned, played and answered. You earned 5 bonus coins!</p></section>`);
   arcadeButton();
   el('<a class="btn solid" href="#home">Back home</a>');
-  speak('Adventure complete! Great job today.');
+  sfx('jingle');speak('Adventure complete! Great job today.');
 }
-/* arcade: real games, paid for with time earned in lessons */
+/* arcade: real games, played with lives earned in lessons. 60 points of work (3 right answers) is one life; no timer. */
 const MAXPLAY=900;let play=0,best={};try{play=Math.min(MAXPLAY,+localStorage.getItem('kk-play')||0);best=JSON.parse(localStorage.getItem('kk-best')||'{}')}catch(e){}
 const keepPlay=()=>{try{localStorage.setItem('kk-play',play);localStorage.setItem('kk-best',JSON.stringify(best))}catch(e){}};
-const clock=s=>{s=s<1?0:Math.ceil(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
-function playTime(s){play=Math.min(MAXPLAY,play+s);keepPlay();const c=view.querySelector('.playleft');if(c)c.textContent=clock(play)}
-// time on lessons counts too: one minute of play for every four spent learning, only while someone is active
+/* admin never runs out of coins or lives */
+const unlimited=()=>roleNow()==='admin';
+const livesNow=()=>unlimited()?99:Math.floor(play/60),lifeText=()=>unlimited()?'unlimited lives':`${livesNow()} ${livesNow()===1?'life':'lives'}`;
+function playTime(s){play=Math.min(MAXPLAY,play+s);keepPlay();const c=view.querySelector('.playleft');if(c)c.textContent=lifeText()}
+// time on lessons counts too: one life for every four minutes spent learning, only while someone is active
 let lastTouch=Date.now();['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>lastTouch=Date.now(),{passive:true}));
 setInterval(()=>{if(!document.hidden&&Date.now()-lastTouch<60000&&/^#(lesson-|quiz-|today-quiz|story-)/.test(location.hash))playTime(.25)},1000);
-function arcadeButton(){el(`<a class="btn arcade" href="#arcade"><span>🕹️ Arcade · <b class="playleft">${clock(play)}</b> of game time</span></a>`)}
+function arcadeButton(){el(`<a class="btn arcade" href="#arcade"><span>🕹️ Arcade · <b class="playleft">${lifeText()}</b></span></a>`)}
+const GAMES={
+  catch:{name:'Star catcher',how:'Slide to catch stars. Dodge clouds.'},hop:{name:'Rock hop',how:'Tap to jump over the rocks.'},
+  snake:{name:'Scoop snake',how:'Swipe or tap to turn. Eat scoops.'},memory:{name:'Memory match',how:'Find the two that match.',round:true},
+  mole:{name:'Scoop pop',how:'Tap each scoop as it pops up.',round:true}};
 function arcade(){
   el('<h1>🕹️ Arcade</h1>');
-  el(`<p>Game time left: <b class="playleft">${clock(play)}</b></p>`);
-  if(play<1){el('<section class="card"><p>No game time yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
+  el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
+  if(!livesNow()){el('<section class="card"><p>No lives yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
   const tabs=el('<div class="row" style="justify-content:center"></div>'),info=el('<p class="sub" aria-live="polite"></p>');
   const cv=el('<canvas class="screen" width="320" height="400" tabindex="0" aria-label="Game screen"></canvas>'),x=cv.getContext('2d'),me=run;
-  const hero_=pal.name?{cat:'🐱',dog:'🐶',robot:'🤖',boy:'👦',girl:'👧'}[pal.kind]:'⭐';
   const art=new Image();if(pal.name)art.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">${tint(pal.kind)}</svg>`);
-  const me_=(a,b)=>art.complete&&art.naturalWidth?x.drawImage(art,a-28,b-28,56,56):draw(hero_,a,b,44);
-  let game='catch',on=false,px=160,y=0,vy=0,things=[],score=0,lives=3,wait=0,last=0;
-  const draw=(e,a,b,size=34)=>{x.font=size+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,a,b)};
+  const me_=(a,b)=>art.complete&&art.naturalWidth?x.drawImage(art,a-28,b-28,56,56):(game==='catch'?basket(a,b):ball(a,b));
+  let game='catch',on=false,px=160,y=0,vy=0,things=[],score=0,safe=0,wait=0,last=0;
+  let cards=[],open=[],snake=[],dir=[0,-1],turn=[0,-1],food=[8,6],mole=null,left=0;
+  /* drawn shapes, not emojis: iPhones can leave emojis invisible on a canvas */
+  const shape_=(fill,line,path)=>{x.beginPath();path();x.fillStyle=fill;x.fill();x.lineWidth=3;x.strokeStyle=line;x.stroke()};
+  const star=(a,b,r_=19)=>shape_('#ffd43b','#8a6100',()=>{for(let i=0;i<10;i++){const t=i*Math.PI/5-Math.PI/2,d=i%2?r_*.48:r_;x[i?'lineTo':'moveTo'](a+d*Math.cos(t),b+d*Math.sin(t))}x.closePath()});
+  const cloud=(a,b)=>{const puffs=()=>[[-13,2,11],[1,-6,14],[15,2,10]].forEach(([dx,dy,r_])=>{x.moveTo(a+dx+r_,b+dy);x.arc(a+dx,b+dy,r_,0,7)});x.beginPath();puffs();x.lineWidth=5;x.strokeStyle='#2f3b47';x.stroke();x.fillStyle='#6b7a88';x.fill();x.strokeStyle='#1c6fb0';x.lineWidth=4;[-11,1,13].forEach(dx=>{x.beginPath();x.moveTo(a+dx,b+16);x.lineTo(a+dx-4,b+25);x.stroke()})};
+  const rock=(a,b)=>shape_('#7b7f86','#2f3237',()=>{x.moveTo(a-18,b+15);x.lineTo(a-12,b-6);x.lineTo(a+2,b-15);x.lineTo(a+16,b-4);x.lineTo(a+19,b+15);x.closePath()});
+  const basket=(a,b)=>shape_('#c9853f','#5b3710',()=>{x.moveTo(a-30,b-12);x.lineTo(a+30,b-12);x.lineTo(a+21,b+22);x.lineTo(a-21,b+22);x.closePath()});
+  const ball=(a,b)=>shape_('#1c7ed6','#0b4f8a',()=>x.arc(a,b,20,0,7));
+  const heart=(a,b)=>shape_('#e5484d','#8f1d22',()=>{x.moveTo(a,b+8);x.bezierCurveTo(a-16,b-4,a-6,b-15,a,b-5);x.bezierCurveTo(a+6,b-15,a+16,b-4,a,b+8)});
+  const DRAW={star,cloud,rock};
+  const scoop=(a,b,r_=17,fill='#f7a1c4')=>{shape_('#d9a35b','#8a5a2b',()=>{x.moveTo(a-r_*.7,b+2);x.lineTo(a+r_*.7,b+2);x.lineTo(a,b+r_*1.5);x.closePath()});shape_(fill,'#8a4a62',()=>x.arc(a,b-r_*.3,r_*.8,0,7))};
+  const burger=(a,b)=>{shape_('#e8a33d','#8a5a00',()=>x.arc(a,b-2,19,Math.PI,0));shape_('#7a3f1d','#4a2410',()=>x.rect(a-20,b+1,40,8));shape_('#e8a33d','#8a5a00',()=>x.rect(a-18,b+11,36,8))};
+  const fish=(a,b)=>shape_('#ff922b','#9c4a06',()=>{x.ellipse(a-4,b,16,11,0,0,7);x.moveTo(a+9,b);x.lineTo(a+22,b-11);x.lineTo(a+22,b+11);x.closePath()});
+  const PAIRS=[(a,b)=>star(a,b),(a,b)=>heart(a,b+4),(a,b)=>scoop(a,b-4),burger,fish,cloud];
+  const card=i=>[12+(i%3)*101,48+Math.floor(i/3)*86];
+  const hole=i=>[62+(i%3)*98,130+Math.floor(i/3)*100];
+  const label=(t,a,b,size=18,fill='#14232b')=>{x.fillStyle=fill;x.font=`bold ${size}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b)};
   function paint(){
     const sky=x.createLinearGradient(0,0,0,400);sky.addColorStop(0,'#a9d8ff');sky.addColorStop(1,'#ffe8c9');x.fillStyle=sky;x.fillRect(0,0,320,400);
-    if(game==='hop'){x.fillStyle='#6fbf73';x.fillRect(0,340,320,60);me_(60,316-y)}else me_(px,365);
-    things.forEach(t=>draw(t.e,t.x,t.y));
-    x.fillStyle='#14232b';x.font='bold 18px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText('Score '+score+(game==='catch'?'   '+'❤️'.repeat(lives):''),10,10);
-    if(!on){x.fillStyle='#000a';x.fillRect(0,150,320,90);x.fillStyle='#fff';x.textAlign='center';x.font='bold 22px sans-serif';x.fillText(play<1?"Time's up!":'Tap to start',160,170);x.font='15px sans-serif';x.fillText(play<1?'Do a lesson to earn more.':game==='catch'?'Catch stars. Dodge the rain clouds.':'Tap to jump over the rocks.',160,204)}
+    if(game==='hop'){x.fillStyle='#6fbf73';x.fillRect(0,340,320,60);me_(60,316-y);things.forEach(t=>rock(t.x,t.y))}
+    if(game==='catch'){me_(px,365);things.forEach(t=>DRAW[t.e](t.x,t.y))}
+    if(game==='memory')cards.forEach((c,i)=>{const [a,b]=card(i),up=c.done||open.includes(i);shape_(up?'#fff':'#1c7ed6','#0b4f8a',()=>x.rect(a,b,94,78));if(up)PAIRS[c.v](a+47,b+38);else label('?',a+47,b+40,30,'#fff')});
+    if(game==='snake'){x.fillStyle='#d8f5c8';x.fillRect(0,40,320,360);scoop(food[0]*20+10,food[1]*20+48,12);snake.slice(1).forEach(([a,b],i)=>shape_(['#f7a1c4','#fff0b3','#a8e6cf'][i%3],'#8a6d5a',()=>x.arc(a*20+10,b*20+50,9,0,7)));const [a,b]=snake[0]||[8,12];if(art.complete&&art.naturalWidth)x.drawImage(art,a*20-5,b*20+35,30,30);else ball(a*20+10,b*20+50)}
+    if(game==='mole')for(let i=0;i<9;i++){const [a,b]=hole(i);shape_('#8a5a2b','#5b3710',()=>x.ellipse(a,b+18,38,13,0,0,7));if(mole===i)scoop(a,b-8,28)}
+    x.fillStyle='#14232b';x.font='bold 18px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText(game==='memory'?'Pairs '+score+' of 6':game==='mole'?'Scoops '+score:'Score '+score,10,10);
+    for(let i=0;i<Math.min(livesNow(),5);i++)heart(298-i*24,20);if(livesNow()>5){x.textAlign='right';x.textBaseline='top';x.fillStyle='#14232b';x.font='bold 18px sans-serif';x.fillText(unlimited()?'∞':livesNow(),180,11)}
+    if(!on){x.fillStyle='#000c';x.fillRect(0,130,320,130);label(livesNow()?'Tap to start':'Out of lives',160,165,22,'#fff');label(livesNow()?GAMES[game].how:'Do a lesson to earn more.',160,205,15,'#fff');if(GAMES[game].round&&livesNow())label('Uses 1 life',160,232,13,'#ffd43b')}
   }
-  function end(){on=false;best[game]=Math.max(best[game]||0,score);keepPlay();info.textContent=`You scored ${score}. Best: ${best[game]}.`;paint()}
-  function reset(){on=false;px=160;y=vy=0;things=[];score=0;lives=3;wait=0;info.textContent=best[game]?`Best: ${best[game]}`:'';paint()}
+  function end(done){on=false;mole=null;best[game]=Math.max(best[game]||0,score);keepPlay();info.textContent=`${done||''} You scored ${score}. Best: ${best[game]}.`;if(done)party('jingle');paint()}
+  function reset(){on=false;px=160;y=vy=0;things=[];score=0;safe=0;wait=0;open=[];cards=[];mole=null;snake=[];info.textContent=best[game]?`Best: ${best[game]}`:'';paint()}
+  function lose(){play=Math.max(0,play-60);safe=1;sfx('oops');keepPlay();view.querySelectorAll('.playleft').forEach(c=>c.textContent=lifeText())}
+  function grow(){snake=[[8,12],[8,13],[8,14]];dir=turn=[0,-1]}
+  function feed(){do food=[r(0,15),r(0,16)];while(snake.some(p=>p[0]===food[0]&&p[1]===food[1]))}
+  function slither(){
+    dir=turn;const head=[snake[0][0]+dir[0],snake[0][1]+dir[1]];
+    if(head[0]<0||head[0]>15||head[1]<0||head[1]>16||snake.slice(0,-1).some(p=>p[0]===head[0]&&p[1]===head[1])){lose();grow();wait=1;return}
+    snake.unshift(head);if(head[0]===food[0]&&head[1]===food[1]){score++;sfx('yay');feed()}else snake.pop();
+  }
+  const steer=(a,b)=>{if(a!==-dir[0]||b!==-dir[1])turn=[a,b]};
+  function flip(i){
+    if(i<0||i>11||cards[i].done||open.includes(i)||open.length===2)return;open.push(i);
+    if(open.length===2){const [a,b]=open;
+      if(cards[a].v===cards[b].v){cards[a].done=cards[b].done=true;open=[];score++;sfx('yay');if(score===6){paint();return end('You found them all!')}}
+      else setTimeout(()=>{if(me===run&&open[0]===a){open=[];paint()}},900)}
+    paint();
+  }
   function step(now){
-    if(!on||me!==run)return keepPlay();
-    const dt=Math.min(.05,(now-last)/1000);last=now;play=Math.max(0,play-dt);view.querySelectorAll('.playleft').forEach(c=>c.textContent=clock(play));
-    const fast=1+Math.min(score,40)/40;wait-=dt;
+    if(!on||me!==run||game==='memory')return keepPlay();
+    const dt=Math.min(.05,(now-last)/1000);last=now;safe=Math.max(0,safe-dt);
+    const fast=1+Math.min(score,80)/40;wait-=dt;
+    if(game==='snake'){if(wait<=0){wait=Math.max(.16,.34-score*.008);slither()}}
+    else if(game==='mole'){if(wait<=0){if(!left)return end();left--;let n=r(0,8);while(n===mole)n=r(0,8);mole=n;wait=Math.max(.75,1.4-score*.03)}}
+    else{
     if(wait<=0){
-      if(game==='catch'){things.push({e:Math.random()<.72?'⭐':'🌧️',x:24+Math.random()*272,y:-20});wait=.8/fast}
-      else{things.push({e:'🪨',x:345,y:324});wait=(1.3+Math.random()*.9)/fast}
+      if(game==='catch'){things.push({e:Math.random()<.72?'star':'cloud',x:24+Math.random()*272,y:-20});wait=.8/fast}
+      else{things.push({e:'rock',x:345,y:324});wait=(1.3+Math.random()*.9)/fast}
     }
     if(game==='catch'){
       things.forEach(t=>t.y+=130*fast*dt);
-      things=things.filter(t=>{if(t.y>345&&t.y<395&&Math.abs(t.x-px)<34){if(t.e==='⭐')score++;else lives--;return false}return t.y<420});
+      things=things.filter(t=>{if(t.y>345&&t.y<395&&Math.abs(t.x-px)<34){if(t.e==='star'){score++;sfx('yay')}else lose();return false}return t.y<420});
     }else{
       vy-=1500*dt;y=Math.max(0,y+vy*dt);if(!y)vy=0;
       things.forEach(t=>t.x-=150*fast*dt);
-      for(const t of things){if(Math.abs(t.x-60)<26&&y<30){lives=0}if(!t.done&&t.x<34){t.done=true;score++}}
+      for(const t of things){if(!t.done&&!safe&&Math.abs(t.x-60)<26&&y<30){t.done=true;lose()}if(!t.done&&t.x<34){t.done=true;score++}}
       things=things.filter(t=>t.x>-30);
     }
-    if(lives<=0||play<=0)return end();
+    }
+    if(!livesNow()&&!GAMES[game].round)return end();
     paint();requestAnimationFrame(step);
   }
-  const start=()=>{if(play<1)return;reset();cv.scrollIntoView({block:'center'});on=true;last=performance.now();requestAnimationFrame(step)};
-  const at=e=>{const b=cv.getBoundingClientRect();px=Math.max(24,Math.min(296,(e.clientX-b.left)*320/b.width))};
+  const start=()=>{if(!livesNow())return;reset();cv.scrollIntoView({block:'center'});
+    if(GAMES[game].round){play=Math.max(0,play-60);keepPlay();view.querySelectorAll('.playleft').forEach(c=>c.textContent=lifeText())}
+    if(game==='memory')cards=[0,1,2,3,4,5,0,1,2,3,4,5].sort(()=>Math.random()-.5).map(v=>({v}));
+    if(game==='snake'){grow();feed();wait=.6}
+    if(game==='mole'){left=20;wait=.5}
+    on=true;paint();last=performance.now();requestAnimationFrame(step)};
+  const spot_=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*400/b.height]};
+  const at=e=>{px=Math.max(24,Math.min(296,spot_(e)[0]))};
   const act=()=>{if(!on)start();else if(game==='hop'&&y===0)vy=520};
-  cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});act();if(game==='catch')at(e)};
-  cv.onpointermove=e=>{if(on&&game==='catch')at(e)};
-  cv.onkeydown=e=>{if([' ','ArrowUp','ArrowLeft','ArrowRight','Enter'].includes(e.key))e.preventDefault();if([' ','ArrowUp','Enter'].includes(e.key))act();if(game==='catch'&&e.key==='ArrowLeft')px=Math.max(24,px-30);if(game==='catch'&&e.key==='ArrowRight')px=Math.min(296,px+30)};
-  [['catch','⭐ Star catcher'],['hop','🪨 Rock hop']].forEach(([k,n],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{keepPlay();game=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));reset()};tabs.append(b)});
+  let from=null;
+  cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});const was=on,[a,b]=spot_(e);act();from=[a,b];
+    if(game==='catch')at(e);
+    if(!was)return;
+    if(game==='memory')flip([...Array(12).keys()].find(i=>{const [cx,cy]=card(i);return a>=cx&&a<=cx+94&&b>=cy&&b<=cy+78})??-1);
+    if(game==='mole'&&mole!==null){const [hx_,hy]=hole(mole);if(Math.abs(a-hx_)<46&&Math.abs(b-hy)<52){score++;sfx('yay');mole=null;paint()}}
+    // snake: tap on the side you want to turn to
+    if(game==='snake'&&snake.length){const dx=a-(snake[0][0]*20+10),dy=b-(snake[0][1]*20+50);if(dir[0])steer(0,Math.sign(dy)||1);else steer(Math.sign(dx)||1,0)}};
+  cv.onpointermove=e=>{if(!on)return;if(game==='catch')at(e);if(game==='snake'&&from&&e.buttons){const [a,b]=spot_(e),dx=a-from[0],dy=b-from[1];if(Math.hypot(dx,dy)>24){Math.abs(dx)>Math.abs(dy)?steer(Math.sign(dx),0):steer(0,Math.sign(dy));from=[a,b]}}};
+  cv.onkeydown=e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k||[' ','Enter'].includes(e.key))e.preventDefault();
+    if(!on){if(k||[' ','Enter'].includes(e.key))start();return}
+    if(game==='snake'&&k)steer(...k);if(game==='hop'&&[' ','ArrowUp','Enter'].includes(e.key))act();if(game==='catch'&&k&&k[0])px=Math.max(24,Math.min(296,px+k[0]*30))};
+  Object.entries(GAMES).forEach(([k,g],i)=>{const b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{keepPlay();game=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));reset()};tabs.append(b)});
   reset();art.onload=()=>{if(!on&&me===run)paint()};
 }
 function home(){
   let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
-  const g=k===2?2:1,english=g===1&&(sub==='english'||k===3);
+  const g=k===2?2:1,subject=g===2?'math':k===3?'english':COURSES.some(c=>c[0]===sub)?sub:'math';
   if(crew[g])Object.assign(pal,crew[g]);
-  el(`<section><h1>Grade ${g} ${english?'English':'math'}</h1></section>`);
-  const picks=el(`<div class="row choose"><label>Grade <select id="gradepick"><option value="1">Grade 1</option><option value="2">Grade 2</option></select></label>${g===1?'<label>Subject <select id="subjectpick"><option value="math">Math</option><option value="english">English</option></select></label>':''}</div>`);
+  const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
+  el(`<section><h1>${course(mine[3])}</h1></section>`);
+  const picks=el(`<div class="row choose"><label>Grade <select id="gradepick"><option value="1">Grade 1</option><option value="2">Grade 2</option></select></label>${g===1?`<label>Subject <select id="subjectpick">${COURSES.filter(c=>c[2]===1).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label>`:''}</div>`);
   const choose=(id,value,key)=>{const x=picks.querySelector(id);if(!x)return;x.value=value;x.onchange=()=>{try{localStorage.setItem(key,x.value);if(key==='kk-subject')localStorage.setItem('kk-grade',1)}catch(e){}render()}};
-  choose('#gradepick',String(g),'kk-grade');choose('#subjectpick',english?'english':'math','kk-subject');
+  choose('#gradepick',String(g),'kk-grade');choose('#subjectpick',subject,'kk-subject');
   if(pal.name&&g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
   hero(g);
-  const units_=g===2?gradeUnits(2):gradeUnits(1).filter(u=>english?u>=14:u<7);
+  const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
   const openUnit=nx?nx[0]:units_[0];
-  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<details class="card unit"${u===openUnit?' open':''}><summary>${u%7+1}. ${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></summary><div class="list">${units[u][1].map((l,b)=>`<a class="btn" href="#lesson-${u}-${b}"><span>${l[0]}</span><span>${starred(u+'-'+b)?'⭐':'▶'}</span></a>`).join('')}<a class="btn solid" href="#quiz-${u}">Unit quiz</a></div></details>`)});
+  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<details class="card unit"${u===openUnit?' open':''}><summary>${unitNo(u)}. ${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></summary><div class="list">${units[u][1].map((l,b)=>`<a class="btn" href="#lesson-${u}-${b}"><span>${l[0]}</span><span>${starred(u+'-'+b)?'⭐':'▶'}</span></a>`).join('')}<a class="btn solid" href="#quiz-${u}">Unit quiz</a></div></details>`)});
 }
-/* one helper per grade; graduates retire to an ice cream shop in the clouds */
+/* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
 const looks=p=>Object.fromEntries(['kind','skin','hair','name',...LOOK_KEYS].map(k=>[k,p[k]]));
 const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
@@ -1065,10 +1197,10 @@ function grownUp(box,ok){
 }
 function friendsBox(){
   const c=el('<section class="card meaning"><h2>👫 Friends</h2><div></div></section>'),box=c.lastChild;
-  const start=()=>{box.innerHTML='<p>Visit a friend\'s ice cream shop. No chat, no names, no photos.</p><button>Open friends</button>';box.querySelector('button').onclick=()=>grownUp(box,open_)};
+  const start=()=>{box.innerHTML='<p>Visit a friend\'s restaurant. No chat, no names, no photos.</p><button>Open friends</button>';box.querySelector('button').onclick=()=>grownUp(box,open_)};
   const open_=()=>{
     const code=friendCode();
-    box.innerHTML='<p>Your shop code:</p><p class="code"></p>'+'<form class="row" style="justify-content:center"><input aria-label="Friend\'s shop code" placeholder="Friend\'s code" size="14"><button>Visit</button></form><p class="bad" role="status"></p>';
+    box.innerHTML='<p>Your restaurant code:</p><p class="code"></p>'+'<form class="row" style="justify-content:center"><input aria-label="Friend\'s restaurant code" placeholder="Friend\'s code" size="14"><button>Visit</button></form><p class="bad" role="status"></p>';
     box.querySelector('.code').textContent=code;
     box.querySelector('form').onsubmit=e=>{e.preventDefault();const f=readCode(box.querySelector('input').value);if(f){visiting=f;render()}else box.querySelector('.bad').textContent='That code did not work. Check it and try again.'};
   };
@@ -1083,8 +1215,8 @@ function progressCard(stars){
 /* shop coins: earned by getting things right, spent on the shop. No real money. */
 let purse={coins:0,owned:[],on:{}};try{Object.assign(purse,JSON.parse(localStorage.getItem('kk-purse')||'{}'))}catch(e){}
 const keepPurse=()=>{try{localStorage.setItem('kk-purse',JSON.stringify(purse))}catch(e){}};
-function earn(n){purse.coins+=n;keepPurse();const c=view.querySelector('.coincount');if(c)c.textContent=purse.coins}
-/* ---- the ice cream shop: an empty room the child fills with coins ---- */
+function earn(n){purse.coins+=n;keepPurse();const c=view.querySelector('.coincount');if(c&&!unlimited())c.textContent=purse.coins}
+/* ---- restaurant things bought with coins ---- */
 const SLOTS={walls:'Walls',floor:'Floor',seats:'Seats',tables:'Tables',counter:'Counter',lights:'Lights',extra:'Fun extras',hat:'Hats'};
 // [id, slot, name, price, colour]
 const WARES=[
@@ -1102,65 +1234,157 @@ const HATS={party:'<path d="M50 -8 68 24H32Z" fill="#e5484d"/><circle cx="50" cy
   crown:'<path d="M26 22 28 0l12 11 10-15 10 15 12-11 2 22Z" fill="#f5c518" stroke="#8a6d00" stroke-width="2"/>',
   flower:'<text x="50" y="22" font-size="30" text-anchor="middle">🌸</text>'};
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const shine='<path d="M0 0h400v190H0Z" fill="url(#shine)"/>';
-function room(){
+/* ---- the restaurant: two big rooms the helper walks around. Coins decorate it, lessons repair it. ---- */
+const ROOM_W=900,ROOM_H=560;
+const txt=(x,y,size,t,fill='#343a40')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="800" text-anchor="middle" fill="${fill}">${t}</text>`;
+const scoops=(x,y,list,r_=13)=>list.map((k,i)=>`<circle cx="${x+i*r_*1.5}" cy="${y}" r="${r_}" fill="${k}"/>`).join('');
+const FOOD={
+  cone:(x,y)=>`<path d="M${x-12} ${y}h24l-12 30Z" fill="#d9a35b"/><circle cx="${x}" cy="${y-6}" r="14" fill="#f7a1c4"/>`,
+  shake:(x,y)=>`<path d="M${x+4} ${y-26} ${x-1} ${y-8}" stroke="#e03131" stroke-width="4"/><path d="M${x-13} ${y-10}h26l-4 40h-18Z" fill="#f7a1c4" stroke="#b0577a"/><ellipse cx="${x}" cy="${y-10}" rx="14" ry="6" fill="#fff"/>`,
+  burger:(x,y)=>`<path d="M${x-20} ${y+4}a20 16 0 0 1 40 0Z" fill="#e8a33d"/><rect x="${x-21}" y="${y+5}" width="42" height="5" rx="2" fill="#51b848"/><rect x="${x-20}" y="${y+10}" width="40" height="8" rx="4" fill="#7a3f1d"/><rect x="${x-19}" y="${y+19}" width="38" height="9" rx="4" fill="#e8a33d"/>`,
+  fries:(x,y)=>[-10,-4,2,8].map((d,i)=>`<rect x="${x+d}" y="${y-14-(i%2)*7}" width="5" height="30" fill="#ffd43b" stroke="#c99400"/>`).join('')+`<path d="M${x-15} ${y}h30l-5 30h-20Z" fill="#e03131"/>`,
+  pizza:(x,y)=>`<path d="M${x-20} ${y-6}h40L${x} ${y+30}Z" fill="#ffd966" stroke="#d9822b" stroke-width="4"/>${[[-6,2],[7,4],[0,15]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="4" fill="#c92a2a"/>`).join('')}`};
+function diningArt(){
   const w=purse.on.walls,f=purse.on.floor,c=purse.on.counter,l=purse.on.lights,x=id=>purse.on[id];
   const wall=chosen('walls')?.[4]||'#e6e2dc',floor=chosen('floor')?.[4]||'#c9c4bd';
-  let s=`<svg class="room" viewBox="0 0 400 290" role="img" aria-label="Inside your ice cream shop"><defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="400" height="190" fill="${wall}"/>`;
-  if(w==='w-stripe')s+=many(10,i=>`<rect x="${i*40}" width="20" height="190" fill="#ffe3ec"/>`);
-  if(w==='w-stars')s+=many(26,i=>`<circle cx="${(i*67)%392+4}" cy="${(i*43)%180+6}" r="${i%3?1.6:3}" fill="#ffe066"/>`);
-  if(w==='w-brick')s+=many(10,row=>`<path d="M0 ${row*19}h400${many(10,i=>`M${i*44+(row%2?22:0)} ${row*19}v19`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
-  if(w==='w-gold')s+=many(8,i=>`<rect x="${i*50+6}" y="12" width="38" height="120" rx="6" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+shine;
-  s+=`<rect y="190" width="400" height="100" fill="${floor}"/>`;
-  if(f==='f-wood')s+=many(7,i=>`<path d="M0 ${200+i*15}h400" stroke="#8a5a2b" stroke-width="2"/><path d="M${(i*97)%360+20} ${200+i*15}v15" stroke="#8a5a2b" stroke-width="2"/>`);
-  if(f==='f-check')s+=many(5,row=>many(10,i=>(i+row)%2?'':`<rect x="${i*40}" y="${190+row*20}" width="40" height="20" fill="#fff"/>`));
-  if(f==='f-blue')s+=many(5,row=>`<path d="M0 ${190+row*20}h400${many(11,i=>`M${i*40} ${190+row*20}v20`)}" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
-  if(f==='f-cloud')s+=many(14,i=>`<ellipse cx="${(i*89)%400}" cy="${205+(i*37)%80}" rx="34" ry="12" fill="#fff"/>`);
-  if(f==='f-gold')s+=`<g transform="translate(0 190) scale(1 .53)">${shine}</g>`+many(9,i=>`<path d="M${i*50} 190 ${i*66-64} 290" stroke="#fff3bf" stroke-width="2"/>`);
-  s+='<rect y="187" width="400" height="6" fill="#0002"/>';
-  // the window and door frame stay even in an empty shop
-  if(x('x-window'))s+='<g><rect x="14" y="40" width="72" height="72" rx="8" fill="#a5d8ff" stroke="#fff" stroke-width="6"/><path d="M50 40v72M14 76h72" stroke="#fff" stroke-width="4"/><ellipse cx="34" cy="62" rx="14" ry="7" fill="#fff"/><ellipse cx="66" cy="92" rx="14" ry="7" fill="#fff"/></g>';
-  if(x('x-rainbow'))s+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${312+i*5} 108a${42-i*5} ${42-i*5} 0 0 1 ${84-i*10} 0" stroke="${k}" stroke-width="5" fill="none"/>`).join('');
-  const body_=chosen('counter')?.[4]||'#b9b2a8';
-  s+=`<rect x="104" y="64" width="192" height="42" rx="8" fill="#fff" stroke="#0003"/><text x="200" y="92" font-size="20" font-weight="800" text-anchor="middle" fill="#495057">ICE CREAM</text>`;
-  if(c)s+=`<g>${[['#f7a1c4',132],['#fff0b3',177],['#a5673f',223],['#a8e6cf',268]].map(([k,cx])=>`<circle cx="${cx}" cy="136" r="13" fill="${k}"/><circle cx="${cx-9}" cy="139" r="8" fill="${k}"/><circle cx="${cx+9}" cy="139" r="8" fill="${k}"/>`).join('')}</g>`;
-  s+=`<rect x="96" y="140" width="208" height="52" rx="6" fill="${body_}"/><rect x="90" y="136" width="220" height="10" rx="4" fill="${c==='c-gold'?'#fff3bf':'#fff'}" stroke="#0003"/>`;
-  if(c==='c-pink')s+=many(9,i=>`<rect x="${104+i*22}" y="148" width="10" height="42" fill="#fff" opacity=".75"/>`);
-  if(c==='c-gold')s+=`<g transform="translate(96 146) scale(.52 .24)">${shine}</g>`;
-  if(l==='l-string')s+='<path d="M0 14q50 26 100 0t100 0 100 0 100 0" stroke="#495057" fill="none"/>'+many(16,i=>`<circle cx="${i*26+10}" cy="${22+(i%2)*5}" r="5" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
-  if(l==='l-lamp')s+=[70,200,330].map(cx=>`<path d="M${cx} 0v28" stroke="#495057" stroke-width="3"/><path d="M${cx-20} 46a20 18 0 0 1 40 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="48" rx="12" ry="5" fill="#fff3bf"/>`).join('');
-  if(l==='l-chand')s+='<path d="M200 0v22M160 30q40 30 80 0M176 30q24 40 48 0" stroke="#e9bc2f" stroke-width="4" fill="none"/>'+[160,176,200,224,240].map((cx,i)=>`<circle cx="${cx}" cy="${i===2?52:30}" r="6" fill="#fff3bf" stroke="#e9bc2f"/><path d="M${cx} ${i===2?58:36}l-4 8 4 6 4-6Z" fill="#d0ebff" stroke="#74c0fc"/>`).join('');
-  if(x('x-balloons'))s+=[['#ff6b6b',318,126],['#74c0fc',338,114],['#ffd43b',332,140]].map(([k,cx,cy])=>`<path d="M330 190 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="11" ry="14" fill="${k}"/>`).join('');
-  if(x('x-plant'))s+=[24,306].map(px=>`<g transform="translate(${px} 160)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>`).join('');
-  if(x('x-juke'))s+='<g transform="translate(44 126)"><path d="M0 70V26a22 22 0 0 1 44 0v44Z" fill="#e03131"/><path d="M8 32a14 14 0 0 1 28 0v10H8Z" fill="#ffd43b"/><path d="M10 50h24M10 56h24M10 62h24" stroke="#fff" stroke-width="3"/></g>';
-  if(x('x-fish'))s+='<g transform="translate(318 152)"><rect width="64" height="38" rx="4" fill="#74c0fc" stroke="#495057" stroke-width="3"/><path d="M12 14l12 6-12 6 3-6Z M50 24l-12 6 12 6-3-6Z" fill="#ff922b"/><rect y="38" width="64" height="10" fill="#495057"/></g>';
-  return s+'</svg>';
+  let s=`<rect width="900" height="260" fill="${wall}"/>`;
+  if(w==='w-stripe')s+=many(18,i=>`<rect x="${i*50}" width="25" height="260" fill="#ffe3ec"/>`);
+  if(w==='w-stars')s+=many(60,i=>`<circle cx="${(i*151)%892+4}" cy="${(i*47)%245+6}" r="${i%3?2:3.5}" fill="#ffe066"/>`);
+  if(w==='w-brick')s+=many(11,row=>`<path d="M0 ${row*24}h900${many(17,i=>`M${i*56+(row%2?28:0)} ${row*24}v24`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
+  if(w==='w-gold')s+=many(12,i=>`<rect x="${i*75+10}" y="14" width="55" height="200" rx="8" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+'<rect width="900" height="260" fill="url(#shine)"/>';
+  s+=`<rect y="260" width="900" height="300" fill="${floor}"/>`;
+  if(f==='f-wood')s+=many(12,i=>`<path d="M0 ${275+i*25}h900M${(i*197)%860+20} ${275+i*25}v25M${(i*331+240)%860} ${275+i*25}v25" stroke="#8a5a2b" stroke-width="2" fill="none"/>`);
+  if(f==='f-check')s+=many(8,row=>many(18,i=>(i+row)%2?'':`<rect x="${i*50}" y="${260+row*40}" width="50" height="40" fill="#fff"/>`));
+  if(f==='f-blue')s+=many(8,row=>`<path d="M0 ${260+row*40}h900${many(19,i=>`M${i*50} ${260+row*40}v40`)}" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
+  if(f==='f-cloud')s+=many(34,i=>`<ellipse cx="${(i*197)%900}" cy="${285+(i*61)%265}" rx="48" ry="18" fill="#fff"/>`);
+  if(f==='f-gold')s+='<rect y="260" width="900" height="300" fill="url(#shine)"/>'+many(13,i=>`<path d="M${i*75} 260 ${i*105-180} 560" stroke="#fff3bf" stroke-width="2"/>`);
+  s+='<rect y="255" width="900" height="9" fill="#0002"/>';
+  // window (a sky view once bought) and the door to the kitchen
+  s+=`<rect x="30" y="60" width="150" height="130" rx="10" fill="${x('x-window')?'#74c0fc':'#cfe8fb'}" stroke="#fff" stroke-width="9"/><path d="M105 60v130M30 125h150" stroke="#fff" stroke-width="6"/>`;
+  if(x('x-window'))s+='<ellipse cx="68" cy="94" rx="24" ry="12" fill="#fff"/><ellipse cx="142" cy="160" rx="24" ry="12" fill="#fff"/><circle cx="148" cy="92" r="15" fill="#ffd43b"/>';
+  s+='<rect x="780" y="62" width="100" height="200" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="830" cy="125" r="26" fill="#cfe8fb" stroke="#fff" stroke-width="4"/><circle cx="798" cy="175" r="6" fill="#ffd43b"/>'+txt(830,52,19,'KITCHEN','#495057');
+  // menu board and counter
+  s+='<rect x="240" y="30" width="330" height="108" rx="12" fill="#2b3a42" stroke="#fff" stroke-width="5"/>'+txt(405,54,20,'MENU','#fff')+FOOD.cone(280,88)+FOOD.shake(342,90)+FOOD.burger(405,78)+FOOD.fries(468,88)+FOOD.pizza(530,86);
+  const front=chosen('counter')?.[4]||'#b9b2a8';
+  if(c)s+=[['#f7a1c4',262],['#fff0b3',342],['#a5673f',422],['#a8e6cf',502]].map(([k,cx])=>scoops(cx,176,[k,k,k],11)).join('');
+  s+=`<rect x="225" y="186" width="360" height="100" rx="10" fill="${front}"/><rect x="215" y="180" width="380" height="16" rx="7" fill="${c==='c-gold'?'#fff3bf':'#fff'}" stroke="#0003"/>`;
+  if(c==='c-pink')s+=many(13,i=>`<rect x="${240+i*26}" y="198" width="13" height="86" fill="#fff" opacity=".75"/>`);
+  if(c==='c-gold')s+='<rect x="225" y="196" width="360" height="90" fill="url(#shine)"/>';
+  s+=txt(405,250,26,'ORDER HERE','#343a40');
+  if(l==='l-string')s+='<path d="M0 8q56 34 112 0t113 0 112 0 113 0 112 0 113 0 112 0 113 0" stroke="#495057" stroke-width="2" fill="none"/>'+many(32,i=>`<circle cx="${i*28+12}" cy="${20+(i%2)*8}" r="7" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
+  else if(l==='l-chand')s+=[200,680].map(cx=>`<path d="M${cx} 0v26M${cx-56} 34q56 46 112 0" stroke="#e9bc2f" stroke-width="5" fill="none"/>`+[-56,-28,0,28,56].map(d=>`<circle cx="${cx+d}" cy="${d?38:62}" r="9" fill="#fff3bf" stroke="#e9bc2f"/>`).join('')).join('');
+  else s+=[200,680].map(cx=>`<path d="M${cx} 0v30" stroke="#495057" stroke-width="3"/>`+(l==='l-lamp'?`<path d="M${cx-30} 58a30 28 0 0 1 60 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="60" rx="18" ry="7" fill="#fff3bf"/>`:`<circle cx="${cx}" cy="42" r="13" fill="#fff3bf" stroke="#868e96" stroke-width="2"/>`)).join('');
+  if(x('x-rainbow'))s+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${620+i*8} 190a${68-i*8} ${68-i*8} 0 0 1 ${136-i*16} 0" stroke="${k}" stroke-width="8" fill="none"/>`).join('');
+  if(x('x-balloons'))s+=[['#ff6b6b',196,108],['#74c0fc',222,92],['#ffd43b',212,128]].map(([k,cx,cy])=>`<path d="M210 250 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="17" ry="22" fill="${k}"/>`).join('');
+  if(x('x-plant'))s+=[34,720].map(px=>`<g transform="translate(${px} 208) scale(1.6)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>`).join('');
+  if(x('x-juke'))s+='<g transform="translate(626 190) scale(1.3)"><path d="M0 70V26a22 22 0 0 1 44 0v44Z" fill="#e03131"/><path d="M8 32a14 14 0 0 1 28 0v10H8Z" fill="#ffd43b"/><path d="M10 50h24M10 56h24M10 62h24" stroke="#fff" stroke-width="3"/></g>';
+  if(x('x-fish'))s+='<g transform="translate(70 222) scale(1.5)"><rect width="64" height="38" rx="4" fill="#74c0fc" stroke="#495057" stroke-width="3"/><path d="M12 14l12 6-12 6 3-6Z M50 24l-12 6 12 6-3-6Z" fill="#ff922b"/><rect y="38" width="64" height="10" fill="#495057"/></g>';
+  return s;
 }
-// a chair behind the helper and a table in front; nothing until they are bought
-function chairArt(){
-  const s=chosen('seats');if(!s)return '';const k=s[4];
-  const shape=s[0]==='s-stool'?`<rect x="30" y="44" width="60" height="12" rx="6" fill="${k}"/><path d="M42 56 34 90M78 56l8 34" stroke="${k}" stroke-width="7"/>`
-   :s[0]==='s-booth'?`<rect x="4" y="4" width="112" height="70" rx="22" fill="${k}"/><path d="M30 10v50M60 10v50M90 10v50" stroke="#0003" stroke-width="3"/>`
-   :`<rect x="24" y="2" width="72" height="62" rx="${s[0]==='s-gold'?34:12}" fill="${k}" stroke="#0004" stroke-width="2"/><path d="M32 62v28M88 62v28" stroke="${k}" stroke-width="8"/>${s[0]==='s-gold'?'<circle cx="60" cy="10" r="6" fill="#e03131"/>':''}`;
-  return `<svg class="chair" viewBox="0 0 120 92" aria-hidden="true">${shape}</svg>`;
+function kitchenArt(){
+  let s='<rect width="900" height="260" fill="#dbeafe"/>'+many(7,row=>`<path d="M0 ${row*40}h900${many(23,i=>`M${i*40} ${row*40}v40`)}" stroke="#fff" stroke-width="3" fill="none"/>`);
+  s+='<rect y="260" width="900" height="300" fill="#ced4da"/>'+many(8,row=>many(18,i=>(i+row)%2?'':`<rect x="${i*50}" y="${260+row*40}" width="50" height="40" fill="#e9ecef"/>`));
+  s+='<rect x="20" y="62" width="100" height="200" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="70" cy="125" r="26" fill="#cfe8fb" stroke="#fff" stroke-width="4"/>'+txt(70,52,19,'DINING','#495057');
+  // grill with its hood, sink, blender, fridge, freezer
+  s+='<path d="M165 20h150l24 60H141Z" fill="#868e96"/><rect x="150" y="180" width="180" height="100" rx="8" fill="#495057"/><rect x="160" y="170" width="160" height="16" rx="5" fill="#212529"/>'+[195,240,285].map(cx=>`<ellipse cx="${cx}" cy="170" rx="18" ry="7" fill="#7a3f1d"/>`).join('')+[180,215,250].map(cx=>`<circle cx="${cx}" cy="215" r="8" fill="#ff922b"/>`).join('')+txt(240,265,18,'GRILL','#fff');
+  s+='<rect x="355" y="190" width="150" height="90" rx="6" fill="#adb5bd"/><rect x="345" y="182" width="170" height="14" rx="5" fill="#f1f3f5"/><path d="M430 182v-42q0-16 26-12v14" stroke="#868e96" stroke-width="9" fill="none"/>'+txt(430,250,18,'SINK');
+  s+='<rect x="525" y="190" width="100" height="90" rx="6" fill="#c9853f"/><path d="M552 120h46l-7 52h-32Z" fill="#f7a1c4" stroke="#5b8fb0" stroke-width="3"/><rect x="556" y="172" width="38" height="20" rx="4" fill="#495057"/><rect x="548" y="108" width="54" height="12" rx="5" fill="#495057"/>';
+  s+='<rect x="650" y="60" width="100" height="222" rx="10" fill="#f8f9fa" stroke="#868e96" stroke-width="4"/><path d="M650 140h100M734 96v26M734 160v40" stroke="#868e96" stroke-width="5"/>'+txt(696,250,17,'FRIDGE');
+  s+='<rect x="765" y="180" width="120" height="102" rx="8" fill="#a5d8ff" stroke="#5b8fb0" stroke-width="4"/>'+scoops(792,180,['#f7a1c4','#fff0b3','#a5673f','#a8e6cf'],14)+txt(825,250,17,'ICE CREAM');
+  s+='<rect x="350" y="40" width="270" height="10" fill="#8a5a2b"/>'+FOOD.burger(385,12)+FOOD.cone(445,12)+FOOD.shake(505,12)+FOOD.pizza(575,12);
+  return s;
 }
-function tableArt(treats){
-  const t=chosen('tables');
-  return `<span class="set">${t?`<svg viewBox="0 0 140 56" aria-hidden="true"><path d="M70 16v32M48 52h44" stroke="${t[0]==='t-gold'?'#b08d00':'#6c5540'}" stroke-width="7"/><ellipse cx="70" cy="13" rx="62" ry="10" fill="${t[4]}" stroke="#0004" stroke-width="2"/></svg>`:''}${treats||''}</span>`;
+// a table with its chairs, and any friend sitting at it, drawn from the back to the front
+const TABLES=[[290,485],[560,390],[165,378],[725,500]];
+function tableSet([cx,cy],guest){
+  const seat=chosen('seats'),t=chosen('tables'),sk=seat?.[4]||'#adb5bd',tk=t?.[4]||'#dee2e6',id=seat?.[0]||'s-stool';
+  const chair=dx=>`<g transform="translate(${cx+dx} ${cy})">${id==='s-booth'?`<rect x="-34" y="-62" width="68" height="94" rx="20" fill="${sk}"/>`:id==='s-stool'?`<rect x="-22" y="0" width="44" height="12" rx="6" fill="${sk}"/><path d="M-12 12-18 46M12 12l6 34" stroke="${sk}" stroke-width="7"/>`:`<rect x="-24" y="-56" width="48" height="62" rx="${id==='s-gold'?22:8}" fill="${sk}" stroke="#0004" stroke-width="2"/><path d="M-18 6v40M18 6v40" stroke="${sk}" stroke-width="8"/>`}</g>`;
+  return chair(-70)+chair(70)+(guest||'')+`<path d="M${cx} ${cy}v48M${cx-28} ${cy+48}h56" stroke="${t?.[0]==='t-gold'?'#b08d00':'#868e96'}" stroke-width="9"/><ellipse cx="${cx}" cy="${cy}" rx="72" ry="17" fill="${tk}" stroke="#0004" stroke-width="2"/>`+FOOD.shake(cx-26,cy-30)+FOOD.cone(cx+26,cy-30);
 }
-const SUNDAE='<svg viewBox="0 0 40 50" class="treat" aria-hidden="true"><path d="M6 24h28l-8 18h-12z" fill="#cfefff" stroke="#5b8fb0"/><path d="M14 46h12M20 42v4" stroke="#5b8fb0" stroke-width="2.5"/><circle cx="14" cy="22" r="8" fill="#f7a1c4"/><circle cx="26" cy="22" r="8" fill="#a5673f"/><circle cx="20" cy="15" r="8" fill="#fff0b3"/><circle cx="20" cy="6" r="4" fill="#e03131"/></svg>';
-const SHAKE='<svg viewBox="0 0 40 50" class="treat" aria-hidden="true"><path d="M26 2 21 20" stroke="#e03131" stroke-width="4"/><path d="M9 16h22l-4 30H13z" fill="#f7a1c4" stroke="#b0577a"/><ellipse cx="20" cy="16" rx="12" ry="6" fill="#fff"/><path d="M11 28h18" stroke="#fff" stroke-width="3" opacity=".7"/></svg>';
+/* things that can break: where the trouble shows, and where the helper stands to mend it */
+const BREAKS={
+  light:{name:'light',room:'dining',at:[680,62],stand:[680,305]},window:{name:'window',room:'dining',at:[105,115],stand:[120,305]},
+  till:{name:'counter',room:'dining',at:[560,185],stand:[560,322]},table:{name:'table',room:'dining',at:[645,372],stand:[545,420]},
+  grill:{name:'grill',room:'kitchen',at:[240,165],stand:[240,322]},sink:{name:'sink',room:'kitchen',at:[430,150],stand:[430,322]},
+  blender:{name:'blender',room:'kitchen',at:[575,135],stand:[575,322]},fridge:{name:'fridge',room:'kitchen',at:[700,105],stand:[700,322]},
+  freezer:{name:'freezer',room:'kitchen',at:[825,180],stand:[825,335]}};
+const DOORS={dining:{to:'kitchen',stand:[830,295],enter:[140,330]},kitchen:{to:'dining',stand:[70,295],enter:[770,330]}};
+function breakThings(){
+  const now=Date.now();purse.broken=(purse.broken||[]).filter(k=>BREAKS[k]);
+  if(now-(purse.brokeAt||0)<120000)return;
+  const free=room=>Object.keys(BREAKS).filter(k=>BREAKS[k].room===room&&!purse.broken.includes(k));
+  ['dining','kitchen'].forEach(room=>{if(!purse.broken.some(k=>BREAKS[k].room===room))purse.broken.push(pick(free(room)))});
+  purse.brokeAt=now;keepPurse();
+}
+/* repairs are questions from lessons already finished, or the one being worked on now */
+function repairLesson(){
+  const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=[...gradeLessons(1),...gradeLessons(2)].filter(starred);
+  return pick(current?[...known,current,current]:known);
+}
+let where='dining',spot=[405,400];
+function restaurant(guests,onGuest,fixable){
+  const wrap=el(`<div class="resto"><svg viewBox="0 0 900 560" role="application" aria-label="Your restaurant. Tap the floor to walk."><defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g class="scenery"></g><g class="behind"></g><g class="walker"></g><g class="infront"></g><g class="marks"></g></svg></div>`);
+  const nav=el('<div class="row rooms" style="justify-content:center"><button data-room="dining">Dining room</button><button data-room="kitchen">Kitchen</button></div>');
+  const note=el('<p class="sub" aria-live="polite"></p>'),card=el('<section class="card repair" hidden></section>');
+  const svg=wrap.firstChild,[,scenery,behind,walker,infront,marks]=svg.children,me=run;
+  const who=pal.name?pal:{kind:'cat'};
+  const art=figure(who,HATS[purse.on.hat]||'').replace('<svg ','<svg x="-66" y="-170" width="132" height="180" ');
+  let trip=0,x=spot[0],y=spot[1];
+  const camera=()=>{const b=wrap.getBoundingClientRect(),w=Math.min(ROOM_W,ROOM_H*b.width/(b.height||1))||ROOM_W;svg.setAttribute('viewBox',`${Math.max(0,Math.min(ROOM_W-w,x-w/2))} 0 ${w} ${ROOM_H}`)};
+  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(.75+(y-260)/560).toFixed(3)})`);
+    // furniture lower on the screen is in front of the helper
+    [...behind.children,...infront.children].forEach(t=>(+t.dataset.y+40>y?infront:behind).append(t));camera()};
+  function walk(tx,ty,then){
+    const mine=++trip,sx=x,sy=y,d=Math.hypot(tx-sx,ty-sy),ms=calm.matches?1:Math.max(150,d*2.4),t0=performance.now();
+    const step=now=>{if(mine!==trip||me!==run)return;const k=Math.min(1,(now-t0)/ms);x=sx+(tx-sx)*k;y=sy+(ty-sy)*k;spot=[x,y];place(k<1?Math.abs(Math.sin(now/80))*9:0);if(k<1)requestAnimationFrame(step);else then&&then()};
+    requestAnimationFrame(step);
+  }
+  const hit=(node,label,fn)=>{node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',label);node.onclick=e=>{e.stopPropagation();fn()};node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}};
+  const node=(parent,html,cls)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=html;if(cls)g.setAttribute('class',cls);parent.append(g);return g};
+  function mend(k){
+    const b=BREAKS[k],id=repairLesson(),[u,i]=id.split('-').map(Number),l=units[u][1][i];
+    if(pal.sound)speak(`Let's fix the ${b.name}.`);
+    card.hidden=false;card.innerHTML=`<h2>Fix the ${b.name}</h2><p class="small">A question from ${l[0]}</p><div></div>`;
+    question(card.lastChild,fresh(id,l[6],q=>q.q+q.a+(q.dots||'')),id,()=>{
+      purse.broken=purse.broken.filter(n=>n!==k);purse.brokeAt=Date.now();keepPurse();card.hidden=true;card.innerHTML='';
+      party('jingle');earn(4);show();note.textContent='All fixed! Great job.';if(pal.sound)speak(note.textContent)},false,'Fix it');
+    card.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+  }
+  function go(to){
+    if(to===where)return;const door=DOORS[where];card.hidden=true;
+    walk(...door.stand,()=>{where=door.to;[x,y]=door.enter;spot=[x,y];show()});
+  }
+  function show(){
+    trip++;card.hidden=true;scenery.innerHTML=where==='dining'?diningArt():kitchenArt();behind.innerHTML='';infront.innerHTML='';marks.innerHTML='';
+    walker.innerHTML=art;
+    if(where==='dining')TABLES.forEach((spot_,i)=>{const g=node(behind,tableSet(spot_),'table');g.dataset.y=spot_[1];
+      const guest=guests[i];if(!guest)return;const f=node(g,`<g transform="translate(${spot_[0]-58} ${spot_[1]+22})">${guest.art.replace('<svg ','<svg x="-56" y="-150" width="112" height="152" ')}${txt(0,42,18,guest.label)}<rect x="-55" y="-145" width="110" height="190" fill="transparent"/></g>`,'friend');
+      g.insertBefore(f,g.children[2]);hit(f,guest.aria,()=>onGuest(i,f.querySelector('.figure')))});
+    const door=node(marks,`<rect x="${DOORS[where].stand[0]-50}" y="62" width="100" height="200" fill="transparent"/>`,'door');hit(door,'Go to the '+(where==='dining'?'kitchen':'dining room'),()=>go(DOORS[where].to));
+    const broken=fixable?purse.broken.filter(k=>BREAKS[k].room===where):[];
+    broken.forEach(k=>{const b=BREAKS[k],[bx,by]=b.at;const g=node(marks,`<circle cx="${bx}" cy="${by}" r="52" fill="transparent"/><g class="alarm"><path d="M${bx-48} ${by+14}l18 -10 -4 16 16 -8M${bx+48} ${by-14}l-18 10 4 -16 -16 8" stroke="#e8590c" stroke-width="5" fill="none"/><circle cx="${bx}" cy="${by}" r="24" fill="#ffd43b" stroke="#e8590c" stroke-width="5"/>${txt(bx,by+11,32,'!','#c92a2a')}</g>`,'broken');
+      g.dataset.thing=k;hit(g,`The ${b.name} is broken. Walk over and fix it.`,()=>walk(...b.stand,()=>mend(k)))});
+    nav.querySelectorAll('button').forEach(btn=>{const n=fixable?purse.broken.filter(k=>BREAKS[k].room===btn.dataset.room).length:0;btn.textContent=(btn.dataset.room==='dining'?'Dining room':'Kitchen')+(n?` (${n} to fix)`:'');btn.setAttribute('aria-pressed',btn.dataset.room===where)});
+    note.textContent=broken.length?`Uh oh, the ${BREAKS[broken[0]].name} is broken. Tap it to fix it.`:'Tap the floor to walk around.';
+    place();
+  }
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.room));
+  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;walk(Math.max(50,Math.min(850,p.x)),Math.max(292,Math.min(540,p.y)))});
+  if(fixable)breakThings();
+  if(window.ResizeObserver)new ResizeObserver(camera).observe(wrap);
+  show();
+}
 let shopTab='walls';
 function cafeShop(){
-  const c=el(`<section class="card"><h2>🛍️ Fix up your shop</h2><p>🪙 <b class="coincount">${purse.coins}</b> coins. Earn them by getting things right.</p><div class="shoptabs" role="group" aria-label="What to change"></div><div class="wares"></div></section>`);
+  const c=el(`<section class="card"><h2>Decorate your restaurant</h2><p>🪙 <b class="coincount">${unlimited()?'Unlimited':purse.coins}</b> coins. Earn them by getting things right.</p><div class="shoptabs" role="group" aria-label="What to change"></div><div class="wares"></div></section>`);
   const tabs=c.querySelector('.shoptabs'),list=c.querySelector('.wares');
   Object.entries(SLOTS).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',k===shopTab);b.onclick=()=>{shopTab=k;again_()};tabs.append(b)});
   const again_=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
   WARES.filter(w=>w[1]===shopTab).forEach(([id,slot,name,price,col])=>{
     const have=purse.owned.includes(id),on=isOn(id,slot),b=document.createElement('button');
     b.innerHTML=`${col?`<i style="background:${col}"></i>`:''}<span>${name}</span><span>${on?'✓ In use':have?'Use':'🪙 '+price}</span>`;b.className='ware';b.setAttribute('aria-pressed',on);
-    b.disabled=!have&&purse.coins<price;
-    b.onclick=()=>{if(!have){purse.coins-=price;purse.owned.push(id)}purse.on[slot==='extra'?id:slot]=on?'':slot==='extra'?1:id;keepPurse();again_()};
+    b.disabled=!have&&!unlimited()&&purse.coins<price;
+    b.onclick=()=>{if(!have){if(!unlimited())purse.coins-=price;purse.owned.push(id)}purse.on[slot==='extra'?id:slot]=on?'':slot==='extra'?1:id;keepPurse();again_()};
     list.append(b)});
 }
 const inPreview=()=>{try{return !!localStorage.getItem('kk-backup')}catch(e){return false}};
@@ -1186,7 +1410,7 @@ function preview(){
     const box=el('<section class="card"></section>');grownUp(box,startPreview);return;
   }
   el('<p>Everything is unlocked. Nothing you do here is kept.</p>');
-  el(`<div class="tiles">${[['home','🏠','Lessons'],['games','🎮','Games'],['arcade','🕹️','Arcade'],['cafe','🍦','Ice cream shop'],['helper','🧒','Helpers'],['read','📖','Stories'],['report','📊','Progress report'],['watch','✨','Watch numbers']].map(([h,e,n])=>`<a href="#${h}"><span aria-hidden="true">${e}</span>${n}</a>`).join('')}</div>`);
+  el(`<div class="tiles">${[['home','🏠','Lessons'],['games','🎮','Games'],['arcade','🕹️','Arcade'],['cafe','🍦','Restaurant'],['helper','🧒','Helpers'],['read','📖','Stories'],['report','📊','Progress report'],['watch','✨','Watch numbers']].map(([h,e,n])=>`<a href="#${h}"><span aria-hidden="true">${e}</span>${n}</a>`).join('')}</div>`);
   const b=el('<button class="solid">Leave admin</button>');b.onclick=()=>endPreview();
 }
 /* who is using it. A grown-up question guards the other views; this is not real security */
@@ -1308,31 +1532,24 @@ function cafe(preview){
   if(preview)friends=[[1,looks(pal)]];
   const away=visiting;visiting=null;
   if(away)friends=away;
-  el(`<h1>☁️ ${away?"A friend's ice cream shop":'The ice cream shop'}</h1>`);
-  const sky=el(`<div class="cafe" style="background:${chosen('floor')?.[4]||'#c9c4bd'}">${room()}<div class="tables"></div></div>`),tables=sky.lastChild;
-  if(!friends.length){
-    if(!away)tables.innerHTML=(chairArt()||chosen('tables'))?[0,1].map(()=>`<div class="friend">${chairArt()}${tableArt()}</div>`).join(''):'';
-    el(`<p class="sub">${away?'Your friend has not graduated a grade yet.':'It is quiet up here. Graduate a grade and your helper will come to relax.'}</p>`);
-    if(away)progressCard(away.stars);else{cafeShop();friendsBox()}el('<a class="btn solid" href="#home">Back to my lessons</a>');return}
-  const talk=el('<section class="card meaning" aria-live="polite"><p>Tap a friend to say hello.</p></section>');
-  const treats=[SUNDAE+SHAKE,SHAKE+SUNDAE];
-  friends.forEach(([g,p],i)=>{
-    const name=away?'Friend':p.name||'Sam',b=document.createElement('button');b.className='friend';b.setAttribute('aria-label',`${name}, grade ${g} helper`);
-    b.innerHTML=`${away?'':chairArt()}${figure(p,!away&&HATS[purse.on.hat]||cap)}${away?`<span class="set">${treats[i%2]}</span>`:tableArt(treats[i%2])}<b></b>`;b.querySelector('b').textContent=`${name} · Grade ${g}`;if(away)b.setAttribute('aria-label',`Friend's grade ${g} helper`);
-    const art=b.querySelector('.figure');
-    const say_=(text,move)=>{talk.querySelector('p').textContent=text;speak(text);if(move)anim(art,move,900)};
-    b.onclick=()=>{
-      say_(away?'Hello! Thanks for visiting.':pick([`Hi! It's me, ${name}. I loved grade ${g} with you.`,`${name} waves. You are doing great down there!`,`This is a nice place to rest. I still remember all ${gradeLessons(g).length} stars.`]),[{transform:'none'},{transform:'translateY(-24px) rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'none'}]);
-      talk.querySelectorAll('.row').forEach(x=>x.remove());
-      const row=document.createElement('div');row.className='row';row.style.justifyContent='center';
-      [['✋ High five',`High five! Smack!`,[{transform:'none'},{transform:'scale(1.3) rotate(15deg)'},{transform:'none'}]],
-       ['🥤 Share a milkshake','Slurp! That milkshake was so good.',[{transform:'none'},{transform:'scale(.9,1.12)'},{transform:'scale(1.1,.9)'},{transform:'none'}]],
-       ['🍒 Add a cherry',`Yum! Thank you for the cherry.`,[{transform:'none'},{transform:'scale(1.15,.85)'},{transform:'scale(.9,1.1)'},{transform:'none'}]],
-       ['💃 Dance',`Watch my moves!`,[{transform:'none'},{transform:'translateX(-20px) rotate(-25deg)'},{transform:'translateX(20px) rotate(25deg)'},{transform:'rotate(360deg)'},{transform:'none'}]]
-      ].forEach(([label,text,move])=>{const c=document.createElement('button');c.textContent=label;c.onclick=()=>say_(text,move);row.append(c)});
-      talk.append(row)};
-    tables.append(b)});
-  if(away){progressCard(away.stars);const back=el('<button class="solid">Back to my shop</button>');back.onclick=()=>render()}
+  el(`<h1>${away?"A friend's restaurant":'Your restaurant'}</h1>`);
+  const talk=el('<section class="card meaning" aria-live="polite" hidden></section>');
+  const list=friends.map(([g,p])=>{const name=away?'Friend':p.name||'Sam';return {g,name,art:figure(p,!away&&HATS[purse.on.hat]||cap),label:`${name} · Grade ${g}`,aria:away?`Friend's grade ${g} helper`:`${name}, grade ${g} helper`}});
+  restaurant(list,(i,art)=>{
+    const {g,name}=list[i];talk.hidden=false;talk.innerHTML='<p></p>';
+    const say_=(text,move)=>{talk.querySelector('p').textContent=text;speak(text.replace(", "+name+'.','.').replace(name+' waves. ',''));if(move)anim(art,move,900)};
+    say_(away?'Hello! Thanks for visiting.':pick([`Hi! It's me, ${name}. I loved grade ${g} with you.`,`${name} waves. You are doing great down there!`,`This is a nice place to rest. I still remember all ${gradeLessons(g).length} stars.`]),[{transform:'none'},{transform:'translateY(-24px) rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'none'}]);
+    const row=document.createElement('div');row.className='row';row.style.justifyContent='center';
+    [['✋ High five',`High five! Smack!`,[{transform:'none'},{transform:'scale(1.3) rotate(15deg)'},{transform:'none'}]],
+     ['🥤 Share a milkshake','Slurp! That milkshake was so good.',[{transform:'none'},{transform:'scale(.9,1.12)'},{transform:'scale(1.1,.9)'},{transform:'none'}]],
+     ['🍒 Add a cherry',`Yum! Thank you for the cherry.`,[{transform:'none'},{transform:'scale(1.15,.85)'},{transform:'scale(.9,1.1)'},{transform:'none'}]],
+     ['💃 Dance',`Watch my moves!`,[{transform:'none'},{transform:'translateX(-20px) rotate(-25deg)'},{transform:'translateX(20px) rotate(25deg)'},{transform:'rotate(360deg)'},{transform:'none'}]]
+    ].forEach(([label,text,move])=>{const c=document.createElement('button');c.textContent=label;c.onclick=()=>say_(text,move);row.append(c)});
+    talk.append(row);talk.scrollIntoView({block:'nearest'});
+  },!away);
+  if(away)progressCard(away.stars);
+  else if(!pal.name)el('<a class="btn" href="#helper">Set up your own helper</a>');
+  if(away){const back=el('<button class="solid">Back to my restaurant</button>');back.onclick=()=>render()}
   else{cafeShop();friendsBox()}
   el('<a class="btn" href="#home">Back to my lessons</a>');
 }
@@ -1349,7 +1566,7 @@ function watch(){
     const me=++run,A=a,B=b;stage.innerHTML='';hush();
     const wait=ms=>new Promise((ok,no)=>setTimeout(()=>me===run?ok():no('stop'),ms));
     // show a caption, read it out, and move on only when both the time and the voice are done
-    const caption=async(t,ms)=>{cap.textContent=t;const said=pal.sound?new Promise(done=>{speak(t,u=>{u.onend=u.onerror=done});setTimeout(done,6000)}):0;await Promise.all([wait(ms),said]);if(me!==run)throw 'stop'};
+    const caption=async(t,ms)=>{cap.textContent=t;const said=pal.sound?Promise.race([speak(t),new Promise(done=>setTimeout(done,8000))]):0;await Promise.all([wait(ms),said]);if(me!==run)throw 'stop'};
     const tell=(e,t,ms=900)=>{eq.textContent=e;return caption(t,ms)};
     async function count(list){for(let i=0;i<list.length;i++){list[i].textContent=i+1;await wait(450)}}
     if(kind===0){
@@ -1379,8 +1596,8 @@ function watch(){
 }
 /* ---- front pages ---- */
 function startPage(){
-  el(`<section class="card hero" style="text-align:center"><h1>Welcome to KumarKademy</h1><p>Free math and reading for young elementary school kids. Nothing to set up.</p><div class="row" style="justify-content:center"><a class="btn solid" href="#home">Start learning</a><a class="btn" href="#parent">I am a parent</a></div></section>`);
-  el('<div class="tiles"><a href="#helper">🧒<br>Set up a helper</a><a href="#shop">🍦<br>Ice cream shop</a><a href="#strips">✏️<br>K Strips</a><a href="#about">❓<br>About</a><a href="#login">🔑<br>Log in</a></div>');
+  el(`<section class="card hero" style="text-align:center"><h1>Welcome to KumarKademy</h1><p>Free lessons and games for young elementary school kids. Nothing to set up.</p><div class="row" style="justify-content:center"><a class="btn solid" href="#home">Start learning</a><a class="btn" href="#parent">I am a parent</a></div></section>`);
+  el('<div class="tiles"><a href="#helper">🧒<br>Set up a helper</a><a href="#shop">🍦<br>Restaurant</a><a href="#strips">✏️<br>K Strips</a><a href="#about">❓<br>About</a><a href="#login">🔑<br>Log in</a></div>');
 }
 function aboutPage(){
   el('<h1>About KumarKademy</h1>');
@@ -1439,12 +1656,12 @@ function drawIcons(root){
     bits.forEach((t,i)=>{if(i%2){const s=document.createElement('span');s.className='ic';s.setAttribute('aria-hidden','true');s.innerHTML=`<svg viewBox="0 0 24 24">${ICON[EMOJI[t]]}</svg>`;f.append(s)}else if(t)f.append(t)});n.replaceWith(f)});
 }
 function render(){
-  let h=location.hash.slice(1)||'start';if(h==='shop')h='cafe';
+  let h=location.hash.slice(1)||'start';if(h==='shop'||h==='restaurant')h='cafe';
   document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();
   const L=h.match(/^lesson-(\d+)-(\d)$/),Q=h.match(/^quiz-(\d+)$/);
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
-    el(`<section><span class="small">${course(u)} · Unit ${u%7+1}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
+    el(`<section><span class="small">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
     el(`<div class="video"><b>▶ Video goes here</b><span>${l[1]}</span></div>`);
     
     el(`<section class="card"><h2>Read</h2><p>${l[2]}</p></section>`);
@@ -1461,6 +1678,8 @@ function render(){
     pal.name?shop():setup();
   }else if(h==='games'){
     hub();
+  }else if(Object.values(SUBJECT_GAMES).some(c=>c.route===h)){
+    subjectGame(Object.keys(SUBJECT_GAMES).find(k=>SUBJECT_GAMES[k].route===h));
   }else if(h==='balloons'){
     balloons();
   }else if(h==='eggs'){
@@ -1525,11 +1744,11 @@ function render(){
     let log=[];try{log=JSON.parse(localStorage.getItem('kk-log')||'[]')}catch(e){}
     if(log.length){el('<h2>Latest answers</h2>');const c=el('<section class="card"></section>');log.forEach(x=>{const d=document.createElement('p');d.textContent=`${x.ok?'✅':'❌'} ${x.q} Answered ${x.pick}. `;const t=document.createElement('span');t.className='small';t.textContent=new Date(x.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});d.append(t);c.append(d)})}
     el('<button>🎓 Preview the graduation</button>').onclick=()=>graduate(1);
-    el('<a class="btn" href="#cafe-preview">☁️ Preview the ice cream shop</a>');
+    el('<a class="btn" href="#cafe-preview">Preview the restaurant</a>');
     el('<a class="btn" href="#scripts">Video scripts (for the teacher)</a>');
   }else if(h==='scripts'){
     el('<h1>All video scripts</h1>');
-    units.forEach((u,a)=>u[1].forEach((l,b)=>el(`<details class="card"><summary>${course(a)} · ${a%7+1}.${b+1} ${l[0]}</summary>${script(l)}</details>`)));
+    units.forEach((u,a)=>u[1].forEach((l,b)=>el(`<details class="card"><summary>${course(a)} · ${unitNo(a)}.${b+1} ${l[0]}</summary>${script(l)}</details>`)));
   }else{
     home();
   }
@@ -1540,6 +1759,10 @@ const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
 const label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark'};
 try{const t=localStorage.getItem('kk-theme');if(t)root.dataset.theme=t}catch(e){}
 mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
+const soundBtn=document.createElement('button');soundBtn.type='button';soundBtn.id='soundbtn';mode.after(soundBtn);
+const soundLabel=()=>{soundBtn.textContent=pal.sound?'Sound on':'Sound off';soundBtn.setAttribute('aria-pressed',pal.sound)};soundLabel();
+document.getElementById('menu').addEventListener('toggle',soundLabel);
+soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
 sys.addEventListener('change',label);new MutationObserver(label).observe(root,{attributeFilter:['data-theme']});label();
 const menu=document.getElementById('menu');
 addEventListener('hashchange',()=>menu.open=false);
