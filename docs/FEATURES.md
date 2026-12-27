@@ -43,3 +43,4 @@
 - **Sparkle Quest** (ideas from Prodigy, with our own creatures and nothing to buy): a map of six lands seen from a corner. Three right answers, easy then harder, send sparkles and make a friend. XP and levels, 12 friends, one comes along. No fighting and no losing.
 - **Children's screens (27 Dec):** home with big picture tiles; a bottom bar with Home, Learn, Play, Quest and Shop; grade and subject buttons; lessons as a path of round stepping stones; questions read aloud on their own when sound is on. Progress, worksheets, roles, light or dark, About and Log in are under Grown-ups.
 - **Battle Arena:** turn-based battles from the quest map, open after grade 1 is finished. Three moves: easy, medium and hard questions hit for 1, 2 or 3. A wrong answer gives the other side a turn. Winning gives coins and XP.
+- Shading and shadows throughout; each quest land has its own scenery; every game on Play has its own picture.

@@ -64,3 +64,5 @@ The restaurant floor is a 600 by 600 square. `P(u,v)` puts a floor point on scre
 ## Navigation
 
 `PLACES` and `ART` draw the bottom bar (`#dock`) and the home tiles (`tile`). `startPage` is home, `home` is Learn, `hub` is Play, `grownPage` holds the grown-up links, the role picker and light or dark.
+
+Graphics: the shared gradients are in the hidden `#lights` svg before `<main>`; `soft()` draws a shadow. No blur filters, so it stays light on old tablets. `scene()`, `pad()`, `island()` and `DECO` draw the quest.

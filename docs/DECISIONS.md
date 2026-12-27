@@ -16,3 +16,4 @@
 - Take ideas from Prodigy (27 Dec), but with original art and nothing locked behind payment. The restaurant is seen diagonally.
 - Everything must be super kid friendly (27 Dec): big pictures, few words, read aloud. There is no drop-down menu for children; grown-up pages sit behind the Grown-ups button.
 - He likes a battle option that opens after a certain grade (27 Dec). Set to after grade 1 until he says otherwise.
+- Graphics (27 Dec): he wants depth and shadows but light on memory. Pictures instead of small line icons for games. The helper shown on the home page is the child's own pet.
