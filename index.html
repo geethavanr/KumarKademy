@@ -123,10 +123,9 @@ button.egg.loose{min-width:0;min-height:46px;padding:0;touch-action:none;cursor:
 .advbar{position:sticky;bottom:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border:3px solid var(--accent);border-radius:18px;padding:10px 14px;font-weight:700}
 .list button.ware{display:flex;justify-content:space-between;gap:8px;width:100%}button.ware:disabled{opacity:.5}
 .decor{position:relative;text-align:center;font-size:56px;line-height:1}
-.resto{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 16px),120vh);aspect-ratio:900/560;border-radius:22px;overflow:hidden;border:3px solid var(--line)}.resto>svg{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}.resto .friend,.resto .broken,.resto .door{cursor:pointer}.resto .table>:not(.friend){pointer-events:none}.alarm{animation:alarm .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes alarm{50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.alarm{animation:none}}
+.questmap svg,.duel svg{width:100%;height:auto;display:block}.land{cursor:pointer;color:var(--fg)}.duel svg svg{width:160px;height:200px}.bar{height:14px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--warm)}.team button{display:grid;justify-items:center;gap:4px}.team svg{width:64px;height:80px}.team button[aria-pressed=true]{outline:4px solid var(--warm)}.resto{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 16px),120vh);aspect-ratio:900/620;border-radius:22px;overflow:hidden;border:3px solid var(--line)}.resto>svg{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}.resto .friend,.resto .broken,.resto .door{cursor:pointer}.resto .table>:not(.friend){pointer-events:none}.alarm{animation:alarm .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes alarm{50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.alarm{animation:none}}
 .screen{display:block;width:100%;max-width:min(360px,56vh);margin:8px auto;border-radius:20px;touch-action:none}
-header nav{position:relative;align-items:center;margin-left:auto}.menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 16px;display:flex;align-items:center;border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:800}
-.menu summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:6px;width:min(260px,80vw);max-height:70vh;overflow:auto;padding:10px;background:var(--card);border:2px solid var(--accent);border-radius:16px}
+header nav{align-items:center;margin-left:auto}
 .choose label{display:flex;gap:8px;align-items:center;font-weight:700}.choose select{font:700 17px var(--body);min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--fg)}
 .unit summary{cursor:pointer;font:600 20px var(--head);display:flex;justify-content:space-between;gap:10px;min-height:32px}.unit summary span{font-size:16px;white-space:nowrap}.unit[open] summary{margin-bottom:12px}
 .preview{display:flex;justify-content:center}.preview svg{width:200px;height:200px}
@@ -156,13 +155,49 @@ header nav{position:relative;align-items:center;margin-left:auto}.menu summary{l
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
 @media print{header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
-.menu>div{display:grid;grid-template-columns:1fr 1fr;width:min(340px,92vw);align-content:start}.menu>div h4{grid-column:1/-1;margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}.menu>div .btn{justify-content:flex-start;gap:6px;font-size:15px;padding:0 10px;min-height:46px;display:flex;align-items:center}.menu>div label,.menu>div #mode{grid-column:1/-1}
-@media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}.menu summary{padding:0 10px}}
+@media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
+
+/* ---- child-friendly look: large, round, chunky ---- */
+body{font-size:19px}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.btn,button{border-radius:18px;min-height:56px;font-size:18px;box-shadow:0 4px 0 var(--line);justify-content:center}
+.btn:active,button:active{translate:0 3px;box-shadow:0 1px 0 var(--line)}
+.card{border-radius:24px;border-width:3px}
+h1{font-size:34px}
+header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;justify-content:center}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;justify-content:center;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:3px solid var(--line)}
+#dock a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:18px;text-decoration:none;color:var(--fg);font:600 15px var(--head);border:3px solid transparent}
+#dock a[aria-current]{background:var(--bg);border-color:var(--accent)}
+#dock .art{width:40px;height:40px}
+.welcome{flex-direction:row!important;align-items:center;justify-content:center}.welcome>svg{width:120px;height:150px;flex:none}.welcome p{margin:6px 0 0;font-weight:800}
+.hear{align-self:center}
+.big-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.big-tiles a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border-radius:28px;background:var(--tile);color:#fff;text-decoration:none;font:600 24px var(--head);text-align:center;box-shadow:0 6px 0 #0003}
+.big-tiles a:active{translate:0 4px;box-shadow:0 2px 0 #0003}
+.big-tiles .art{width:92px;height:92px;background:#fff;border-radius:50%;padding:14px;box-sizing:border-box}
+.small-tiles a{font-size:20px;padding:12px 8px}.small-tiles .art{width:66px;height:66px;padding:10px}
+@media(min-width:700px){.big-tiles:not(.small-tiles){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chips button{flex:1 1 auto;font-size:18px;min-width:0}.chips button[aria-pressed=true]{background:var(--accent);color:var(--on);outline:none}
+.unit h2{display:flex;justify-content:space-between;gap:8px;font-size:22px;margin-bottom:12px}.unit h2 span{white-space:nowrap;font-size:17px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.path a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--fg);text-align:center;font-size:14px;font-weight:700;line-height:1.25}
+.path i{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 30px var(--head);font-style:normal;background:var(--bg);border:4px solid var(--accent);color:var(--accent);box-shadow:0 5px 0 var(--line)}
+.path .won i{background:#ffd43b;border-color:#e67700;color:#7a4100}.path .now i{background:var(--accent);color:var(--on);animation:glow .9s ease-in-out infinite alternate}
+.path i .art{width:40px;height:40px}
+@media(max-width:360px){.path i{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){.path .now i{animation:none}}
+.card h3{font-size:26px}.row button{min-height:72px;min-width:96px;font-size:28px}.row.chips button,.row.acts button,.row.rooms button,.row.shoptabs button{min-height:56px;font-size:18px}
+.advbar{bottom:104px}#nudge{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.list .btn .small{margin-left:auto}
+@media(max-width:520px){header nav{gap:6px}#backbtn,#helpbtn,#soundbtn,#grownbtn{min-width:48px}}
+.row.chips[data-scroll]{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;min-width:0}.row.chips[data-scroll] button{flex:none}
+@media(max-width:520px){.wrap{gap:12px}.welcome>svg{width:84px;height:104px}.welcome h1{font-size:28px}.big-tiles{gap:10px}.big-tiles a{padding:10px 6px;gap:4px;font-size:22px;border-radius:24px}.big-tiles .art{width:70px;height:70px;padding:10px}.small-tiles a{font-size:18px;padding:8px 6px}.small-tiles .art{width:48px;height:48px;padding:7px}}
 </style>
 <div class="wrap">
-<header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><details class="menu" id="menu"><summary aria-label="Menu">☰<span class="wide"> Menu</span></summary><div><h4>Learn</h4><a class="btn" href="#home">🏠 Lessons</a><a class="btn" href="#read">📖 Story time</a><a class="btn" href="#words">📚 My words</a><a class="btn" href="#watch">✨ Watch</a><h4>Play</h4><a class="btn" href="#games">🎮 Games</a><a class="btn" href="#arcade">🕹️ Arcade</a><a class="btn" href="#shop">🍦 Shop</a><a class="btn" href="#strips">✏️ K Strips</a><a class="btn" href="#helper">🧒 My helper</a><h4>Grown-ups</h4><a class="btn" href="#report">📊 Progress</a><a class="btn" href="#worksheets">✏️ Worksheets</a><a class="btn" href="#about">❓ About</a><a class="btn" href="#login">🔑 Log in</a><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></div></details></nav></header>
+<header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
 <main id="view"></main>
 </div>
+<nav id="dock" aria-label="Places"></nav>
 <script>
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[r(0,a.length-1)];
@@ -336,7 +371,7 @@ function fresh(key,make,sig=x=>String(x)){
 function question(box,q,id,done,quiz,label){
   box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
   const msg=box.querySelector('p');let first=true,over=false,misses=0;
-  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h)}
+  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h);const at=run;setTimeout(()=>{if(pal.sound&&at===run&&h.isConnected&&!over)speak(q.say)},600)}
   q.c.forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
     if(over)return;const ok=c===q.a;record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
@@ -747,7 +782,8 @@ function quizStory(n,after){
   };show();
 }
 function hub(){
-  el('<h1>Play and practise</h1>');
+  el('<h1>Play</h1>');
+  el(`<div class="big-tiles">${tile('arcade','arcade','Arcade','#5f3dc4')}${tile('read','stories','Stories','#0b7285')}${tile('watch','watch','Watch','#1c7ed6')}${tile('strips','strips','Comics','#364fc7')}${tile('words','words','My words','#087f5b')}${tile('helper','helper','My helper','#c2255c')}</div>`);
   el('<h2>Think and solve</h2>');el('<div class="tiles"><a href="#problems"><span aria-hidden="true">🧩</span>Story problems</a><a href="#facts"><span aria-hidden="true">⏱️</span>Quick facts</a><a href="#code"><span aria-hidden="true">🤖</span>Code the path</a></div>');
   el('<h2>Games</h2>');
   el('<div class="tiles"><a href="#game"><span aria-hidden="true">🛍️</span>Button shop</a><a href="#balloons"><span aria-hidden="true">🎈</span>Balloon pop</a><a href="#eggs"><span aria-hidden="true">🥚</span>Fill the ten</a><a href="#train"><span aria-hidden="true">🚂</span>Pattern train</a><a href="#shapes"><span aria-hidden="true">🔺</span>Shape hunt</a><a href="#coins"><span aria-hidden="true">🐷</span>Piggy bank</a><a href="#spell"><span aria-hidden="true">🔤</span>Word builder</a><a href="#rhyme"><span aria-hidden="true">🎵</span>Rhyme time</a></div>');
@@ -1160,6 +1196,100 @@ function arcade(){
   Object.entries(GAMES).forEach(([k,g],i)=>{const b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{keepPlay();game=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));reset()};tabs.append(b)});
   reset();art.onload=()=>{if(!on&&me===run)paint()};
 }
+/* ---- Sparkle Quest: a map seen from a corner, creatures to make friends with by answering, levels. Free, nothing to buy. ---- */
+const LANDS=[
+  {name:'Number Meadow',units:[0,1,2],at:[190,150],top:'#8ce99a',who:[['Sprig','#69db7c','leaf'],['Pebbo','#ced4da','rock']]},
+  {name:'Shape Mountain',units:[3,4,5,6],at:[450,95],top:'#dee2e6',who:[['Crag','#b197fc','rock'],['Glim','#ffd43b','star']]},
+  {name:'Word Woods',units:[14,15,16,17],at:[710,150],top:'#51cf66',who:[['Inky','#748ffc','drop'],['Moss','#94d82d','leaf']]},
+  {name:'Story Lake',units:[18,19,20],at:[190,350],top:'#74c0fc',who:[['Ripple','#4dabf7','drop'],['Shelly','#faa2c1','shell']]},
+  {name:'Discovery Cove',units:[23,24,25,26,27,28],at:[450,300],top:'#ffe8a1',who:[['Fluff','#ffffff','cloud'],['Zap','#ffa94d','flame']]},
+  {name:'Music Isle',units:[29,30,31,32],at:[710,350],top:'#eebefa',who:[['Hum','#da77f2','note'],['Nova','#ff8787','star']]}];
+let quest={xp:0,friends:[],buddy:''};try{Object.assign(quest,JSON.parse(localStorage.getItem('kk-quest')||'{}'))}catch(e){}
+const keepQuest=()=>{try{localStorage.setItem('kk-quest',JSON.stringify(quest))}catch(e){}};
+const questLevel=()=>1+Math.floor(quest.xp/60),creatureInfo=n=>LANDS.flatMap(l=>l.who).find(c=>c[0]===n);
+// our own creatures: a round body, big eyes and one thing that says what it is
+function creature([name,k,kind],happy){
+  const top={leaf:'<path d="M0-44q-4-24 22-28 0 24-22 28Zm0 0q-6-18-24-16 4 18 24 16Z" fill="#2b8a3e"/>',rock:'<path d="M-30-28-18-58-4-36 10-64 22-38 34-48 32-22Z" fill="#868e96"/>',star:'<path d="M0-78 7-60 26-59 11-47 16-29 0-39-16-29-11-47-26-59-7-60Z" fill="#fab005"/>',drop:'<path d="M0-76q20 26 0 34-20-8 0-34Z" fill="#228be6"/>',shell:'<path d="M-30-30q30-52 60 0ZM0-30v-34M-14-32l-8-26M14-32l8-26" fill="#f783ac" stroke="#a61e4d" stroke-width="3"/>',cloud:'<g fill="#e7f5ff" stroke="#a5d8ff" stroke-width="3"><circle cx="-20" cy="-36" r="14"/><circle cx="2" cy="-48" r="18"/><circle cx="24" cy="-36" r="13"/></g>',flame:'<path d="M0-80q26 24 12 44H-12q-16-22 4-30 0 10 8 10-8-12 0-24Z" fill="#e8590c"/>',note:'<path d="M2-38v-36l22 8v10l-16-6v24a9 7 0 1 1-6 0Z" fill="#5f3dc4"/>'}[kind];
+  return `${top}<ellipse cy="44" rx="34" ry="8" fill="#0003"/><circle r="44" fill="${k}" stroke="#0005" stroke-width="3"/><ellipse cy="16" rx="26" ry="20" fill="#fff" opacity=".45"/>${[-15,15].map(x=>`<circle cx="${x}" cy="-8" r="11" fill="#fff"/><circle cx="${x}" cy="-6" r="6" fill="#212529"/><circle cx="${x+2}" cy="-9" r="2" fill="#fff"/>`).join('')}<path d="${happy?'M-14 12q14 18 28 0Z':'M-8 16q8 6 16 0'}" fill="${happy?'#c92a2a':'none'}" stroke="#212529" stroke-width="3" stroke-linecap="round"/><ellipse cx="-18" cy="40" rx="11" ry="7" fill="${k}" stroke="#0005" stroke-width="3"/><ellipse cx="18" cy="40" rx="11" ry="7" fill="${k}" stroke="#0005" stroke-width="3"/>`;
+}
+const island=(cx,cy,w,top)=>`<path d="M${cx-w} ${cy}v22l${w} ${w/2} ${w}-${w/2}v-22Z" fill="#a9744f"/><path d="M${cx} ${cy+w/2}v22" stroke="#0003"/><path d="M${cx-w} ${cy} ${cx} ${cy-w/2} ${cx+w} ${cy} ${cx} ${cy+w/2}Z" fill="${top}" stroke="#0004" stroke-width="2"/>`;
+function questMap(){
+  el(`<section><h1>Sparkle Quest</h1><p>Pick a land. Answer questions to make friends with who lives there.</p></section>`);
+  const lv=questLevel(),have=quest.xp%60;
+  el(`<section class="card"><p><b>Level ${lv}</b> · ${quest.friends.length} of 12 friends</p><div class="bar" role="img" aria-label="${have} of 60 to the next level"><i style="width:${have/60*100}%"></i></div></section>`);
+  const buddy=creatureInfo(quest.buddy),tall=innerWidth<600;
+  const map=el(`<div class="questmap"><svg viewBox="${tall?'0 0 500 760':'0 0 900 470'}"><path d="${tall?'M130 110 370 140 370 380 130 350Z M130 350 130 590 370 620 370 380':'M190 150 450 95 710 150 710 350 450 300 190 350Z M450 95V300'}" fill="none" stroke="#e9c46a" stroke-width="12" stroke-dasharray="4 16" stroke-linecap="round"/>${LANDS.map((l,i)=>{const [x,y]=tall?[[130,110],[370,140],[130,350],[370,380],[130,590],[370,620]][i]:l.at,got=l.who.filter(c=>quest.friends.includes(c[0])).length,next=l.who.find(c=>!quest.friends.includes(c[0]))||l.who[0];
+    return `<g class="land" data-i="${i}" role="button" tabindex="0" aria-label="${l.name}, ${got} of 2 friends">${island(x,y,112,l.top)}<g transform="translate(${x} ${y-24}) scale(.8)">${creature(next,got===2)}</g>${txt(x,y+96,27,l.name,'currentColor')}${txt(x,y+122,22,'●'.repeat(got)+'○'.repeat(2-got),'#e8590c')}</g>`}).join('')}</svg></div>`);
+  map.querySelectorAll('.land').forEach(g=>{const go=()=>{location.hash='quest-'+g.dataset.i};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  if(quest.friends.length){
+    el(`<h2>Your friends</h2>`);const row=el('<div class="row team"></div>');
+    quest.friends.forEach(n=>{const b=document.createElement('button');b.setAttribute('aria-pressed',n===quest.buddy);b.innerHTML=`<svg viewBox="-50 -82 100 136" aria-hidden="true">${creature(creatureInfo(n),true)}</svg><span>${n}</span>`;b.onclick=()=>{quest.buddy=quest.buddy===n?'':n;keepQuest();render()};row.append(b)});
+    el(`<p class="small">${buddy?buddy[0]+' is coming with you.':'Tap a friend to bring them along.'}</p>`);
+  }else if(!pal.name)el('<a class="btn" href="#helper">Set up your own helper</a>');
+}
+// meeting a creature: three questions, easy then harder. Nobody gets hurt and there is no losing.
+function encounter(n){
+  const land=LANDS[n],target=land.who.find(c=>!quest.friends.includes(c[0]))||pick(land.who),again=quest.friends.includes(target[0]),name=target[0],me=run;
+  let hearts=0;
+  el(`<section><span class="small">${land.name}</span><h1>${again?name+' wants to play!':'A wild '+name+' appears!'}</h1></section>`);
+  const buddy=quest.buddy!==name&&creatureInfo(quest.buddy);
+  const stage=el(`<div class="duel"><svg viewBox="40 10 780 400" role="img" aria-label="${pal.name||'Your helper'} meets ${name}">${island(230,315,190,land.top)}${island(670,150,150,land.top)}<g transform="translate(160 170)">${figure(pal.name?pal:{kind:'cat'},HATS[purse.on.hat]||'','wave').replace('<svg ','<svg width="160" height="200" ')}</g>${buddy?`<g transform="translate(340 300) scale(${Math.min(1.1,.6+questLevel()*.04)})">${creature(buddy,true)}</g>`:''}<g transform="translate(670 112)"><g class="wild">${creature(target,again)}</g></g><g class="hearts"></g><g class="magic"></g></svg></div>`);
+  const svg=stage.firstChild,wild=svg.querySelector('.wild'),magic=svg.querySelector('.magic');
+  const showHearts=()=>svg.querySelector('.hearts').innerHTML=[0,1,2].map(i=>`<path d="M0 8C-16-4-6-15 0-5 6-15 16-4 0 8Z" transform="translate(${620+i*50} 30) scale(2.2)" fill="${i<hearts?'#e03171':'#ffffff'}" stroke="#a61e4d"/>`).join('');showHearts();
+  const box=el('<section class="card"></section>');
+  // a sparkle flies from the helper to the creature
+  const sparkle=then=>{const t0=performance.now(),dur=calm.matches?1:750;sfx('yay');
+    const step=now=>{if(me!==run)return;const k=Math.min(1,(now-t0)/dur),x=300+(670-300)*k,y=230+(112-230)*k-Math.sin(k*Math.PI)*120;
+      magic.innerHTML=k<1?[0,1,2,3,4].map(i=>{const j=Math.max(0,k-i*.06),a=300+370*j,b=230-118*j-Math.sin(j*Math.PI)*120;return `<circle cx="${a}" cy="${b}" r="${18-i*3}" fill="${['#ffd43b','#ff922b','#f783ac','#74c0fc','#b197fc'][i]}"/>`}).join(''):'';
+      if(k<1)requestAnimationFrame(step);else then()};requestAnimationFrame(step)};
+  const hop=()=>{const t0=performance.now();const step=now=>{if(me!==run)return;const k=Math.min(1,(now-t0)/600);wild.setAttribute('transform',k<1&&!calm.matches?`translate(0 ${-Math.abs(Math.sin(k*Math.PI*2))*40}) rotate(${Math.sin(k*Math.PI*4)*10})`:'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const ask_=()=>{
+    const u=pick(land.units.filter(u=>units[u])),i=r(0,units[u][1].length-1),id=u+'-'+i,L=hearts;
+    question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,()=>{},false,'Next');
+    // the sparkle takes the place of the Next button
+    box.querySelectorAll('.row button').forEach(b=>{const old=b.onclick;b.onclick=()=>{const had=box.querySelector(':scope>button:last-child');old();const next=box.querySelector(':scope>button:last-child');
+      if(next&&next!==had&&next.textContent==='Next'){next.remove();const before=questLevel();quest.xp+=10;keepQuest();
+        sparkle(()=>{hearts++;showHearts();hop();
+          if(questLevel()>before){earn(5);sfx('jingle');box.insertAdjacentHTML('beforeend',`<p><b>Level up! You are level ${questLevel()}. +5 coins</b></p>`)}
+          setTimeout(()=>{if(me!==run)return;hearts<3?ask_():win()},calm.matches?400:900)})}}})};
+  const win=()=>{if(!again)quest.friends.push(name);if(!quest.buddy)quest.buddy=name;keepQuest();earn(5);sfx('jingle');hop();wild.innerHTML=creature(target,true);
+    box.innerHTML=`<h2>${again?name+' had a great time!':name+' is your friend now!'}</h2><p>You earned 5 coins.</p><a class="btn solid" href="#quest">Back to the map</a>`;
+    if(pal.sound)speak(again?'Great job.':'You made a new friend! Great job.');box.scrollIntoView({block:'nearest'})};
+  ask_();
+}
+/* ---- the children's screens: big pictures, one or two words ---- */
+const ART={
+  home:'<path d="M6 30 32 8l26 22v26H6Z" fill="#ffd43b"/><path d="M2 32 32 6l30 26" stroke="#e8590c" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="36" width="14" height="20" rx="3" fill="#a5673f"/>',
+  learn:'<path d="M32 16C24 8 12 8 4 12v40c8-4 20-4 28 4 8-8 20-8 28-4V12c-8-4-20-4-28 4Z" fill="#fff" stroke="#1864ab" stroke-width="5" stroke-linejoin="round"/><path d="M32 16v40M11 23h13M11 32h13M40 23h13M40 32h13" stroke="#4dabf7" stroke-width="4" stroke-linecap="round"/>',
+  play:'<rect x="4" y="16" width="56" height="34" rx="17" fill="#ff922b"/><path d="M18 25v16M10 33h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="43" cy="29" r="5" fill="#fff"/><circle cx="50" cy="39" r="5" fill="#ffd43b"/>',
+  quest:'<path d="M4 14 22 8l20 6 18-6v42l-18 6-20-6-18 6Z" fill="#8ce99a" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round"/><path d="M12 42q10-22 20-10t18-12" stroke="#e8590c" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/><path d="m46 10 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffd43b" stroke="#e67700"/>',
+  shop:'<path d="M18 30h28L32 62Z" fill="#e8a33d"/><circle cx="32" cy="22" r="17" fill="#f783ac"/><circle cx="32" cy="7" r="6" fill="#e03131"/>',
+  stories:'<rect x="10" y="6" width="44" height="52" rx="6" fill="#b197fc"/><path d="M18 6v52" stroke="#fff" stroke-width="4"/><path d="m38 18 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffd43b"/>',
+  words:'<rect x="4" y="12" width="56" height="40" rx="8" fill="#63e6be"/><text x="32" y="42" font-size="26" font-weight="900" text-anchor="middle" fill="#0b5c45">ABC</text>',
+  watch:'<rect x="4" y="10" width="56" height="44" rx="10" fill="#4dabf7"/><path d="M25 21v22l19-11Z" fill="#fff"/>',
+  arcade:'<rect x="12" y="34" width="40" height="24" rx="6" fill="#845ef7"/><path d="M32 36V20" stroke="#495057" stroke-width="6"/><circle cx="32" cy="14" r="11" fill="#fa5252"/><circle cx="43" cy="46" r="4" fill="#ffd43b"/>',
+  strips:'<rect x="4" y="10" width="26" height="44" rx="4" fill="#fff" stroke="#364fc7" stroke-width="4"/><rect x="34" y="10" width="26" height="44" rx="4" fill="#fff" stroke="#364fc7" stroke-width="4"/><circle cx="17" cy="34" r="8" fill="#ffa94d"/><path d="M40 24h14v12h-6l-4 7v-7h-4Z" fill="#ffd43b"/>',
+  helper:'<circle cx="32" cy="34" r="24" fill="#ffa94d"/><path d="M12 22 14 4l16 10ZM52 22 50 4 34 14Z" fill="#e8590c"/><circle cx="23" cy="32" r="4" fill="#212529"/><circle cx="41" cy="32" r="4" fill="#212529"/><path d="M23 43q9 9 18 0" stroke="#212529" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  trophy:'<path d="M18 8h28v18a14 14 0 0 1-28 0ZM28 38h8v10h-8ZM18 48h28v8H18Z" fill="#fab005"/><path d="M18 14H8q0 14 12 16M46 14h10q0 14-12 16" stroke="#fab005" stroke-width="5" fill="none"/>'};
+const art=k=>`<svg class="art" viewBox="0 0 64 64" aria-hidden="true">${ART[k]}</svg>`;
+const PLACES=[['start','home','Home'],['home','learn','Learn'],['games','play','Play'],['quest','quest','Quest'],['cafe','shop','Shop']];
+const tile=(h,k,n,c)=>`<a href="#${h}" style="--tile:${c}">${art(k)}<span>${n}</span></a>`;
+function hear(text){const b=el('<button type="button" class="hear">🔊 Hear it</button>');b.onclick=()=>speak(text);return b}
+function startPage(){
+  const me=pal.name?pal:{kind:'cat'};
+  el(`<section class="welcome">${figure(me,HATS[purse.on.hat]||'','wave')}<div><h1></h1><p>⭐ ${earned(1)+earned(2)} · 🪙 <span class="coincount">${purse.coins}</span></p></div></section>`).querySelector('h1').textContent=pal.name?`Hi! I am ${pal.name}.`:'Hi there!';
+  hear('Tap a picture to start.');
+  el(`<div class="big-tiles">${tile('home','learn','Learn','#1c7ed6')}${tile('games','play','Play','#e8590c')}${tile('quest','quest','Quest','#2b8a3e')}${tile('cafe','shop','My shop','#c2255c')}</div>`);
+  el(`<div class="big-tiles small-tiles">${tile('helper','helper','My helper','#5f3dc4')}${tile('read','stories','Stories','#0b7285')}</div>`);
+}
+function grownPage(){
+  el('<h1>For grown-ups</h1>');
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
+  const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
+  const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
+  mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
+}
 function home(){
   let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
@@ -1167,16 +1297,17 @@ function home(){
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
   el(`<section><h1>${course(mine[3])}</h1></section>`);
-  const picks=el(`<div class="row choose"><label>Grade <select id="gradepick"><option value="1">Grade 1</option><option value="2">Grade 2</option></select></label>${g===1?`<label>Subject <select id="subjectpick">${COURSES.filter(c=>c[2]===1).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label>`:''}</div>`);
-  const choose=(id,value,key)=>{const x=picks.querySelector(id);if(!x)return;x.value=value;x.onchange=()=>{try{localStorage.setItem(key,x.value);if(key==='kk-subject')localStorage.setItem('kk-grade',1)}catch(e){}render()}};
-  choose('#gradepick',String(g),'kk-grade');choose('#subjectpick',subject,'kk-subject');
+  const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const grades=el(`<div class="row chips" role="group" aria-label="Grade">${[1,2].map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
+  grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
+  if(g===1){const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===1).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
+    subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);set('kk-grade',1);render()})}
   if(pal.name&&g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
-  hero(g);
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
-  const openUnit=nx?nx[0]:units_[0];
-  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<details class="card unit"${u===openUnit?' open':''}><summary>${unitNo(u)}. ${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></summary><div class="list">${units[u][1].map((l,b)=>`<a class="btn" href="#lesson-${u}-${b}"><span>${l[0]}</span><span>${starred(u+'-'+b)?'⭐':'▶'}</span></a>`).join('')}<a class="btn solid" href="#quiz-${u}">Unit quiz</a></div></details>`)});
+  hero(g);
+  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
@@ -1250,7 +1381,16 @@ const HATS={party:'<path d="M50 -8 68 24H32Z" fill="#e5484d"/><circle cx="50" cy
   flower:'<text x="50" y="22" font-size="30" text-anchor="middle">🌸</text>'};
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 /* ---- the restaurant: two big rooms the helper walks around. Coins decorate it, lessons repair it. ---- */
-const ROOM_W=900,ROOM_H=560;
+const ROOM_W=900,ROOM_H=620;
+/* The room is seen from a corner (isometric). The floor is a 600 by 600 square (u,v) turned into a diamond on screen. */
+const P=(u,v)=>[450+.75*(u-v),190+.35*(u+v)],UV=(x,y)=>{const a=(x-450)/.75,b=(y-190)/.35;return [(a+b)/2,(b-a)/2]};
+const inRoom=(x,y)=>{let [u,v]=UV(x,y);u=Math.max(40,Math.min(560,u));v=Math.max(40,Math.min(560,v));if(u<370&&v<150)v=150;return P(u,v)};
+const shade=(k,d)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(k.slice(i,i+2),16)+d)).toString(16).padStart(2,'0')).join('');
+// a block standing on the floor: top and the two faces we can see
+function block(u,v,du,dv,h,k,z=0){const q=(a,b,c)=>{const [x,y]=P(a,b);return x.toFixed(1)+' '+(y-c).toFixed(1)},face=(pts,fill)=>`<path d="M${pts.join('L')}Z" fill="${fill}" stroke="#0003" stroke-linejoin="round"/>`;
+  return face([q(u,v+dv,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],shade(k,-30))+face([q(u+du,v,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u+du,v,z+h)],shade(k,-55))+face([q(u,v,z+h),q(u+du,v,z+h),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],k)}
+const wallL=s=>`<g transform="matrix(1 -.4667 0 1 0 230)">${s}</g>`,wallR=s=>`<g transform="matrix(1 .4667 0 1 450 20)">${s}</g>`,flat=s=>`<g transform="matrix(.75 .35 -.75 .35 450 190)">${s}</g>`;
+const edges='<path d="M0 400 450 190 900 400" stroke="#0003" stroke-width="7" fill="none"/><path d="M450 20v170" stroke="#0002" stroke-width="3"/><path d="M0 400v14L450 624 900 414v-14L450 610Z" fill="#0004"/>';
 const txt=(x,y,size,t,fill='#343a40')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="800" text-anchor="middle" fill="${fill}">${t}</text>`;
 const scoops=(x,y,list,r_=13)=>list.map((k,i)=>`<circle cx="${x+i*r_*1.5}" cy="${y}" r="${r_}" fill="${k}"/>`).join('');
 const FOOD={
@@ -1262,68 +1402,77 @@ const FOOD={
 function diningArt(){
   const w=purse.on.walls,f=purse.on.floor,c=purse.on.counter,l=purse.on.lights,x=id=>purse.on[id];
   const wall=chosen('walls')?.[4]||'#e6e2dc',floor=chosen('floor')?.[4]||'#c9c4bd';
-  let s=`<rect width="900" height="260" fill="${wall}"/>`;
-  if(w==='w-stripe')s+=many(18,i=>`<rect x="${i*50}" width="25" height="260" fill="#ffe3ec"/>`);
-  if(w==='w-stars')s+=many(60,i=>`<circle cx="${(i*151)%892+4}" cy="${(i*47)%245+6}" r="${i%3?2:3.5}" fill="#ffe066"/>`);
-  if(w==='w-brick')s+=many(11,row=>`<path d="M0 ${row*24}h900${many(17,i=>`M${i*56+(row%2?28:0)} ${row*24}v24`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
-  if(w==='w-gold')s+=many(12,i=>`<rect x="${i*75+10}" y="14" width="55" height="200" rx="8" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+'<rect width="900" height="260" fill="url(#shine)"/>';
-  s+=`<rect y="260" width="900" height="300" fill="${floor}"/>`;
-  if(f==='f-wood')s+=many(12,i=>`<path d="M0 ${275+i*25}h900M${(i*197)%860+20} ${275+i*25}v25M${(i*331+240)%860} ${275+i*25}v25" stroke="#8a5a2b" stroke-width="2" fill="none"/>`);
-  if(f==='f-check')s+=many(8,row=>many(18,i=>(i+row)%2?'':`<rect x="${i*50}" y="${260+row*40}" width="50" height="40" fill="#fff"/>`));
-  if(f==='f-blue')s+=many(8,row=>`<path d="M0 ${260+row*40}h900${many(19,i=>`M${i*50} ${260+row*40}v40`)}" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
-  if(f==='f-cloud')s+=many(34,i=>`<ellipse cx="${(i*197)%900}" cy="${285+(i*61)%265}" rx="48" ry="18" fill="#fff"/>`);
-  if(f==='f-gold')s+='<rect y="260" width="900" height="300" fill="url(#shine)"/>'+many(13,i=>`<path d="M${i*75} 260 ${i*105-180} 560" stroke="#fff3bf" stroke-width="2"/>`);
-  s+='<rect y="255" width="900" height="9" fill="#0002"/>';
-  // window (a sky view once bought) and the door to the kitchen
-  s+=`<rect x="30" y="60" width="150" height="130" rx="10" fill="${x('x-window')?'#74c0fc':'#cfe8fb'}" stroke="#fff" stroke-width="9"/><path d="M105 60v130M30 125h150" stroke="#fff" stroke-width="6"/>`;
-  if(x('x-window'))s+='<ellipse cx="68" cy="94" rx="24" ry="12" fill="#fff"/><ellipse cx="142" cy="160" rx="24" ry="12" fill="#fff"/><circle cx="148" cy="92" r="15" fill="#ffd43b"/>';
-  s+='<rect x="780" y="62" width="100" height="200" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="830" cy="125" r="26" fill="#cfe8fb" stroke="#fff" stroke-width="4"/><circle cx="798" cy="175" r="6" fill="#ffd43b"/>'+txt(830,52,19,'KITCHEN','#495057');
-  // menu board and counter
-  s+='<rect x="240" y="30" width="330" height="108" rx="12" fill="#2b3a42" stroke="#fff" stroke-width="5"/>'+txt(405,54,20,'MENU','#fff')+FOOD.cone(280,88)+FOOD.shake(342,90)+FOOD.burger(405,78)+FOOD.fries(468,88)+FOOD.pizza(530,86);
+  // one wall drawn flat, then leaned into place
+  let p=`<rect width="450" height="170" fill="${wall}"/>`;
+  if(w==='w-stripe')p+=many(9,i=>`<rect x="${i*50}" width="25" height="170" fill="#ffe3ec"/>`);
+  if(w==='w-stars')p+=many(30,i=>`<circle cx="${(i*151)%442+4}" cy="${(i*47)%160+6}" r="${i%3?2:3.5}" fill="#ffe066"/>`);
+  if(w==='w-brick')p+=many(7,row=>`<path d="M0 ${row*24}h450${many(8,i=>`M${i*56+(row%2?28:14)} ${row*24}v24`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
+  if(w==='w-gold')p+=many(6,i=>`<rect x="${i*75+10}" y="10" width="55" height="150" rx="8" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+'<rect width="450" height="170" fill="url(#shine)"/>';
+  let s=wallL(p)+wallR(p+'<rect width="450" height="170" fill="#0000000f"/>');
+  let fl=`<rect width="600" height="600" fill="${floor}"/>`;
+  if(f==='f-wood')fl+=many(24,i=>`<path d="M0 ${i*25}h600M${(i*197)%560+20} ${i*25}v25M${(i*331+240)%560} ${i*25}v25" stroke="#8a5a2b" stroke-width="2" fill="none"/>`);
+  if(f==='f-check')fl+=many(12,row=>many(12,i=>(i+row)%2?'':`<rect x="${i*50}" y="${row*50}" width="50" height="50" fill="#fff"/>`));
+  if(f==='f-blue')fl+=many(12,i=>`<path d="M0 ${i*50}h600M${i*50} 0v600" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
+  if(f==='f-cloud')fl+=many(30,i=>`<ellipse cx="${(i*197)%540+30}" cy="${(i*131)%540+30}" rx="44" ry="30" fill="#fff"/>`);
+  if(f==='f-gold')fl+='<rect width="600" height="600" fill="url(#shine)"/>'+many(11,i=>`<path d="M${i*60} 0v600M0 ${i*60}h600" stroke="#fff3bf" stroke-width="2"/>`);
+  if(!f)fl+=many(11,i=>`<path d="M0 ${(i+1)*50}h600M${(i+1)*50} 0v600" stroke="#0000000d" stroke-width="2" fill="none"/>`);
+  s+=flat(fl)+edges;
+  // left wall: window and menu
+  let lw=`<rect x="40" y="28" width="120" height="105" rx="10" fill="${x('x-window')?'#74c0fc':'#cfe8fb'}" stroke="#fff" stroke-width="8"/><path d="M100 28v105M40 80h120" stroke="#fff" stroke-width="5"/>`;
+  if(x('x-window'))lw+='<ellipse cx="70" cy="55" rx="20" ry="10" fill="#fff"/><ellipse cx="130" cy="108" rx="20" ry="10" fill="#fff"/><circle cx="134" cy="53" r="13" fill="#ffd43b"/>';
+  lw+='<rect x="205" y="30" width="220" height="96" rx="12" fill="#2b3a42" stroke="#fff" stroke-width="5"/>'+txt(315,53,20,'MENU','#fff')+FOOD.cone(230,82)+FOOD.shake(272,84)+FOOD.burger(315,72)+FOOD.fries(358,82)+FOOD.pizza(400,80);
+  s+=wallL(lw);
+  // right wall: the door to the kitchen
+  let rw='<rect x="335" y="35" width="85" height="135" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="377" cy="80" r="21" fill="#cfe8fb" stroke="#fff" stroke-width="4"/><circle cx="350" cy="115" r="6" fill="#ffd43b"/>'+txt(377,27,18,'KITCHEN','#495057');
+  if(x('x-rainbow'))rw+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${40+i*8} 150a${68-i*8} ${68-i*8} 0 0 1 ${136-i*16} 0" stroke="${k}" stroke-width="8" fill="none"/>`).join('');
+  s+=wallR(rw);
+  // counter with stools of ice cream on the wall behind it
   const front=chosen('counter')?.[4]||'#b9b2a8';
-  if(c)s+=[['#f7a1c4',262],['#fff0b3',342],['#a5673f',422],['#a8e6cf',502]].map(([k,cx])=>scoops(cx,176,[k,k,k],11)).join('');
-  s+=`<rect x="225" y="186" width="360" height="100" rx="10" fill="${front}"/><rect x="215" y="180" width="380" height="16" rx="7" fill="${c==='c-gold'?'#fff3bf':'#fff'}" stroke="#0003"/>`;
-  if(c==='c-pink')s+=many(13,i=>`<rect x="${240+i*26}" y="198" width="13" height="86" fill="#fff" opacity=".75"/>`);
-  if(c==='c-gold')s+='<rect x="225" y="196" width="360" height="90" fill="url(#shine)"/>';
-  s+=txt(405,250,26,'ORDER HERE','#343a40');
-  if(l==='l-string')s+='<path d="M0 8q56 34 112 0t113 0 112 0 113 0 112 0 113 0 112 0 113 0" stroke="#495057" stroke-width="2" fill="none"/>'+many(32,i=>`<circle cx="${i*28+12}" cy="${20+(i%2)*8}" r="7" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
-  else if(l==='l-chand')s+=[200,680].map(cx=>`<path d="M${cx} 0v26M${cx-56} 34q56 46 112 0" stroke="#e9bc2f" stroke-width="5" fill="none"/>`+[-56,-28,0,28,56].map(d=>`<circle cx="${cx+d}" cy="${d?38:62}" r="9" fill="#fff3bf" stroke="#e9bc2f"/>`).join('')).join('');
-  else s+=[200,680].map(cx=>`<path d="M${cx} 0v30" stroke="#495057" stroke-width="3"/>`+(l==='l-lamp'?`<path d="M${cx-30} 58a30 28 0 0 1 60 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="60" rx="18" ry="7" fill="#fff3bf"/>`:`<circle cx="${cx}" cy="42" r="13" fill="#fff3bf" stroke="#868e96" stroke-width="2"/>`)).join('');
-  if(x('x-rainbow'))s+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${620+i*8} 190a${68-i*8} ${68-i*8} 0 0 1 ${136-i*16} 0" stroke="${k}" stroke-width="8" fill="none"/>`).join('');
-  if(x('x-balloons'))s+=[['#ff6b6b',196,108],['#74c0fc',222,92],['#ffd43b',212,128]].map(([k,cx,cy])=>`<path d="M210 250 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="17" ry="22" fill="${k}"/>`).join('');
-  if(x('x-plant'))s+=[34,720].map(px=>`<g transform="translate(${px} 208) scale(1.6)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>`).join('');
-  if(x('x-juke'))s+='<g transform="translate(626 190) scale(1.3)"><path d="M0 70V26a22 22 0 0 1 44 0v44Z" fill="#e03131"/><path d="M8 32a14 14 0 0 1 28 0v10H8Z" fill="#ffd43b"/><path d="M10 50h24M10 56h24M10 62h24" stroke="#fff" stroke-width="3"/></g>';
-  if(x('x-fish'))s+='<g transform="translate(70 222) scale(1.5)"><rect width="64" height="38" rx="4" fill="#74c0fc" stroke="#495057" stroke-width="3"/><path d="M12 14l12 6-12 6 3-6Z M50 24l-12 6 12 6-3-6Z" fill="#ff922b"/><rect y="38" width="64" height="10" fill="#495057"/></g>';
+  if(c)s+=wallR([['#f7a1c4',45],['#fff0b3',115],['#a5673f',185],['#a8e6cf',255]].map(([k,cx])=>scoops(cx,62,[k,k,k],11)).join(''));
+  s+=block(70,35,280,75,70,front.length===7?front:'#b9b2a8')+block(62,30,296,86,12,c==='c-gold'?'#fff3bf':'#ffffff',70);
+  const [sx,sy]=P(210,112);
+  s+=`<g transform="translate(${sx} ${sy-30}) skewY(25)">${txt(0,6,22,'ORDER HERE','#343a40')}</g>`;
+  if(c==='c-pink')s+=many(6,i=>{const [a,b]=P(90+i*48,111);return `<path d="M${a} ${b-58}v46" stroke="#fff" stroke-width="7" opacity=".75"/>`});
+  const string=many(16,i=>`<circle cx="${i*28+12}" cy="${14+(i%2)*8}" r="6" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
+  if(l==='l-string')s+=wallL(string)+wallR(string);
+  else s+=[[250,250],[650,250]].map(([cx])=>`<path d="M${cx} 0v42" stroke="#495057" stroke-width="3"/>`+(l==='l-lamp'?`<path d="M${cx-30} 70a30 28 0 0 1 60 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="72" rx="18" ry="7" fill="#fff3bf"/>`:l==='l-chand'?`<path d="M${cx-56} 46q56 46 112 0" stroke="#e9bc2f" stroke-width="5" fill="none"/>`+[-56,-28,0,28,56].map(d=>`<circle cx="${cx+d}" cy="${d?50:74}" r="9" fill="#fff3bf" stroke="#e9bc2f"/>`).join(''):`<circle cx="${cx}" cy="54" r="13" fill="#fff3bf" stroke="#868e96" stroke-width="2"/>`)).join('');
+  const at=(u,v,dy,art)=>{const [a,b]=P(u,v);return `<g transform="translate(${a} ${b+dy})">${art}</g>`};
+  if(x('x-balloons'))s+=at(355,70,-84,[['#ff6b6b',-14,-62],['#74c0fc',12,-78],['#ffd43b',8,-40]].map(([k,cx,cy])=>`<path d="M0 0 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="15" ry="20" fill="${k}"/>`).join(''));
+  if(x('x-plant'))s+=[[28,28],[28,572]].map(([u,v])=>at(u,v,-52,'<g transform="translate(-22 0) scale(1.6)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>')).join('');
+  if(x('x-juke'))s+=at(580,205,-92,'<g transform="translate(-28 0) scale(1.3)"><path d="M0 70V26a22 22 0 0 1 44 0v44Z" fill="#e03131"/><path d="M8 32a14 14 0 0 1 28 0v10H8Z" fill="#ffd43b"/><path d="M10 50h24M10 56h24M10 62h24" stroke="#fff" stroke-width="3"/></g>');
+  if(x('x-fish'))s+=at(34,190,-72,'<g transform="translate(-48 0) scale(1.5)"><rect width="64" height="38" rx="4" fill="#74c0fc" stroke="#495057" stroke-width="3"/><path d="M12 14l12 6-12 6 3-6Z M50 24l-12 6 12 6-3-6Z" fill="#ff922b"/><rect y="38" width="64" height="10" fill="#495057"/></g>');
   return s;
 }
 function kitchenArt(){
-  let s='<rect width="900" height="260" fill="#dbeafe"/>'+many(7,row=>`<path d="M0 ${row*40}h900${many(23,i=>`M${i*40} ${row*40}v40`)}" stroke="#fff" stroke-width="3" fill="none"/>`);
-  s+='<rect y="260" width="900" height="300" fill="#ced4da"/>'+many(8,row=>many(18,i=>(i+row)%2?'':`<rect x="${i*50}" y="${260+row*40}" width="50" height="40" fill="#e9ecef"/>`));
-  s+='<rect x="20" y="62" width="100" height="200" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="70" cy="125" r="26" fill="#cfe8fb" stroke="#fff" stroke-width="4"/>'+txt(70,52,19,'DINING','#495057');
-  // grill with its hood, sink, blender, fridge, freezer
-  s+='<path d="M165 20h150l24 60H141Z" fill="#868e96"/><rect x="150" y="180" width="180" height="100" rx="8" fill="#495057"/><rect x="160" y="170" width="160" height="16" rx="5" fill="#212529"/>'+[195,240,285].map(cx=>`<ellipse cx="${cx}" cy="170" rx="18" ry="7" fill="#7a3f1d"/>`).join('')+[180,215,250].map(cx=>`<circle cx="${cx}" cy="215" r="8" fill="#ff922b"/>`).join('')+txt(240,265,18,'GRILL','#fff');
-  s+='<rect x="355" y="190" width="150" height="90" rx="6" fill="#adb5bd"/><rect x="345" y="182" width="170" height="14" rx="5" fill="#f1f3f5"/><path d="M430 182v-42q0-16 26-12v14" stroke="#868e96" stroke-width="9" fill="none"/>'+txt(430,250,18,'SINK');
-  s+='<rect x="525" y="190" width="100" height="90" rx="6" fill="#c9853f"/><path d="M552 120h46l-7 52h-32Z" fill="#f7a1c4" stroke="#5b8fb0" stroke-width="3"/><rect x="556" y="172" width="38" height="20" rx="4" fill="#495057"/><rect x="548" y="108" width="54" height="12" rx="5" fill="#495057"/>';
-  s+='<rect x="650" y="60" width="100" height="222" rx="10" fill="#f8f9fa" stroke="#868e96" stroke-width="4"/><path d="M650 140h100M734 96v26M734 160v40" stroke="#868e96" stroke-width="5"/>'+txt(696,250,17,'FRIDGE');
-  s+='<rect x="765" y="180" width="120" height="102" rx="8" fill="#a5d8ff" stroke="#5b8fb0" stroke-width="4"/>'+scoops(792,180,['#f7a1c4','#fff0b3','#a5673f','#a8e6cf'],14)+txt(825,250,17,'ICE CREAM');
-  s+='<rect x="350" y="40" width="270" height="10" fill="#8a5a2b"/>'+FOOD.burger(385,12)+FOOD.cone(445,12)+FOOD.shake(505,12)+FOOD.pizza(575,12);
+  const tiles=many(5,row=>`<path d="M0 ${row*40}h450${many(11,i=>`M${(i+1)*40} ${row*40}v40`)}" stroke="#fff" stroke-width="3" fill="none"/>`),p='<rect width="450" height="170" fill="#dbeafe"/>'+tiles;
+  let s=wallL(p)+wallR(p+'<rect width="450" height="170" fill="#0000000f"/>')+flat('<rect width="600" height="600" fill="#ced4da"/>'+many(12,row=>many(12,i=>(i+row)%2?'':`<rect x="${i*50}" y="${row*50}" width="50" height="50" fill="#e9ecef"/>`)))+edges;
+  s+=wallL('<rect x="20" y="35" width="85" height="135" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="62" cy="80" r="21" fill="#cfe8fb" stroke="#fff" stroke-width="4"/>'+txt(62,27,18,'DINING','#495057'));
+  const sign=(u,v,h,t)=>{const [a,b]=P(u,v);return txt(a,b-h,17,t,'#212529')};
+  const at=(u,v,h,art)=>{const [a,b]=P(u,v);return `<g transform="translate(${a} ${b-h})">${art}</g>`};
+  // along the left wall: blender, sink, grill (back to front)
+  s+=block(20,45,90,95,70,'#c9853f')+at(65,95,70,'<path d="M-23-58h46l-7 52h-32Z" fill="#f7a1c4" stroke="#5b8fb0" stroke-width="3"/><rect x="-19" y="-8" width="38" height="16" rx="4" fill="#495057"/><rect x="-27" y="-68" width="54" height="12" rx="5" fill="#495057"/>');
+  s+=block(20,185,95,130,70,'#adb5bd')+at(65,250,70,'<ellipse rx="42" ry="18" fill="#868e96"/><ellipse rx="32" ry="12" fill="#cfe8fb"/><path d="M-30-4v-36q0-16 30-6v14" stroke="#868e96" stroke-width="8" fill="none"/>')+sign(115,250,28,'SINK');
+  s+=block(20,350,100,140,66,'#495057')+block(26,358,88,124,8,'#212529',66)+[385,420,455].map(v=>at(70,v,76,'<ellipse rx="17" ry="8" fill="#7a3f1d"/>')).join('')+txt(P(120,420)[0],P(120,420)[1]-28,17,'GRILL','#fff');
+  // along the right wall: fridge and ice cream freezer
+  s+=block(190,20,110,85,170,'#f1f3f5')+at(245,105,100,'<path d="M-40-12 40 26M30-30v40" stroke="#868e96" stroke-width="5"/>')+sign(245,105,40,'FRIDGE');
+  s+=block(350,20,160,95,72,'#a5d8ff')+['#f7a1c4','#fff0b3','#a5673f','#a8e6cf'].map((k,i)=>at(375+i*37,60,82,`<circle r="14" fill="${k}" stroke="#0003"/>`)).join('')+sign(430,115,28,'ICE CREAM');
   return s;
 }
 // a table with its chairs, and any friend sitting at it, drawn from the back to the front
-const TABLES=[[290,485],[560,390],[165,378],[725,500]];
+const TABLES=[[215,300],[440,235],[215,480],[450,440]].map(([u,v])=>{const [x,y]=P(u,v);return [x,y-45]});
 function tableSet([cx,cy],guest){
   const seat=chosen('seats'),t=chosen('tables'),sk=seat?.[4]||'#adb5bd',tk=t?.[4]||'#dee2e6',id=seat?.[0]||'s-stool';
   const chair=dx=>`<g transform="translate(${cx+dx} ${cy})">${id==='s-booth'?`<rect x="-34" y="-62" width="68" height="94" rx="20" fill="${sk}"/>`:id==='s-stool'?`<rect x="-22" y="0" width="44" height="12" rx="6" fill="${sk}"/><path d="M-12 12-18 46M12 12l6 34" stroke="${sk}" stroke-width="7"/>`:`<rect x="-24" y="-56" width="48" height="62" rx="${id==='s-gold'?22:8}" fill="${sk}" stroke="#0004" stroke-width="2"/><path d="M-18 6v40M18 6v40" stroke="${sk}" stroke-width="8"/>`}</g>`;
   return chair(-70)+chair(70)+(guest||'')+`<path d="M${cx} ${cy}v48M${cx-28} ${cy+48}h56" stroke="${t?.[0]==='t-gold'?'#b08d00':'#868e96'}" stroke-width="9"/><ellipse cx="${cx}" cy="${cy}" rx="72" ry="17" fill="${tk}" stroke="#0004" stroke-width="2"/>`+FOOD.shake(cx-26,cy-30)+FOOD.cone(cx+26,cy-30);
 }
 /* things that can break: where the trouble shows, and where the helper stands to mend it */
-const BREAKS={
-  light:{name:'light',room:'dining',at:[680,62],stand:[680,305]},window:{name:'window',room:'dining',at:[105,115],stand:[120,305]},
-  till:{name:'counter',room:'dining',at:[560,185],stand:[560,322]},table:{name:'table',room:'dining',at:[645,372],stand:[545,420]},
-  grill:{name:'grill',room:'kitchen',at:[240,165],stand:[240,322]},sink:{name:'sink',room:'kitchen',at:[430,150],stand:[430,322]},
-  blender:{name:'blender',room:'kitchen',at:[575,135],stand:[575,322]},fridge:{name:'fridge',room:'kitchen',at:[700,105],stand:[700,322]},
-  freezer:{name:'freezer',room:'kitchen',at:[825,180],stand:[825,335]}};
-const DOORS={dining:{to:'kitchen',stand:[830,295],enter:[140,330]},kitchen:{to:'dining',stand:[70,295],enter:[770,330]}};
+const BREAKS=(()=>{const on=(u,v,h)=>{const [x,y]=P(u,v);return [Math.round(x),Math.round(y-h)]},b=(name,room,at,u,v)=>({name,room,at,stand:P(u,v)});return {
+  light:b('light','dining',[650,54],455,190),window:b('window','dining',[100,213],60,460),
+  till:b('counter','dining',on(320,75,105),320,160),table:b('table','dining',on(330,370,20),370,420),
+  grill:b('grill','kitchen',on(70,420,110),180,420),sink:b('sink','kitchen',on(65,250,110),180,255),
+  blender:b('blender','kitchen',on(65,95,155),170,130),fridge:b('fridge','kitchen',on(245,60,200),250,170),
+  freezer:b('freezer','kitchen',on(430,65,115),430,175)}})();
+const DOORS={dining:{to:'kitchen',stand:P(500,60),enter:P(70,500),at:[800,285]},kitchen:{to:'dining',stand:P(60,505),enter:P(500,70),at:[62,385]}};
 function breakThings(){
   const now=Date.now();purse.broken=(purse.broken||[]).filter(k=>BREAKS[k]);
   if(now-(purse.brokeAt||0)<120000)return;
@@ -1336,9 +1485,9 @@ function repairLesson(){
   const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=[...gradeLessons(1),...gradeLessons(2)].filter(starred);
   return pick(current?[...known,current,current]:known);
 }
-let where='dining',spot=[405,400];
+let where='dining',spot=P(330,330);
 function restaurant(guests,onGuest,fixable){
-  const wrap=el(`<div class="resto"><svg viewBox="0 0 900 560" role="application" aria-label="Your restaurant. Tap the floor to walk."><defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g class="scenery"></g><g class="behind"></g><g class="walker"></g><g class="infront"></g><g class="marks"></g><g class="fx"></g></svg></div>`);
+  const wrap=el(`<div class="resto"><svg viewBox="0 0 900 620" role="application" aria-label="Your restaurant. Tap the floor to walk."><defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g class="scenery"></g><g class="behind"></g><g class="walker"></g><g class="infront"></g><g class="marks"></g><g class="fx"></g></svg></div>`);
   const nav=el('<div class="row rooms" style="justify-content:center"><button data-room="dining">Dining room</button><button data-room="kitchen">Kitchen</button></div>');
   const note=el('<p class="sub" aria-live="polite"></p>'),card=el('<section class="card repair" hidden></section>');
   const svg=wrap.firstChild,[,scenery,behind,walker,infront,marks,fx]=svg.children,me=run;
@@ -1356,7 +1505,7 @@ function restaurant(guests,onGuest,fixable){
   const mover=()=>walker.querySelector('.mover');
   const pose_=(actor,pose)=>{if(actor.pose!==pose){actor.pose=pose;actor.el.innerHTML=draw(actor.who,actor.hat,pose)}};
   const own=()=>({el:mover(),who,hat:HATS[purse.on.hat]||''});
-  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(.75+(y-260)/560).toFixed(3)})`);
+  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(.82+(y-300)/900).toFixed(3)})`);
     // furniture lower on the screen is in front of the helper
     [...behind.children,...infront.children].forEach(t=>(+t.dataset.y+40>y?infront:behind).append(t))};
   function walk(tx,ty,then){
@@ -1376,7 +1525,7 @@ function restaurant(guests,onGuest,fixable){
   const word_=(t,cx,cy)=>`<text x="${cx}" y="${cy}" font-size="44" font-weight="900" text-anchor="middle" fill="#e8590c" stroke="#fff" stroke-width="7" paint-order="stroke">${t}</text>`;
   function perform(kind,friend){
     stopActs();const mine=show_,a=own(),actors=friend?[a,friend]:[a],LONG=2600,t0=performance.now();
-    const k_=.75+(y-260)/560,mid=friend?[(x+friend.x)/2,(y+friend.y)/2]:[x,y];
+    const k_=.82+(y-300)/900,mid=friend?[(x+friend.x)/2,(y+friend.y)/2]:[x,y];
     zoomTo(close(mid[0],mid[1]-60));sfx(kind==='five'?'yay':'jingle');
     const frame=now=>{if(mine!==show_||me!==run)return;const t=calm.matches?900:now-t0;
       if(t>=LONG){stopActs();zoomTo([0,0,ROOM_W]);return}
@@ -1402,6 +1551,7 @@ function restaurant(guests,onGuest,fixable){
     requestAnimationFrame(frame);
   }
   const friends_=[];
+  const beside=(fx_,fy)=>[Math.min(800,fx_+120),Math.min(560,fy+8)];
   const hit=(node,label,fn)=>{node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',label);node.onclick=e=>{e.stopPropagation();fn()};node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}};
   const node=(parent,html,cls)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=html;if(cls)g.setAttribute('class',cls);parent.append(g);return g};
   function mend(k){
@@ -1424,8 +1574,8 @@ function restaurant(guests,onGuest,fixable){
       const guest=guests[i];if(!guest)return;const fx_=spot_[0]-58,fy=spot_[1]+22;
       const f=node(g,`<g transform="translate(${fx_} ${fy})"><g class="mover">${draw(guest.who,guest.hat,'stand')}</g><rect x="-55" y="-145" width="110" height="190" fill="transparent"/></g>`,'friend');
       const friend={el:f.querySelector('.mover'),who:guest.who,hat:guest.hat,x:fx_,y:fy,pose:'stand'};friends_.push(friend);
-      g.insertBefore(f,g.children[2]);node(g,txt(fx_,fy+44,24,guest.label));hit(f,guest.aria,()=>{walk(Math.min(850,fx_+120),Math.min(540,fy),()=>perform('wave',friend));onGuest(i,kind=>{wrap.scrollIntoView({block:'nearest'});walk(Math.min(850,fx_+120),Math.min(540,fy),()=>perform(kind,friend))})})});
-    const door=node(marks,`<rect x="${DOORS[where].stand[0]-50}" y="62" width="100" height="200" fill="transparent"/>`,'door');hit(door,'Go to the '+(where==='dining'?'kitchen':'dining room'),()=>go(DOORS[where].to));
+      g.insertBefore(f,g.children[2]);node(marks,txt(fx_,fy+44,24,guest.label),'tag');hit(f,guest.aria,()=>{walk(...beside(fx_,fy),()=>perform('wave',friend));onGuest(i,kind=>{wrap.scrollIntoView({block:'nearest'});walk(...beside(fx_,fy),()=>perform(kind,friend))})})});
+    const door=node(marks,`<rect x="${DOORS[where].at[0]-48}" y="${DOORS[where].at[1]-150}" width="96" height="160" fill="transparent"/>`,'door');hit(door,'Go to the '+(where==='dining'?'kitchen':'dining room'),()=>go(DOORS[where].to));
     const broken=fixable?purse.broken.filter(k=>BREAKS[k].room===where):[];
     broken.forEach(k=>{const b=BREAKS[k],[bx,by]=b.at;const g=node(marks,`<circle cx="${bx}" cy="${by}" r="52" fill="transparent"/><g class="alarm"><path d="M${bx-48} ${by+14}l18 -10 -4 16 16 -8M${bx+48} ${by-14}l-18 10 4 -16 -16 8" stroke="#e8590c" stroke-width="5" fill="none"/><circle cx="${bx}" cy="${by}" r="24" fill="#ffd43b" stroke="#e8590c" stroke-width="5"/>${txt(bx,by+11,32,'!','#c92a2a')}</g>`,'broken');
       g.dataset.thing=k;hit(g,`The ${b.name} is broken. Walk over and fix it.`,()=>walk(...b.stand,()=>mend(k)))});
@@ -1435,7 +1585,7 @@ function restaurant(guests,onGuest,fixable){
   }
   [['👋 Wave','wave'],['💃 Dance','dance'],['🤸 Jump','jump']].forEach(([label,kind])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>perform(kind);acts.append(b)});
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.room));
-  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;walk(Math.max(50,Math.min(850,p.x)),Math.max(292,Math.min(540,p.y)))});
+  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;walk(...inRoom(p.x,p.y))});
   if(fixable)breakThings();
   show();
 }
@@ -1657,10 +1807,6 @@ function watch(){
   card.querySelector('button').onclick=go;voice.onclick=()=>{pal.sound=!pal.sound;keep();label();go()};pick(0);
 }
 /* ---- front pages ---- */
-function startPage(){
-  el(`<section class="card hero" style="text-align:center"><h1>Welcome to KumarKademy</h1><p>Free lessons and games for young elementary school kids. Nothing to set up.</p><div class="row" style="justify-content:center"><a class="btn solid" href="#home">Start learning</a><a class="btn" href="#parent">I am a parent</a></div></section>`);
-  el('<div class="tiles"><a href="#helper">🧒<br>Set up a helper</a><a href="#shop">🍦<br>Restaurant</a><a href="#strips">✏️<br>K Strips</a><a href="#about">❓<br>About</a><a href="#login">🔑<br>Log in</a></div>');
-}
 function aboutPage(){
   el('<h1>About KumarKademy</h1>');
   el('<section class="card"><h2>Who runs it</h2><p>Hi, I am Geethavan Rajakumar, a computer engineering student at Toronto Metropolitan University. I have tutored students since 2022, and I started KumarKademy and run it.</p></section>');
@@ -1724,9 +1870,7 @@ function render(){
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
-    el(`<div class="video"><b>▶ Video goes here</b><span>${l[1]}</span></div>`);
-    
-    el(`<section class="card"><h2>Read</h2><p>${l[2]}</p></section>`);
+    const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
     el(`<h2>Practice</h2>`);el('<p class="starline"></p>').textContent=starText(u+'-'+i);const box=el('<section class="card"></section>');
     let turn=0;const next=()=>{const L=turn++%3;question(box,fresh(u+'-'+i+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),u+'-'+i,next)};next();
     el(`<div><a class="btn solid" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
@@ -1738,6 +1882,10 @@ function render(){
       const i=n%3,id=u+'-'+i,L=Math.min(2,Math.floor(n/3));n++;question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
   }else if(h==='game'){
     pal.name?shop():setup();
+  }else if(h==='quest'){
+    questMap();
+  }else if(/^quest-[0-5]$/.test(h)){
+    encounter(+h.slice(6));
   }else if(h==='games'){
     hub();
   }else if(Object.values(SUBJECT_GAMES).some(c=>c.route===h)){
@@ -1782,6 +1930,8 @@ function render(){
     worksheets();
   }else if(h==='strips'){
     kstrips();
+  }else if(h==='grown'){
+    grownPage();
   }else if(h==='about'){
     aboutPage();
   }else if(h==='login'){
@@ -1816,22 +1966,18 @@ function render(){
   }
   adventureBar(h);
 }
-const mode=document.getElementById('mode'),root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
-const label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark'};
 try{const t=localStorage.getItem('kk-theme');if(t)root.dataset.theme=t}catch(e){}
-mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
-const soundBtn=document.createElement('button');soundBtn.type='button';soundBtn.id='soundbtn';mode.after(soundBtn);
-const soundLabel=()=>{soundBtn.textContent=pal.sound?'Sound on':'Sound off';soundBtn.setAttribute('aria-pressed',pal.sound)};soundLabel();
-document.getElementById('menu').addEventListener('toggle',soundLabel);
+const soundBtn=document.getElementById('soundbtn');
+const soundLabel=()=>{soundBtn.innerHTML=pal.sound?'🔊':'🔇';soundBtn.setAttribute('aria-label',pal.sound?'Sound is on':'Sound is off');soundBtn.setAttribute('aria-pressed',pal.sound);drawIcons(soundBtn)};
 soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
-sys.addEventListener('change',label);new MutationObserver(label).observe(root,{attributeFilter:['data-theme']});label();
-const menu=document.getElementById('menu');
-addEventListener('hashchange',()=>menu.open=false);
-addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
-addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+/* the bottom bar: five places, a picture and one word each */
+document.getElementById('dock').innerHTML=PLACES.map(([h,k,n])=>`<a href="#${h}" data-k="${k}">${art(k)}<span>${n}</span></a>`).join('');
+const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^quest/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
+  document.querySelectorAll('#dock a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))};
+addEventListener('hashchange',dockNow);dockNow();soundLabel();drawIcons(document.querySelector('header'));
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;
-{const sel=document.getElementById('role');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();document.getElementById('menu').open=false;setRole(r_);if(r_==='student')sel.value=r_};addEventListener('hashchange',()=>sel.value=roleNow())}
 // Back goes to the page you came from, or to lessons if this was the first page opened
 let moved=0;addEventListener('hashchange',()=>moved++);
 document.getElementById('backbtn').onclick=()=>{if(moved)history.back();else location.hash='home'};
