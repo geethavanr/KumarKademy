@@ -12,3 +12,4 @@
 - The shop is a restaurant (27 Dec): bigger, walk around, dining room and kitchen, things to repair with lesson questions.
 - Arcade runs on lives earned by work, not a timer. Admin has unlimited coins and lives.
 - Every spoken line uses the recorded story voice, never the device voice.
+- Questions should be at least a little challenging (27 Dec): no answers that give themselves away, wrong answers close to the right one, and each set climbs from easy to hardest.

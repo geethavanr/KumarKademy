@@ -17,7 +17,6 @@ for n in packs:
     if f.exists():
         packs[n] = json.loads(f.read_text().split(",", 1)[1].rsplit(")", 1)[0])
 lines = json.load(open(sys.argv[1]))
-wanted = {line[0] for line in lines}
 # two can run at once: "make_lines.py lines.json 0 2" and "... 1 2", each writing its own files
 part, parts = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, 1)
 
@@ -25,7 +24,7 @@ def save():
     for n, clips in packs.items():
         if n % parts != part:
             continue
-        keep = {h: clips[h] for h in sorted(clips) if h in wanted}
+        keep = {h: clips[h] for h in sorted(clips)}  # never drop a clip: the list may be only the new lines
         (out / f"{n}.js").write_text(f"VOICEPACK({n},{json.dumps(keep, separators=(',', ':'))});\n")
 
 done = 0

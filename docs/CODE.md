@@ -53,3 +53,8 @@ A child's typed name is never spoken. Chimes and jingles are made in the browser
 `hint(q)`/`explain()` draw help from the question text; `problems()`, `facts()` (best scores in `kk-facts`), `code()` (`MAPS` are 5x5, S start, G goal, # rock) and `quizStory()` (`ASK_`, same order as `stories`). Check with `tests/learning.js`.
 
 `room()`, `WARES`, `chairArt()`, `tableArt()` draw the shop. `figure()` draws a whole helper. `setRole()`, `parentView()`, `teacherView()`, `startPreview()` handle the "I am a" menu (`kk-role`, `kk-backup`). Tests: `tests/{shop,preview,watch,no-helper}.js`.
+
+## Question levels
+Every lesson's question maker takes a level (0, 1, 2; none means any). Banks are written easiest first, so a level is a third of the list. Check with `tests/questions.js`.
+
+In the restaurant, move characters with SVG `transform` attributes from `requestAnimationFrame`. iPhones do not run CSS animations on an SVG inside an SVG. Check with `tests/actions.js`.

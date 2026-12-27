@@ -38,3 +38,5 @@
 - K Strips: three-panel comic maker with characters, poses, feelings, speech bubbles, stickers, backgrounds and a pen. Saved on the device only.
 - Characters: dog and cat breeds, hair styles, glasses, shirt designs (some cost coins), sizes, poses and feelings.
 - Parents see weak lessons with a link to each.
+- **Difficulty climbs:** in a set of questions the first is an easy confidence builder, the next is harder and the third is the hardest. Unit quizzes and worksheets get harder as they go.
+- **Restaurant actions:** the room is one wide rectangle. Wave, Dance and Jump for your helper; High five, milkshake, cherry and dancing together with a friend at a table. The view zooms in while they move.
