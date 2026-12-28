@@ -207,6 +207,26 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .column{width:150px;height:150px;display:block;margin:0 auto}.stage.wide{width:100%;max-width:400px;height:auto}.stage svg{width:100%;height:auto;display:block;overflow:visible}
 .stage .slide{transition:transform .8s ease,opacity .5s}
 @media (prefers-reduced-motion:reduce){.stage .slide{transition:none}}
+
+/* 28 Dec: calmer screens and a cartoon look in the restaurant */
+.tucked{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.turn{justify-content:center;align-items:center}.turn span{font-weight:800}
+.resto{border:4px solid #3a2a24;border-radius:26px;overflow:hidden}
+.resto svg [fill="url(#g-ball)"],.resto svg [fill="url(#g-shine)"],.resto svg [fill="url(#g-dark)"]{display:none}
+.decorate{align-self:center}
+.resto svg .scenery rect,.resto svg .scenery circle{stroke:#3a2a24;stroke-width:2}
+.resto svg .scenery [fill="transparent"],.resto svg .scenery [stroke-width="30"]{stroke:none}
+.no-quest #dock a[href="#quest"],.arena.hidden,.hero progress{display:none}
+.pickwhat{align-self:center}.row[hidden]{display:none}
+form.row .done{font-size:28px;min-height:72px;flex:1}
+.onward:not(.solid){align-self:flex-end;opacity:.75}
+.card.hero.quiet{border-width:1px;background:none;padding:8px 14px}.hero.quiet h2{font-size:18px}.hero.quiet .who svg{width:56px;height:56px}
+.adventure{min-height:150px;font-size:26px}
+.card .row>button:not(.hear):not(.ware):not(.breed){min-width:120px}
+.starline{font-size:32px;text-align:center;letter-spacing:6px}
+.card.who{display:flex;align-items:center;justify-content:center;gap:12px}.card.who svg{width:56px;height:56px}
+.strip .panel{max-width:300px;margin-inline:auto;width:100%}
+@media (max-width:520px){.card:has(>.problem){display:flex;align-items:center;gap:10px;padding:10px 12px}.card:has(>.problem)>.problem{flex:1}.starline{font-size:24px;margin:0}.bag{min-height:110px}.card.who{display:none}.dots{max-width:220px;gap:6px}.dots i{width:30px;height:30px}h1{font-size:28px}.card .problem{font-size:18px}.card .row>button:not(.hear):not(.ware):not(.breed){min-width:88px}.card .row{justify-content:center}.row.rooms{flex-wrap:nowrap}.row.rooms button{font-size:15px;min-width:0}.strip .panel{max-width:220px}.pick{justify-content:center}}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -426,38 +446,111 @@ function faceArt(o,mood,y,line,open){
   if(mood==='crying')s+=`<path d="M33 ${y+8}q-8 16 0 18t0-18M67 ${y+8}q-8 16 0 18t0-18" fill="#74c0fc"/>`;
   return s;
 }
+/* cats and dogs are drawn flat with one clean outline (comic style). People and robots use the older drawing below. */
+const INK='#3a2a24';
+function petHead(o,mood){
+  const cat=o.kind==='cat',coat=o.coat||o.colour,ears=o.ears,mc=o.markc,sh=o.earshape,line=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`,pen=dark(coat)?'#f4f1ea':INK;
+  const up={pointy:['M18 46Q10 20 14 4Q32 9 46 24Z','M82 46Q90 20 86 4Q68 9 54 24Z'],round:['M13 38C0 8 32 2 41 24Z','M87 38C100 8 68 2 59 24Z'],big:['M19 52Q0 26 3 0Q30 4 48 24Z','M81 52Q100 26 97 0Q70 4 52 24Z'],folded:['M19 40Q14 20 25 17Q40 14 46 23Q34 26 30 34Z','M81 40Q86 20 75 17Q60 14 54 23Q66 26 70 34Z'],tufted:['M18 46L10 2Q33 6 46 24Z','M82 46L90 2Q67 6 54 24Z']}[sh];
+  let s='';
+  if(up){s+=`<path d="${up.join('')}" fill="${ears}" ${line}/>`;
+    if(sh!=='folded')s+=[[0,28,30],[1,72,30]].map(([i,x,y])=>`<path d="${up[i]}" fill="#f2a7b5" transform="translate(${x} ${y}) scale(.58) translate(${-x} ${-y})"/>`).join('');
+    if(sh==='tufted')s+=`<path d="M10 2 6-6M90 2l4-8" ${line}/>`;}
+  const plain=cat?'M50 22C71 22 84 34 85 52L95 66 84 68 90 78C78 88 65 91 50 91S22 88 10 78L16 68 5 66 15 52C16 34 29 22 50 22Z':'M50 18C70 18 80 30 81 46C82 60 86 66 84 74C81 86 67 90 50 90S19 86 16 74C14 66 18 60 19 46C20 30 30 18 50 18Z';
+  const skull=o.fluff==='yes'?'M50 18q10-7 17 2 12-2 13 10 11 3 6 15 9 8 2 17 7 9-4 16 0 12-14 11-8 8-20 3-10-5-20 3-14 1-14-11-11-7-4-16-7-9 2-17-5-12 6-15 1-12 13-10 7-9 17-2Z':plain;
+  s+=`<path d="${skull}" fill="${coat}"/>`;
+  s+={patch:`<ellipse cx="64" cy="48" rx="14" ry="15" fill="${mc}"/>`,
+    stripes:`<path d="M50 24v12M39 27l3 9M61 27l-3 9M17 57l12 2M83 57l-12 2M19 70l11-1M81 70l-11-1" stroke="${mc}" stroke-width="4.2" stroke-linecap="round" fill="none"/>`,
+    spots:`<g fill="${mc}"><circle cx="31" cy="34" r="6.5"/><circle cx="68" cy="31" r="4.5"/><circle cx="76" cy="62" r="5.5"/><circle cx="23" cy="69" r="4"/></g>`,
+    blaze:`<path d="M46 20h8l3 36 14 18q-21 18-42 0l14-18Z" fill="${mc}"/>`,
+    mask:`<path d="M50 38q30 2 31 28-11 24-31 24T19 66q1-26 31-28Z" fill="${mc}"/>`,
+    calico:`<path d="M17 54q1-29 28-32 4 17-9 25T17 54Z" fill="${mc}"/><path d="M60 23q23 7 23 32-14 3-21-8t-2-24Z" fill="#3b2f2a"/>`,
+    tuxedo:`<path d="M50 52q8 14 23 23-9 16-23 16T27 75q15-9 23-23Z" fill="${mc}"/>`,
+    saddle:`<path d="M19 48q4-29 31-29t31 29q-18-10-25 4l-6-12-6 12q-7-14-25-4Z" fill="${mc}"/>`}[o.mark]||'';
+  s+=`<path d="${skull}" fill="none" ${line}/>`;
+  if(!up)s+=`<path d="M30 22C12 18 4 32 2 50C0 72 6 84 15 82C25 80 22 52 34 27ZM70 22C88 18 96 32 98 50C100 72 94 84 85 82C75 80 78 52 66 27Z" fill="${ears}" ${line}/>`;
+  const light=o.mark==='blaze'||o.mark==='mask'||o.mark==='tuxedo',muzzle=light?mc:cat?'#fff6ea':'#f7ead6',ink=dark(muzzle)?'#f4f1ea':INK,m=`stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  // the snout: a dog's sticks out past the chin, a cat's is two small puffs
+  s+=cat?`<path d="M50 65C54 61 67 62 66 72C65 81 54 81 50 76C46 81 35 81 34 72C33 62 46 61 50 65Z" fill="${muzzle}"/>`
+        :`<path d="M50 56C62 56 70 66 72 76C75 90 63 96 50 96S25 90 28 76C30 66 38 56 50 56Z" fill="${muzzle}" ${line}/>`;
+  const onPatch=x=>o.mark==='patch'&&x>50&&dark(mc),shade=x=>onPatch(x)||dark(coat)||(o.mark==='mask'&&dark(mc))||(o.mark==='calico'&&x>50);
+  const shut=(x,up_)=>`<path d="M${x-5} 49q5 ${up_?-6:5} 10 0" stroke="${shade(x)?'#fff':INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const eye=x=>{
+    if(mood==='sleepy')return shut(x);
+    if(mood==='silly'&&x>50)return shut(x,true);
+    if(mood==='love')return `<path d="M${x} 54c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
+    const big=mood==='surprised'||mood==='excited'?1.2:1,rim=shade(x)?'#fff':INK;
+    return cat?`<ellipse cx="${x}" cy="49" rx="${5*big}" ry="${4.4*big}" fill="${o.eyes==='#1a1a1a'?'#1d1614':o.eyes==='#4a2f1c'?'#b9822f':o.eyes}" stroke="${rim}" stroke-width="1.8" transform="rotate(${x<50?8:-8} ${x} 49)"/><ellipse cx="${x}" cy="49" rx="1.6" ry="${3.8*big}" fill="#161010"/><circle cx="${x+1.4}" cy="47.6" r="1" fill="#fff"/>`
+      :`<ellipse cx="${x}" cy="49" rx="${3.6*big}" ry="${4.4*big}" fill="${o.eyes==='#4a2f1c'?'#2a1a10':o.eyes}" stroke="${rim}" stroke-width="1.6"/><circle cx="${x+1.2}" cy="47.2" r="1.3" fill="#fff"/>`};
+  s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
+  const brow={angry:'M31 39l12 4M69 39l-12 4',sad:'M31 42l11-4M69 42l-11-4',crying:'M31 42l11-4M69 42l-11-4',surprised:'M32 39q5-4 10 0M58 39q5-4 10 0'}[mood];
+  if(brow)s+=`<path d="${brow}" stroke="${pen}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const sad=mood==='sad'||mood==='crying'||mood==='angry',open=mood==='excited'||mood==='love';
+  if(cat){
+    s+=`<path d="M27 68 3 64M27 74 5 78M73 68l24-4M73 74l22 4" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    s+=sad?`<path d="M43 80q7-6 14 0" ${m}/>`
+      :mood==='surprised'?`<ellipse cx="50" cy="81" rx="3.6" ry="4.6" fill="#6b2737" ${line}/>`
+      :open?`<path d="M43 76q7 2 14 0q0 11-7 11t-7-11Z" fill="#6b2737" ${line}/>`
+      :`<path d="M50 70v5M43 76q3.5 4 7-1q3.5 5 7 1" ${m}/>`+(mood==='silly'?`<path d="M46 78q0 9 5 8t3-8Z" fill="#ff8fa3" ${line}/>`:'');
+    s+=`<path d="M45.5 66h9l-4.5 5z" fill="#e8859a" ${line} stroke-width="1.8"/>`;
+  }else{
+    s+=sad?`<path d="M50 74v6M42 88q8-7 16 0" ${m}/>`
+      :mood==='surprised'?`<path d="M50 74v5" ${m}/><ellipse cx="50" cy="87" rx="4.5" ry="5" fill="#6b2737" ${line}/>`
+      :mood==='sleepy'?`<path d="M50 74v7q-5 4-9 1M50 81q5 4 9 1" ${m}/>`
+      :open||mood==='silly'?`<path d="M50 74v5M37 80q13 5 26 0q-2 15-13 15t-13-15Z" ${m} style="fill:#6b2737"/><path d="M43 90q0 13 7 13t7-13q-7-5-14 0ZM50 89v8" fill="#ff8fa3" ${line}/>`
+      :`<path d="M50 74v7M38 79q5 8 12 2q7 6 12-2" ${m}/>`;
+    s+=`<path d="M39.500 65q10.500-6 21 0q0 7-10.500 10.500q-10.500-3.500-10.500-10.500Z" fill="#241a18" stroke="${dark(muzzle)?'#f4f1ea':INK}" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="45.500" cy="65.500" rx="3" ry="1.500" fill="#fff" opacity=".75"/>`;
+  }
+  if(mood==='crying')s+=`<path d="M33 55q-7 13 0 15t0-15M67 55q-7 13 0 15t0-15" fill="#74c0fc" stroke="${INK}" stroke-width="1.2"/>`;
+  return s;
+}
+/* cats and dogs sit and stand like animals, on paws */
+function petBody(o,pose,design,head){
+  const cat=o.kind==='cat',coat=o.coat||o.colour,ink=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+  const line=(d,c,w)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const paw=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="${coat}" ${ink}/><path d="M${x-3} ${y+1}v4M${x+3} ${y+1}v4" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`;
+  const leg=(x,px,py,cls)=>`<g class="${cls||''}">${line(`M${x} 102L${px} ${py-2}`,coat,10)}${paw(px,py)}</g>`;
+  const tail=cat?line('M70 126C100 132 108 108 94 96C86 89 92 80 100 82',coat,8):line('M72 122C92 120 98 108 96 94',coat,9);
+  const collar=`${line('M33 90q17 10 34 0',o.shirt,5)}<circle cx="50" cy="100" r="4.500" fill="#ffd43b" ${ink}/>`;
+  const chest=`<ellipse cx="50" cy="107" rx="11" ry="14" fill="#fff6ea" opacity="${cat?.75:.9}"/>`;
+  if(pose==='lie'||pose==='sleep')return `${tail}<ellipse cx="54" cy="118" rx="36" ry="18" fill="${coat}" ${ink}/><g transform="translate(0 30)">${head}</g>${paw(30,134)}${paw(70,134)}`;
+  const haunch=x=>`<ellipse cx="${x}" cy="119" rx="15" ry="16" fill="${coat}" ${ink}/>`;
+  const front={wave:[[42,42,133],[62,94,86,'arm']],up:[[40,9,80],[60,91,80]],jump:[[40,14,96],[60,86,96]],dance:[[40,8,82],[60,66,133]],shrug:[[40,16,104],[60,84,104]],cover:[],walk1:[[42,36,127],[58,62,134]],walk2:[[42,40,134],[58,66,127]]}[pose]||[[42,41,133],[58,59,133,'arm']];
+  let art=`${tail}${haunch(31)}${haunch(69)}${paw(24,134)}${paw(76,134)}<path d="M36 82Q29 112 36 128Q50 134 64 128Q71 112 64 82Z" fill="${coat}" ${ink}/>${chest}${design}${front.map(a=>leg(...a)).join('')}${collar}${head}`;
+  if(pose==='cover')art+=leg(40,37,54)+leg(60,63,54);
+  if(pose==='jump')art=`<g transform="translate(0 -8)">${art}</g>`;
+  return art;
+}
+/* people, drawn flat with the same outline as the pets */
+function personHead(o,mood){
+  const hair=o.hair,h=o.hairstyle,skin=o.skin,line=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`,deep=dark(skin),pen=deep?'#2a1710':INK;
+  const behind={long:'M16 46Q4 92 22 98Q34 102 38 90L30 60ZM84 46Q96 92 78 98Q66 102 62 90L70 60Z',pigtails:'M18 56C-4 54-2 86 14 86S28 68 18 56ZM82 56C104 54 102 86 86 86S72 68 82 56Z',bun:'M36 18a14 13 0 1 1 28 0z'}[h];
+  let s=behind?`<path d="${behind}" fill="${hair}" ${line}/>`:'';
+  s+=`<circle cx="17" cy="56" r="7" fill="${skin}" ${line}/><circle cx="83" cy="56" r="7" fill="${skin}" ${line}/>`;
+  s+=`<path d="M50 18C72 18 83 33 83 53C83 76 68 90 50 90S17 76 17 53C17 33 28 18 50 18Z" fill="${skin}" ${line}/>`;
+  const top={short:'M16 52C10 6 90 6 84 52Q80 36 68 32Q52 42 24 38Q18 42 16 52Z',spiky:'M16 52L12 26L26 30L27 10L42 20L51 4L60 19L75 10L74 29L89 27L84 52Q76 32 50 32T16 52Z',curly:'M17 52C6 46 8 30 20 30C16 14 36 8 42 16C48 4 68 6 68 18C84 12 92 30 80 36C92 42 90 54 82 52Q76 34 50 34T17 52Z',long:'M16 58C6 4 94 4 84 58Q78 34 62 28Q46 42 22 42Q18 48 16 58Z',pigtails:'M16 54C8 4 92 4 84 54Q76 30 50 30T16 54Z',bun:'M16 52C10 8 90 8 84 52Q74 28 50 28T16 52Z'}[h];
+  if(top)s+=`<path d="${top}" fill="${hair}" ${line}/>`;
+  if(h==='pigtails')s+=`<g fill="#e5484d" ${line}><circle cx="18" cy="56" r="5"/><circle cx="82" cy="56" r="5"/></g>`;
+  const shut=(x,up)=>`<path d="M${x-5} 55q5 ${up?-6:5} 10 0" stroke="${pen}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  const eye=x=>{if(mood==='sleepy')return shut(x);if(mood==='silly'&&x>50)return shut(x,true);if(mood==='love')return `<path d="M${x} 60c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
+    const big=mood==='surprised'||mood==='excited'?1.2:1;return `<ellipse cx="${x}" cy="55" rx="${3.8*big}" ry="${4.8*big}" fill="${o.eyes==='#4a2f1c'?'#2a1a10':o.eyes}" stroke="${deep?'#fff':INK}" stroke-width="1.4"/><circle cx="${x+1.3}" cy="53" r="1.4" fill="#fff"/>`};
+  s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
+  const brow={angry:'M31 45l12 4M69 45l-12 4',sad:'M31 48l11-4M69 48l-11-4',crying:'M31 48l11-4M69 48l-11-4',surprised:'M31 44q6-4 12 0M57 44q6-4 12 0'}[mood]||'M32 46q5-3 10 0M58 46q5-3 10 0';
+  s+=`<path d="${brow}" stroke="${pen}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M49 63q-3 5 3 5" stroke="${pen}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  s+=`<g fill="#ff6b81" opacity=".35"><ellipse cx="27" cy="68" rx="6" ry="3.8"/><ellipse cx="73" cy="68" rx="6" ry="3.8"/></g>`;
+  const m=`stroke="${pen}" stroke-width="2.6" fill="none" stroke-linecap="round"`;
+  s+=mood==='sad'||mood==='crying'||mood==='angry'?`<path d="M41 80q9-8 18 0" ${m}/>`:mood==='surprised'?`<ellipse cx="50" cy="77" rx="4.5" ry="6" fill="#6b2737" ${line}/>`:mood==='sleepy'?`<path d="M45 76h10" ${m}/>`
+    :mood==='excited'||mood==='love'?`<path d="M39 72q11 3 22 0q-1 14-11 14t-11-14Z" fill="#6b2737" ${line}/>`:`<path d="M40 74q10 10 20 0" ${m}/>`+(mood==='silly'?`<path d="M47 78q0 10 6 9t3-9Z" fill="#ff8fa3" ${line}/>`:'');
+  if(mood==='crying')s+=`<path d="M33 61q-7 13 0 15t0-15M67 61q-7 13 0 15t0-15" fill="#74c0fc" stroke="${INK}" stroke-width="1.2"/>`;
+  return s;
+}
 function headArt(p,mood){
   const o=full(p),k=o.kind,edge='stroke="#0005" stroke-width="1.5"';mood=mood||'happy';let s='';
   if(k==='cat'||k==='dog'){
-    const coat=o.coat||o.colour,ears=o.ears,mc=o.markc,sh=o.earshape,line=dark(coat)?'#e8e4de':'#222';
-    const back={pointy:`<path d="M20 42 16 6l28 18zM80 42l4-36-28 18z"/>`,round:`<circle cx="22" cy="26" r="15"/><circle cx="78" cy="26" r="15"/>`,big:`<path d="M22 48 2 0l46 20zM78 48 98 0 52 20z"/>`,folded:`<path d="M20 40 20 18q14-4 24 6zM80 40V18q-14-4-24 6z"/>`,tufted:`<path d="M20 42 13 0l31 24zM80 42l7-42-31 24z"/><path d="M13 0 8-7M87 0l5-7" stroke="${ears}" stroke-width="3"/>`,floppy:''}[sh];
-    s+=`<g fill="${ears}" ${edge}>${back}</g>`;
-    if(o.fluff==='yes')s+=`<g fill="${coat}">${Array.from({length:12},(_,i)=>`<circle cx="${(50+34*Math.cos(i*Math.PI/6)).toFixed(1)}" cy="${(55+34*Math.sin(i*Math.PI/6)).toFixed(1)}" r="11"/>`).join('')}</g>`;
-    s+=`<circle cx="50" cy="55" r="36" fill="${coat}" ${edge}/><circle cx="50" cy="55" r="36" fill="url(#g-ball)"/>`;
-    s+={patch:`<ellipse cx="63" cy="47" rx="15" ry="17" fill="${mc}"/>`,
-      stripes:`<path d="M50 22v14M39 25l3 11M61 25l-3 11M17 50l13 3M83 50l-13 3" stroke="${mc}" stroke-width="5" stroke-linecap="round" fill="none"/>`,
-      spots:`<g fill="${mc}"><circle cx="31" cy="34" r="7"/><circle cx="68" cy="31" r="5"/><circle cx="76" cy="62" r="6"/><circle cx="24" cy="68" r="4"/></g>`,
-      blaze:`<path d="M44 20h12l4 36 14 18q-24 22-48 0l14-18Z" fill="${mc}"/>`,
-      mask:`<path d="M50 40q28 2 30 24-10 27-30 27T20 64q2-22 30-24Z" fill="${mc}" opacity=".92"/>`,
-      calico:`<path d="M15 50q2-28 30-31 4 18-10 26T15 50Z" fill="${mc}"/><path d="M60 20q26 6 26 34-16 4-24-8t-2-26Z" fill="#3b2f2a"/>`,
-      tuxedo:`<path d="M50 46q8 14 26 26-10 19-26 19T24 72q18-12 26-26Z" fill="${mc}"/>`,
-      saddle:`<path d="M15 50q4-31 35-31t35 31q-20-12-28 4l-7-14-7 14q-8-16-28-4Z" fill="${mc}"/>`}[o.mark]||'';
-    if(sh==='floppy')s+=`<path d="M24 24C2 22 0 62 12 72s22-14 20-44zM76 24c22-2 24 38 12 48S66 58 68 28z" fill="${ears}" ${edge}/>`;
-    if(k==='dog')s+=`<ellipse cx="50" cy="73" rx="19" ry="15" fill="${o.mark==='blaze'||o.mark==='mask'?mc:'#fff3e2'}" ${edge}/>`;
-    const muzzleLine=k==='dog'?(o.mark==='mask'&&dark(mc)?'#eee':'#222'):(o.mark==='mask'||o.mark==='blaze'||o.mark==='tuxedo')?(dark(mc)?'#eee':'#222'):line;
-    s+=faceArt(o,mood,49,line,muzzleLine);
-    s+=k==='dog'?`<ellipse cx="50" cy="63" rx="7.5" ry="5.5" fill="#222"/>`:`<path d="M45 61h10l-5 6z" fill="#e8859a"/><path d="M29 64 6 60M29 71 8 76M71 64l23-4M71 71l21 5" stroke="#888" stroke-width="2" fill="none"/>`;
+    s+=petHead(o,mood);
   }else if(k==='robot'){
     const c=o.colour;
     s+=`<path d="M50 20V6" stroke="#567" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#e5484d"/><rect x="7" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="83" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="16" y="20" width="68" height="70" rx="22" fill="${c}" ${edge}/><rect x="23" y="34" width="54" height="48" rx="14" fill="#e7f5ff"/>${faceArt({...o,robot:true},mood,50,'#16273a')}`;
-  }else{
-    const hair=o.hair,h=o.hairstyle;
-    const behind={long:`<path d="M12 50q-6 42 10 52h18l-6-30zM88 50q6 42-10 52H60l6-30z"/>`,pigtails:`<circle cx="10" cy="68" r="14"/><circle cx="90" cy="68" r="14"/>`,bun:`<circle cx="50" cy="12" r="15"/>`,curly:Array.from({length:11},(_,i)=>`<circle cx="${(50+38*Math.cos(Math.PI*(.95+i*.11))).toFixed(1)}" cy="${(52+38*Math.sin(Math.PI*(.95+i*.11))).toFixed(1)}" r="12"/>`).join('')}[h]||'';
-    s+=`<g fill="${hair}">${behind}</g><circle cx="50" cy="54" r="36" fill="${o.skin}" ${edge}/><circle cx="50" cy="54" r="36" fill="url(#g-ball)" opacity=".8"/>`;
-    s+=`<g fill="${hair}">${{short:'<path d="M13 52C10 4 90 4 87 52 70 26 40 40 13 52Z"/>',spiky:'<path d="M13 52 12 24l13 6 2-20 13 12L50 4l10 18 13-12 2 20 13-6-1 28C70 30 34 32 13 52Z"/>',curly:'<circle cx="28" cy="30" r="12"/><circle cx="44" cy="22" r="13"/><circle cx="62" cy="23" r="12"/><circle cx="74" cy="33" r="10"/>',long:'<path d="M13 58C6 4 94 4 87 58 76 28 56 26 50 26S24 28 13 58Z"/>',pigtails:'<path d="M14 54C8 2 92 2 86 54 72 30 58 28 50 28S28 30 14 54Z"/><g fill="#e5484d"><circle cx="17" cy="52" r="6"/><circle cx="83" cy="52" r="6"/></g>',bun:'<path d="M14 52C10 8 90 8 86 52 72 28 28 28 14 52Z"/>',bald:''}[h]||''}</g>`;
-    s+=faceArt(o,mood,55,'#222')+'<path d="M50 62q-3 6 2 6" stroke="#0005" stroke-width="2" fill="none"/>';
-  }
-  if(k!=='robot'&&mood!=='angry')s+='<g fill="#e8546a" opacity=".32"><ellipse cx="25" cy="69" rx="7" ry="4.5"/><ellipse cx="75" cy="69" rx="7" ry="4.5"/></g>';
+  }else s+=personHead(o,mood);
   const gy=k==='boy'||k==='girl'?55:k==='robot'?50:49;
   const g=o.glasses==='round'?`<circle cx="37" cy="${gy}" r="11"/><circle cx="63" cy="${gy}" r="11"/>`:o.glasses==='square'?`<rect x="25" y="${gy-10}" width="23" height="19" rx="3"/><rect x="52" y="${gy-10}" width="23" height="19" rx="3"/>`:'';
   if(g)s+=`<g fill="none" stroke="#222" stroke-width="3">${g}<path d="M48 ${gy}h4"/></g>`;
@@ -471,21 +564,22 @@ const POSES={stand:'Standing',wave:'Waving',up:'Hands up',shrug:'What’s up?',c
 const SIZES={small:.82,medium:1,big:1.14};
 function figure(p,extra,pose,mood){
   const o=full({...pal,...p}),k=o.kind;pose=pose||'stand';mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
-  const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge='stroke="#0004" stroke-width="1.5"',top=o.shirt;
+  const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge=`stroke="${INK}" stroke-width="2.6"`,top=o.shirt;
   const torso=furry||k==='robot'?limb:top;
   const tail=k==='cat'?`<path d="M68 118q30 2 24-30" stroke="${limb}" stroke-width="9" fill="none" stroke-linecap="round"/>`:k==='dog'?`<path d="M68 112q22-2 22-20" stroke="${limb}" stroke-width="10" fill="none" stroke-linecap="round"/>`:'';
   const legs={sit:['M40 118 18 126','M60 118 82 126',[16,128],[84,128]],jump:['M40 118 26 128','M60 118 74 128',[24,130],[76,130]],dance:['M42 118 26 134','M58 118 62 136',[22,136],[64,137]],walk1:['M40 118 27 133','M60 118 67 130',[23,135],[70,132]],walk2:['M40 118 33 130','M60 118 73 133',[30,132],[77,135]]}[pose]||['M40 118V134','M60 118V134',[38,136],[62,136]];
   const trousers=furry||k==='robot'?limb:'#3b4a63';
   const arms={stand:['M33 95 21 110','M67 95 79 110'],wave:['M33 95 21 110','M67 95 92 70'],up:['M33 95 10 62','M67 95 90 62'],shrug:['M33 97 14 104 8 86','M67 97 86 104 92 86'],cover:['M33 96 24 92 36 66','M67 96 76 92 64 66'],sit:['M33 95 30 116','M67 95 70 116'],lie:['M33 95 22 112','M67 95 78 112'],sleep:['M33 95 42 110','M67 95 58 110'],jump:['M33 95 12 72','M67 95 88 72'],dance:['M33 95 10 80','M67 95 90 108'],walk1:['M33 95 16 104','M67 95 78 114'],walk2:['M33 95 22 114','M67 95 84 104']}[pose];
   const hand=d=>{const n=d.match(/[\d.]+/g);return `<circle cx="${n[n.length-2]}" cy="${n[n.length-1]}" r="6.5" fill="${limb}" ${edge}/>`};
-  const arm=(d,cls)=>`<g class="${cls}"><path d="${d}" stroke="${torso}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${hand(d)}</g>`;
+  const arm=(d,cls)=>`<g class="${cls}"><path d="${d}" stroke="${INK}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${torso}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${hand(d)}</g>`;
   const design={stripes:'<path d="M31 100h38M31 110h38" stroke="#fff" stroke-width="4" opacity=".85"/>',star:'<path d="m50 94 3.5 8 8.5.7-6.5 5.6 2 8.5-7.500-4.600-7.500 4.600 2-8.500-6.500-5.600 8.500-.700Z" fill="#ffd43b"/>',heart:'<path d="M50 115c-18-11-9-24 0-13 9-11 18 2 0 13Z" fill="#ff6b81"/>',rainbow:['#ff6b6b','#ffd43b','#69db7c','#74c0fc'].map((c,i)=>`<path d="M${36+i*3} 115a${14-i*3} ${14-i*3} 0 0 1 ${28-i*6} 0" stroke="${c}" stroke-width="3" fill="none"/>`).join(''),gold:'<rect x="30" y="85" width="40" height="38" rx="16" fill="#f5c518"/><path d="M36 92q14 12 28 0" stroke="#fff3bf" stroke-width="3" fill="none"/>'}[o.design]||'';
   const front=furry?`<ellipse cx="50" cy="109" rx="13" ry="16" fill="#fff" opacity=".55"/>${design}<path d="M31 92q19 11 38 0" stroke="${top}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="100" r="4" fill="#f5c518" stroke="#8a6d00"/>`:k==='robot'?`<rect x="36" y="95" width="28" height="22" rx="5" fill="${top}"/>${design||'<circle cx="44" cy="106" r="3" fill="#fff"/><circle cx="56" cy="106" r="3" fill="#f5c518"/>'}`:`${design}<path d="M41 89q9 10 18 0z" fill="${limb}"/>`;
   const hands=pose==='cover';
   const head=`<g class="head" ${pose==='shrug'||pose==='dance'?'transform="rotate(8 50 80)"':''}>${headArt(o,mood)}${extra||''}</g>`;
   const marks={excited:'<path d="M98 4v18M98 30v1" stroke="#f03e3e" stroke-width="6" stroke-linecap="round"/>',surprised:'<path d="M94 8q10-6 12 3t-8 9v5M98 33v1" stroke="#1c7ed6" stroke-width="4" fill="none" stroke-linecap="round"/>',love:'<path d="M98 14c-12-8-6-16 0-9 6-7 12 1 0 9ZM6 24c-9-6-4.500-12 0-7 4.500-5 9 1 0 7Z" fill="#e03171"/>',angry:'<path d="M94 6l4 8 8 4M108 6l-4 8-8 4" stroke="#f03e3e" stroke-width="3" fill="none"/>',sleepy:'<g fill="#5c7cfa" font-weight="900" font-family="sans-serif"><text x="88" y="24" font-size="14">z</text><text x="97" y="12" font-size="19">Z</text></g>'}[mood]||'';
-  let art=`${tail}<g ${edge}><path d="${legs[0]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/>${[legs[2],legs[3]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="5.500" fill="${furry?limb:'#2b2f3a'}"/>`).join('')}<rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/><rect x="29" y="84" width="42" height="40" rx="17" fill="url(#g-ball)" stroke="none"/></g>${front}${hands?'':arm(arms[0],'')+arm(arms[1],pose==='stand'||pose==='wave'?'arm':'')}${head}${hands?arm(arms[0],'')+arm(arms[1],''):''}${marks}`;
-  const lying=pose==='lie'||pose==='sleep';
+  let art=`${tail}<g ${edge}><path d="${legs[0]}" stroke="${INK}" stroke-width="17.5" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${INK}" stroke-width="17.5" stroke-linecap="round" fill="none"/><path d="${legs[0]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/>${[legs[2],legs[3]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="5.500" fill="${furry?limb:'#2b2f3a'}"/>`).join('')}<rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/></g>${front}${hands?'':arm(arms[0],'')+arm(arms[1],pose==='stand'||pose==='wave'?'arm':'')}${head}${hands?arm(arms[0],'')+arm(arms[1],''):''}${marks}`;
+  if(furry)art=petBody(o,pose,design,head)+marks;
+  const lying=!furry&&(pose==='lie'||pose==='sleep');
   if(lying)art=`<g transform="rotate(-90 54 65)">${art}</g>`;
   const z=SIZES[o.size]||1;
   if(z!==1)art=`<g transform="translate(50 140) scale(${z}) translate(-50 -140)">${art}</g>`;
@@ -591,15 +685,15 @@ function dress(after){
     });
   }
   draw();
-  const f=el(`<form class="row"><input id="pname" maxlength="14" placeholder="Name your helper" aria-label="Helper name"><button class="btn solid">${after?'Done':'Open the shop'}</button></form>`);
-  f.querySelector('input').value=pal.name;
+  const f=el(`<form class="row"><input id="pname" maxlength="14" placeholder="Name (you can skip)" aria-label="Helper name"><button class="btn solid done">✔ ${after?'Done':'Open the shop'}</button></form>`);
+  f.querySelector('input').value=pal.name;stage.after(f);
   f.onsubmit=e=>{e.preventDefault();pal.name=f.querySelector('input').value.trim()||'Sam';keep();crew[gradeNow()]=looks(pal);[1,2].forEach(g=>{if(graduated(g)&&!crew[g])crew[g]=looks(pal)});keepCrew();after?after():shop()};
   const back=el('<button type="button">◀ Pick a different helper</button>');back.onclick=()=>setup(after);
 }
 function shop(){
   const me=++run;view.innerHTML='';
   const level=1+Math.floor(pal.wins/3),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
-  el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name+"'s button shop";
+  el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name?pal.name+"'s button shop":'Button shop';
   const guest=pick(Object.keys(body).filter(k=>k!==pal.kind));
   const scene=el(`<div class="scene"><div class="guest"><svg viewBox="0 0 100 100" aria-hidden="true">${body[guest]}</svg></div><div class="bubble">I want <b>${want}</b> buttons!</div></div>`),who=scene.firstChild;
   anim(who,[{transform:'translateX(-220px) rotate(-12deg)'},{transform:'translateX(-110px) rotate(10deg)'},{transform:'none'}],900);
@@ -805,12 +899,15 @@ function quizStory(n,after){
       over=true;if(!tried)right++;playTime(10);msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid go-next';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx)}});
   };show();
 }
+let moreGames=false;
 function hub(){
   el('<h1>Play</h1>');
   const group=(name,list)=>{if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
-  group('',[['arcade','arcade','Arcade','#5f3dc4'],['read','stories','Stories','#0b7285'],['watch','watch','Watch','#1c7ed6'],['strips','strips','Comics','#364fc7'],['words','words','My words','#087f5b'],['helper','helper','My helper','#c2255c']]);
-  group('Think',[['problems','problems','Story problems','#c2255c'],['facts','facts','Quick facts','#c92a2a'],['code','code','Code the path','#1971c2']]);
-  group('Games',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['shapes','shapes','Shape hunt','#7048e8'],['coins','coins','Piggy bank','#c2255c'],['spell','spell','Word builder','#0b7285'],['rhyme','rhyme','Rhyme time','#5f3dc4'],
+  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['arcade','arcade','Arcade','#5f3dc4'],['read','stories','Stories','#0b7285']]);
+  const more=el(`<button type="button" class="decorate" aria-expanded="${moreGames}">${moreGames?'✔ Less':'➕ More games'}</button>`);
+  more.onclick=()=>{moreGames=!moreGames;render()};if(!moreGames)return;
+  group('',[['watch','watch','Watch','#1c7ed6'],['strips','strips','Comics','#364fc7'],['words','words','My words','#087f5b'],['problems','problems','Story problems','#c2255c'],['facts','facts','Quick facts','#c92a2a'],['code','code','Code the path','#1971c2']]);
+  group('',[['shapes','shapes','Shape hunt','#7048e8'],['coins','coins','Piggy bank','#c2255c'],['spell','spell','Word builder','#0b7285'],['rhyme','rhyme','Rhyme time','#5f3dc4'],
     ...Object.entries(SUBJECT_GAMES).map(([k,c])=>[c.route,{phonics:'sound',science:'living',social:'job',health:'plate',arts:'paint',french:'french'}[k],c.name,{phonics:'#2b8a3e',science:'#087f5b',social:'#c92a2a',health:'#e8590c',arts:'#7048e8',french:'#364fc7'}[k]])]);
 }
 function subjectGame(key){const c=SUBJECT_GAMES[key],first=COURSES.find(x=>x[0]===key)[3];
@@ -1021,10 +1118,12 @@ const gradeUnits=g=>g===1?[0,1,2,3,4,5,6,14,15,16,17,18,19,20]:[7,8,9,10,11,12,1
 const gradeLessons=g=>gradeUnits(g).flatMap(u=>[0,1,2].map(i=>u+'-'+i));
 const starred=id=>(done[id]||0)>=NEED;
 const earned=g=>gradeLessons(g).filter(starred).length;
+const showStars=(line,id)=>{const n=starred(id)?NEED:done[id]||0;line.textContent='⭐'.repeat(n)+'☆'.repeat(NEED-n);line.setAttribute('aria-label',starText(id))};
 const starText=id=>starred(id)?'⭐ You earned a star for this lesson!':'⭐'.repeat(done[id]||0)+'☆'.repeat(NEED-(done[id]||0))+' Get '+(NEED-(done[id]||0))+' right to earn a lesson star.';
 function progress(id){
   if(starred(id))return;done[id]=(done[id]||0)+1;try{localStorage.setItem('kk-done',JSON.stringify(done))}catch(e){}
-  const line=view.querySelector('.starline');if(line)line.textContent=starText(id);
+  const line=view.querySelector('.starline');if(line)showStars(line,id);
+  const on=view.querySelector('.onward');if(on&&starred(id)){on.classList.add('solid','go-next')}
   if(starred(id)){party();const u=+id.split('-')[0],g=gradeUnits(1).includes(u)?1:gradeUnits(2).includes(u)?2:0;if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
 }
 const cap='<g class="cap"><path d="M50 -2 92 14 50 30 8 14Z" fill="#1b1f2a"/><path d="M30 24v12q20 10 40 0V24L50 32Z" fill="#1b1f2a"/><path d="M50 14 82 20v18" stroke="#f5c518" stroke-width="2.5" fill="none"/><circle cx="82" cy="40" r="4" fill="#f5c518"/></g>';
@@ -1119,7 +1218,7 @@ const GAMES={
   mole:{name:'Scoop pop',how:'Tap each scoop as it pops up.',round:true}};
 function arcade(){
   el('<h1>🕹️ Arcade</h1>');
-  el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
+  if(livesNow())el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
   if(!livesNow()){el('<section class="card"><p>No lives yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
   const tabs=el('<div class="row" style="justify-content:center"></div>'),info=el('<p class="sub" aria-live="polite"></p>');
   const cv=el('<canvas class="screen" width="320" height="400" tabindex="0" aria-label="Game screen"></canvas>'),x=cv.getContext('2d'),me=run;
@@ -1258,10 +1357,11 @@ function scene(n){const land=LANDS[n],cloud=(x,y,k)=>`<g transform="translate(${
   <g opacity=".95">${DECO[n](120,262)}${DECO[n](800,330)}</g>`;}
 const pad=(x,y,w,top)=>`${soft(x,y+16,w*1.15,w*.36)}<ellipse cx="${x}" cy="${y+12}" rx="${w}" ry="${w*.3}" fill="${shade(top,-70)}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="${top}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="url(#g-shine)"/><ellipse cx="${x}" cy="${y}" rx="${w*.7}" ry="${w*.19}" fill="none" stroke="#fff" opacity=".7" stroke-width="5"/>`;
 function questMap(){
+  if(!battleOpen()){questLocked();return}
   el(`<section><h1>Sparkle Quest</h1><p>Pick a land. Answer questions to make friends with who lives there.</p></section>`);
   const lv=questLevel(),have=quest.xp%60;
   el(`<section class="card"><p><b>Level ${lv}</b> · ${quest.friends.length} of 12 friends</p><div class="bar" role="img" aria-label="${have} of 60 to the next level"><i style="width:${have/60*100}%"></i></div></section>`);
-  el(`<a class="btn arena${battleOpen()?' solid':''}" href="#battle">${battleOpen()?'⚔ Battle Arena':'🔒 Battle Arena · finish grade 1'}</a>`);
+  el(`<a class="btn arena${battleOpen()?' solid':''}" href="#battle">${battleOpen()?'⚔ Battle Arena':'🔒 Battle Arena · finish grade 2'}</a>`);
   const buddy=creatureInfo(quest.buddy),tall=innerWidth<600;
   const W=tall?500:900,H=tall?780:470,at=i=>tall?[[130,140],[370,190],[130,380],[370,430],[130,620],[370,670]][i]:[[170,160],[450,125],[730,160],[170,345],[450,330],[730,345]][i];
   const trail=(tall?[0,1,3,2,4,5]:[0,1,2,5,4,3]).map((n,i)=>(i?'L':'M')+at(n).join(' ')).join('');
@@ -1277,6 +1377,7 @@ function questMap(){
 }
 // meeting a creature: three questions, easy then harder. Nobody gets hurt and there is no losing.
 function encounter(n){
+  if(!battleOpen()){questLocked();return}
   const land=LANDS[n],target=land.who.find(c=>!quest.friends.includes(c[0]))||pick(land.who),again=quest.friends.includes(target[0]),name=target[0],me=run;
   let hearts=0;
   el(`<section><span class="small">${land.name}</span><h1>${again?name+' wants to play!':'A wild '+name+' appears!'}</h1></section>`);
@@ -1344,10 +1445,9 @@ const tile=(h,k,n,c)=>`<a href="#${h}" style="--tile:${c}">${art(k)}<span>${n}</
 function hear(text){const b=el('<button type="button" class="hear">🔊 Hear it</button>');b.onclick=()=>speak(text);return b}
 function startPage(){
   const me=pal;
-  el(`<section class="welcome">${figure(me,HATS[purse.on.hat]||'','wave')}<div><h1></h1><p>⭐ ${earned(1)+earned(2)} · 🪙 <span class="coincount">${purse.coins}</span></p></div></section>`).querySelector('h1').textContent=pal.name?`Hi! I am ${pal.name}.`:'Hi there!';
+  el(`<section class="welcome">${figure(me,HATS[purse.on.hat]||'','wave')}<div><h1></h1><p${earned(1)+earned(2)+purse.coins?'':' class="tucked"'}>⭐ ${earned(1)+earned(2)} · 🪙 <span class="coincount">${purse.coins}</span></p></div></section>`).querySelector('h1').textContent=pal.name?`Hi! I am ${pal.name}.`:'Hi there!';
   hear('Tap a picture to start.');
-  el(`<div class="big-tiles">${tile('home','learn','Learn','#1c7ed6')}${tile('games','play','Play','#e8590c')}${tile('quest','quest','Quest','#2b8a3e')}${tile('cafe','shop','My shop','#c2255c')}</div>`);
-  el(`<div class="big-tiles small-tiles">${tile('helper','helper','My helper','#5f3dc4')}${tile('read','stories','Stories','#0b7285')}</div>`);
+  el(`<div class="big-tiles">${tile('home','learn','Learn','#1c7ed6')}${tile('games','play','Play','#e8590c')}${tile('cafe','shop','My shop','#c2255c')}${tile('helper','helper','My friend','#5f3dc4')}${battleOpen()?tile('quest','quest','Quest','#2b8a3e'):''}</div>`);
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
@@ -1357,11 +1457,13 @@ function grownPage(){
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
   mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
 }
-/* ---- Battle Arena: turns, like a card or pet game. Opens after grade 1. A harder question is a stronger move. Nobody gets hurt: energy runs out and you try again. ---- */
-const battleOpen=()=>unlimited()||inPreview()||graduated(1);
+/* ---- Battle Arena: turns, like a card or pet game. Opens after grade 2. A harder question is a stronger move. Nobody gets hurt: energy runs out and you try again. ---- */
+/* quests and battles wait until grade 2 is finished, so younger children get nothing about fighting */
+const battleOpen=()=>unlimited()||inPreview()||graduated(2);
+function questLocked(){el('<h1>Sparkle Quest</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 2 to open Sparkle Quest.</p></section>');hear('Finish grade 2 to open Sparkle Quest.');el('<a class="btn solid" href="#home">Go to my lessons</a>')}
 const MOVES=[['Sparkle',1,0,'#ffd43b','Easy'],['Splash',2,1,'#4dabf7','Medium'],['Thunder',3,2,'#9775fa','Hard']];
 function battle(){
-  if(!battleOpen()){el('<h1>Battle Arena</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 1 to open the arena.</p></section>');hear('Finish grade 1 to open the arena.');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
+  if(!battleOpen()){questLocked();return}
   const rival=pick(LANDS.flatMap(l=>l.who).filter(c=>c[0]!==quest.buddy)),buddy=creatureInfo(quest.buddy),me=run,me_=pal;
   const full_=[5,6];let mine=full_[0],theirs=full_[1];
   el(`<section><span class="small">Battle Arena · ${quest.wins||0} won</span><h1>${rival[0]} wants to battle!</h1></section>`);
@@ -1391,24 +1493,35 @@ function battle(){
         else{sfx('oops');fly([670,112],[240,240],'#868e96',1,()=>{mine=Math.max(0,mine-1);meters();setTimeout(()=>{if(me===run)mine?turn('Your turn again'):end(false)},500)})}}}})};
   turn();
 }
+const unitAt={};
+let pickOpen=false;
 function home(){
   let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
   const g=k===2?2:1,subject=g===2?'math':k===3?'english':COURSES.some(c=>c[0]===sub)?sub:'math';
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
-  el(`<section><h1>${course(mine[3])}</h1></section>`);
+  el(`<section class="tucked"><h1>${course(mine[3])}</h1></section>`);
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const grades=el(`<div class="row chips" role="group" aria-label="Grade">${[1,2].map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
   grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
   if(g===1){const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===1).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
     subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);set('kk-grade',1);render()})}
+  const what=el(`<button type="button" class="pickwhat" aria-expanded="${pickOpen}">${mine[1]} · Grade ${g} ▾</button>`);
+  what.onclick=()=>{pickOpen=!pickOpen;render()};
+  view.querySelectorAll('.chips').forEach(c=>{c.hidden=!pickOpen;what.after(c)});
+  const rows=[...view.querySelectorAll('.chips')];if(rows.length>1&&rows[0].getAttribute('aria-label')!=='Grade')rows[0].before(rows[1]);
   if(pal.name&&g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
+  // one unit on screen at a time, so a child is not faced with a wall of buttons
+  const here=unitAt[subject+g]??Math.max(0,units_.indexOf(nx?nx[0]:units_[0]));
+  [units_[here]].forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
   hero(g);
-  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
+  const h=view.querySelector('.hero');h.classList.add('quiet');
+  if(units_.length>1){const turn=el(`<div class="row turn"><button type="button" data-to="${here-1}" aria-label="Unit before">◀</button><span>${here+1} of ${units_.length}</span><button type="button" data-to="${here+1}" aria-label="Next unit">▶</button></div>`);
+    turn.querySelectorAll('button').forEach(b=>{const to=+b.dataset.to;b.disabled=to<0||to>=units_.length;b.onclick=()=>{unitAt[subject+g]=to;render()}})}
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
@@ -1486,10 +1599,10 @@ const ROOM_W=900,ROOM_H=620;
 /* The room is seen from a corner (isometric). The floor is a 600 by 600 square (u,v) turned into a diamond on screen. */
 const soft=(x,y,rx,ry,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g-shadow)" opacity="${o}"/>`;
 const P=(u,v)=>[450+.75*(u-v),190+.35*(u+v)],UV=(x,y)=>{const a=(x-450)/.75,b=(y-190)/.35;return [(a+b)/2,(b-a)/2]};
-const inRoom=(x,y)=>{let [u,v]=UV(x,y);u=Math.max(40,Math.min(560,u));v=Math.max(40,Math.min(560,v));if(u<370&&v<150)v=150;return P(u,v)};
+const inRoom=(x,y)=>{let [u,v]=UV(x,y);u=Math.max(40,Math.min(560,u));v=Math.max(40,Math.min(560,v));if(u<370&&v<150)v=150;if(u<130&&v>160&&v<400)u=130;return P(u,v)};
 const shade=(k,d)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(k.slice(i,i+2),16)+d)).toString(16).padStart(2,'0')).join('');
 // a block standing on the floor: a shadow, then top and the two faces we can see, each shaded
-function block(u,v,du,dv,h,k,z=0){const q=(a,b,c)=>{const [x,y]=P(a,b);return x.toFixed(1)+' '+(y-c).toFixed(1)},face=(pts,fill,g)=>{const d=`M${pts.join('L')}Z`;return `<path d="${d}" fill="${fill}" stroke="#0004" stroke-linejoin="round"/><path d="${d}" fill="url(#${g})"/>`};
+function block(u,v,du,dv,h,k,z=0){const q=(a,b,c)=>{const [x,y]=P(a,b);return x.toFixed(1)+' '+(y-c).toFixed(1)},face=(pts,fill,g)=>{const d=`M${pts.join('L')}Z`;return `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`};
   const cast=z?'':`<path d="M${[q(u,v+dv,0),q(u+du,v,0),q(u+du+34,v+8,0),q(u+du+34,v+dv+34,0),q(u+8,v+dv+34,0)].join('L')}Z" fill="#000" opacity=".16"/>`;
   return cast+face([q(u,v+dv,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],shade(k,-22),'g-dark')+face([q(u+du,v,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u+du,v,z+h)],shade(k,-52),'g-dark')+face([q(u,v,z+h),q(u+du,v,z+h),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],k,'g-shine')}
 const wallL=s=>`<g transform="matrix(1 -.4667 0 1 0 230)">${s}</g>`,wallR=s=>`<g transform="matrix(1 .4667 0 1 450 20)">${s}</g>`,flat=s=>`<g transform="matrix(.75 .35 -.75 .35 450 190)">${s}</g>`;
@@ -1507,24 +1620,25 @@ const FOOD={
   pizza:(x,y)=>`<path d="M${x-20} ${y-6}h40L${x} ${y+30}Z" fill="#ffd966" stroke="#d9822b" stroke-width="4"/>${[[-6,2],[7,4],[0,15]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="4" fill="#c92a2a"/>`).join('')}`};
 function diningArt(){
   const w=purse.on.walls,f=purse.on.floor,c=purse.on.counter,l=purse.on.lights,x=id=>purse.on[id];
-  const wall=chosen('walls')?.[4]||'#e6e2dc',floor=chosen('floor')?.[4]||'#c9c4bd';
+  const wall=chosen('walls')?.[4]||'#e8a07c',floor=chosen('floor')?.[4]||'#b9764a';
   // one wall drawn flat, then leaned into place
   let p=`<rect width="450" height="170" fill="${wall}"/>`;
   if(w==='w-stripe')p+=many(9,i=>`<rect x="${i*50}" width="25" height="170" fill="#ffe3ec"/>`);
   if(w==='w-stars')p+=many(30,i=>`<circle cx="${(i*151)%442+4}" cy="${(i*47)%160+6}" r="${i%3?2:3.5}" fill="#ffe066"/>`);
   if(w==='w-brick')p+=many(7,row=>`<path d="M0 ${row*24}h450${many(8,i=>`M${i*56+(row%2?28:14)} ${row*24}v24`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
   if(w==='w-gold')p+=many(6,i=>`<rect x="${i*75+10}" y="10" width="55" height="150" rx="8" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+'<rect width="450" height="170" fill="url(#shine)"/>';
+  if(!w)p+=[[18,20],[46,38],[402,22],[424,52],[196,12]].map(([a,b])=>`<rect x="${a}" y="${b}" width="28" height="13" rx="3" fill="#d97f62" stroke="${INK}" stroke-width="2"/>`).join('');
   let s=wallL(p)+wallR(p+'<rect width="450" height="170" fill="#0000000f"/>');
   let fl=`<rect width="600" height="600" fill="${floor}"/>`;
+  if(!f)fl+=many(12,i=>`<path d="M0 ${i*50}h600M${(i*197)%540+30} ${i*50}v50M${(i*331+270)%540+20} ${i*50}v50" stroke="${INK}" stroke-width="3" fill="none"/>`);
   if(f==='f-wood')fl+=many(24,i=>`<path d="M0 ${i*25}h600M${(i*197)%560+20} ${i*25}v25M${(i*331+240)%560} ${i*25}v25" stroke="#8a5a2b" stroke-width="2" fill="none"/>`);
   if(f==='f-check')fl+=many(12,row=>many(12,i=>(i+row)%2?'':`<rect x="${i*50}" y="${row*50}" width="50" height="50" fill="#fff"/>`));
   if(f==='f-blue')fl+=many(12,i=>`<path d="M0 ${i*50}h600M${i*50} 0v600" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
   if(f==='f-cloud')fl+=many(30,i=>`<ellipse cx="${(i*197)%540+30}" cy="${(i*131)%540+30}" rx="44" ry="30" fill="#fff"/>`);
   if(f==='f-gold')fl+='<rect width="600" height="600" fill="url(#shine)"/>'+many(11,i=>`<path d="M${i*60} 0v600M0 ${i*60}h600" stroke="#fff3bf" stroke-width="2"/>`);
-  if(!f)fl+=many(11,i=>`<path d="M0 ${(i+1)*50}h600M${(i+1)*50} 0v600" stroke="#0000000d" stroke-width="2" fill="none"/>`);
-  fl+='<g transform="translate(330 340)"><rect x="-150" y="-130" width="300" height="260" rx="26" fill="#c92a2a" opacity=".75"/><rect x="-132" y="-112" width="264" height="224" rx="18" fill="none" stroke="#ffe8a1" stroke-width="7"/><rect x="-110" y="-90" width="220" height="180" rx="12" fill="none" stroke="#fff" opacity=".45" stroke-width="3" stroke-dasharray="10 10"/></g>';
-  fl+='<path d="M0 340 170 420 170 560 0 500Z" fill="#fff6cf" opacity=".4"/><ellipse cx="200" cy="200" rx="200" ry="200" fill="url(#g-light)" opacity=".7"/><ellipse cx="420" cy="420" rx="190" ry="190" fill="url(#g-light)" opacity=".55"/>';
-  s+=flat(fl)+trim(f==='f-wood'?'#b07a45':'#d9b38c','#fff4e0')+edges;
+  
+  fl+=`<ellipse cx="330" cy="350" rx="180" ry="160" fill="#8aa653" stroke="${INK}" stroke-width="4"/><path d="M175 300q90 60 160 20t150 40M200 430q80-30 130 10t110 0" stroke="#748f42" stroke-width="5" fill="none"/>`;
+  s+=flat(fl)+trim(f==='f-wood'?'#b07a45':'#8c4a3c','#f6dcb4')+edges;
   // left wall: window and menu
   let lw=`<rect x="34" y="22" width="132" height="117" rx="14" fill="#a5673f"/><rect x="40" y="28" width="120" height="105" rx="10" fill="${x('x-window')?'#74c0fc':'#cfe8fb'}" stroke="#fff" stroke-width="8"/><path d="M48 70 86 36M52 100 122 38" stroke="#fff" stroke-width="7" opacity=".45" stroke-linecap="round"/><path d="M100 28v105M40 80h120" stroke="#fff" stroke-width="5"/><path d="M34 20q34 18 24 62-6 36-24 54Z M166 20q-34 18-24 62 6 36 24 54Z" fill="#e64980"/><path d="M34 20q34 18 24 62-6 36-24 54Z M166 20q-34 18-24 62 6 36 24 54Z" fill="url(#g-dark)"/><rect x="28" y="16" width="144" height="9" rx="4" fill="#495057"/><rect x="30" y="136" width="140" height="10" rx="4" fill="#fff4e0"/>`;
   if(x('x-window'))lw+='<ellipse cx="70" cy="55" rx="20" ry="10" fill="#fff"/><ellipse cx="130" cy="108" rx="20" ry="10" fill="#fff"/><circle cx="134" cy="53" r="13" fill="#ffd43b"/>';
@@ -1534,6 +1648,10 @@ function diningArt(){
   let rw='<rect x="335" y="35" width="85" height="135" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="377" cy="80" r="21" fill="#cfe8fb" stroke="#fff" stroke-width="4"/><circle cx="350" cy="115" r="6" fill="#ffd43b"/>'+txt(377,27,18,'KITCHEN','#495057');
   if(x('x-rainbow'))rw+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${40+i*8} 150a${68-i*8} ${68-i*8} 0 0 1 ${136-i*16} 0" stroke="${k}" stroke-width="8" fill="none"/>`).join('');
   s+=wallR(rw);
+  // a comfy sofa by the left wall, and a plant in the corner
+  s+=block(14,190,28,170,84,'#b7333c')+block(42,190,56,170,34,'#d4444c')+block(14,176,84,18,54,'#8f2730')+block(14,358,84,18,54,'#8f2730');
+  s+=[0,1,2].map(i=>{const [a,b]=P(42,220+i*55);return `<circle cx="${a}" cy="${b-60}" r="4" fill="#5c1a20"/>`}).join('');
+  {const [a,b]=P(34,44);s+=`<g transform="translate(${a} ${b})" stroke="${INK}" stroke-width="3" stroke-linejoin="round">${soft(0,4,34,11)}<path d="M0-42C-42-52-40-104-16-100C-20-134 24-134 18-102C44-108 44-54 0-42Z" fill="#4f9a4a"/><path d="M-20-42h40l-7 44h-26Z" fill="#c96f46"/></g>`}
   // counter with stools of ice cream on the wall behind it
   const front=chosen('counter')?.[4]||'#b9b2a8';
   if(c)s+=wallR([['#f7a1c4',45],['#fff0b3',115],['#a5673f',185],['#a8e6cf',255]].map(([k,cx])=>scoops(cx,62,[k,k,k],11)).join(''));
@@ -1547,7 +1665,7 @@ function diningArt(){
   if(c==='c-pink')s+=many(6,i=>{const [a,b]=P(90+i*48,111);return `<path d="M${a} ${b-58}v46" stroke="#fff" stroke-width="7" opacity=".75"/>`});
   const string=many(16,i=>`<circle cx="${i*28+12}" cy="${14+(i%2)*8}" r="6" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
   if(l==='l-string')s+=wallL(string)+wallR(string);
-  else s+=[[250,250],[650,250]].map(([cx])=>`<path d="M${cx} 0v42" stroke="#495057" stroke-width="3"/>`+(l==='l-lamp'?`<path d="M${cx-30} 70a30 28 0 0 1 60 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="72" rx="18" ry="7" fill="#fff3bf"/>`:l==='l-chand'?`<path d="M${cx-56} 46q56 46 112 0" stroke="#e9bc2f" stroke-width="5" fill="none"/>`+[-56,-28,0,28,56].map(d=>`<circle cx="${cx+d}" cy="${d?50:74}" r="9" fill="#fff3bf" stroke="#e9bc2f"/>`).join(''):`<circle cx="${cx}" cy="54" r="13" fill="#fff3bf" stroke="#868e96" stroke-width="2"/>`)).join('');
+  else s+=[[250,250],[650,250]].map(([cx])=>`<path d="M${cx} 0v42" stroke="${INK}" stroke-width="4"/>`+(!l?`<circle cx="${cx}" cy="72" r="15" fill="#fff3bf" stroke="${INK}" stroke-width="3"/><path d="M${cx-34} 68q4-30 34-30t34 30Z" fill="#3f6f66" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`:l==='l-lamp'?`<path d="M${cx-30} 70a30 28 0 0 1 60 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="72" rx="18" ry="7" fill="#fff3bf"/>`:l==='l-chand'?`<path d="M${cx-56} 46q56 46 112 0" stroke="#e9bc2f" stroke-width="5" fill="none"/>`+[-56,-28,0,28,56].map(d=>`<circle cx="${cx+d}" cy="${d?50:74}" r="9" fill="#fff3bf" stroke="#e9bc2f"/>`).join(''):`<circle cx="${cx}" cy="54" r="13" fill="#fff3bf" stroke="#868e96" stroke-width="2"/>`)).join('');
   const at=(u,v,dy,art)=>{const [a,b]=P(u,v);return `<g transform="translate(${a} ${b+dy})">${art}</g>`};
   if(x('x-balloons'))s+=at(355,70,-84,[['#ff6b6b',-14,-62],['#74c0fc',12,-78],['#ffd43b',8,-40]].map(([k,cx,cy])=>`<path d="M0 0 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="15" ry="20" fill="${k}"/>`).join(''));
   if(x('x-plant'))s+=[[28,28],[28,572]].map(([u,v])=>at(u,v,-52,'<g transform="translate(-22 0) scale(1.6)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>')).join('');
@@ -1572,7 +1690,7 @@ function kitchenArt(){
   return s;
 }
 // a table with its chairs, and any friend sitting at it, drawn from the back to the front
-const TABLES=[[215,300],[440,235],[215,480],[450,440]].map(([u,v])=>{const [x,y]=P(u,v);return [x,y-45]});
+const TABLES=[[190,460],[450,300]].map(([u,v])=>{const [x,y]=P(u,v);return [x,y-45]});
 function tableSet([cx,cy],guest){
   const seat=chosen('seats'),t=chosen('tables'),sk=seat?.[4]||'#adb5bd',tk=t?.[4]||'#dee2e6',id=seat?.[0]||'s-stool';
   const chair=dx=>`<g transform="translate(${cx+dx} ${cy})">${id==='s-stool'?'':`<rect x="-24" y="-6" width="48" height="13" rx="6" fill="${sk}"/><rect x="-24" y="-6" width="48" height="13" rx="6" fill="url(#g-shine)"/>`}${id==='s-booth'?`<rect x="-34" y="-62" width="68" height="94" rx="20" fill="${sk}"/>`:id==='s-stool'?`<rect x="-22" y="0" width="44" height="12" rx="6" fill="${sk}"/><path d="M-12 12-18 46M12 12l6 34" stroke="${sk}" stroke-width="7"/>`:`<rect x="-24" y="-56" width="48" height="62" rx="${id==='s-gold'?22:8}" fill="${sk}" stroke="#0004" stroke-width="2"/><path d="M-18 6v40M18 6v40" stroke="${sk}" stroke-width="8"/>`}</g>`;
@@ -1618,7 +1736,7 @@ function restaurant(guests,onGuest,fixable){
   const mover=()=>walker.querySelector('.mover');
   const pose_=(actor,pose)=>{if(actor.pose!==pose){actor.pose=pose;actor.el.innerHTML=draw(actor.who,actor.hat,pose)}};
   const own=()=>({el:mover(),who,hat:HATS[purse.on.hat]||''});
-  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(.82+(y-300)/900).toFixed(3)})`);
+  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(1.08+(y-300)/900).toFixed(3)})`);
     // furniture lower on the screen is in front of the helper
     [...behind.children,...infront.children].forEach(t=>(+t.dataset.y+40>y?infront:behind).append(t))};
   function walk(tx,ty,then){
@@ -1696,13 +1814,16 @@ function restaurant(guests,onGuest,fixable){
     note.textContent=broken.length?`Uh oh, the ${BREAKS[broken[0]].name} is broken. Tap it to fix it.`:'Tap the floor to walk around.';
     place();
   }
-  [['👋 Wave','wave'],['💃 Dance','dance'],['🤸 Jump','jump']].forEach(([label,kind])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>perform(kind);acts.append(b)});
+  [['👋','Wave','wave'],['💃','Dance','dance'],['🤸','Jump','jump']].forEach(([icon,label,kind])=>{const b=document.createElement('button');b.textContent=icon;b.setAttribute('aria-label',label);b.title=label;b.onclick=()=>perform(kind);acts.append(b)});
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.room));
-  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;walk(...inRoom(p.x,p.y))});
+  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;goTo(p.x,p.y)});
+  const goTo=(tx,ty)=>{const to=inRoom(tx,ty);fx.innerHTML='';walk(...to,()=>{fx.innerHTML=''});fx.innerHTML=`<ellipse cx="${to[0]}" cy="${to[1]+4}" rx="26" ry="10" fill="none" stroke="#fff" stroke-width="5"/>`};
+  svg.setAttribute('tabindex','0');
+  svg.addEventListener('keydown',e=>{const d={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(d){e.preventDefault();card.hidden=true;goTo(x+d[0],y+d[1])}});
   if(fixable)breakThings();
   show();
 }
-let shopTab='walls';
+let shopTab='walls',decorOpen=false;
 function cafeShop(){
   const c=el(`<section class="card"><h2>Decorate your restaurant</h2><p>🪙 <b class="coincount">${unlimited()?'Unlimited':purse.coins}</b> coins. Earn them by getting things right.</p><div class="shoptabs" role="group" aria-label="What to change"></div><div class="wares"></div></section>`);
   const tabs=c.querySelector('.shoptabs'),list=c.querySelector('.wares');
@@ -1768,9 +1889,9 @@ function itemArt(it){
   const lines=wrap(it.text),w=Math.max(70,Math.max(...lines.map(l=>l.length))*8.6+22),h=lines.length*17+18;
   return `<path d="M-8 ${h/2-2}l2 18 16-18Z" fill="#fff" stroke="#222" stroke-width="2"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="#222" stroke-width="2"/>${lines.map((l,i)=>`<text y="${-h/2+22+i*17}" text-anchor="middle" font-size="14" font-weight="700" fill="#222">${esc(l)}</text>`).join('')}`;
 }
-let cur=0,sel=-1,penOn=false,penColour='#222222';
+let cur=0,sel=-1,penOn=false,penColour='#222222',tray='Friends';
 function kstrips(){
-  el('<h1>K Strips</h1>');el('<p>Make your own comic. Drag things to move them. It stays on this device.</p>');
+  el('<h1>K Strips</h1>');el('<p class="tucked">Make your own comic. Drag things to move them. It stays on this device.</p>');
   const title=el('<input class="striptitle" maxlength="30" placeholder="Name your comic" aria-label="Comic name">');title.value=strip.title;title.oninput=()=>{strip.title=title.value;keepStrip()};
   const row=el('<div class="strip"></div>'),tools=el('<section class="card tools"></section>');
   const panel=()=>strip.panels[cur];
@@ -1809,11 +1930,14 @@ function kstrips(){
         const m=group('Feeling');Object.entries(MOODS).forEach(([v,n])=>btn(m,n,()=>{it.mood=v;changed()},it.mood===v))}
       if(it.t==='bubble'){const w=group('Words'),x=document.createElement('input');x.maxLength=60;x.value=it.text;x.setAttribute('aria-label','Words in the bubble');x.oninput=()=>{it.text=x.value;keepStrip();drawPanels()};w.append(x)}
     }
+    const picker=group('');picker.classList.add('trays');['Friends','Things','Places','Draw'].forEach(t=>btn(picker,t,()=>{tray=t;if(t!=='Draw')penOn=false;drawTools();drawPanels()},tray===t));
+    const before=tools.children.length;
     const c=group('Add a character');cast().forEach(([n,who])=>btn(c,n,()=>add({t:'pal',who,pose:'stand',mood:'happy',x:100+panel().items.length*37%140,y:190,s:1})));
     const s_=group('Add');btn(s_,'Speech bubble',()=>add({t:'bubble',text:'Hi!',x:150,y:55,s:1}));Object.keys(STICK).forEach(k=>btn(s_,k[0].toUpperCase()+k.slice(1),()=>add({t:'sticker',kind:k,x:150,y:120,s:1})));
     const b=group('Background');Object.entries(BGS).forEach(([k,[n]])=>btn(b,n,()=>{panel().bg=k;changed()},panel().bg===k));
     const pn=group('Draw');btn(pn,penOn?'Stop drawing':'Draw with pen',()=>{penOn=!penOn;sel=-1;changed()},penOn);
     if(penOn){['#222222','#e03131','#1c7ed6','#2f9e44','#f59f00','#ffffff'].forEach(col=>{const x=btn(pn,'',()=>{penColour=col;drawTools()},penColour===col);x.style.background=col;x.className='ink';x.setAttribute('aria-label','Pen colour '+col)});btn(pn,'Undo line',()=>{panel().pen.pop();changed()})}
+    [...tools.children].slice(before).forEach((d,i)=>d.hidden=['Friends','Things','Places','Draw'][i]!==tray);
     const z=group('Start over');btn(z,'Clear this panel',e=>{const t=e.currentTarget;if(t.dataset.sure){strip.panels[cur]={bg:'sky',items:[],pen:[]};sel=-1;changed()}else{t.dataset.sure=1;t.textContent='Tap again to clear'}});
   }
   drawPanels();drawTools();
@@ -1860,7 +1984,7 @@ function cafe(preview){
   if(preview)friends=[[1,looks(pal)]];
   const away=visiting;visiting=null;
   if(away)friends=away;
-  el(`<h1>${away?"A friend's restaurant":'Your restaurant'}</h1>`);
+  el(`<h1 class="${away?'':'tucked'}">${away?"A friend's restaurant":'Your restaurant'}</h1>`);
   const talk=el('<section class="card meaning" aria-live="polite" hidden></section>');
   const list=friends.map(([g,p])=>{const name=away?'Friend':p.name||'Sam';return {g,name,who:p,hat:!away&&HATS[purse.on.hat]||cap,label:`${name} · Grade ${g}`,aria:away?`Friend's grade ${g} helper`:`${name}, grade ${g} helper`}});
   restaurant(list,(i,act)=>{
@@ -1873,10 +1997,9 @@ function cafe(preview){
     talk.append(row);
   },!away);
   if(away)progressCard(away.stars);
-  else if(!pal.name)el('<a class="btn" href="#helper">Set up your own helper</a>');
   if(away){const back=el('<button class="solid">Back to my restaurant</button>');back.onclick=()=>render()}
-  else{cafeShop();friendsBox()}
-  el('<a class="btn" href="#home">Back to my lessons</a>');
+  else{const open=el(`<button type="button" class="decorate" aria-expanded="${decorOpen}">${decorOpen?'✔ Done':'🎨 Decorate'}</button>`);
+    open.onclick=()=>{decorOpen=!decorOpen;render()};if(decorOpen){cafeShop();friendsBox()}}
 }
 const BIG=[[15,16],[27,15],[38,24],[19,13],[26,17],[21,14]],READS=['cat','dog','sun','hat','pig','bed','map','bus'];
 function watch(){
@@ -2012,16 +2135,17 @@ function drawIcons(root){
     bits.forEach((t,i)=>{if(i%2){const s=document.createElement('span');s.className='ic';s.setAttribute('aria-hidden','true');s.innerHTML=`<svg viewBox="0 0 24 24">${ICON[EMOJI[t]]}</svg>`;f.append(s)}else if(t)f.append(t)});n.replaceWith(f)});
 }
 function render(){
+  document.body.classList.toggle('no-quest',!battleOpen());
   let h=location.hash.slice(1)||'start';if(h==='shop'||h==='restaurant')h='cafe';
   document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();
   const L=h.match(/^lesson-(\d+)-(\d)$/),Q=h.match(/^quiz-(\d+)$/);
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
-    el(`<section><span class="small">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
+    el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
     const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
-    el(`<h2>Practice</h2>`);el('<p class="starline"></p>').textContent=starText(u+'-'+i);const box=el('<section class="card"></section>');
+    el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
     let turn=0;const next=()=>{const L=turn++%3;question(box,fresh(u+'-'+i+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),u+'-'+i,next)};next();
-    el(`<div><a class="btn solid go-next" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
+    el(`<div><a class="btn onward${starred(u+'-'+i)?' solid go-next':''}" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
   }else if(Q&&units[Q[1]]){
     const u=+Q[1];let n=0,right=0;
     el(`<h1>Quiz: ${units[u][0]}</h1>`);const box=el('<section class="card"></section>');
@@ -2029,7 +2153,7 @@ function render(){
       if(n===6){box.innerHTML='<h2>Quiz done!</h2><p>Great work. See how each skill went.</p><a class="btn solid" href="#report">See progress</a>';return}
       const i=n%3,id=u+'-'+i,L=Math.min(2,Math.floor(n/3));n++;question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
   }else if(h==='game'){
-    pal.name?shop():setup();
+    shop();
   }else if(h==='quest'){
     questMap();
   }else if(/^quest-[0-5]$/.test(h)){
