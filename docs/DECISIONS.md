@@ -23,3 +23,5 @@
 - 28 Dec: art should look like professional children's animation, detailed and properly drawn, never plain rectangles and circles. Club Penguin is the reference for rooms (front view, walk and use things), Pokemon for battles.
 - 28 Dec: battles need no age limit; each grade fights at its own level up to its own legendary. Sparkle Quest still opens after grade 2.
 - 28 Dec: no emojis as pictures; draw them.
+- 28 Dec: the friends made in the Battle Arena are the ones you battle with.
+- 28 Dec: the circle-creature Sparkle Quest is retired (he found it less cool than the arena). Friends are made and levelled up in the Battle Arena. The old quest is in git history before this change.

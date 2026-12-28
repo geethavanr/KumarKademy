@@ -196,6 +196,7 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .picks button{background:linear-gradient(var(--card),var(--move))}
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ladder .beast{height:110px}
 .ladder button.boss{grid-column:1/-1;background:radial-gradient(circle at 50% 30%,#ffb347,#6b1f4d 75%);color:#fff;font-size:22px}.ladder button.boss .beast{height:200px}.ladder button:disabled{opacity:.75}
+.ladder.friends .beast{height:90px}.ladder.friends button.boss{grid-column:auto}.ladder button[aria-pressed=true]{background:#fff3bf;color:#212529;border-color:#f08c00;box-shadow:0 0 0 3px #f08c00}
 .card.partner{display:flex;gap:14px;align-items:center}.card.partner>.beast{width:130px;flex:none}
 .arena3d svg{touch-action:manipulation}.moves button{flex-direction:column;background:var(--move);border-color:#0003;color:#111;min-height:88px;padding:6px}.moves b{font:600 20px var(--head)}.moves span{font-size:14px}.duel svg{color:var(--fg)}
 /* depth: tiles look like glossy buttons, scenes like little windows */
@@ -218,7 +219,7 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .turn{justify-content:center;align-items:center}.turn span{font-weight:800}
 .resto{border:4px solid #3a2a24;border-radius:26px;overflow:hidden}
 .decorate{align-self:center}
-.no-quest #dock a[href="#quest"],.arena.hidden,.hero progress{display:none}
+.arena.hidden,.hero progress{display:none}
 .pickwhat{align-self:center}.row[hidden]{display:none}
 form.row .done{font-size:28px;min-height:72px;flex:1}
 .onward:not(.solid){align-self:flex-end;opacity:.75}
@@ -1347,93 +1348,6 @@ function arcade(){
   Object.entries(GAMES).forEach(([k,g],i)=>{const b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{keepPlay();game=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));reset()};tabs.append(b)});
   reset();art.onload=()=>{if(!on&&me===run)paint()};
 }
-/* ---- Sparkle Quest: a map seen from a corner, creatures to make friends with by answering, levels. Free, nothing to buy. ---- */
-const LANDS=[
-  {name:'Number Meadow',units:[0,1,2],at:[190,150],top:'#8ce99a',who:[['Sprig','#69db7c','leaf'],['Pebbo','#ced4da','rock']]},
-  {name:'Shape Mountain',units:[3,4,5,6],at:[450,95],top:'#dee2e6',who:[['Crag','#b197fc','rock'],['Glim','#ffd43b','star']]},
-  {name:'Word Woods',units:[14,15,16,17],at:[710,150],top:'#51cf66',who:[['Inky','#748ffc','drop'],['Moss','#94d82d','leaf']]},
-  {name:'Story Lake',units:[18,19,20],at:[190,350],top:'#74c0fc',who:[['Ripple','#4dabf7','drop'],['Shelly','#faa2c1','shell']]},
-  {name:'Discovery Cove',units:[23,24,25,26,27,28],at:[450,300],top:'#ffe8a1',who:[['Fluff','#ffffff','cloud'],['Zap','#ffa94d','flame']]},
-  {name:'Music Isle',units:[29,30,31,32],at:[710,350],top:'#eebefa',who:[['Hum','#da77f2','note'],['Nova','#ff8787','star']]}];
-let quest={xp:0,friends:[],buddy:''};try{Object.assign(quest,JSON.parse(localStorage.getItem('kk-quest')||'{}'))}catch(e){}
-const keepQuest=()=>{try{localStorage.setItem('kk-quest',JSON.stringify(quest))}catch(e){}};
-const questLevel=()=>1+Math.floor(quest.xp/60),creatureInfo=n=>LANDS.flatMap(l=>l.who).find(c=>c[0]===n);
-// our own creatures: a round body, big eyes and one thing that says what it is
-function creature([name,k,kind],happy){
-  const top={leaf:'<path d="M0-44q-4-24 22-28 0 24-22 28Zm0 0q-6-18-24-16 4 18 24 16Z" fill="#2b8a3e"/>',rock:'<path d="M-30-28-18-58-4-36 10-64 22-38 34-48 32-22Z" fill="#868e96"/>',star:'<path d="M0-78 7-60 26-59 11-47 16-29 0-39-16-29-11-47-26-59-7-60Z" fill="#fab005"/>',drop:'<path d="M0-76q20 26 0 34-20-8 0-34Z" fill="#228be6"/>',shell:'<path d="M-30-30q30-52 60 0ZM0-30v-34M-14-32l-8-26M14-32l8-26" fill="#f783ac" stroke="#a61e4d" stroke-width="3"/>',cloud:'<g fill="#e7f5ff" stroke="#a5d8ff" stroke-width="3"><circle cx="-20" cy="-36" r="14"/><circle cx="2" cy="-48" r="18"/><circle cx="24" cy="-36" r="13"/></g>',flame:'<path d="M0-80q26 24 12 44H-12q-16-22 4-30 0 10 8 10-8-12 0-24Z" fill="#e8590c"/>',note:'<path d="M2-38v-36l22 8v10l-16-6v24a9 7 0 1 1-6 0Z" fill="#5f3dc4"/>'}[kind];
-  const line=shade(k,-85),arm=d=>`<ellipse cx="${d*42}" cy="10" rx="9" ry="15" transform="rotate(${-d*28} ${d*42} 10)" fill="${shade(k,-25)}" stroke="${line}" stroke-width="3"/>`;
-  return `${soft(0,46,48,13)}${top}${arm(-1)}${arm(1)}<circle r="44" fill="${k}" stroke="${line}" stroke-width="3.5"/><ellipse cy="17" rx="27" ry="21" fill="#fff" opacity=".5"/><circle r="44" fill="url(#g-ball)"/><ellipse cx="-20" cy="-27" rx="11" ry="7" transform="rotate(-35 -20 -27)" fill="#fff" opacity=".8"/>${[-24,24].map(x=>`<ellipse cx="${x}" cy="8" rx="7" ry="4.5" fill="#e8546a" opacity=".45"/>`).join('')}${[-15,15].map(x=>`<circle cx="${x}" cy="-8" r="11" fill="#fff"/><circle cx="${x}" cy="-6" r="6" fill="#212529"/><circle cx="${x+2}" cy="-9" r="2" fill="#fff"/>`).join('')}<path d="${happy?'M-14 12q14 18 28 0Z':'M-8 16q8 6 16 0'}" fill="${happy?'#c92a2a':'none'}" stroke="#212529" stroke-width="3" stroke-linecap="round"/><ellipse cx="-18" cy="40" rx="11" ry="7" fill="${k}" stroke="#0005" stroke-width="3"/><ellipse cx="18" cy="40" rx="11" ry="7" fill="${k}" stroke="#0005" stroke-width="3"/>`;
-}
-const island=(cx,cy,w,top)=>`${soft(cx,cy+w*.62,w*1.05,w*.3,.7)}<path d="M${cx-w} ${cy}q${w*.1} ${w*.55} ${w*.55} ${w*.62} ${w*.2} ${w*.3} ${w*.55} ${w*.12} ${w*.6} ${-w*.02} ${w*.9} ${-w*.74}Z" fill="url(#g-rock)"/><path d="M${cx-w*.6} ${cy+w*.3}l${w*.18} ${w*.2}M${cx+w*.35} ${cy+w*.42}l${w*.2} ${-w*.14}M${cx} ${cy+w*.5}v${w*.18}" stroke="#4a2c17" stroke-width="${w*.04}" stroke-linecap="round" opacity=".55"/><ellipse cx="${cx}" cy="${cy+w*.07}" rx="${w}" ry="${w*.44}" fill="${shade(top,-55)}"/><ellipse cx="${cx}" cy="${cy}" rx="${w}" ry="${w*.44}" fill="${top}"/><ellipse cx="${cx}" cy="${cy}" rx="${w}" ry="${w*.44}" fill="url(#g-shine)"/><ellipse cx="${cx}" cy="${cy}" rx="${w*.86}" ry="${w*.35}" fill="none" stroke="#fff" opacity=".45" stroke-width="${w*.03}"/>`;
-// things that make each land look like itself
-const tree=(x,y,k=1)=>`${soft(x,y,22*k,7*k)}<rect x="${x-4*k}" y="${y-16*k}" width="${8*k}" height="${18*k}" fill="#8a5a2b"/>${[[0,24],[14,19],[28,14]].map(([up,w])=>`<path d="M${x-w*k} ${y-(12+up)*k}L${x} ${y-(36+up)*k} ${x+w*k} ${y-(12+up)*k}Z" fill="#2b8a3e"/><path d="M${x} ${y-(36+up)*k} ${x+w*k} ${y-(12+up)*k} ${x} ${y-(12+up)*k}Z" fill="#000" opacity=".16"/>`).join('')}`;
-const flower=(x,y,k)=>`<path d="M${x} ${y}v-10" stroke="#2b8a3e" stroke-width="2.5"/>${[0,1,2,3,4].map(i=>`<circle cx="${x+5*Math.cos(i*1.26)}" cy="${y-12+5*Math.sin(i*1.26)}" r="4" fill="${k}"/>`).join('')}<circle cx="${x}" cy="${y-12}" r="3" fill="#ffd43b"/>`;
-const peak=(x,y,w,h)=>`<path d="M${x-w} ${y}L${x} ${y-h} ${x+w} ${y}Z" fill="#868e96"/><path d="M${x} ${y-h} ${x+w} ${y} ${x+w*.2} ${y}Z" fill="#000" opacity=".22"/><path d="M${x-w*.32} ${y-h*.68}L${x} ${y-h} ${x+w*.32} ${y-h*.68} ${x+w*.1} ${y-h*.74} ${x-w*.05} ${y-h*.62} ${x-w*.18} ${y-h*.74}Z" fill="#fff"/>`;
-const DECO=[
-  (x,y)=>flower(x-70,y+6,'#ff6b6b')+flower(x-52,y+22,'#fff')+flower(x+66,y+4,'#f783ac')+flower(x+48,y+24,'#fff')+flower(x+78,y+18,'#b197fc'),
-  (x,y)=>peak(x-52,y+4,40,72)+peak(x+56,y+10,34,54),
-  (x,y)=>tree(x-68,y+8)+tree(x+70,y+2,.9)+tree(x+44,y-18,.7),
-  (x,y)=>`<ellipse cx="${x+44}" cy="${y+12}" rx="46" ry="20" fill="#228be6"/><ellipse cx="${x+44}" cy="${y+9}" rx="38" ry="14" fill="#74c0fc"/><ellipse cx="${x+58}" cy="${y+12}" rx="11" ry="5" fill="#37b24d"/><ellipse cx="${x+28}" cy="${y+8}" rx="8" ry="4" fill="#37b24d"/>`+tree(x-70,y,.8),
-  (x,y)=>`${soft(x-60,y+10,30,9)}<path d="M${x-64} ${y+10}q-4-34 8-52" stroke="#a5673f" stroke-width="9" fill="none" stroke-linecap="round"/>${[[-30,-4],[30,-8],[-20,-26],[22,-28],[2,-34]].map(([a,b])=>`<path d="M${x-56} ${y-42}q${a*.6} ${b*.6-12} ${a} ${b*.4+6}q${-a*.6} -8 ${-a} ${-b*.4-6}" fill="#2f9e44"/>`).join('')}<path d="M${x+40} ${y+16}h44l-10 14h-24Z" fill="#c92a2a"/><path d="M${x+62} ${y+16}v-34l22 28Z" fill="#fff"/>`,
-  (x,y)=>[[x-66,y+10,1],[x+70,y+8,.8]].map(([a,b,k])=>`${soft(a,b,20*k,6)}<rect x="${a-6*k}" y="${b-18*k}" width="${12*k}" height="${20*k}" rx="5" fill="#fff4e0"/><path d="M${a-24*k} ${b-16*k}a${24*k} ${20*k} 0 0 1 ${48*k} 0Z" fill="#e64980"/><circle cx="${a-9*k}" cy="${b-26*k}" r="${4*k}" fill="#fff"/><circle cx="${a+10*k}" cy="${b-24*k}" r="${3*k}" fill="#fff"/>`).join('')+`<text x="${x+50}" y="${y-36}" font-size="32" fill="#7048e8">♫</text>`];
-// a painted backdrop for meeting and battling, different in every land
-function scene(n){const land=LANDS[n],cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".92"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-10" r="28"/><circle cx="56" cy="0" r="20"/><rect x="0" y="0" width="56" height="20"/></g>`;
-  const ground=['#8ce99a','#ced4da','#69db7c','#96f2d7','#ffe8a1','#e5dbff'][n];
-  return `<rect width="900" height="420" fill="url(#g-sky)"/><circle cx="450" cy="70" r="70" fill="url(#g-light)"/><circle cx="450" cy="70" r="26" fill="#ffd43b"/>${cloud(70,90,1)}${cloud(330,140,.6)}${cloud(780,60,.8)}
-  <path d="M0 260q110-110 250-40 90-90 220-20 130-100 260-10 90-40 170 10v220H0Z" fill="${shade(ground,-55)}" opacity=".55"/>
-  <path d="M0 270q200-50 430-12t470-20v182H0Z" fill="${ground}"/><path d="M0 270q200-50 430-12t470-20v182H0Z" fill="url(#g-dark)"/>
-  <g opacity=".95">${DECO[n](120,262)}${DECO[n](800,330)}</g>`;}
-const pad=(x,y,w,top)=>`${soft(x,y+16,w*1.15,w*.36)}<ellipse cx="${x}" cy="${y+12}" rx="${w}" ry="${w*.3}" fill="${shade(top,-70)}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="${top}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="url(#g-shine)"/><ellipse cx="${x}" cy="${y}" rx="${w*.7}" ry="${w*.19}" fill="none" stroke="#fff" opacity=".7" stroke-width="5"/>`;
-function questMap(){
-  if(!battleOpen()){questLocked();return}
-  el(`<section><h1>Sparkle Quest</h1><p>Pick a land. Answer questions to make friends with who lives there.</p></section>`);
-  const lv=questLevel(),have=quest.xp%60;
-  el(`<section class="card"><p><b>Level ${lv}</b> · ${quest.friends.length} of 12 friends</p><div class="bar" role="img" aria-label="${have} of 60 to the next level"><i style="width:${have/60*100}%"></i></div></section>`);
-  el('<a class="btn arena solid" href="#battle">⚔ Battle Arena</a>');
-  const buddy=creatureInfo(quest.buddy),tall=innerWidth<600;
-  const W=tall?500:900,H=tall?780:470,at=i=>tall?[[130,140],[370,190],[130,380],[370,430],[130,620],[370,670]][i]:[[170,160],[450,125],[730,160],[170,345],[450,330],[730,345]][i];
-  const trail=(tall?[0,1,3,2,4,5]:[0,1,2,5,4,3]).map((n,i)=>(i?'L':'M')+at(n).join(' ')).join('');
-  const waves=[...Array(tall?26:30)].map((_,i)=>`<path d="M${(i*197)%(W-60)+10} ${(i*131)%(H-30)+18}q10-8 20 0t20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`).join('');
-  const map=el(`<div class="questmap"><svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="url(#g-sea)"/>${waves}<path d="${trail}" fill="none" stroke="#6b4226" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${trail}" fill="none" stroke="#e8b577" stroke-width="16" stroke-dasharray="11 7" stroke-linejoin="round"/>${LANDS.map((l,i)=>{const [x,y]=at(i),got=l.who.filter(c=>quest.friends.includes(c[0])).length,next=l.who.find(c=>!quest.friends.includes(c[0]))||l.who[0];
-    return `<g class="land" data-i="${i}" role="button" tabindex="0" aria-label="${l.name}, ${got} of 2 friends">${island(x,y,112,l.top)}${DECO[i](x,y)}<g transform="translate(${x} ${y-28}) scale(.82)">${creature(next,got===2)}</g><rect x="${x-102}" y="${y+58}" width="204" height="58" rx="18" fill="#000" opacity=".22" transform="translate(0 5)"/><rect x="${x-102}" y="${y+58}" width="204" height="58" rx="18" fill="#fff8e7" stroke="#a5673f" stroke-width="4"/>${txt(x,y+84,23,l.name,'#5c3311')}${[0,1].map(j=>`<path d="m0-10 3 6.5 7 .8-5 5 1.500 7-6.500-3.700-6.500 3.700 1.500-7-5-5 7-.8Z" transform="translate(${x-13+j*26} ${y+100})" fill="${j<got?'#fab005':'#e9dcc0'}" stroke="#a5673f" stroke-width="1.5"/>`).join('')}</g>`}).join('')}</svg></div>`);
-  map.querySelectorAll('.land').forEach(g=>{const go=()=>{location.hash='quest-'+g.dataset.i};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-  if(quest.friends.length){
-    el(`<h2>Your friends</h2>`);const row=el('<div class="row team"></div>');
-    quest.friends.forEach(n=>{const b=document.createElement('button');b.setAttribute('aria-pressed',n===quest.buddy);b.innerHTML=`<svg viewBox="-50 -82 100 136" aria-hidden="true">${creature(creatureInfo(n),true)}</svg><span>${n}</span>`;b.onclick=()=>{quest.buddy=quest.buddy===n?'':n;keepQuest();render()};row.append(b)});
-    el(`<p class="small">${buddy?buddy[0]+' is coming with you.':'Tap a friend to bring them along.'}</p>`);
-  }else if(!pal.name)el('<a class="btn" href="#helper">Set up your own helper</a>');
-}
-// meeting a creature: three questions, easy then harder. Nobody gets hurt and there is no losing.
-function encounter(n){
-  if(!battleOpen()){questLocked();return}
-  const land=LANDS[n],target=land.who.find(c=>!quest.friends.includes(c[0]))||pick(land.who),again=quest.friends.includes(target[0]),name=target[0],me=run;
-  let hearts=0;
-  el(`<section><span class="small">${land.name}</span><h1>${again?name+' wants to play!':'A wild '+name+' appears!'}</h1></section>`);
-  const buddy=quest.buddy!==name&&creatureInfo(quest.buddy);
-  const stage=el(`<div class="duel"><svg viewBox="0 0 900 420" role="img" aria-label="${pal.name||'Your helper'} meets ${name}">${scene(n)}${pad(240,352,190,land.top)}${pad(670,178,135,land.top)}<g transform="translate(160 170)">${figure(pal,HATS[purse.on.hat]||'','wave').replace('<svg ','<svg width="160" height="200" ')}</g>${buddy?`<g transform="translate(340 300) scale(${Math.min(1.1,.6+questLevel()*.04)})">${creature(buddy,true)}</g>`:''}<g transform="translate(670 112)"><g class="wild">${creature(target,again)}</g></g><g class="hearts"></g><g class="magic"></g></svg></div>`);
-  const svg=stage.firstChild,wild=svg.querySelector('.wild'),magic=svg.querySelector('.magic');
-  const showHearts=()=>svg.querySelector('.hearts').innerHTML=[0,1,2].map(i=>`<path d="M0 8C-16-4-6-15 0-5 6-15 16-4 0 8Z" transform="translate(${620+i*50} 30) scale(2.2)" fill="${i<hearts?'#e03171':'#ffffff'}" stroke="#a61e4d"/>`).join('');showHearts();
-  const box=el('<section class="card"></section>');
-  // a sparkle flies from the helper to the creature
-  const sparkle=then=>{const t0=performance.now(),dur=calm.matches?1:750;sfx('yay');
-    const step=now=>{if(me!==run)return;const k=Math.min(1,(now-t0)/dur),x=300+(670-300)*k,y=230+(112-230)*k-Math.sin(k*Math.PI)*120;
-      magic.innerHTML=k<1?[0,1,2,3,4].map(i=>{const j=Math.max(0,k-i*.06),a=300+370*j,b=230-118*j-Math.sin(j*Math.PI)*120;return `<circle cx="${a}" cy="${b}" r="${18-i*3}" fill="${['#ffd43b','#ff922b','#f783ac','#74c0fc','#b197fc'][i]}"/>`}).join(''):'';
-      if(k<1)requestAnimationFrame(step);else then()};requestAnimationFrame(step)};
-  const hop=()=>{const t0=performance.now();const step=now=>{if(me!==run)return;const k=Math.min(1,(now-t0)/600);wild.setAttribute('transform',k<1&&!calm.matches?`translate(0 ${-Math.abs(Math.sin(k*Math.PI*2))*40}) rotate(${Math.sin(k*Math.PI*4)*10})`:'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-  const ask_=()=>{
-    const u=pick(land.units.filter(u=>units[u])),i=r(0,units[u][1].length-1),id=u+'-'+i,L=hearts;
-    question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,()=>{},false,'Next');
-    // the sparkle takes the place of the Next button
-    box.querySelectorAll('.row button').forEach(b=>{const old=b.onclick;b.onclick=()=>{const had=box.querySelector(':scope>button:last-child');old();const next=box.querySelector(':scope>button:last-child');
-      if(next&&next!==had&&next.textContent==='Next'){next.remove();const before=questLevel();quest.xp+=10;keepQuest();
-        sparkle(()=>{hearts++;showHearts();hop();
-          if(questLevel()>before){earn(5);sfx('jingle');box.insertAdjacentHTML('beforeend',`<p><b>Level up! You are level ${questLevel()}. +5 coins</b></p>`)}
-          setTimeout(()=>{if(me!==run)return;hearts<3?ask_():win()},calm.matches?400:900)})}}})};
-  const win=()=>{if(!again)quest.friends.push(name);if(!quest.buddy)quest.buddy=name;keepQuest();earn(5);sfx('jingle');hop();wild.innerHTML=creature(target,true);
-    box.innerHTML=`<h2>${again?name+' had a great time!':name+' is your friend now!'}</h2><p>You earned 5 coins.</p><a class="btn solid" href="#quest">Back to the map</a>`;
-    if(pal.sound)speak(again?'Great job.':'You made a new friend! Great job.');box.scrollIntoView({block:'nearest'})};
-  ask_();
-}
 /* ---- the children's screens: big pictures, one or two words ---- */
 const ART={
   problems:'<path d="M8 20h16a8 8 0 1 1 16 0h16v16a8 8 0 1 0 0 16v6H8Z" fill="#f783ac" stroke="#a61e4d" stroke-width="3" stroke-linejoin="round"/>',
@@ -1457,7 +1371,7 @@ const ART={
   home:'<path d="M6 30 32 8l26 22v26H6Z" fill="#ffd43b"/><path d="M2 32 32 6l30 26" stroke="#e8590c" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="36" width="14" height="20" rx="3" fill="#a5673f"/>',
   learn:'<path d="M32 16C24 8 12 8 4 12v40c8-4 20-4 28 4 8-8 20-8 28-4V12c-8-4-20-4-28 4Z" fill="#fff" stroke="#1864ab" stroke-width="5" stroke-linejoin="round"/><path d="M32 16v40M11 23h13M11 32h13M40 23h13M40 32h13" stroke="#4dabf7" stroke-width="4" stroke-linecap="round"/>',
   play:'<rect x="4" y="16" width="56" height="34" rx="17" fill="#ff922b"/><path d="M18 25v16M10 33h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="43" cy="29" r="5" fill="#fff"/><circle cx="50" cy="39" r="5" fill="#ffd43b"/>',
-  quest:'<path d="M4 14 22 8l20 6 18-6v42l-18 6-20-6-18 6Z" fill="#8ce99a" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round"/><path d="M12 42q10-22 20-10t18-12" stroke="#e8590c" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/><path d="m46 10 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffd43b" stroke="#e67700"/>',
+  quest:'<g stroke="#3a2a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8l34 36-5 5L5 13V8ZM54 8L20 44l5 5 34-36V8Z" fill="#ced4da"/><path d="M36 54l18-18M28 54L10 36M46 46l10 10M18 46L8 56" fill="none" stroke-width="6" stroke="#8a5a2b"/></g>',
   shop:'<path d="M18 30h28L32 62Z" fill="#e8a33d"/><circle cx="32" cy="22" r="17" fill="#f783ac"/><circle cx="32" cy="7" r="6" fill="#e03131"/>',
   stories:'<rect x="10" y="6" width="44" height="52" rx="6" fill="#b197fc"/><path d="M18 6v52" stroke="#fff" stroke-width="4"/><path d="m38 18 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffd43b"/>',
   words:'<rect x="4" y="12" width="56" height="40" rx="8" fill="#63e6be"/><text x="32" y="42" font-size="26" font-weight="900" text-anchor="middle" fill="#0b5c45">ABC</text>',
@@ -1468,14 +1382,14 @@ const ART={
   trophy:'<path d="M18 8h28v18a14 14 0 0 1-28 0ZM28 38h8v10h-8ZM18 48h28v8H18Z" fill="#fab005"/><path d="M18 14H8q0 14 12 16M46 14h10q0 14-12 16" stroke="#fab005" stroke-width="5" fill="none"/>'};
 // every picture gets the same shadow underneath; "My helper" is the child's own helper
 const art=k=>k==='helper'?`<svg class="art" viewBox="-4 -4 108 108" aria-hidden="true">${headArt(pal,'happy')}${HATS[purse.on.hat]||''}</svg>`:`<svg class="art" viewBox="0 0 64 64" aria-hidden="true">${soft(32,60,27,5,.6)}${ART[k]}</svg>`;
-const PLACES=[['start','home','Home'],['home','learn','Learn'],['games','play','Play'],['quest','quest','Quest'],['cafe','shop','Shop']];
+const PLACES=[['start','home','Home'],['home','learn','Learn'],['games','play','Play'],['battle','quest','Battle'],['cafe','shop','Shop']];
 const tile=(h,k,n,c)=>`<a href="#${h}" style="--tile:${c}">${art(k)}<span>${n}</span></a>`;
 function hear(text){const b=el('<button type="button" class="hear">🔊 Hear it</button>');b.onclick=()=>speak(text);return b}
 function startPage(){
   const me=pal;
   el(`<section class="welcome">${figure(me,HATS[purse.on.hat]||'','wave')}<div><h1></h1><p${earned(1)+earned(2)+purse.coins?'':' class="tucked"'}>⭐ ${earned(1)+earned(2)} · 🪙 <span class="coincount">${purse.coins}</span></p></div></section>`).querySelector('h1').textContent=pal.name?`Hi! I am ${pal.name}.`:'Hi there!';
   hear('Tap a picture to start.');
-  el(`<div class="big-tiles">${tile('home','learn','Learn','#1c7ed6')}${tile('games','play','Play','#e8590c')}${tile('cafe','shop','My shop','#c2255c')}${tile('helper','helper','My friend','#5f3dc4')}${battleOpen()?tile('quest','quest','Quest','#2b8a3e'):''}</div>`);
+  el(`<div class="big-tiles">${tile('home','learn','Learn','#1c7ed6')}${tile('games','play','Play','#e8590c')}${tile('cafe','shop','My shop','#c2255c')}${tile('helper','helper','My friend','#5f3dc4')}</div>`);
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
@@ -1487,9 +1401,6 @@ function grownPage(){
 }
 /* ---- Battle Arena: our own creatures, turn by turn. You pick a move, answer a question from your grade, and the move lands.
    Each grade has a ladder of five that ends with its own legendary. Nobody gets hurt: a worn-out creature just rests. ---- */
-/* quests (not battles) wait until grade 2 is finished */
-const battleOpen=()=>unlimited()||inPreview()||graduated(2);
-function questLocked(){el('<h1>Sparkle Quest</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 2 to open Sparkle Quest.</p></section>');hear('Finish grade 2 to open Sparkle Quest.');el('<a class="btn solid" href="#home">Go to my lessons</a>')}
 const TYPES={fire:['Fire','#ff7a3d'],water:['Water','#3b9cf2'],leaf:['Leaf','#4cbf5a'],spark:['Spark','#ffc928'],star:['Star','#a979f0'],plain:['Strike','#aeb4bf']};
 const BEATS={fire:'leaf',leaf:'water',water:'fire',spark:'water',star:'spark'};
 /* name, type, damage, question level, how it looks */
@@ -1519,13 +1430,26 @@ const BEASTS={
 const beast=id=>BEASTS[id].art();
 const beastIcon=(id,cls='')=>`<svg class="beast ${cls}" viewBox="${BEASTS[id].boss?'-195 -275 390 290':'-95 -200 190 215'}" aria-hidden="true">${beast(id)}</svg>`;
 const STARTERS={emberpup:['tackle','ember'],bubblet:['tackle','splash'],sproutle:['tackle','leaf']};
-const LEARN={fire:['flare','roar','zap','inferno','comet'],water:['wave','roar','twinkle','geyser','comet'],leaf:['vine','roar','zap','bloom','comet']};
+const LEARN={fire:['flare','roar','zap','inferno','comet'],spark:['thunder','roar','flare','twinkle','comet'],star:['comet','roar','zap','wave'],plain:['vine','wave','thunder','comet'],water:['wave','roar','twinkle','geyser','comet'],leaf:['vine','roar','zap','bloom','comet']};
 /* each grade's ladder: [creature, energy, hit, arena] */
 const LADDERS={1:[['pebblor',34,5,'meadow'],['flutter',42,6,'woods'],['zappit',50,7,'meadow'],['inkling',60,8,'lake'],['solaris',120,10,'sun']],
   2:[['cindertail',60,9,'cave'],['zappit',72,10,'lake'],['flutter',84,11,'woods'],['pebblor',96,12,'cave'],['aurorion',170,14,'sky']]};
 let battler={partner:'',moves:[],xp:0,beat:{1:0,2:0}};try{Object.assign(battler,JSON.parse(localStorage.getItem('kk-battle')||'{}'))}catch(e){}
 const keepBattle=()=>{try{localStorage.setItem('kk-battle',JSON.stringify(battler))}catch(e){}};
-const bLevel=()=>1+Math.floor(battler.xp/40),maxHp=()=>40+bLevel()*6;
+/* a creature you beat becomes your friend, and any friend can be the one who battles */
+const FIRST_MOVES={fire:'ember',water:'splash',leaf:'leaf',spark:'zap',star:'twinkle',plain:'roar'};
+const team=()=>[...new Set([battler.first||battler.partner,...[1,2].flatMap(g=>LADDERS[g].slice(0,battler.beat[g]||0).map(f=>f[0]))])].filter(id=>BEASTS[id]);
+function choosePartner(id){
+  if(id===battler.partner)return;
+  battler.first=battler.first||battler.partner;battler.sets=battler.sets||{};battler.sets[battler.partner]=battler.moves;battler.xps=battler.xps||{};battler.xps[battler.partner]=battler.xp;
+  battler.xp=xpOf(id);
+  const b=BEASTS[id];battler.partner=id;
+  battler.moves=battler.sets[id]||(id==='solaris'?['ember','flare','roar','inferno']:id==='aurorion'?['twinkle','roar','geyser','comet']:['tackle',FIRST_MOVES[b.type]]);
+  keepBattle();
+}
+const bLevel=(id=battler.partner)=>1+Math.floor((id===battler.partner?battler.xp:xpOf(id))/40),maxHp=()=>40+bLevel()*6;
+/* a new friend starts stronger the further up the ladder it was found */
+const xpOf=id=>{const kept=(battler.xps||{})[id];if(kept!==undefined)return kept;if(id===(battler.first||battler.partner))return 0;if(BEASTS[id].boss)return 200;return 40*Math.max(0,...[1,2].map(g=>LADDERS[g].findIndex(f=>f[0]===id)+(g===2?5:1)).filter(n=>n>0).slice(0,1))};
 const ladderOpen=g=>g===1||unlimited()||inPreview()||gradeNow()===2||graduated(1);
 /* every subject of the grade takes a turn */
 let subjectTurn=0;
@@ -1556,12 +1480,16 @@ function battle(){
   if(!battler.partner||!BEASTS[battler.partner]){
     el('<section><h1>Pick your partner</h1></section>');
     const box=el(`<div class="picks">${Object.keys(STARTERS).map(id=>`<button type="button" data-pick="${id}" style="--move:${TYPES[BEASTS[id].type][1]}">${beastIcon(id)}<b>${BEASTS[id].name}</b><span>${TYPES[BEASTS[id].type][0]}</span></button>`).join('')}</div>`);
-    box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{battler.partner=b.dataset.pick;battler.moves=[...STARTERS[b.dataset.pick]];keepBattle();sfx('jingle');render()});
+    box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{battler.partner=battler.first=b.dataset.pick;battler.moves=[...STARTERS[b.dataset.pick]];keepBattle();sfx('jingle');render()});
     hear('Pick your battle partner.');return;
   }
   const me_=BEASTS[battler.partner];
   el('<section><h1>Battle Arena</h1></section>');
   el(`<section class="card partner">${beastIcon(battler.partner)}<div><h2>${me_.name}</h2><p>Level ${bLevel()} · ${maxHp()} energy</p><p class="small">${battler.moves.map(m=>MOVEDEX[m][0]).join(' · ')}</p></div></section>`);
+  if(team().length>1){el('<h2>Your friends</h2>');
+    const row=el(`<div class="ladder friends">${team().map(id=>`<button type="button" data-team="${id}" aria-pressed="${id===battler.partner}">${beastIcon(id)}<b>${BEASTS[id].name}</b><span>Lv ${bLevel(id)}${id===battler.partner?' · ✓ Battling':''}</span></button>`).join('')}</div>`);
+    row.querySelectorAll('[data-team]').forEach(x=>x.onclick=()=>{choosePartner(x.dataset.team);sfx('tap');render()})}
+  else el('<p class="sub">Win a battle to make a new friend. Then you can battle with them.</p>');
   [1,2].forEach(g=>{const open=ladderOpen(g),beat=battler.beat[g]||0;
     el(`<h2>Grade ${g}${open?'':' 🔒'}</h2>`);
     if(!open){el('<p>Finish grade 1 to open these.</p>');return}
@@ -1575,7 +1503,7 @@ function fight(g,n){
   let mine=maxHp(),theirs=foeHp,busy=false;
   const wait=ms=>new Promise(ok=>setTimeout(ok,calm.matches?30:ms));
   el(`<section><h1 class="tucked">${foe.boss?foe.name+', '+foe.boss:'A wild '+foe.name}</h1></section>`);
-  const AT={me:[230,372],foe:[665,268]},size={me:1,foe:foe.boss?.9:.82};
+  const AT={me:[230,372],foe:[665,268]},size={me:pal_.boss?.72:1,foe:foe.boss?.9:.82};
   const stage=el(`<div class="duel arena3d"><svg viewBox="0 0 900 420" role="img" aria-label="${pal_.name} battles ${foe.name}"><g class="cam">${arenaArt(where_)}${platform(665,268,150,where_==='sky'?'#c5d0ff':'#ffe8a1')}${platform(230,372,190,where_==='sky'?'#c5d0ff':'#ffd8a8')}<g transform="translate(${AT.foe}) scale(${-size.foe} ${size.foe})"><g class="actor foe"><g class="tintme">${beast(foeId)}</g></g></g><g transform="translate(${AT.me}) scale(${size.me})"><g class="actor me"><g class="tintme">${beast(battler.partner)}</g></g></g><g class="magic"></g></g><g class="meters"></g><g class="banner"></g></svg></div>`);
   const svg=stage.firstChild,cam=svg.querySelector('.cam'),magic=svg.querySelector('.magic'),banner=svg.querySelector('.banner'),actor={me:svg.querySelector('.actor.me'),foe:svg.querySelector('.actor.foe')};
   const meter=(x,y,now,max,name,type,sub)=>{const k=Math.max(0,now/max);return `<g transform="translate(${x} ${y})">${rc(0,0,300,sub?84:66,'#fffdf7',18,4)}${ov(28,24,13,13,TYPES[type][1],2.600)}<text x="50" y="32" font-size="24" font-weight="900" fill="#212529">${name}</text><text x="284" y="31" font-size="18" font-weight="800" text-anchor="end" fill="#495057">${sub||''}</text>${rc(16,44,268,15,'#dee2e6',7,2.600)}<rect x="18" y="46" width="${264*k}" height="11" rx="5.500" fill="${k>.5?'#40c057':k>.22?'#fab005':'#fa5252'}"/>${sub?`<text x="284" y="78" font-size="17" font-weight="800" text-anchor="end" fill="#212529">${now} / ${max}</text>`:''}</g>`};
@@ -1647,7 +1575,7 @@ function fight(g,n){
     const before=bLevel(),first=won&&n===(battler.beat[g]||0);
     if(won){battler.xp+=foe.boss?120:40;if(first)battler.beat[g]=n+1;earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
     keepBattle();
-    box.innerHTML=`<h2>${won?(foe.boss?'🏆 You beat the legendary '+foe.name+'!':'You won!'):'Good try!'}</h2><p>${won?(foe.boss?'You are a Grade '+g+' champion. 30 coins!':foe.name+' is worn out. 8 coins!'):foe.name+' won this time. Your partner got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}<div class="learn"></div><a class="btn solid" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
+    box.innerHTML=`<h2>${won?(foe.boss?'🏆 You beat the legendary '+foe.name+'!':'You won!'):'Good try!'}</h2><p>${won?(foe.boss?'You are a Grade '+g+' champion. 30 coins!'+(first?' '+foe.name+' is your friend now.':''):first?foe.name+' is your friend now! You can battle with them. 8 coins!':foe.name+' is worn out. 8 coins!'):foe.name+' won this time. Your partner got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}<div class="learn"></div><a class="btn solid" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
     box.querySelector('.again').onclick=()=>render();
     if(bLevel()>before)teach(box.querySelector('.learn'));
     if(pal.sound)speak(won?'You won! Great job.':'Good try. Battle again.');
@@ -2597,8 +2525,8 @@ function drawIcons(root){
     bits.forEach((t,i)=>{if(i%2){const s=document.createElement('span');const art=PICS[t];s.className=art?'pc':'ic';if(art&&artName[t]){s.setAttribute('role','img');s.setAttribute('aria-label',artName[t])}else s.setAttribute('aria-hidden','true');s.innerHTML=art?`<svg viewBox="0 0 48 48">${art}</svg><i hidden>${t}</i>`:`<svg viewBox="0 0 24 24">${ICON[EMOJI[t]]}</svg>`;f.append(s)}else if(t)f.append(t)});n.replaceWith(f)});
 }
 function render(){
-  document.body.classList.toggle('no-quest',!battleOpen());
-  let h=location.hash.slice(1)||'start';if(h==='shop'||h==='restaurant')h='cafe';
+  
+  let h=location.hash.slice(1)||'start';if(/^quest/.test(h))h='battle';if(h==='shop'||h==='restaurant')h='cafe';
   document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();
   const L=h.match(/^lesson-(\d+)-(\d)$/),Q=h.match(/^quiz-(\d+)$/);
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
@@ -2616,10 +2544,6 @@ function render(){
       const i=n%3,id=u+'-'+i,L=Math.min(2,Math.floor(n/3));n++;question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
   }else if(h==='game'){
     shop();
-  }else if(h==='quest'){
-    questMap();
-  }else if(/^quest-[0-5]$/.test(h)){
-    encounter(+h.slice(6));
   }else if(h==='battle'){
     battle();
   }else if(/^battle-[12]-[0-4]$/.test(h)){
@@ -2712,7 +2636,7 @@ const soundLabel=()=>{soundBtn.innerHTML=pal.sound?'🔊':'🔇';soundBtn.setAtt
 soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
 /* the bottom bar: five places, a picture and one word each */
 document.getElementById('dock').innerHTML=PLACES.map(([h,k,n])=>`<a href="#${h}" data-k="${k}">${art(k)}<span>${n}</span></a>`).join('');
-const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^battle/.test(h)?'play':/^quest/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
+const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^(battle|quest)/.test(h)?'battle':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
   document.querySelectorAll('#dock a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))};
 addEventListener('hashchange',dockNow);dockNow();soundLabel();drawIcons(document.querySelector('header'));
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;

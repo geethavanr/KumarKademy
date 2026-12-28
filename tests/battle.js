@@ -21,9 +21,18 @@ await play('1-0',false);
 for(let n=0;n<5;n++){await p.evaluate(()=>{battler.xp=Math.max(battler.xp,200);keepBattle()});await play('1-'+n,true)}
 await p.screenshot({path:path.join(out,'battle-won.png'),fullPage:true});
 const st=await p.evaluate(()=>battler);if(st.beat[1]!==5)bad.push('ladder '+JSON.stringify(st.beat));
+// beaten creatures are friends who can battle for you
+await p.goto(u+'#home');await p.goto(u+'#battle');await p.waitForTimeout(200);
+if(await p.locator('[data-team]').count()!==6)bad.push('team '+await p.locator('[data-team]').count());
+const before=await p.evaluate(()=>battler.xp);await p.click('[data-team="solaris"]');
+if(await p.evaluate(b=>battler.xps.bubblet!==b,before))bad.push('level not kept');if(await p.evaluate(()=>battler.partner!=='solaris'||battler.moves.length!==4))bad.push('switching friend');
+await p.screenshot({path:path.join(out,'battle-friends.png'),fullPage:true});
+await play('1-0',true);
+await p.goto(u+'#home');await p.goto(u+'#battle');await p.click('[data-team="bubblet"]');
 // a new move: learn until four, then one has to be forgotten
 await p.evaluate(()=>{battler.moves=['tackle','splash','wave','roar'];battler.xp=39;battler.skipped=[];keepBattle()});
 await play('1-0',true);await p.click('[data-forget="0"]');
 if(await p.evaluate(()=>battler.moves.length!==4||battler.moves[0]==='tackle'))bad.push('forgetting a move');
 if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))bad.push('sideways scroll');
+await p.goto(u+'#quest');await p.waitForTimeout(200);if(!(await p.textContent('#view')).includes('Battle Arena'))bad.push('old quest link');
 console.log('problems:',bad,'errors:',errors);await b.close();process.exit(bad.length||errors.length?1:0)})();
