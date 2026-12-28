@@ -525,13 +525,17 @@ function personHead(o,mood){
   const top={short:'M16 52C10 6 90 6 84 52Q80 36 68 32Q52 42 24 38Q18 42 16 52Z',spiky:'M16 52L12 26L26 30L27 10L42 20L51 4L60 19L75 10L74 29L89 27L84 52Q76 32 50 32T16 52Z',curly:'M17 52C6 46 8 30 20 30C16 14 36 8 42 16C48 4 68 6 68 18C84 12 92 30 80 36C92 42 90 54 82 52Q76 34 50 34T17 52Z',long:'M16 58C6 4 94 4 84 58Q78 34 62 28Q46 42 22 42Q18 48 16 58Z',pigtails:'M16 54C8 4 92 4 84 54Q76 30 50 30T16 54Z',bun:'M16 52C10 8 90 8 84 52Q74 28 50 28T16 52Z'}[h];
   if(top)s+=`<path d="${top}" fill="${hair}" ${line}/>`;
   if(h==='pigtails')s+=`<g fill="#e5484d" ${line}><circle cx="18" cy="56" r="5"/><circle cx="82" cy="56" r="5"/></g>`;
+  if(top){const shine={curly:'M28 26q6-9 16-8M56 17q9 0 14 8M20 40q1-6 6-8',spiky:'M29 22l4 8M50 15l2 10M70 23l-5 8'}[h]||'M27 33q9-14 28-14M62 22q8 3 12 9';
+    s+=`<path d="${shine}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".28"/><path d="${h==='curly'?'M34 30q5 6 12 2M58 24q2 7 9 7':'M40 24q-8 6-10 13M52 22q0 7-6 12M66 27q5 5 6 11'}" fill="none" stroke="#000" stroke-width="1.600" stroke-linecap="round" opacity=".28"/>`}
+  s+=`<path d="M74 40q7 12 6 22-3 22-24 27 16-12 18-27t0-22Z" fill="#000" opacity=".1"/><path d="M13 54q4-2 6 3M87 54q-4-2-6 3" fill="none" stroke="#000" stroke-width="1.800" stroke-linecap="round" opacity=".3"/>`;
   const shut=(x,up)=>`<path d="M${x-5} 55q5 ${up?-6:5} 10 0" stroke="${pen}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
   const eye=x=>{if(mood==='sleepy')return shut(x);if(mood==='silly'&&x>50)return shut(x,true);if(mood==='love')return `<path d="M${x} 60c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
-    const big=mood==='surprised'||mood==='excited'?1.2:1;return `<ellipse cx="${x}" cy="55" rx="${3.8*big}" ry="${4.8*big}" fill="${o.eyes==='#4a2f1c'?'#2a1a10':o.eyes}" stroke="${deep?'#fff':INK}" stroke-width="1.4"/><circle cx="${x+1.3}" cy="53" r="1.4" fill="#fff"/>`};
+    const big=mood==='surprised'||mood==='excited'?1.15:1,iris=o.eyes==='#4a2f1c'?'#6b3f22':o.eyes,d=x<50?-1:1;
+    return `<ellipse cx="${x}" cy="55" rx="${5.6*big}" ry="${6.4*big}" fill="#fff" stroke="${pen}" stroke-width="1.500"/><circle cx="${x-d*.6}" cy="56" r="${4*big}" fill="${iris}"/><circle cx="${x-d*.6}" cy="56" r="${2.3*big}" fill="#1c100a"/><circle cx="${x+1.5}" cy="53.500" r="${1.7*big}" fill="#fff"/><circle cx="${x-1.8}" cy="58.500" r=".8" fill="#fff"/><path d="M${x-5.8*big} ${54-2*big}q${5.8*big} ${-7*big} ${11.6*big} 0${o.kind==='girl'?`M${x+d*5.6*big} ${52}l${d*3.500}-2.500`:''}" fill="none" stroke="${pen}" stroke-width="2.600" stroke-linecap="round"/>`};
   s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
   const brow={angry:'M31 45l12 4M69 45l-12 4',sad:'M31 48l11-4M69 48l-11-4',crying:'M31 48l11-4M69 48l-11-4',surprised:'M31 44q6-4 12 0M57 44q6-4 12 0'}[mood]||'M32 46q5-3 10 0M58 46q5-3 10 0';
   s+=`<path d="${brow}" stroke="${pen}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M49 63q-3 5 3 5" stroke="${pen}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  s+=`<g fill="#ff6b81" opacity=".35"><ellipse cx="27" cy="68" rx="6" ry="3.8"/><ellipse cx="73" cy="68" rx="6" ry="3.8"/></g>`;
+  s+=`<path d="M46 67q4 2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".3"/><g fill="#ff6b81" opacity=".35"><ellipse cx="27" cy="68" rx="6" ry="3.8"/><ellipse cx="73" cy="68" rx="6" ry="3.8"/></g>`;
   const m=`stroke="${pen}" stroke-width="2.6" fill="none" stroke-linecap="round"`;
   s+=mood==='sad'||mood==='crying'||mood==='angry'?`<path d="M41 80q9-8 18 0" ${m}/>`:mood==='surprised'?`<ellipse cx="50" cy="77" rx="4.5" ry="6" fill="#6b2737" ${line}/>`:mood==='sleepy'?`<path d="M45 76h10" ${m}/>`
     :mood==='excited'||mood==='love'?`<path d="M39 72q11 3 22 0q-1 14-11 14t-11-14Z" fill="#6b2737" ${line}/>`:`<path d="M40 74q10 10 20 0" ${m}/>`+(mood==='silly'?`<path d="M47 78q0 10 6 9t3-9Z" fill="#ff8fa3" ${line}/>`:'');
@@ -557,6 +561,24 @@ const tint=k=>headArt({...pal,kind:k});
 const face=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${tint(k)}</svg>`;
 const POSES={stand:'Standing',wave:'Waving',up:'Hands up',shrug:'What’s up?',cover:'Hiding face',sit:'Sitting',lie:'Lying down',sleep:'Sleeping',jump:'Jumping',dance:'Dancing'};
 const SIZES={small:.82,medium:1,big:1.14};
+function personBody(o,pose,design,head,legs,arms){
+  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
+  const tone=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
+  const limb=(d,w,c)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const ends=d=>d.match(/-?[\d.]+/g).map(Number);
+  const leg=(d,i)=>{const [x1,y1]=ends(d),[x,v]=legs[2+i],y=v-2,m=i?1:-1;
+    return limb(d,girl?9:12,girl?skin:jean)+(girl?limb(`M${x-(x-x1)*.22} ${y-(y-y1)*.22}L${x} ${y}`,9,'#fff'):`<path d="M${x1} ${y1+3}L${x-(x-x1)*.25} ${y-(y-y1)*.25}" stroke="#fff" stroke-width="1.400" stroke-dasharray="3 3" fill="none" opacity=".55"/>`)
+      +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${girl?'#e8485a':'#e8e9ef'}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${girl?'#fff':'#43608f'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
+  const arm=(d,cls)=>{const n=ends(d),[x1,y1,x2,y2]=n,[x,y]=n.slice(-2),ang=Math.atan2(y-n[n.length-3],x-n[n.length-4])*180/Math.PI-90;
+    const cut=`M${x1} ${y1}L${x1+(x2-x1)*(n.length>4?1:.52)} ${y1+(y2-y1)*(n.length>4?1:.52)}`;
+    return `<g class="${cls}">${limb(d,8.500,skin)}${limb(cut,11.500,top)}<g transform="translate(${x} ${y}) rotate(${ang.toFixed(0)})"><path d="M-5.500-2q-1 11 5.500 11t5.500-11q3-1 4 2.500t-2.500 4" fill="${skin}" ${L}/><path d="M-1.800 5v3.500M2 5v3.500" stroke="${INK}" stroke-width="1.200" stroke-linecap="round"/></g></g>`};
+  const body=girl?'M38 85Q50 80 62 85Q71 90 70 100L77 123Q50 133 23 123L30 100Q29 90 38 85Z':'M37 85Q50 80 63 85Q72 90 71 101L69 119Q50 125 31 119L29 101Q28 90 37 85Z';
+  return `${leg(legs[0],0)}${leg(legs[1],1)}${girl?'':`<path d="M33 110h34l1 12q-9 5-17-1h-2q-8 6-17 1Z" fill="${jean}" ${L}/>`}<path d="M43 76h14v11q-7 6-14 0Z" fill="${skin}" ${L}/>
+    <path d="${body}" fill="${top}" ${L}/><path d="M63 87q9 4 7 14l${girl?'6 21q-5 3-10 4':'-2 18q-4 2-8 2'}q4-22 0-41Z" fill="#000" opacity=".14"/><path d="M34 96q0-6 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
+    ${girl?`<path d="M27 111q23 9 46 0l2 6q-25 10-50 0Z" fill="${tone(top,45)}" ${L}/><path d="M37 120l-3 7M50 121v9M63 120l3 7" stroke="#000" stroke-width="1.600" stroke-linecap="round" opacity=".25"/>`:`<path d="M31 113q19 6 38 0v6q-19 6-38 0Z" fill="${tone(top,-30)}" ${L}/><path d="M50 118v7" stroke="${INK}" stroke-width="1.600"/><circle cx="50" cy="119" r="2.300" fill="#ffd43b" ${L}/>`}
+    ${design}<path d="M40 85q10 12 20 0l-4-2q-6 6-12 0Z" fill="#fff" ${L}/>
+    ${pose==='cover'?head+arm(arms[0],'arm')+arm(arms[1],'arm two'):arm(arms[0],'arm')+arm(arms[1],'arm two')+head}`;
+}
 function figure(p,extra,pose,mood){
   const o=full({...pal,...p}),k=o.kind;pose=pose||'stand';mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
   const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge=`stroke="${INK}" stroke-width="2.6"`,top=o.shirt;
@@ -574,6 +596,7 @@ function figure(p,extra,pose,mood){
   const marks={excited:'<path d="M98 4v18M98 30v1" stroke="#f03e3e" stroke-width="6" stroke-linecap="round"/>',surprised:'<path d="M94 8q10-6 12 3t-8 9v5M98 33v1" stroke="#1c7ed6" stroke-width="4" fill="none" stroke-linecap="round"/>',love:'<path d="M98 14c-12-8-6-16 0-9 6-7 12 1 0 9ZM6 24c-9-6-4.500-12 0-7 4.500-5 9 1 0 7Z" fill="#e03171"/>',angry:'<path d="M94 6l4 8 8 4M108 6l-4 8-8 4" stroke="#f03e3e" stroke-width="3" fill="none"/>',sleepy:'<g fill="#5c7cfa" font-weight="900" font-family="sans-serif"><text x="88" y="24" font-size="14">z</text><text x="97" y="12" font-size="19">Z</text></g>'}[mood]||'';
   let art=`${tail}<g ${edge}><path d="${legs[0]}" stroke="${INK}" stroke-width="17.5" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${INK}" stroke-width="17.5" stroke-linecap="round" fill="none"/><path d="${legs[0]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/>${[legs[2],legs[3]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="5.500" fill="${furry?limb:'#2b2f3a'}"/>`).join('')}<rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/></g>${front}${hands?'':arm(arms[0],'')+arm(arms[1],pose==='stand'||pose==='wave'?'arm':'')}${head}${hands?arm(arms[0],'')+arm(arms[1],''):''}${marks}`;
   if(furry)art=petBody(o,pose,design,head)+marks;
+  else if(k!=='robot')art=personBody(o,pose,design,head,legs,arms)+marks;
   const lying=!furry&&(pose==='lie'||pose==='sleep');
   if(lying)art=`<g transform="rotate(-90 54 65)">${art}</g>`;
   const z=SIZES[o.size]||1;
