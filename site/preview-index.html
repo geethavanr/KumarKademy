@@ -219,6 +219,10 @@ form.row .done{font-size:28px;min-height:72px;flex:1}
 .card.hero.quiet{border-width:1px;background:none;padding:8px 14px}.hero.quiet h2{font-size:18px}.hero.quiet .who svg{width:56px;height:56px}
 .adventure{min-height:150px;font-size:26px}
 .card .row>button:not(.hear):not(.ware):not(.breed){min-width:120px}
+.starline{font-size:32px;text-align:center;letter-spacing:6px}
+.card.who{display:flex;align-items:center;justify-content:center;gap:12px}.card.who svg{width:56px;height:56px}
+.strip .panel{max-width:300px;margin-inline:auto;width:100%}
+@media (max-width:520px){.card.who{display:none}.dots{max-width:220px;gap:6px}.dots i{width:30px;height:30px}h1{font-size:28px}.card .problem{font-size:18px}.card .row>button:not(.hear):not(.ware):not(.breed){min-width:88px}.card .row{justify-content:center}.row.rooms{flex-wrap:nowrap}.row.rooms button{font-size:15px;min-width:0}.strip .panel{max-width:220px}.pick{justify-content:center}}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -1094,10 +1098,11 @@ const gradeUnits=g=>g===1?[0,1,2,3,4,5,6,14,15,16,17,18,19,20]:[7,8,9,10,11,12,1
 const gradeLessons=g=>gradeUnits(g).flatMap(u=>[0,1,2].map(i=>u+'-'+i));
 const starred=id=>(done[id]||0)>=NEED;
 const earned=g=>gradeLessons(g).filter(starred).length;
+const showStars=(line,id)=>{const n=starred(id)?NEED:done[id]||0;line.textContent='⭐'.repeat(n)+'☆'.repeat(NEED-n);line.setAttribute('aria-label',starText(id))};
 const starText=id=>starred(id)?'⭐ You earned a star for this lesson!':'⭐'.repeat(done[id]||0)+'☆'.repeat(NEED-(done[id]||0))+' Get '+(NEED-(done[id]||0))+' right to earn a lesson star.';
 function progress(id){
   if(starred(id))return;done[id]=(done[id]||0)+1;try{localStorage.setItem('kk-done',JSON.stringify(done))}catch(e){}
-  const line=view.querySelector('.starline');if(line)line.textContent=starText(id);
+  const line=view.querySelector('.starline');if(line)showStars(line,id);
   const on=view.querySelector('.onward');if(on&&starred(id)){on.classList.add('solid','go-next')}
   if(starred(id)){party();const u=+id.split('-')[0],g=gradeUnits(1).includes(u)?1:gradeUnits(2).includes(u)?2:0;if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
 }
@@ -1193,7 +1198,7 @@ const GAMES={
   mole:{name:'Scoop pop',how:'Tap each scoop as it pops up.',round:true}};
 function arcade(){
   el('<h1>🕹️ Arcade</h1>');
-  el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
+  if(livesNow())el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
   if(!livesNow()){el('<section class="card"><p>No lives yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
   const tabs=el('<div class="row" style="justify-content:center"></div>'),info=el('<p class="sub" aria-live="polite"></p>');
   const cv=el('<canvas class="screen" width="320" height="400" tabindex="0" aria-label="Game screen"></canvas>'),x=cv.getContext('2d'),me=run;
@@ -2118,7 +2123,7 @@ function render(){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
     const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
-    el(`<h2 class="tucked">Practice</h2>`);el('<p class="starline"></p>').textContent=starText(u+'-'+i);const box=el('<section class="card"></section>');
+    el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
     let turn=0;const next=()=>{const L=turn++%3;question(box,fresh(u+'-'+i+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),u+'-'+i,next)};next();
     el(`<div><a class="btn onward${starred(u+'-'+i)?' solid go-next':''}" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
   }else if(Q&&units[Q[1]]){
