@@ -18,6 +18,8 @@
 - **Calmer screens (28 Dec):** Learn shows one unit at a time with arrows. The restaurant shows the room, the two room buttons and three actions; decorating and friends open from a Decorate button. Arrow keys also walk.
 - **Young-child pass (28 Dec):** four big pictures on Home; Quest hidden until open; subject and grade behind one button; a big Done when making a friend; Play shows six games with More; K Strips shows one tray of things at a time; stars shown without a sentence. The restaurant has wood floors, a red sofa, a rug and lamps. Checked by screenshots at phone and tablet size; not yet tried with a real child.
 
+- **People (28 Dec):** the boy and girl are drawn in the same flat, outlined style as the pets.
+
 ## Limits today
 - Progress is saved in the browser on one device. No accounts, no database.
 - Videos are placeholders. Everything spoken uses the recorded story voice (brighter for praise), with chimes for right answers, a soft boop for misses and a jingle for big moments. Sound can be turned off in the Menu.

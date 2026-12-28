@@ -516,6 +516,29 @@ function petBody(o,pose,design,head){
   if(pose==='jump')art=`<g transform="translate(0 -8)">${art}</g>`;
   return art;
 }
+/* people, drawn flat with the same outline as the pets */
+function personHead(o,mood){
+  const hair=o.hair,h=o.hairstyle,skin=o.skin,line=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`,deep=dark(skin),pen=deep?'#2a1710':INK;
+  const behind={long:'M16 46Q4 92 22 98Q34 102 38 90L30 60ZM84 46Q96 92 78 98Q66 102 62 90L70 60Z',pigtails:'M18 56C-4 54-2 86 14 86S28 68 18 56ZM82 56C104 54 102 86 86 86S72 68 82 56Z',bun:'M36 18a14 13 0 1 1 28 0z'}[h];
+  let s=behind?`<path d="${behind}" fill="${hair}" ${line}/>`:'';
+  s+=`<circle cx="17" cy="56" r="7" fill="${skin}" ${line}/><circle cx="83" cy="56" r="7" fill="${skin}" ${line}/>`;
+  s+=`<path d="M50 18C72 18 83 33 83 53C83 76 68 90 50 90S17 76 17 53C17 33 28 18 50 18Z" fill="${skin}" ${line}/>`;
+  const top={short:'M16 52C10 6 90 6 84 52Q80 36 68 32Q52 42 24 38Q18 42 16 52Z',spiky:'M16 52L12 26L26 30L27 10L42 20L51 4L60 19L75 10L74 29L89 27L84 52Q76 32 50 32T16 52Z',curly:'M17 52C6 46 8 30 20 30C16 14 36 8 42 16C48 4 68 6 68 18C84 12 92 30 80 36C92 42 90 54 82 52Q76 34 50 34T17 52Z',long:'M16 58C6 4 94 4 84 58Q78 34 62 28Q46 42 22 42Q18 48 16 58Z',pigtails:'M16 54C8 4 92 4 84 54Q76 30 50 30T16 54Z',bun:'M16 52C10 8 90 8 84 52Q74 28 50 28T16 52Z'}[h];
+  if(top)s+=`<path d="${top}" fill="${hair}" ${line}/>`;
+  if(h==='pigtails')s+=`<g fill="#e5484d" ${line}><circle cx="18" cy="56" r="5"/><circle cx="82" cy="56" r="5"/></g>`;
+  const shut=(x,up)=>`<path d="M${x-5} 55q5 ${up?-6:5} 10 0" stroke="${pen}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  const eye=x=>{if(mood==='sleepy')return shut(x);if(mood==='silly'&&x>50)return shut(x,true);if(mood==='love')return `<path d="M${x} 60c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
+    const big=mood==='surprised'||mood==='excited'?1.2:1;return `<ellipse cx="${x}" cy="55" rx="${3.8*big}" ry="${4.8*big}" fill="${o.eyes==='#4a2f1c'?'#2a1a10':o.eyes}" stroke="${deep?'#fff':INK}" stroke-width="1.4"/><circle cx="${x+1.3}" cy="53" r="1.4" fill="#fff"/>`};
+  s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
+  const brow={angry:'M31 45l12 4M69 45l-12 4',sad:'M31 48l11-4M69 48l-11-4',crying:'M31 48l11-4M69 48l-11-4',surprised:'M31 44q6-4 12 0M57 44q6-4 12 0'}[mood]||'M32 46q5-3 10 0M58 46q5-3 10 0';
+  s+=`<path d="${brow}" stroke="${pen}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M49 63q-3 5 3 5" stroke="${pen}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  s+=`<g fill="#ff6b81" opacity=".35"><ellipse cx="27" cy="68" rx="6" ry="3.8"/><ellipse cx="73" cy="68" rx="6" ry="3.8"/></g>`;
+  const m=`stroke="${pen}" stroke-width="2.6" fill="none" stroke-linecap="round"`;
+  s+=mood==='sad'||mood==='crying'||mood==='angry'?`<path d="M41 80q9-8 18 0" ${m}/>`:mood==='surprised'?`<ellipse cx="50" cy="77" rx="4.5" ry="6" fill="#6b2737" ${line}/>`:mood==='sleepy'?`<path d="M45 76h10" ${m}/>`
+    :mood==='excited'||mood==='love'?`<path d="M39 72q11 3 22 0q-1 14-11 14t-11-14Z" fill="#6b2737" ${line}/>`:`<path d="M40 74q10 10 20 0" ${m}/>`+(mood==='silly'?`<path d="M47 78q0 10 6 9t3-9Z" fill="#ff8fa3" ${line}/>`:'');
+  if(mood==='crying')s+=`<path d="M33 61q-7 13 0 15t0-15M67 61q-7 13 0 15t0-15" fill="#74c0fc" stroke="${INK}" stroke-width="1.2"/>`;
+  return s;
+}
 function headArt(p,mood){
   const o=full(p),k=o.kind,edge='stroke="#0005" stroke-width="1.5"';mood=mood||'happy';let s='';
   if(k==='cat'||k==='dog'){
@@ -523,14 +546,7 @@ function headArt(p,mood){
   }else if(k==='robot'){
     const c=o.colour;
     s+=`<path d="M50 20V6" stroke="#567" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#e5484d"/><rect x="7" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="83" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="16" y="20" width="68" height="70" rx="22" fill="${c}" ${edge}/><rect x="23" y="34" width="54" height="48" rx="14" fill="#e7f5ff"/>${faceArt({...o,robot:true},mood,50,'#16273a')}`;
-  }else{
-    const hair=o.hair,h=o.hairstyle;
-    const behind={long:`<path d="M12 50q-6 42 10 52h18l-6-30zM88 50q6 42-10 52H60l6-30z"/>`,pigtails:`<circle cx="10" cy="68" r="14"/><circle cx="90" cy="68" r="14"/>`,bun:`<circle cx="50" cy="12" r="15"/>`,curly:Array.from({length:11},(_,i)=>`<circle cx="${(50+38*Math.cos(Math.PI*(.95+i*.11))).toFixed(1)}" cy="${(52+38*Math.sin(Math.PI*(.95+i*.11))).toFixed(1)}" r="12"/>`).join('')}[h]||'';
-    s+=`<g fill="${hair}">${behind}</g><circle cx="50" cy="54" r="36" fill="${o.skin}" ${edge}/><circle cx="50" cy="54" r="36" fill="url(#g-ball)" opacity=".8"/>`;
-    s+=`<g fill="${hair}">${{short:'<path d="M13 52C10 4 90 4 87 52 70 26 40 40 13 52Z"/>',spiky:'<path d="M13 52 12 24l13 6 2-20 13 12L50 4l10 18 13-12 2 20 13-6-1 28C70 30 34 32 13 52Z"/>',curly:'<circle cx="28" cy="30" r="12"/><circle cx="44" cy="22" r="13"/><circle cx="62" cy="23" r="12"/><circle cx="74" cy="33" r="10"/>',long:'<path d="M13 58C6 4 94 4 87 58 76 28 56 26 50 26S24 28 13 58Z"/>',pigtails:'<path d="M14 54C8 2 92 2 86 54 72 30 58 28 50 28S28 30 14 54Z"/><g fill="#e5484d"><circle cx="17" cy="52" r="6"/><circle cx="83" cy="52" r="6"/></g>',bun:'<path d="M14 52C10 8 90 8 86 52 72 28 28 28 14 52Z"/>',bald:''}[h]||''}</g>`;
-    s+=faceArt(o,mood,55,'#222')+'<path d="M50 62q-3 6 2 6" stroke="#0005" stroke-width="2" fill="none"/>';
-  }
-  if((k==='boy'||k==='girl')&&mood!=='angry')s+='<g fill="#e8546a" opacity=".32"><ellipse cx="25" cy="69" rx="7" ry="4.5"/><ellipse cx="75" cy="69" rx="7" ry="4.5"/></g>';
+  }else s+=personHead(o,mood);
   const gy=k==='boy'||k==='girl'?55:k==='robot'?50:49;
   const g=o.glasses==='round'?`<circle cx="37" cy="${gy}" r="11"/><circle cx="63" cy="${gy}" r="11"/>`:o.glasses==='square'?`<rect x="25" y="${gy-10}" width="23" height="19" rx="3"/><rect x="52" y="${gy-10}" width="23" height="19" rx="3"/>`:'';
   if(g)s+=`<g fill="none" stroke="#222" stroke-width="3">${g}<path d="M48 ${gy}h4"/></g>`;
@@ -544,20 +560,20 @@ const POSES={stand:'Standing',wave:'Waving',up:'Hands up',shrug:'What’s up?',c
 const SIZES={small:.82,medium:1,big:1.14};
 function figure(p,extra,pose,mood){
   const o=full({...pal,...p}),k=o.kind;pose=pose||'stand';mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
-  const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge='stroke="#0004" stroke-width="1.5"',top=o.shirt;
+  const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge=`stroke="${INK}" stroke-width="2.6"`,top=o.shirt;
   const torso=furry||k==='robot'?limb:top;
   const tail=k==='cat'?`<path d="M68 118q30 2 24-30" stroke="${limb}" stroke-width="9" fill="none" stroke-linecap="round"/>`:k==='dog'?`<path d="M68 112q22-2 22-20" stroke="${limb}" stroke-width="10" fill="none" stroke-linecap="round"/>`:'';
   const legs={sit:['M40 118 18 126','M60 118 82 126',[16,128],[84,128]],jump:['M40 118 26 128','M60 118 74 128',[24,130],[76,130]],dance:['M42 118 26 134','M58 118 62 136',[22,136],[64,137]],walk1:['M40 118 27 133','M60 118 67 130',[23,135],[70,132]],walk2:['M40 118 33 130','M60 118 73 133',[30,132],[77,135]]}[pose]||['M40 118V134','M60 118V134',[38,136],[62,136]];
   const trousers=furry||k==='robot'?limb:'#3b4a63';
   const arms={stand:['M33 95 21 110','M67 95 79 110'],wave:['M33 95 21 110','M67 95 92 70'],up:['M33 95 10 62','M67 95 90 62'],shrug:['M33 97 14 104 8 86','M67 97 86 104 92 86'],cover:['M33 96 24 92 36 66','M67 96 76 92 64 66'],sit:['M33 95 30 116','M67 95 70 116'],lie:['M33 95 22 112','M67 95 78 112'],sleep:['M33 95 42 110','M67 95 58 110'],jump:['M33 95 12 72','M67 95 88 72'],dance:['M33 95 10 80','M67 95 90 108'],walk1:['M33 95 16 104','M67 95 78 114'],walk2:['M33 95 22 114','M67 95 84 104']}[pose];
   const hand=d=>{const n=d.match(/[\d.]+/g);return `<circle cx="${n[n.length-2]}" cy="${n[n.length-1]}" r="6.5" fill="${limb}" ${edge}/>`};
-  const arm=(d,cls)=>`<g class="${cls}"><path d="${d}" stroke="${torso}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${hand(d)}</g>`;
+  const arm=(d,cls)=>`<g class="${cls}"><path d="${d}" stroke="${INK}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${torso}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${hand(d)}</g>`;
   const design={stripes:'<path d="M31 100h38M31 110h38" stroke="#fff" stroke-width="4" opacity=".85"/>',star:'<path d="m50 94 3.5 8 8.5.7-6.5 5.6 2 8.5-7.500-4.600-7.500 4.600 2-8.500-6.500-5.600 8.500-.700Z" fill="#ffd43b"/>',heart:'<path d="M50 115c-18-11-9-24 0-13 9-11 18 2 0 13Z" fill="#ff6b81"/>',rainbow:['#ff6b6b','#ffd43b','#69db7c','#74c0fc'].map((c,i)=>`<path d="M${36+i*3} 115a${14-i*3} ${14-i*3} 0 0 1 ${28-i*6} 0" stroke="${c}" stroke-width="3" fill="none"/>`).join(''),gold:'<rect x="30" y="85" width="40" height="38" rx="16" fill="#f5c518"/><path d="M36 92q14 12 28 0" stroke="#fff3bf" stroke-width="3" fill="none"/>'}[o.design]||'';
   const front=furry?`<ellipse cx="50" cy="109" rx="13" ry="16" fill="#fff" opacity=".55"/>${design}<path d="M31 92q19 11 38 0" stroke="${top}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="100" r="4" fill="#f5c518" stroke="#8a6d00"/>`:k==='robot'?`<rect x="36" y="95" width="28" height="22" rx="5" fill="${top}"/>${design||'<circle cx="44" cy="106" r="3" fill="#fff"/><circle cx="56" cy="106" r="3" fill="#f5c518"/>'}`:`${design}<path d="M41 89q9 10 18 0z" fill="${limb}"/>`;
   const hands=pose==='cover';
   const head=`<g class="head" ${pose==='shrug'||pose==='dance'?'transform="rotate(8 50 80)"':''}>${headArt(o,mood)}${extra||''}</g>`;
   const marks={excited:'<path d="M98 4v18M98 30v1" stroke="#f03e3e" stroke-width="6" stroke-linecap="round"/>',surprised:'<path d="M94 8q10-6 12 3t-8 9v5M98 33v1" stroke="#1c7ed6" stroke-width="4" fill="none" stroke-linecap="round"/>',love:'<path d="M98 14c-12-8-6-16 0-9 6-7 12 1 0 9ZM6 24c-9-6-4.500-12 0-7 4.500-5 9 1 0 7Z" fill="#e03171"/>',angry:'<path d="M94 6l4 8 8 4M108 6l-4 8-8 4" stroke="#f03e3e" stroke-width="3" fill="none"/>',sleepy:'<g fill="#5c7cfa" font-weight="900" font-family="sans-serif"><text x="88" y="24" font-size="14">z</text><text x="97" y="12" font-size="19">Z</text></g>'}[mood]||'';
-  let art=`${tail}<g ${edge}><path d="${legs[0]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/>${[legs[2],legs[3]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="5.500" fill="${furry?limb:'#2b2f3a'}"/>`).join('')}<rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/><rect x="29" y="84" width="42" height="40" rx="17" fill="url(#g-ball)" stroke="none"/></g>${front}${hands?'':arm(arms[0],'')+arm(arms[1],pose==='stand'||pose==='wave'?'arm':'')}${head}${hands?arm(arms[0],'')+arm(arms[1],''):''}${marks}`;
+  let art=`${tail}<g ${edge}><path d="${legs[0]}" stroke="${INK}" stroke-width="17.5" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${INK}" stroke-width="17.5" stroke-linecap="round" fill="none"/><path d="${legs[0]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/>${[legs[2],legs[3]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="5.500" fill="${furry?limb:'#2b2f3a'}"/>`).join('')}<rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/></g>${front}${hands?'':arm(arms[0],'')+arm(arms[1],pose==='stand'||pose==='wave'?'arm':'')}${head}${hands?arm(arms[0],'')+arm(arms[1],''):''}${marks}`;
   if(furry)art=petBody(o,pose,design,head)+marks;
   const lying=!furry&&(pose==='lie'||pose==='sleep');
   if(lying)art=`<g transform="rotate(-90 54 65)">${art}</g>`;
