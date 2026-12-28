@@ -3,8 +3,8 @@ const path=require('path'),fs=require('fs');const {chromium,devices}=require('pl
 (async()=>{const out=path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});const b=await chromium.launch(),bad=[],errors=[];
 const p=await (await b.newContext(devices['iPhone 13'])).newPage();p.on('pageerror',e=>errors.push(e.message));
 const u='file://'+path.join(__dirname,'..','site','index.html');await p.goto(u+'#home');
-await p.evaluate(()=>{pal.name='Mimi';pal.kind='cat';keep()});
-await p.click('a[href="#quest"]');await p.screenshot({path:path.join(out,'quest-map.png'),fullPage:true});
+await p.evaluate(()=>{pal.name='Mimi';pal.kind='cat';keep();[1,2].forEach(g=>gradeLessons(g).forEach(id=>done[id]=3));localStorage.setItem('kk-done',JSON.stringify(done))});
+await p.reload();await p.click('a[href="#quest"]');await p.screenshot({path:path.join(out,'quest-map.png'),fullPage:true});
 for(let land=0;land<6;land++){await p.goto(u+'#quest-'+land);await p.waitForTimeout(200);if(!land)await p.screenshot({path:path.join(out,'quest-meet.png'),fullPage:true});
   for(let turn=0;turn<12&&!await p.locator('a.btn[href="#quest"]').count();turn++){
     // tap choices until the sparkle flies

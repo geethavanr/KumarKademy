@@ -15,6 +15,8 @@
 - Questions should be at least a little challenging (27 Dec): no answers that give themselves away, wrong answers close to the right one, and each set climbs from easy to hardest.
 - Take ideas from Prodigy (27 Dec), but with original art and nothing locked behind payment. The restaurant is seen diagonally.
 - Everything must be super kid friendly (27 Dec): big pictures, few words, read aloud. There is no drop-down menu for children; grown-up pages sit behind the Grown-ups button.
-- He likes a battle option that opens after a certain grade (27 Dec). Set to after grade 1 until he says otherwise.
+- He likes a battle option that opens after a certain grade (27 Dec). On 28 Dec he asked for quests and battles to wait for an older grade and left the grade to Claude: both now open after grade 2 is finished.
+- Look and feel (28 Dec): far less clutter, so a child understands a screen at a glance. He wants the shop much tidier, and cute animation, easy moving and player friendliness like Poptropica and Club Penguin (inspiration only, original art).
+- Characters (28 Dec): he found big eyes and the old pets creepy. Cute, flat, clean-outline comic style (Bitstrips as inspiration), with dogs and cats that look like real dogs and cats. A customisable person is wanted too.
 - Graphics (27 Dec): he wants depth and shadows but light on memory. Pictures instead of small line icons for games. The helper shown on the home page is the child's own pet.
 - Answer feedback (27 Dec): green/grey buttons, pulsing next button, pictures for carrying and reading.

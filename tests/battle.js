@@ -1,10 +1,10 @@
-// Battle Arena: locked until grade 1 is done; then a win with right answers and a loss with wrong ones.
+// Battle Arena: locked until grade 2 is done; then a win with right answers and a loss with wrong ones.
 const path=require('path'),fs=require('fs');const {chromium,devices}=require('playwright');
 (async()=>{const out=path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});const b=await chromium.launch(),bad=[],errors=[];
 const p=await (await b.newContext({...devices['iPhone 13'],reducedMotion:'reduce'})).newPage({reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));
 const u='file://'+path.join(__dirname,'..','site','index.html');await p.goto(u+'#battle');await p.waitForTimeout(300);
 if(!(await p.textContent('#view')).includes('Locked'))bad.push('not locked');
-await p.evaluate(()=>{gradeLessons(1).forEach(id=>done[id]=3);localStorage.setItem('kk-done',JSON.stringify(done))});await p.reload();await p.waitForTimeout(300);
+await p.evaluate(()=>{[1,2].forEach(g=>gradeLessons(g).forEach(id=>done[id]=3));localStorage.setItem('kk-done',JSON.stringify(done))});await p.reload();await p.waitForTimeout(300);
 for(const win of [true,false]){if(!win){await p.click('text=Battle again');await p.waitForTimeout(300)}else await p.screenshot({path:path.join(out,'battle.png'),fullPage:true});
   for(let t=0;t<8&&!await p.locator('text=Battle again').count();t++){
     await p.click('[data-m="2"]');await p.waitForTimeout(150);

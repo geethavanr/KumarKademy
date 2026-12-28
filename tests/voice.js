@@ -16,7 +16,7 @@ for(const h of ['game','balloons','eggs','train','shapes','coins','spell','rhyme
   const m=await missing();m.forEach(x=>bad.push(h+': '+x));(await p.evaluate(()=>said)).forEach(x=>seen.add(x));
 }
 // one line really plays
-await p.goto(u+'#home');await p.click('h1');await p.evaluate(()=>{speak('Count them all.')});await p.waitForTimeout(900);
+await p.goto(u+'#home');await p.mouse.click(5,5);await p.evaluate(()=>{speak('Count them all.')});await p.waitForTimeout(900);
 const playing=await p.evaluate(()=>player.src.startsWith('data:audio/mpeg')&&player.currentTime>0);
 const robot=await p.evaluate(()=>robot);
 const ok=!bad.length&&!errors.length&&playing&&!robot;

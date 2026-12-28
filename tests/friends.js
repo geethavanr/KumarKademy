@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const w=()=>p.waitForTimeout(400);await p.goto('file://'+require('path').join(__dirname,'..','site')+'/index.html');
 await p.evaluate(()=>{const o={};gradeLessons(1).forEach(id=>o[id]=3);localStorage.setItem('kk-done',JSON.stringify(o));localStorage.setItem('kk-crew',JSON.stringify({1:{kind:'girl',skin:'#6b4028',hair:'#7c4dce',colour:'',name:'Maya'}}))});await p.reload();
 await p.goto('file://'+require('path').join(__dirname,'..','site')+'/index.html#cafe');await w();
-const open=async()=>{await p.click('text=Open friends');const [a,c]=(await p.textContent('.meaning:has(h2) p')).match(/\d+/g);await p.fill('.meaning:has(h2) input',String(a*c));await p.click('text=Allow')};
+const open=async()=>{if(!await p.locator('text=Open friends').count())await p.click('.decorate');await p.click('text=Open friends');const [a,c]=(await p.textContent('.meaning:has(h2) p')).match(/\d+/g);await p.fill('.meaning:has(h2) input',String(a*c));await p.click('text=Allow')};
 await open();const code=await p.textContent('.code');console.log(code);
 await p.fill('.meaning:has(h2) input','nonsense');await p.click('button:text-is("Visit")');console.log(await p.textContent('.bad'));
 await p.fill('.meaning:has(h2) input','s42.5-1.0.x.x.1');await p.click('button:text-is("Visit")');await w();console.log(await p.textContent('h1'),await p.locator('.friend').allTextContents());

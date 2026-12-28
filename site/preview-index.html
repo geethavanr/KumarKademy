@@ -203,6 +203,13 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .column{width:150px;height:150px;display:block;margin:0 auto}.stage.wide{width:100%;max-width:400px;height:auto}.stage svg{width:100%;height:auto;display:block;overflow:visible}
 .stage .slide{transition:transform .8s ease,opacity .5s}
 @media (prefers-reduced-motion:reduce){.stage .slide{transition:none}}
+
+/* 28 Dec: calmer screens and a cartoon look in the restaurant */
+.tucked{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.turn{justify-content:center;align-items:center}.turn span{font-weight:800}
+.resto{border:4px solid #3a2a24;border-radius:26px;overflow:hidden}
+.resto svg [fill="url(#g-ball)"],.resto svg [fill="url(#g-shine)"],.resto svg [fill="url(#g-dark)"]{display:none}
+.decorate{align-self:center}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -422,27 +429,84 @@ function faceArt(o,mood,y,line,open){
   if(mood==='crying')s+=`<path d="M33 ${y+8}q-8 16 0 18t0-18M67 ${y+8}q-8 16 0 18t0-18" fill="#74c0fc"/>`;
   return s;
 }
+/* cats and dogs are drawn flat with one clean outline (comic style). People and robots use the older drawing below. */
+const INK='#3a2a24';
+function petHead(o,mood){
+  const cat=o.kind==='cat',coat=o.coat||o.colour,ears=o.ears,mc=o.markc,sh=o.earshape,line=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`,pen=dark(coat)?'#f4f1ea':INK;
+  const up={pointy:['M18 46Q10 20 14 4Q32 9 46 24Z','M82 46Q90 20 86 4Q68 9 54 24Z'],round:['M13 38C0 8 32 2 41 24Z','M87 38C100 8 68 2 59 24Z'],big:['M19 52Q0 26 3 0Q30 4 48 24Z','M81 52Q100 26 97 0Q70 4 52 24Z'],folded:['M19 40Q14 20 25 17Q40 14 46 23Q34 26 30 34Z','M81 40Q86 20 75 17Q60 14 54 23Q66 26 70 34Z'],tufted:['M18 46L10 2Q33 6 46 24Z','M82 46L90 2Q67 6 54 24Z']}[sh];
+  let s='';
+  if(up){s+=`<path d="${up.join('')}" fill="${ears}" ${line}/>`;
+    if(sh!=='folded')s+=[[0,28,30],[1,72,30]].map(([i,x,y])=>`<path d="${up[i]}" fill="#f2a7b5" transform="translate(${x} ${y}) scale(.58) translate(${-x} ${-y})"/>`).join('');
+    if(sh==='tufted')s+=`<path d="M10 2 6-6M90 2l4-8" ${line}/>`;}
+  const plain=cat?'M50 22C71 22 84 34 85 52L95 66 84 68 90 78C78 88 65 91 50 91S22 88 10 78L16 68 5 66 15 52C16 34 29 22 50 22Z':'M50 18C70 18 80 30 81 46C82 60 86 66 84 74C81 86 67 90 50 90S19 86 16 74C14 66 18 60 19 46C20 30 30 18 50 18Z';
+  const skull=o.fluff==='yes'?'M50 18q10-7 17 2 12-2 13 10 11 3 6 15 9 8 2 17 7 9-4 16 0 12-14 11-8 8-20 3-10-5-20 3-14 1-14-11-11-7-4-16-7-9 2-17-5-12 6-15 1-12 13-10 7-9 17-2Z':plain;
+  s+=`<path d="${skull}" fill="${coat}"/>`;
+  s+={patch:`<ellipse cx="64" cy="48" rx="14" ry="15" fill="${mc}"/>`,
+    stripes:`<path d="M50 24v12M39 27l3 9M61 27l-3 9M17 57l12 2M83 57l-12 2M19 70l11-1M81 70l-11-1" stroke="${mc}" stroke-width="4.2" stroke-linecap="round" fill="none"/>`,
+    spots:`<g fill="${mc}"><circle cx="31" cy="34" r="6.5"/><circle cx="68" cy="31" r="4.5"/><circle cx="76" cy="62" r="5.5"/><circle cx="23" cy="69" r="4"/></g>`,
+    blaze:`<path d="M46 20h8l3 36 14 18q-21 18-42 0l14-18Z" fill="${mc}"/>`,
+    mask:`<path d="M50 38q30 2 31 28-11 24-31 24T19 66q1-26 31-28Z" fill="${mc}"/>`,
+    calico:`<path d="M17 54q1-29 28-32 4 17-9 25T17 54Z" fill="${mc}"/><path d="M60 23q23 7 23 32-14 3-21-8t-2-24Z" fill="#3b2f2a"/>`,
+    tuxedo:`<path d="M50 52q8 14 23 23-9 16-23 16T27 75q15-9 23-23Z" fill="${mc}"/>`,
+    saddle:`<path d="M19 48q4-29 31-29t31 29q-18-10-25 4l-6-12-6 12q-7-14-25-4Z" fill="${mc}"/>`}[o.mark]||'';
+  s+=`<path d="${skull}" fill="none" ${line}/>`;
+  if(!up)s+=`<path d="M30 22C12 18 4 32 2 50C0 72 6 84 15 82C25 80 22 52 34 27ZM70 22C88 18 96 32 98 50C100 72 94 84 85 82C75 80 78 52 66 27Z" fill="${ears}" ${line}/>`;
+  const light=o.mark==='blaze'||o.mark==='mask'||o.mark==='tuxedo',muzzle=light?mc:cat?'#fff6ea':'#f7ead6',ink=dark(muzzle)?'#f4f1ea':INK,m=`stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  // the snout: a dog's sticks out past the chin, a cat's is two small puffs
+  s+=cat?`<path d="M50 65C54 61 67 62 66 72C65 81 54 81 50 76C46 81 35 81 34 72C33 62 46 61 50 65Z" fill="${muzzle}"/>`
+        :`<path d="M50 56C62 56 70 66 72 76C75 90 63 96 50 96S25 90 28 76C30 66 38 56 50 56Z" fill="${muzzle}" ${line}/>`;
+  const onPatch=x=>o.mark==='patch'&&x>50&&dark(mc),shade=x=>onPatch(x)||dark(coat)||(o.mark==='mask'&&dark(mc))||(o.mark==='calico'&&x>50);
+  const shut=(x,up_)=>`<path d="M${x-5} 49q5 ${up_?-6:5} 10 0" stroke="${shade(x)?'#fff':INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const eye=x=>{
+    if(mood==='sleepy')return shut(x);
+    if(mood==='silly'&&x>50)return shut(x,true);
+    if(mood==='love')return `<path d="M${x} 54c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
+    const big=mood==='surprised'||mood==='excited'?1.2:1,rim=shade(x)?'#fff':INK;
+    return cat?`<ellipse cx="${x}" cy="49" rx="${5*big}" ry="${4.4*big}" fill="${o.eyes==='#1a1a1a'?'#1d1614':o.eyes==='#4a2f1c'?'#b9822f':o.eyes}" stroke="${rim}" stroke-width="1.8" transform="rotate(${x<50?8:-8} ${x} 49)"/><ellipse cx="${x}" cy="49" rx="1.6" ry="${3.8*big}" fill="#161010"/><circle cx="${x+1.4}" cy="47.6" r="1" fill="#fff"/>`
+      :`<ellipse cx="${x}" cy="49" rx="${3.6*big}" ry="${4.4*big}" fill="${o.eyes==='#4a2f1c'?'#2a1a10':o.eyes}" stroke="${rim}" stroke-width="1.6"/><circle cx="${x+1.2}" cy="47.2" r="1.3" fill="#fff"/>`};
+  s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
+  const brow={angry:'M31 39l12 4M69 39l-12 4',sad:'M31 42l11-4M69 42l-11-4',crying:'M31 42l11-4M69 42l-11-4',surprised:'M32 39q5-4 10 0M58 39q5-4 10 0'}[mood];
+  if(brow)s+=`<path d="${brow}" stroke="${pen}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const sad=mood==='sad'||mood==='crying'||mood==='angry',open=mood==='excited'||mood==='love';
+  if(cat){
+    s+=`<path d="M27 68 3 64M27 74 5 78M73 68l24-4M73 74l22 4" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    s+=sad?`<path d="M43 80q7-6 14 0" ${m}/>`
+      :mood==='surprised'?`<ellipse cx="50" cy="81" rx="3.6" ry="4.6" fill="#6b2737" ${line}/>`
+      :open?`<path d="M43 76q7 2 14 0q0 11-7 11t-7-11Z" fill="#6b2737" ${line}/>`
+      :`<path d="M50 70v5M43 76q3.5 4 7-1q3.5 5 7 1" ${m}/>`+(mood==='silly'?`<path d="M46 78q0 9 5 8t3-8Z" fill="#ff8fa3" ${line}/>`:'');
+    s+=`<path d="M45.5 66h9l-4.5 5z" fill="#e8859a" ${line} stroke-width="1.8"/>`;
+  }else{
+    s+=sad?`<path d="M50 74v6M42 88q8-7 16 0" ${m}/>`
+      :mood==='surprised'?`<path d="M50 74v5" ${m}/><ellipse cx="50" cy="87" rx="4.5" ry="5" fill="#6b2737" ${line}/>`
+      :mood==='sleepy'?`<path d="M50 74v7q-5 4-9 1M50 81q5 4 9 1" ${m}/>`
+      :open||mood==='silly'?`<path d="M50 74v5M37 80q13 5 26 0q-2 15-13 15t-13-15Z" ${m} style="fill:#6b2737"/><path d="M43 90q0 13 7 13t7-13q-7-5-14 0ZM50 89v8" fill="#ff8fa3" ${line}/>`
+      :`<path d="M50 74v7M38 79q5 8 12 2q7 6 12-2" ${m}/>`;
+    s+=`<path d="M39.500 65q10.500-6 21 0q0 7-10.500 10.500q-10.500-3.500-10.500-10.500Z" fill="#241a18" stroke="${dark(muzzle)?'#f4f1ea':INK}" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="45.500" cy="65.500" rx="3" ry="1.500" fill="#fff" opacity=".75"/>`;
+  }
+  if(mood==='crying')s+=`<path d="M33 55q-7 13 0 15t0-15M67 55q-7 13 0 15t0-15" fill="#74c0fc" stroke="${INK}" stroke-width="1.2"/>`;
+  return s;
+}
+/* cats and dogs sit and stand like animals, on paws */
+function petBody(o,pose,design,head){
+  const cat=o.kind==='cat',coat=o.coat||o.colour,ink=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+  const line=(d,c,w)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const paw=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="${coat}" ${ink}/><path d="M${x-3} ${y+1}v4M${x+3} ${y+1}v4" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`;
+  const leg=(x,px,py,cls)=>`<g class="${cls||''}">${line(`M${x} 102L${px} ${py-2}`,coat,10)}${paw(px,py)}</g>`;
+  const tail=cat?line('M70 126C100 132 108 108 94 96C86 89 92 80 100 82',coat,8):line('M72 122C92 120 98 108 96 94',coat,9);
+  const collar=`${line('M33 90q17 10 34 0',o.shirt,5)}<circle cx="50" cy="100" r="4.500" fill="#ffd43b" ${ink}/>`;
+  const chest=`<ellipse cx="50" cy="107" rx="11" ry="14" fill="#fff6ea" opacity="${cat?.75:.9}"/>`;
+  if(pose==='lie'||pose==='sleep')return `${tail}<ellipse cx="54" cy="118" rx="36" ry="18" fill="${coat}" ${ink}/><g transform="translate(0 30)">${head}</g>${paw(30,134)}${paw(70,134)}`;
+  const haunch=x=>`<ellipse cx="${x}" cy="119" rx="15" ry="16" fill="${coat}" ${ink}/>`;
+  const front={wave:[[42,42,133],[62,94,86,'arm']],up:[[40,9,80],[60,91,80]],jump:[[40,14,96],[60,86,96]],dance:[[40,8,82],[60,66,133]],shrug:[[40,16,104],[60,84,104]],cover:[],walk1:[[42,36,127],[58,62,134]],walk2:[[42,40,134],[58,66,127]]}[pose]||[[42,41,133],[58,59,133,'arm']];
+  let art=`${tail}${haunch(31)}${haunch(69)}${paw(24,134)}${paw(76,134)}<path d="M36 82Q29 112 36 128Q50 134 64 128Q71 112 64 82Z" fill="${coat}" ${ink}/>${chest}${design}${front.map(a=>leg(...a)).join('')}${collar}${head}`;
+  if(pose==='cover')art+=leg(40,37,54)+leg(60,63,54);
+  if(pose==='jump')art=`<g transform="translate(0 -8)">${art}</g>`;
+  return art;
+}
 function headArt(p,mood){
   const o=full(p),k=o.kind,edge='stroke="#0005" stroke-width="1.5"';mood=mood||'happy';let s='';
   if(k==='cat'||k==='dog'){
-    const coat=o.coat||o.colour,ears=o.ears,mc=o.markc,sh=o.earshape,line=dark(coat)?'#e8e4de':'#222';
-    const back={pointy:`<path d="M20 42 16 6l28 18zM80 42l4-36-28 18z"/>`,round:`<circle cx="22" cy="26" r="15"/><circle cx="78" cy="26" r="15"/>`,big:`<path d="M22 48 2 0l46 20zM78 48 98 0 52 20z"/>`,folded:`<path d="M20 40 20 18q14-4 24 6zM80 40V18q-14-4-24 6z"/>`,tufted:`<path d="M20 42 13 0l31 24zM80 42l7-42-31 24z"/><path d="M13 0 8-7M87 0l5-7" stroke="${ears}" stroke-width="3"/>`,floppy:''}[sh];
-    s+=`<g fill="${ears}" ${edge}>${back}</g>`;
-    if(o.fluff==='yes')s+=`<g fill="${coat}">${Array.from({length:12},(_,i)=>`<circle cx="${(50+34*Math.cos(i*Math.PI/6)).toFixed(1)}" cy="${(55+34*Math.sin(i*Math.PI/6)).toFixed(1)}" r="11"/>`).join('')}</g>`;
-    s+=`<circle cx="50" cy="55" r="36" fill="${coat}" ${edge}/><circle cx="50" cy="55" r="36" fill="url(#g-ball)"/>`;
-    s+={patch:`<ellipse cx="63" cy="47" rx="15" ry="17" fill="${mc}"/>`,
-      stripes:`<path d="M50 22v14M39 25l3 11M61 25l-3 11M17 50l13 3M83 50l-13 3" stroke="${mc}" stroke-width="5" stroke-linecap="round" fill="none"/>`,
-      spots:`<g fill="${mc}"><circle cx="31" cy="34" r="7"/><circle cx="68" cy="31" r="5"/><circle cx="76" cy="62" r="6"/><circle cx="24" cy="68" r="4"/></g>`,
-      blaze:`<path d="M44 20h12l4 36 14 18q-24 22-48 0l14-18Z" fill="${mc}"/>`,
-      mask:`<path d="M50 40q28 2 30 24-10 27-30 27T20 64q2-22 30-24Z" fill="${mc}" opacity=".92"/>`,
-      calico:`<path d="M15 50q2-28 30-31 4 18-10 26T15 50Z" fill="${mc}"/><path d="M60 20q26 6 26 34-16 4-24-8t-2-26Z" fill="#3b2f2a"/>`,
-      tuxedo:`<path d="M50 46q8 14 26 26-10 19-26 19T24 72q18-12 26-26Z" fill="${mc}"/>`,
-      saddle:`<path d="M15 50q4-31 35-31t35 31q-20-12-28 4l-7-14-7 14q-8-16-28-4Z" fill="${mc}"/>`}[o.mark]||'';
-    if(sh==='floppy')s+=`<path d="M24 24C2 22 0 62 12 72s22-14 20-44zM76 24c22-2 24 38 12 48S66 58 68 28z" fill="${ears}" ${edge}/>`;
-    if(k==='dog')s+=`<ellipse cx="50" cy="73" rx="19" ry="15" fill="${o.mark==='blaze'||o.mark==='mask'?mc:'#fff3e2'}" ${edge}/>`;
-    const muzzleLine=k==='dog'?(o.mark==='mask'&&dark(mc)?'#eee':'#222'):(o.mark==='mask'||o.mark==='blaze'||o.mark==='tuxedo')?(dark(mc)?'#eee':'#222'):line;
-    s+=faceArt(o,mood,49,line,muzzleLine);
-    s+=k==='dog'?`<ellipse cx="50" cy="63" rx="7.5" ry="5.5" fill="#222"/>`:`<path d="M45 61h10l-5 6z" fill="#e8859a"/><path d="M29 64 6 60M29 71 8 76M71 64l23-4M71 71l21 5" stroke="#888" stroke-width="2" fill="none"/>`;
+    s+=petHead(o,mood);
   }else if(k==='robot'){
     const c=o.colour;
     s+=`<path d="M50 20V6" stroke="#567" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#e5484d"/><rect x="7" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="83" y="44" width="10" height="22" rx="5" fill="#567"/><rect x="16" y="20" width="68" height="70" rx="22" fill="${c}" ${edge}/><rect x="23" y="34" width="54" height="48" rx="14" fill="#e7f5ff"/>${faceArt({...o,robot:true},mood,50,'#16273a')}`;
@@ -453,7 +517,7 @@ function headArt(p,mood){
     s+=`<g fill="${hair}">${{short:'<path d="M13 52C10 4 90 4 87 52 70 26 40 40 13 52Z"/>',spiky:'<path d="M13 52 12 24l13 6 2-20 13 12L50 4l10 18 13-12 2 20 13-6-1 28C70 30 34 32 13 52Z"/>',curly:'<circle cx="28" cy="30" r="12"/><circle cx="44" cy="22" r="13"/><circle cx="62" cy="23" r="12"/><circle cx="74" cy="33" r="10"/>',long:'<path d="M13 58C6 4 94 4 87 58 76 28 56 26 50 26S24 28 13 58Z"/>',pigtails:'<path d="M14 54C8 2 92 2 86 54 72 30 58 28 50 28S28 30 14 54Z"/><g fill="#e5484d"><circle cx="17" cy="52" r="6"/><circle cx="83" cy="52" r="6"/></g>',bun:'<path d="M14 52C10 8 90 8 86 52 72 28 28 28 14 52Z"/>',bald:''}[h]||''}</g>`;
     s+=faceArt(o,mood,55,'#222')+'<path d="M50 62q-3 6 2 6" stroke="#0005" stroke-width="2" fill="none"/>';
   }
-  if(k!=='robot'&&mood!=='angry')s+='<g fill="#e8546a" opacity=".32"><ellipse cx="25" cy="69" rx="7" ry="4.5"/><ellipse cx="75" cy="69" rx="7" ry="4.5"/></g>';
+  if((k==='boy'||k==='girl')&&mood!=='angry')s+='<g fill="#e8546a" opacity=".32"><ellipse cx="25" cy="69" rx="7" ry="4.5"/><ellipse cx="75" cy="69" rx="7" ry="4.5"/></g>';
   const gy=k==='boy'||k==='girl'?55:k==='robot'?50:49;
   const g=o.glasses==='round'?`<circle cx="37" cy="${gy}" r="11"/><circle cx="63" cy="${gy}" r="11"/>`:o.glasses==='square'?`<rect x="25" y="${gy-10}" width="23" height="19" rx="3"/><rect x="52" y="${gy-10}" width="23" height="19" rx="3"/>`:'';
   if(g)s+=`<g fill="none" stroke="#222" stroke-width="3">${g}<path d="M48 ${gy}h4"/></g>`;
@@ -481,7 +545,8 @@ function figure(p,extra,pose,mood){
   const head=`<g class="head" ${pose==='shrug'||pose==='dance'?'transform="rotate(8 50 80)"':''}>${headArt(o,mood)}${extra||''}</g>`;
   const marks={excited:'<path d="M98 4v18M98 30v1" stroke="#f03e3e" stroke-width="6" stroke-linecap="round"/>',surprised:'<path d="M94 8q10-6 12 3t-8 9v5M98 33v1" stroke="#1c7ed6" stroke-width="4" fill="none" stroke-linecap="round"/>',love:'<path d="M98 14c-12-8-6-16 0-9 6-7 12 1 0 9ZM6 24c-9-6-4.500-12 0-7 4.500-5 9 1 0 7Z" fill="#e03171"/>',angry:'<path d="M94 6l4 8 8 4M108 6l-4 8-8 4" stroke="#f03e3e" stroke-width="3" fill="none"/>',sleepy:'<g fill="#5c7cfa" font-weight="900" font-family="sans-serif"><text x="88" y="24" font-size="14">z</text><text x="97" y="12" font-size="19">Z</text></g>'}[mood]||'';
   let art=`${tail}<g ${edge}><path d="${legs[0]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${legs[1]}" stroke="${trousers}" stroke-width="13" stroke-linecap="round" fill="none"/>${[legs[2],legs[3]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="5.500" fill="${furry?limb:'#2b2f3a'}"/>`).join('')}<rect x="29" y="84" width="42" height="40" rx="17" fill="${torso}"/><rect x="29" y="84" width="42" height="40" rx="17" fill="url(#g-ball)" stroke="none"/></g>${front}${hands?'':arm(arms[0],'')+arm(arms[1],pose==='stand'||pose==='wave'?'arm':'')}${head}${hands?arm(arms[0],'')+arm(arms[1],''):''}${marks}`;
-  const lying=pose==='lie'||pose==='sleep';
+  if(furry)art=petBody(o,pose,design,head)+marks;
+  const lying=!furry&&(pose==='lie'||pose==='sleep');
   if(lying)art=`<g transform="rotate(-90 54 65)">${art}</g>`;
   const z=SIZES[o.size]||1;
   if(z!==1)art=`<g transform="translate(50 140) scale(${z}) translate(-50 -140)">${art}</g>`;
@@ -1254,10 +1319,11 @@ function scene(n){const land=LANDS[n],cloud=(x,y,k)=>`<g transform="translate(${
   <g opacity=".95">${DECO[n](120,262)}${DECO[n](800,330)}</g>`;}
 const pad=(x,y,w,top)=>`${soft(x,y+16,w*1.15,w*.36)}<ellipse cx="${x}" cy="${y+12}" rx="${w}" ry="${w*.3}" fill="${shade(top,-70)}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="${top}"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="url(#g-shine)"/><ellipse cx="${x}" cy="${y}" rx="${w*.7}" ry="${w*.19}" fill="none" stroke="#fff" opacity=".7" stroke-width="5"/>`;
 function questMap(){
+  if(!battleOpen()){questLocked();return}
   el(`<section><h1>Sparkle Quest</h1><p>Pick a land. Answer questions to make friends with who lives there.</p></section>`);
   const lv=questLevel(),have=quest.xp%60;
   el(`<section class="card"><p><b>Level ${lv}</b> · ${quest.friends.length} of 12 friends</p><div class="bar" role="img" aria-label="${have} of 60 to the next level"><i style="width:${have/60*100}%"></i></div></section>`);
-  el(`<a class="btn arena${battleOpen()?' solid':''}" href="#battle">${battleOpen()?'⚔ Battle Arena':'🔒 Battle Arena · finish grade 1'}</a>`);
+  el(`<a class="btn arena${battleOpen()?' solid':''}" href="#battle">${battleOpen()?'⚔ Battle Arena':'🔒 Battle Arena · finish grade 2'}</a>`);
   const buddy=creatureInfo(quest.buddy),tall=innerWidth<600;
   const W=tall?500:900,H=tall?780:470,at=i=>tall?[[130,140],[370,190],[130,380],[370,430],[130,620],[370,670]][i]:[[170,160],[450,125],[730,160],[170,345],[450,330],[730,345]][i];
   const trail=(tall?[0,1,3,2,4,5]:[0,1,2,5,4,3]).map((n,i)=>(i?'L':'M')+at(n).join(' ')).join('');
@@ -1273,6 +1339,7 @@ function questMap(){
 }
 // meeting a creature: three questions, easy then harder. Nobody gets hurt and there is no losing.
 function encounter(n){
+  if(!battleOpen()){questLocked();return}
   const land=LANDS[n],target=land.who.find(c=>!quest.friends.includes(c[0]))||pick(land.who),again=quest.friends.includes(target[0]),name=target[0],me=run;
   let hearts=0;
   el(`<section><span class="small">${land.name}</span><h1>${again?name+' wants to play!':'A wild '+name+' appears!'}</h1></section>`);
@@ -1353,11 +1420,13 @@ function grownPage(){
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
   mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
 }
-/* ---- Battle Arena: turns, like a card or pet game. Opens after grade 1. A harder question is a stronger move. Nobody gets hurt: energy runs out and you try again. ---- */
-const battleOpen=()=>unlimited()||inPreview()||graduated(1);
+/* ---- Battle Arena: turns, like a card or pet game. Opens after grade 2. A harder question is a stronger move. Nobody gets hurt: energy runs out and you try again. ---- */
+/* quests and battles wait until grade 2 is finished, so younger children get nothing about fighting */
+const battleOpen=()=>unlimited()||inPreview()||graduated(2);
+function questLocked(){el('<h1>Sparkle Quest</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 2 to open Sparkle Quest.</p></section>');hear('Finish grade 2 to open Sparkle Quest.');el('<a class="btn solid" href="#home">Go to my lessons</a>')}
 const MOVES=[['Sparkle',1,0,'#ffd43b','Easy'],['Splash',2,1,'#4dabf7','Medium'],['Thunder',3,2,'#9775fa','Hard']];
 function battle(){
-  if(!battleOpen()){el('<h1>Battle Arena</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 1 to open the arena.</p></section>');hear('Finish grade 1 to open the arena.');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
+  if(!battleOpen()){questLocked();return}
   const rival=pick(LANDS.flatMap(l=>l.who).filter(c=>c[0]!==quest.buddy)),buddy=creatureInfo(quest.buddy),me=run,me_=pal;
   const full_=[5,6];let mine=full_[0],theirs=full_[1];
   el(`<section><span class="small">Battle Arena · ${quest.wins||0} won</span><h1>${rival[0]} wants to battle!</h1></section>`);
@@ -1387,13 +1456,14 @@ function battle(){
         else{sfx('oops');fly([670,112],[240,240],'#868e96',1,()=>{mine=Math.max(0,mine-1);meters();setTimeout(()=>{if(me===run)mine?turn('Your turn again'):end(false)},500)})}}}})};
   turn();
 }
+const unitAt={};
 function home(){
   let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
   const g=k===2?2:1,subject=g===2?'math':k===3?'english':COURSES.some(c=>c[0]===sub)?sub:'math';
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
-  el(`<section><h1>${course(mine[3])}</h1></section>`);
+  el(`<section class="tucked"><h1>${course(mine[3])}</h1></section>`);
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const grades=el(`<div class="row chips" role="group" aria-label="Grade">${[1,2].map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
   grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
@@ -1404,7 +1474,11 @@ function home(){
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
   hero(g);
-  units_.forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
+  // one unit on screen at a time, so a child is not faced with a wall of buttons
+  const here=unitAt[subject+g]??Math.max(0,units_.indexOf(nx?nx[0]:units_[0]));
+  [units_[here]].forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
+  if(units_.length>1){const turn=el(`<div class="row turn"><button type="button" data-to="${here-1}" aria-label="Unit before">◀</button><span>${here+1} of ${units_.length}</span><button type="button" data-to="${here+1}" aria-label="Next unit">▶</button></div>`);
+    turn.querySelectorAll('button').forEach(b=>{const to=+b.dataset.to;b.disabled=to<0||to>=units_.length;b.onclick=()=>{unitAt[subject+g]=to;render()}})}
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
@@ -1485,7 +1559,7 @@ const P=(u,v)=>[450+.75*(u-v),190+.35*(u+v)],UV=(x,y)=>{const a=(x-450)/.75,b=(y
 const inRoom=(x,y)=>{let [u,v]=UV(x,y);u=Math.max(40,Math.min(560,u));v=Math.max(40,Math.min(560,v));if(u<370&&v<150)v=150;return P(u,v)};
 const shade=(k,d)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(k.slice(i,i+2),16)+d)).toString(16).padStart(2,'0')).join('');
 // a block standing on the floor: a shadow, then top and the two faces we can see, each shaded
-function block(u,v,du,dv,h,k,z=0){const q=(a,b,c)=>{const [x,y]=P(a,b);return x.toFixed(1)+' '+(y-c).toFixed(1)},face=(pts,fill,g)=>{const d=`M${pts.join('L')}Z`;return `<path d="${d}" fill="${fill}" stroke="#0004" stroke-linejoin="round"/><path d="${d}" fill="url(#${g})"/>`};
+function block(u,v,du,dv,h,k,z=0){const q=(a,b,c)=>{const [x,y]=P(a,b);return x.toFixed(1)+' '+(y-c).toFixed(1)},face=(pts,fill,g)=>{const d=`M${pts.join('L')}Z`;return `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`};
   const cast=z?'':`<path d="M${[q(u,v+dv,0),q(u+du,v,0),q(u+du+34,v+8,0),q(u+du+34,v+dv+34,0),q(u+8,v+dv+34,0)].join('L')}Z" fill="#000" opacity=".16"/>`;
   return cast+face([q(u,v+dv,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],shade(k,-22),'g-dark')+face([q(u+du,v,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u+du,v,z+h)],shade(k,-52),'g-dark')+face([q(u,v,z+h),q(u+du,v,z+h),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],k,'g-shine')}
 const wallL=s=>`<g transform="matrix(1 -.4667 0 1 0 230)">${s}</g>`,wallR=s=>`<g transform="matrix(1 .4667 0 1 450 20)">${s}</g>`,flat=s=>`<g transform="matrix(.75 .35 -.75 .35 450 190)">${s}</g>`;
@@ -1517,9 +1591,8 @@ function diningArt(){
   if(f==='f-blue')fl+=many(12,i=>`<path d="M0 ${i*50}h600M${i*50} 0v600" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
   if(f==='f-cloud')fl+=many(30,i=>`<ellipse cx="${(i*197)%540+30}" cy="${(i*131)%540+30}" rx="44" ry="30" fill="#fff"/>`);
   if(f==='f-gold')fl+='<rect width="600" height="600" fill="url(#shine)"/>'+many(11,i=>`<path d="M${i*60} 0v600M0 ${i*60}h600" stroke="#fff3bf" stroke-width="2"/>`);
-  if(!f)fl+=many(11,i=>`<path d="M0 ${(i+1)*50}h600M${(i+1)*50} 0v600" stroke="#0000000d" stroke-width="2" fill="none"/>`);
-  fl+='<g transform="translate(330 340)"><rect x="-150" y="-130" width="300" height="260" rx="26" fill="#c92a2a" opacity=".75"/><rect x="-132" y="-112" width="264" height="224" rx="18" fill="none" stroke="#ffe8a1" stroke-width="7"/><rect x="-110" y="-90" width="220" height="180" rx="12" fill="none" stroke="#fff" opacity=".45" stroke-width="3" stroke-dasharray="10 10"/></g>';
-  fl+='<path d="M0 340 170 420 170 560 0 500Z" fill="#fff6cf" opacity=".4"/><ellipse cx="200" cy="200" rx="200" ry="200" fill="url(#g-light)" opacity=".7"/><ellipse cx="420" cy="420" rx="190" ry="190" fill="url(#g-light)" opacity=".55"/>';
+  
+  fl+='<ellipse cx="330" cy="350" rx="170" ry="150" fill="#e8590c" opacity=".8"/><ellipse cx="330" cy="350" rx="130" ry="112" fill="#ffd8a8"/>';
   s+=flat(fl)+trim(f==='f-wood'?'#b07a45':'#d9b38c','#fff4e0')+edges;
   // left wall: window and menu
   let lw=`<rect x="34" y="22" width="132" height="117" rx="14" fill="#a5673f"/><rect x="40" y="28" width="120" height="105" rx="10" fill="${x('x-window')?'#74c0fc':'#cfe8fb'}" stroke="#fff" stroke-width="8"/><path d="M48 70 86 36M52 100 122 38" stroke="#fff" stroke-width="7" opacity=".45" stroke-linecap="round"/><path d="M100 28v105M40 80h120" stroke="#fff" stroke-width="5"/><path d="M34 20q34 18 24 62-6 36-24 54Z M166 20q-34 18-24 62 6 36 24 54Z" fill="#e64980"/><path d="M34 20q34 18 24 62-6 36-24 54Z M166 20q-34 18-24 62 6 36 24 54Z" fill="url(#g-dark)"/><rect x="28" y="16" width="144" height="9" rx="4" fill="#495057"/><rect x="30" y="136" width="140" height="10" rx="4" fill="#fff4e0"/>`;
@@ -1568,7 +1641,7 @@ function kitchenArt(){
   return s;
 }
 // a table with its chairs, and any friend sitting at it, drawn from the back to the front
-const TABLES=[[215,300],[440,235],[215,480],[450,440]].map(([u,v])=>{const [x,y]=P(u,v);return [x,y-45]});
+const TABLES=[[190,460],[450,300]].map(([u,v])=>{const [x,y]=P(u,v);return [x,y-45]});
 function tableSet([cx,cy],guest){
   const seat=chosen('seats'),t=chosen('tables'),sk=seat?.[4]||'#adb5bd',tk=t?.[4]||'#dee2e6',id=seat?.[0]||'s-stool';
   const chair=dx=>`<g transform="translate(${cx+dx} ${cy})">${id==='s-stool'?'':`<rect x="-24" y="-6" width="48" height="13" rx="6" fill="${sk}"/><rect x="-24" y="-6" width="48" height="13" rx="6" fill="url(#g-shine)"/>`}${id==='s-booth'?`<rect x="-34" y="-62" width="68" height="94" rx="20" fill="${sk}"/>`:id==='s-stool'?`<rect x="-22" y="0" width="44" height="12" rx="6" fill="${sk}"/><path d="M-12 12-18 46M12 12l6 34" stroke="${sk}" stroke-width="7"/>`:`<rect x="-24" y="-56" width="48" height="62" rx="${id==='s-gold'?22:8}" fill="${sk}" stroke="#0004" stroke-width="2"/><path d="M-18 6v40M18 6v40" stroke="${sk}" stroke-width="8"/>`}</g>`;
@@ -1614,7 +1687,7 @@ function restaurant(guests,onGuest,fixable){
   const mover=()=>walker.querySelector('.mover');
   const pose_=(actor,pose)=>{if(actor.pose!==pose){actor.pose=pose;actor.el.innerHTML=draw(actor.who,actor.hat,pose)}};
   const own=()=>({el:mover(),who,hat:HATS[purse.on.hat]||''});
-  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(.82+(y-300)/900).toFixed(3)})`);
+  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(1.08+(y-300)/900).toFixed(3)})`);
     // furniture lower on the screen is in front of the helper
     [...behind.children,...infront.children].forEach(t=>(+t.dataset.y+40>y?infront:behind).append(t))};
   function walk(tx,ty,then){
@@ -1692,13 +1765,16 @@ function restaurant(guests,onGuest,fixable){
     note.textContent=broken.length?`Uh oh, the ${BREAKS[broken[0]].name} is broken. Tap it to fix it.`:'Tap the floor to walk around.';
     place();
   }
-  [['👋 Wave','wave'],['💃 Dance','dance'],['🤸 Jump','jump']].forEach(([label,kind])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>perform(kind);acts.append(b)});
+  [['👋','Wave','wave'],['💃','Dance','dance'],['🤸','Jump','jump']].forEach(([icon,label,kind])=>{const b=document.createElement('button');b.textContent=icon;b.setAttribute('aria-label',label);b.title=label;b.onclick=()=>perform(kind);acts.append(b)});
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.room));
-  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;walk(...inRoom(p.x,p.y))});
+  svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;goTo(p.x,p.y)});
+  const goTo=(tx,ty)=>{const to=inRoom(tx,ty);fx.innerHTML='';walk(...to,()=>{fx.innerHTML=''});fx.innerHTML=`<ellipse cx="${to[0]}" cy="${to[1]+4}" rx="26" ry="10" fill="none" stroke="#fff" stroke-width="5"/>`};
+  svg.setAttribute('tabindex','0');
+  svg.addEventListener('keydown',e=>{const d={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(d){e.preventDefault();card.hidden=true;goTo(x+d[0],y+d[1])}});
   if(fixable)breakThings();
   show();
 }
-let shopTab='walls';
+let shopTab='walls',decorOpen=false;
 function cafeShop(){
   const c=el(`<section class="card"><h2>Decorate your restaurant</h2><p>🪙 <b class="coincount">${unlimited()?'Unlimited':purse.coins}</b> coins. Earn them by getting things right.</p><div class="shoptabs" role="group" aria-label="What to change"></div><div class="wares"></div></section>`);
   const tabs=c.querySelector('.shoptabs'),list=c.querySelector('.wares');
@@ -1856,7 +1932,7 @@ function cafe(preview){
   if(preview)friends=[[1,looks(pal)]];
   const away=visiting;visiting=null;
   if(away)friends=away;
-  el(`<h1>${away?"A friend's restaurant":'Your restaurant'}</h1>`);
+  el(`<h1 class="${away?'':'tucked'}">${away?"A friend's restaurant":'Your restaurant'}</h1>`);
   const talk=el('<section class="card meaning" aria-live="polite" hidden></section>');
   const list=friends.map(([g,p])=>{const name=away?'Friend':p.name||'Sam';return {g,name,who:p,hat:!away&&HATS[purse.on.hat]||cap,label:`${name} · Grade ${g}`,aria:away?`Friend's grade ${g} helper`:`${name}, grade ${g} helper`}});
   restaurant(list,(i,act)=>{
@@ -1871,8 +1947,8 @@ function cafe(preview){
   if(away)progressCard(away.stars);
   else if(!pal.name)el('<a class="btn" href="#helper">Set up your own helper</a>');
   if(away){const back=el('<button class="solid">Back to my restaurant</button>');back.onclick=()=>render()}
-  else{cafeShop();friendsBox()}
-  el('<a class="btn" href="#home">Back to my lessons</a>');
+  else{const open=el(`<button type="button" class="decorate" aria-expanded="${decorOpen}">${decorOpen?'✔ Done':'🎨 Decorate'}</button>`);
+    open.onclick=()=>{decorOpen=!decorOpen;render()};if(decorOpen){cafeShop();friendsBox()}}
 }
 const BIG=[[15,16],[27,15],[38,24],[19,13],[26,17],[21,14]],READS=['cat','dog','sun','hat','pig','bed','map','bus'];
 function watch(){

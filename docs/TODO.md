@@ -13,6 +13,8 @@
 - [ ] Full video scripts for grade 2
 - [ ] Math grades 3 to 8 and kindergarten; English grade 2 and up
 
+- [ ] Redraw the person (boy and girl helpers) in the same comic style as the dogs and cats
+
 ## Later
 - [ ] Put the site online (on hold)
 - [ ] Accounts and database, live friend progress and high fives

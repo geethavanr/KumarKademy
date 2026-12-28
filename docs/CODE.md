@@ -7,7 +7,7 @@
 | `const units` | Lessons and question makers |
 | `const screens` | Six-page video scripts |
 | `function home` | Home page |
-| `function setup`, `function petArt` | Helper picker and drawings |
+| `function setup`, `petHead`, `petBody`, `headArt`, `figure` | Helper picker and drawings |
 | `function progress`, `function graduate` | Stars and graduation |
 | `function adventurePlan` | Today's adventure and refreshers |
 | `function cafe`, `function cafeShop` | Ice cream shop (route names still say cafe) |
