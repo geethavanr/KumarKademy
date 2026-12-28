@@ -62,7 +62,7 @@ In the restaurant, move characters with SVG `transform` attributes from `request
 Both rooms are a front view, 900 by 620, floor from y 262. `sh`, `ov`, `rc` draw with the shared dark outline. Furniture is a list of items (`diningThings`, `tableThings`, `kitchenThings`) with a feet line `y` (depth order) and a `box` the helper walks round (`route`). `STATIONS` are the things to use.
 
 ## Battle
-`BEASTS`, `MOVEDEX`, `LADDERS` hold creatures, moves and opponents; `fight()` runs a battle. Progress is in `kk-battle`. Check with `tests/battle.js`.
+`KMON` draws the Kmons, `BEASTS`, `MOVEDEX` hold creatures and moves, `LADDERS` the gyms and champion, `gymUnits()` what each gym asks; `fight()` runs a battle. Progress is in `kk-battle`. Check with `tests/battle.js`.
 
 Graphics: the shared gradients are in the hidden `#lights` svg before `<main>`; `soft()` draws a shadow. No blur filters, so it stays light on old tablets. `scene()`, `pad()`, `island()` and `DECO` draw the quest.
 - `marked()` colours answer buttons; `.go-next` pulses (tests use reduced motion so it holds still). `column()` and `BIG`/`READS` in `watch()` draw carrying and reading; new numbers or words need recording.

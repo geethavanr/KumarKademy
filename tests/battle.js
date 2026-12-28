@@ -5,7 +5,7 @@ const p=await (await b.newContext({...devices['iPhone 13'],reducedMotion:'reduce
 const u='file://'+path.join(__dirname,'..','site','index.html');await p.goto(u+'#battle');await p.waitForTimeout(400);
 await p.click('[data-pick="bubblet"]');await p.waitForTimeout(200);
 if(await p.locator('[data-fight="1-0"]').isDisabled())bad.push('first battle locked');
-if(!await p.locator('[data-fight="1-4"]').isDisabled())bad.push('legendary open too soon');
+if(!await p.locator('[data-fight="1-7"]').isDisabled())bad.push('champion open too soon');
 if(await p.locator('[data-fight="2-0"]').count())bad.push('grade 2 open too soon');
 await p.screenshot({path:path.join(out,'battle-lobby.png'),fullPage:true});
 async function play(fight,win){
@@ -16,14 +16,17 @@ async function play(fight,win){
     const all=await choices.allTextContents();await choices.nth(all.findIndex(x=>(x===String(answer))===win)).click();
     await p.locator(win?'.card > button:has-text("Use")':'.card > button:has-text("Keep going")').dispatchEvent('click');
     await p.waitForFunction(()=>document.querySelector('[data-m]')||document.querySelector('button.again'),null,{timeout:5000}).catch(async e=>{console.log(fight,win,t,errors,await p.textContent('.battlebox'),await p.evaluate(()=>location.hash));process.exit(1)});}
-  const text=await p.textContent('#view');if(!(win?/You won|You beat/:/Good try/).test(text))bad.push('no end '+fight+' win='+win)}
+  const text=await p.textContent('#view');if(!(win?/You won|champion/:/Good try/).test(text))bad.push('no end '+fight+' win='+win)}
 await play('1-0',false);
-for(let n=0;n<5;n++){await p.evaluate(()=>{battler.xp=Math.max(battler.xp,200);keepBattle()});await play('1-'+n,true)}
+for(let n=0;n<8;n++){await p.evaluate(()=>{battler.xp=Math.max(battler.xp,200);keepBattle()});await play('1-'+n,true)}
+await p.waitForFunction(()=>document.getElementById('grad').open,null,{timeout:6000}).catch(()=>bad.push('no graduation'));
+if(!/badges and beat the champion/.test(await p.textContent('#grad')))bad.push('graduation words');
+await p.screenshot({path:path.join(out,'battle-graduation.png')});await p.evaluate(()=>document.getElementById('grad').close());
 await p.screenshot({path:path.join(out,'battle-won.png'),fullPage:true});
-const st=await p.evaluate(()=>battler);if(st.beat[1]!==5)bad.push('ladder '+JSON.stringify(st.beat));
+const st=await p.evaluate(()=>battler);if(st.beat[1]!==8)bad.push('ladder '+JSON.stringify(st.beat));
 // beaten creatures are friends who can battle for you
 await p.goto(u+'#home');await p.goto(u+'#battle');await p.waitForTimeout(200);
-if(await p.locator('[data-team]').count()!==6)bad.push('team '+await p.locator('[data-team]').count());
+if(await p.locator('[data-team]').count()!==9)bad.push('team '+await p.locator('[data-team]').count());
 const before=await p.evaluate(()=>battler.xp);await p.click('[data-team="solaris"]');
 if(await p.evaluate(b=>battler.xps.bubblet!==b,before))bad.push('level not kept');if(await p.evaluate(()=>battler.partner!=='solaris'||battler.moves.length!==4))bad.push('switching friend');
 await p.screenshot({path:path.join(out,'battle-friends.png'),fullPage:true});

@@ -25,3 +25,5 @@
 - 28 Dec: no emojis as pictures; draw them.
 - 28 Dec: the friends made in the Battle Arena are the ones you battle with.
 - 28 Dec: the circle-creature Sparkle Quest is retired (he found it less cool than the arena). Friends are made and levelled up in the Battle Arena. The old quest is in git history before this change.
+- 28 Dec: creatures are called Kmons. They take inspiration from Pokemon and Digimon but must be original designs.
+- 28 Dec: Quest is the Battle Arena, progressing like gyms then a champion; finishing the champion is finishing the grade, with a graduation. The number of gyms fits the units (seven). How gyms relate to lessons and tests is still to be discussed.
