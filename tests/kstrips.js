@@ -1,7 +1,7 @@
 const path=require('path'),fs=require('fs');const { chromium } = require('playwright');
 (async()=>{const out=path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});const u='file://'+path.join(__dirname,'..','site','index.html');
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:900}});const errors=[],bad=[];p.on('pageerror',x=>errors.push(x.message));
-const check=(ok,w)=>{if(!ok)bad.push(w)},btn=t=>p.click(`.tools button:text-is("${t}")`),n=()=>p.evaluate(()=>strip.panels[0].items.length);
+const check=(ok,w)=>{if(!ok)bad.push(w)},btn=async t=>{const tray={Ball:'Things','Speech bubble':'Things',Night:'Places','Draw with pen':'Draw',Dog:'Friends',Cat:'Friends',Girl:'Friends'}[t];if(tray)await p.click(`.trays button:text-is("${tray}")`);await p.click(`.tools button:text-is("${t}")`)},n=()=>p.evaluate(()=>strip.panels[0].items.length);
 await p.goto(u+'#strips');await p.waitForTimeout(400);
 await btn('Dog');await btn('Crying');await btn('Speech bubble');await p.fill('[aria-label="Words in the bubble"]','I lost my <ball>!');await btn('Ball');check(await n()===3,'items');
 // drag the ball

@@ -6,5 +6,5 @@ await p.goto(u+'#helper');await w();await p.click('.pick button:has-text("Girl")
 await p.evaluate(()=>{const o={};gradeLessons(1).forEach(id=>o[id]=3);localStorage.setItem('kk-done',JSON.stringify(o))});await p.reload();await w();
 await p.click('text=Watch my graduation');await p.click('text=Start grade 2');await w();console.log(await p.evaluate(()=>location.hash));
 await p.click('.pick button:has-text("Robot")');await p.fill('#pname','Bolt');await p.click('text=Done');await w();console.log(await p.textContent('.hero h2'));
-await p.click('[data-grade="1"]');console.log(await p.textContent('.hero h2'));
+await p.click('.pickwhat');await p.click('[data-grade="1"]');console.log(await p.textContent('.hero h2'));
 await p.evaluate(()=>location.hash='cafe');await w();await p.click('.friend');await p.click('text=Share a milkshake');await p.waitForTimeout(1200);await p.screenshot({path:d+'cf.png'});console.log(await p.locator('.friend').allTextContents(),await p.textContent('.meaning p'),e);await b.close();})();
