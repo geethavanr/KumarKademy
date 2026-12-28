@@ -6,4 +6,4 @@ await p.screenshot({path:d+'pt.png',fullPage:true});await p.fill('#pname','Biscu
 console.log(await p.textContent('.hero h2'),await p.evaluate(()=>localStorage.getItem('kk-pal')));
 await p.evaluate(()=>{const o={};gradeLessons(1).forEach(id=>o[id]=3);localStorage.setItem('kk-done',JSON.stringify(o))});await p.reload();await p.evaluate(()=>location.hash='cafe');await p.waitForTimeout(300);
 console.log(await p.evaluate(()=>{const c=friendCode(),r=readCode(c);return [c,JSON.stringify(r[0])]}));
-await p.evaluate(()=>{localStorage.setItem('kk-play','60')});await p.reload();await p.evaluate(()=>location.hash='arcade');await p.waitForTimeout(600);await p.click('.screen');await p.waitForTimeout(700);await p.screenshot({path:d+'pt2.png'});console.log(e);await b.close()})();
+console.log(e);await b.close()})();

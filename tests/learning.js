@@ -15,7 +15,7 @@ await go('facts');await p.click('text=Doubles');for(let i=0;i<4;i++){const n=+(a
 check((await p.textContent('.sub')).trim().endsWith(' 4'),'score');await p.screenshot({path:path.join(out,'facts.png')});
 // every path can be solved
 await go('code');for(let level=0;level<6;level++){const moves=await p.evaluate(level=>{const rows=MAPS[level].split('/');let s,g;rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='S')s=[x,y];if(c==='G')g=[x,y]}));const q=[[s,[]]],seen=new Set([s+'']);while(q.length){const [at,path]=q.shift();if(at+''===g+'')return path;for(const [d,[,dx,dy]] of Object.entries(ARROWS)){const n=[at[0]+dx,at[1]+dy];if(n[0]<0||n[1]<0||n[0]>4||n[1]>4||rows[n[1]][n[0]]==='#'||seen.has(n+''))continue;seen.add(n+'');q.push([n,[...path,d]])}}return null},level);
- check(moves&&moves.length<=20,'path '+level+' unsolvable');if(!moves)break;for(const m of moves)await p.click(`[aria-label="Add ${m}"]`);if(level===2)await p.screenshot({path:path.join(out,'code.png')});await p.click('button:has-text("Go")');await p.click(level<5?'text=Next path':'text=Play again',{timeout:15000})}
+ check(moves&&moves.length<=20,'path '+level+' unsolvable');if(!moves)break;for(const m of moves)await p.click(`[aria-label="Add ${m}"]`);if(level===2)await p.screenshot({path:path.join(out,'code.png')});await p.click('button:has-text("Go")');await p.click(level<5?'text=Next path':'text=You finished every path',{timeout:15000})}
 // story questions
 await go('story-0');await p.evaluate(()=>quizStory(0,document.querySelector('#view .row:last-child')));for(const t of ['Max','He is muddy']){await p.click(`#view .card button:text-is("${t}")`);await p.click('#view .card >> text=Next')}
 check((await p.textContent('#view')).includes('understood it all'),'story questions');

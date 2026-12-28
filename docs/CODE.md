@@ -12,13 +12,13 @@
 | `function adventurePlan` | Today's adventure and refreshers |
 | `function cafe`, `function cafeShop` | Ice cream shop (route names still say cafe) |
 | `function friendCode`, `readCode` | Friend codes |
-| `function arcade` | Arcade games |
+| `function memory` | Memory match |
 | `function story`, `playClip` | Read-along |
 
 ## Saved in the browser (localStorage)
 `kk-pal` helper, `kk-crew` helper per grade, `kk-done` stars, `kk` skill scores, `kk-log` latest answers,
 `kk-seen` recent problems, `kk-words` vocabulary, `kk-grade`, `kk-subject`, `kk-theme`,
-`kk-today` adventure, `kk-last` and `kk-review` refreshers, `kk-purse` coins, `kk-play` and `kk-best` arcade.
+`kk-today` adventure, `kk-last` and `kk-review` refreshers, `kk-purse` coins.
 
 ## Narration
 `src/voice.json` comes from `scripts/make_voice.py`: Kokoro (Apache 2.0, voice af_heart) for audio, pocketsphinx for word timings.
@@ -47,8 +47,8 @@ A child's typed name is never spoken. Chimes and jingles are made in the browser
     python3 scripts/build.py
     mkdir -p tests/out && node tests/adventure.js    # needs Playwright
 
-## Restaurant, arcade, subjects
-`restaurant()` draws both rooms (`diningArt`, `kitchenArt`, `BREAKS`). `GAMES` lists the arcade games. The newer subjects are pushed onto `units` with `bank()` questions; `COURSES` says which units are which subject, and `SUBJECT_GAMES` holds their games. Checks: `tests/arcade.js`, `tests/subjects.js`, `tests/shop.js`.
+## Restaurant, games, subjects
+`restaurant()` draws both rooms (`diningArt`, `kitchenArt`, `BREAKS`). `fits()` decides which Play games a grade sees. The newer subjects are pushed onto `units` with `bank()` questions; `COURSES` says which units are which subject, and `SUBJECT_GAMES` holds their games. Checks: `tests/arcade.js`, `tests/subjects.js`, `tests/shop.js`.
 
 ## Learning aids (block above `hub()` in src/index.html)
 

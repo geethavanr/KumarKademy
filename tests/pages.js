@@ -8,6 +8,6 @@ await p.click('#backbtn');await p.click('#backbtn');await wait();check(await p.l
 await p.goBack();await wait();check((await h1()).includes('Hi'),'browser back');
 await p.goto(u+'#shop');await wait();check((await h1()).includes('restaurant'),'shop address');await p.screenshot({path:path.join(out,'shop-icons.png')});
 // no listed emoji is left on screen
-for(const h of ['start','home','games','shop','helper','code','problems','facts','read','words','report','watch','login','lesson-0-0','arcade','parent']){await p.evaluate(h=>location.hash=h,h);await wait();const left=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script,style,option').forEach(x=>x.remove());return c.textContent.match(emojiRe)});check(!left,h+' still has '+left);
+for(const h of ['start','home','games','shop','helper','code','problems','facts','read','words','report','watch','login','lesson-0-0','memory','parent']){await p.evaluate(h=>location.hash=h,h);await wait();const left=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script,style,option').forEach(x=>x.remove());return c.textContent.match(emojiRe)});check(!left,h+' still has '+left);
  check(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,h+' overflows')}
 console.log('problems:',bad,'errors:',errors);await b.close()})();

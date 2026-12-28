@@ -5,7 +5,7 @@ const check=(ok,w)=>{if(!ok)bad.push(w)},go=async h=>{await p.evaluate(h=>locati
 await p.goto(u+'#home');await p.waitForTimeout(300);
 check(await p.locator('.hero .who > svg').count()===0,'helper shown on first open');
 await p.screenshot({path:path.join(out,'no-helper.png')});
-for(const h of ['code','balloons','games','cafe','arcade','today-done','lesson-0-0']){await go(h)}
+for(const h of ['code','balloons','games','cafe','memory','today-done','lesson-0-0']){await go(h)}
 await go('code');check(await p.locator('.grid .pc').count()>0,'no dot');
 await go('home');await p.click('text=Set up your helper');check(await p.locator('.pick [aria-pressed=true]').count()===0,'one preselected');
 await p.click('.pick button:has-text("Dog")');await p.fill('#pname','Rex');await p.click('text=Done');await p.waitForTimeout(300);

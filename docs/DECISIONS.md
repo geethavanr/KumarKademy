@@ -11,7 +11,7 @@
 - Simple drawn icons, not emojis, for buttons and menus. Keep screens uncluttered and easy to get around.
 - The shop is a restaurant (27 Dec): bigger, walk around, dining room and kitchen, things to repair with lesson questions.
 - Right answers move on by themselves; lessons end after 5 questions; games have hearts and an ending (28 Dec).
-- Arcade runs on lives earned by work, not a timer. Admin has unlimited coins and lives.
+- 28 Dec: no arcade. Every game must teach something; learning is the fun, not a ticket to it. Memory match stays, in Play. Play only shows games for the child's grade.
 - Every spoken line uses the recorded story voice, never the device voice.
 - Questions should be at least a little challenging (27 Dec): no answers that give themselves away, wrong answers close to the right one, and each set climbs from easy to hardest.
 - Take ideas from Prodigy (27 Dec), but with original art and nothing locked behind payment. The restaurant is seen diagonally.
@@ -30,3 +30,5 @@
 - 28 Dec: Kmons redrawn in a monster-battle cartoon style (flat colour, hard shadow, dark outline). Each needs its own body, eyes and mouth. Never one shared face, and no lashes.
 - 28 Dec: Kmons have happy, hurt and fainted faces (X eyes). Attacks are layered, glowing effects. Anime and monster games are inspiration only; no art is copied or downloaded.
 - 28 Dec: Quest is the Battle Arena, progressing like gyms then a champion; finishing the champion is finishing the grade, with a graduation. The number of gyms fits the units (seven). How gyms relate to lessons and tests is still to be discussed.
+- 28 Dec: Learn holds reading and practice (under each subject); Play holds only games. Quest is its own tab, not also in Play.
+- 28 Dec: every activity ends, with a score, the questions missed, and a button to what is next. A right answer in Quest attacks by itself.

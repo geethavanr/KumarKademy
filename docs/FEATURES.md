@@ -7,10 +7,10 @@
 - **Ice cream shop:** graduated helpers relax here. Coins buy hats and decorations.
 - **Friends:** grown-up check, then a shop code. Shows looks and star counts only. No chat, names or photos. A snapshot, not live.
 - **Game endings:** every game has 5 rounds (or a set goal), 3 hearts, and a You win or Good try screen. Pictures are drawn by us.
-- **Arcade:** Star catcher, Rock hop, Scoop snake, Memory match and Scoop pop. Lives are earned by learning (3 right answers or 4 minutes of lessons earn one, up to 15). No timer. A mistake costs a life in the action games; a round costs one in the puzzle games.
+- **Games by grade:** Play only shows games that fit the grade. Memory match is in Play. There is no arcade.
 - **Restaurant:** a dining room and a kitchen seen from the front, fully drawn. The helper walks round furniture (also behind the counter) and uses the fridge, sink, blender, grill and ice cream machine. Things break, and a lesson question fixes them. Coins buy decorations. Graduated helpers visit.
 - **Subjects (grade 1):** math, English, phonics, science, social studies, health, arts and French (French words use a French voice). Each new subject has two units and one game. Graduation still counts math and English only.
-- **Admin:** unlimited coins and lives.
+- **Admin:** unlimited coins.
 - **English:** story time with recorded read-along, tap-a-word meanings, vocabulary list, Word builder, Rhyme time.
 - **Learning games:** button shop, balloons, eggs, pattern train, shapes, coins.
 - **For parents:** skills, latest answers, vocabulary, video scripts.

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>KumarKademy</title>
-<meta name="claude:search" content="A free learning website for young elementary school kids, with math, reading and science lessons, arcade games, a restaurant to run, a character maker, an ice cream shop to decorate, a comic maker called K Strips and printable worksheets.">
+<meta name="claude:search" content="A free learning website for young elementary school kids, with math, reading and science lessons, a restaurant to run, a character maker, an ice cream shop to decorate, a comic maker called K Strips and printable worksheets.">
 <meta name="claude:search" content="KumarKademy is a draft grade 1 math website with seven units, lesson pages with video placeholders and video scripts, practice questions, unit quizzes and a progress report. A kids' online math textbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
@@ -124,7 +124,7 @@ button.egg.loose{min-width:0;min-height:46px;padding:0;touch-action:none;cursor:
 .list button.ware{display:flex;justify-content:space-between;gap:8px;width:100%}button.ware:disabled{opacity:.5}
 .decor{position:relative;text-align:center;font-size:56px;line-height:1}
 .questmap svg,.duel svg{width:100%;height:auto;display:block}.land{cursor:pointer;color:var(--fg)}.duel svg svg{width:160px;height:200px}.bar{height:14px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--warm)}.team button{display:grid;justify-items:center;gap:4px}.team svg{width:64px;height:80px}.team button[aria-pressed=true]{outline:4px solid var(--warm)}.resto{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 16px),120vh);aspect-ratio:900/620;border-radius:22px;overflow:hidden;border:3px solid var(--line)}.resto>svg{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}.resto .friend,.resto .broken,.resto .door{cursor:pointer}.resto .table>:not(.friend){pointer-events:none}.alarm{animation:alarm .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes alarm{50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.alarm{animation:none}}
-.screen{display:block;width:100%;max-width:min(360px,56vh);margin:8px auto;border-radius:20px;touch-action:none}
+.memory{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:8px auto}.memory button{aspect-ratio:1;font-size:40px;font-weight:900;padding:0;border-radius:18px;background:linear-gradient(#4dabf7,#1864ab);color:#fff;border-color:#0b4f8a}.memory button.up{background:#fff;color:#14232b}.memory button.done{border-color:#2f9e44;background:#ebfbee}.memory .pc{width:1.6em;height:1.6em}
 header nav{align-items:center;margin-left:auto}
 .choose label{display:flex;gap:8px;align-items:center;font-weight:700}.choose select{font:700 17px var(--body);min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--fg)}
 .unit summary{cursor:pointer;font:600 20px var(--head);display:flex;justify-content:space-between;gap:10px;min-height:32px}.unit summary span{font-size:16px;white-space:nowrap}.unit[open] summary{margin-bottom:12px}
@@ -180,7 +180,7 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .chips button{flex:1 1 auto;font-size:18px;min-width:0}.chips button[aria-pressed=true]{background:var(--accent);color:var(--on);outline:none}
 .unit h2{display:flex;justify-content:space-between;gap:8px;font-size:22px;margin-bottom:12px}.unit h2 span{white-space:nowrap;font-size:17px}
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.path a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--fg);text-align:center;font-size:14px;font-weight:700;line-height:1.25}
+.path a.now::after{content:'Start';white-space:nowrap;font-size:12px;color:#fff;background:#e8590c;border-radius:9px;padding:2px 8px}.steps4{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0}.steps4 a{padding:6px 11px;border-radius:14px;border:2px solid #8886;color:var(--fg);text-decoration:none;font-weight:800;font-size:14px}.steps4 a.done{border-color:#2f9e44}.steps4 a[aria-current]{background:#e8590c;border-color:#e8590c;color:#fff}.steps4 i{font-style:normal;opacity:.6}.review{text-align:left;max-width:460px;margin:10px auto}.review:is(p){text-align:center}.review li{margin:4px 0}.path a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--fg);text-align:center;font-size:14px;font-weight:700;line-height:1.25}
 .path i{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 30px var(--head);font-style:normal;background:var(--bg);border:4px solid var(--accent);color:var(--accent);box-shadow:0 5px 0 var(--line)}
 .path .won i{background:#ffd43b;border-color:#e67700;color:#7a4100}.path .now i{background:var(--accent);color:var(--on);animation:glow .9s ease-in-out infinite alternate}
 .path i .art{width:40px;height:40px}
@@ -421,6 +421,11 @@ units.slice(14).forEach(u=>u[1].forEach(l=>{const ex=[];for(let i=0;i<60&&ex.len
   const show=q=>q.q.replace(/___/g,'(blank)').replace(/_$/,' (mark)');
   screens[l[0]]=[[l[1],l[3]],['The idea in big letters: '+l[2],l[2]],['Your hands doing the example',l[4]],[`${show(ex[0])} Choices: ${ex[0].c.join(' / ')}`,`Let's do one together. ${show(ex[0])} The answer is ${ex[0].a}`],[`${show(ex[1])} Choices: ${ex[1].c.join(' / ')}`,`Your turn. ${show(ex[1])} (Wait 5 seconds.) It is ${ex[1].a}`],[l[2],`${l[2]} Great work today. See you next time!`]]}));
 const script=l=>!screens[l[0]]?`<p><b>Hook:</b> ${l[3]}</p><p><b>Show:</b> ${l[4]}</p><p><b>Your turn (pause):</b> ${l[5]}</p><p><b>Recap:</b> ${l[2]}</p>`:screens[l[0]].map(([see,say],i)=>`<p><b>Page ${i+1}</b><br><span class="small">On screen: ${see}</span><br>Say: ${say}</p>`).join('');
+/* the questions missed in this sitting, listed at the finish */
+let missed=[];
+const miss_=(q,a)=>{if(!missed.some(m=>m[0]===q))missed.push([q,a])};
+const esc_=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const review=()=>missed.length?`<div class="review"><h3>Look at these again</h3><ul>${missed.slice(0,6).map(([q,a])=>`<li>${esc_(q)} <b>${esc_(a)}</b></li>`).join('')}</ul></div>`:'<p class="review"><b>No mistakes!</b></p>';
 const record=(q,pick,ok)=>{if(!ok)sfx('oops');try{const a=JSON.parse(localStorage.getItem('kk-log')||'[]');a.unshift({t:Date.now(),q,pick,ok});localStorage.setItem('kk-log',JSON.stringify(a.slice(0,20)))}catch(e){}};
 function fresh(key,make,sig=x=>String(x)){
   let seen={};try{seen=JSON.parse(localStorage.getItem('kk-seen')||'{}')}catch(e){}
@@ -444,13 +449,13 @@ function question(box,q,id,done,quiz,label){
   if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h);const at=run;setTimeout(()=>{if(pal.sound&&at===run&&h.isConnected&&!over&&![...box.querySelectorAll('.row button')].some(wordy))speak(q.say)},600)}
   const clearRead=()=>box.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));
   q.c.forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
-    if(over)return;hush();clearRead();const ok=c===q.a;record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
+    if(over)return;hush();clearRead();const ok=c===q.a;if(!ok)miss_(q.q,q.a);record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
     msg.textContent=ok?'Yes, you got it!':quiz?'Good try. The answer is '+q.a+'.':'Let’s look again. Try another one.';
     msg.style.color=ok?'var(--ok)':'var(--warm)';
     marked(b,ok);if(quiz&&!ok)[...b.parentNode.children].filter(x=>x.textContent===String(q.a)).forEach(x=>marked(x,true));
     if(!ok)explain(box,q,quiz?2:++misses);
-    touched(id);if(ok)playTime(20);if(ok&&!quiz)progress(id);
+    touched(id);if(ok&&!quiz)progress(id);
     if(ok||quiz){over=true;const n=document.createElement('button');n.className='go-next';n.textContent=label||'Next question';box.append(n);n.onclick=done;autoNext(n,ok?1400:3500)}
   }});
   const choices_=[...box.querySelectorAll('.row button')];
@@ -755,7 +760,7 @@ function dress(after){
 }
 function shop(){
   const me=++run;view.innerHTML='';playMatch('shop');
-  const level=1+Math.floor(pal.wins/3),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
+  const level=Math.max(gradeNow()===2?3:1,1+Math.floor(pal.wins/3)),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
   el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name?pal.name+"'s button shop":'Button shop';
   const guest=pick(Object.keys(body).filter(k=>k!==pal.kind));
   const scene=el(`<div class="scene"><div class="guest"><svg viewBox="0 0 100 100" aria-hidden="true">${body[guest]}</svg></div><div class="bubble">I want <b>${want}</b> buttons!</div></div>`),who=scene.firstChild;
@@ -862,17 +867,17 @@ function problems(){
   [...Object.entries(KINDS_),['mix',{name:'All mixed up'}]].forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>problemRound(k,0,0);row.append(b)});
 }
 function problemRound(kind,n,first){
-  view.innerHTML='';run++;hush();
-  if(n===5){setTimeout(()=>sfx('jingle'),300);el(`<section class="card"><h2>Round done!</h2><p>${first} of 5 right on the first try.</p></section>`);const row=el('<div class="row"></div>');again(row,()=>render());party();return}
+  view.innerHTML='';run++;hush();if(n===0)missed=[];
+  if(n===5){setTimeout(()=>sfx('jingle'),300);el(`<section class="card"><h2>Round done!</h2><p>${first} of 5 right on the first try.</p>${review()}</section>`);const row=el('<div class="row"></div>');again(row,()=>render());row.insertAdjacentHTML('beforeend','<a class="btn" href="#home">Home</a>');party();return}
   const k=kind==='mix'?pick(Object.keys(KINDS_)):kind,p=KINDS_[k].make([0,1,2,1,2][n]);let misses=0,over=false;
   el(`<section><span class="small">Story ${n+1} of 5</span><h1>${KINDS_[k].name}</h1></section>`);
   const box=el(`<section class="card"><p class="problem">${p.text}</p><button type="button">🔊 Read it to me</button><p class="things" aria-hidden="true">${p.pic}</p><div class="row"></div><p aria-live="polite"></p></section>`);
   box.querySelector('button').onclick=()=>speak(p.text);
   const msg=box.querySelectorAll('p')[2];
   near(p.a).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
-    if(over)return;const ok=c===p.a;record(p.text,c,ok);marked(b,ok);
+    if(over)return;const ok=c===p.a;if(!ok)miss_(p.text,p.a);record(p.text,c,ok);marked(b,ok);
     if(!ok){misses++;msg.textContent=misses>1?`Count the jumps. The answer is ${p.a}.`:'Good try. Use the number line.';box.querySelectorAll('.hint').forEach(x=>x.remove());const d=document.createElement('div');d.className='hint';d.innerHTML=line(...p.line);box.append(d);return}
-    over=true;playTime(20);party();msg.textContent=`Yes! ${p.eq}`;
+    over=true;party();msg.textContent=`Yes! ${p.eq}`;
     const next=document.createElement('button');next.className='solid go-next';next.textContent='Next story';next.onclick=()=>problemRound(kind,n+1,first+(misses?0:1));box.append(next);autoNext(next,2200);
   }});
 }
@@ -890,7 +895,7 @@ function facts(){
   Object.entries(FACTS).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=`${v.name}${factBest[k]?' · best '+factBest[k]:''}`;b.onclick=()=>factRound(k);row.append(b)});
 }
 function factRound(k){
-  view.innerHTML='';const me=++run;hush();let score=0,left=60,locked=false,last='';
+  view.innerHTML='';const me=++run;hush();missed=[];let score=0,left=60,locked=false,last='';
   el(`<h1>${FACTS[k].name}</h1>`);const top=el('<p class="sub"></p>'),box=el('<section class="card" style="text-align:center"></section>');
   const show=()=>top.textContent=`⏱ ${left} s · ⭐ ${score}`;show();
   function ask_(){
@@ -899,7 +904,7 @@ function factRound(k){
     near(a).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.lastChild.append(b);b.onclick=()=>{
       if(locked||me!==run)return;
       if(c===a){sfx('yay');score++;show();ask_();return}
-      locked=true;sfx('oops');box.insertAdjacentHTML('beforeend',`<div class="hint">${line(...l)}<p>${FACTS[k].tip} It is ${a}.</p></div><button class="solid">Next</button>`);box.lastChild.onclick=ask_;
+      locked=true;sfx('oops');miss_(text,a);box.insertAdjacentHTML('beforeend',`<div class="hint">${line(...l)}<p>${FACTS[k].tip} It is ${a}.</p></div><button class="solid">Next</button>`);box.lastChild.onclick=ask_;
     }});
   }
   ask_();
@@ -907,8 +912,8 @@ function factRound(k){
     if(me!==run)return clearInterval(tick);
     if(--left>0)return show();
     clearInterval(tick);run++;const old=factBest[k]||0;factBest[k]=Math.max(old,score);try{localStorage.setItem('kk-facts',JSON.stringify(factBest))}catch(e){}
-    top.textContent='';box.innerHTML=`<h2>Time!</h2><p>You got ${score}. ${score>old&&old?'A new best!':'Best: '+factBest[k]}</p><button class="solid">Again</button>`;box.lastChild.onclick=()=>factRound(k);
-    if(score){playTime(20);party()}
+    top.textContent='';box.innerHTML=`<h2>Time!</h2><p>You got ${score}. ${score>old&&old?'A new best!':'Best: '+factBest[k]}</p>${review()}<div class="row"><button class="solid">Again</button><a class="btn" href="#home">Home</a></div>`;box.querySelector('button').onclick=()=>factRound(k);
+    if(score){party()}
   },1000);
 }
 /* code the path: plan the steps first, then run them */
@@ -931,8 +936,8 @@ function code(level){
     const stop=text=>{msg.textContent=text;if(pal.sound)speak(text);setTimeout(()=>{if(me===run){busy=false;at=start;draw();list()}},1200)};
     const step=()=>{
       if(me!==run)return;
-      if(at[0]===goal[0]&&at[1]===goal[1]){msg.textContent='Yum! You made it.';if(pal.sound)speak(msg.textContent);party();playTime(20);
-        const n=document.createElement('button');n.className='solid';n.textContent=level+1<MAPS.length?'Next path':'Play again';n.onclick=()=>code((level+1)%MAPS.length);ctl.replaceChildren(n);return}
+      if(at[0]===goal[0]&&at[1]===goal[1]){msg.textContent='Yum! You made it.';if(pal.sound)speak(msg.textContent);party();
+        if(level+1<MAPS.length){const n=document.createElement('button');n.className='solid';n.textContent='Next path';n.onclick=()=>code(level+1);ctl.replaceChildren(n)}else{msg.textContent='You finished every path! Great coding.';ctl.innerHTML='<a class="btn solid" href="#games">More games</a><a class="btn" href="#home">Home</a>'}return}
       if(i===plan.length)return stop('Not there yet. Change your steps and try again.');
       const [,dx,dy]=ARROWS[plan[i]],x=at[0]+dx,y=at[1]+dy;list(i);i++;
       if(x<0||y<0||x>4||y>4||rows[y][x]==='#')return sfx('oops'),stop('Bonk! That way is blocked. Fix that step.');
@@ -952,29 +957,33 @@ const ASK_=[
 function quizStory(n,after){
   let i=0,right=0;const box=document.createElement('section');box.className='card';after.before(box);
   const show=()=>{
-    if(i===ASK_[n].length){box.innerHTML=`<h2>${right===i?'🌟 You understood it all!':'Good reading!'}</h2><p>${right} of ${i} right on the first try.</p>`;party();return}
+    if(i===ASK_[n].length){box.innerHTML=`<h2>${right===i?'🌟 You understood it all!':'Good reading!'}</h2><p>${right} of ${i} right on the first try.</p>${review()}<div class="row">${n+1<stories.length?`<a class="btn solid" href="#story-${n+1}">Next story</a>`:''}<a class="btn" href="#home">Home</a></div>`;party();return}
     const [q,a,...o]=ASK_[n][i];let tried=false,over=false;
     box.innerHTML=`<h2>Think about it</h2><h3>${q}</h3><button type="button">🔊 Hear it</button><div class="row"></div><p aria-live="polite"></p>`;
     const msg=box.querySelector('p'),at=run,mine=i,aloud=()=>readOut(q,[...box.querySelectorAll('.row button')],()=>!over&&at===run&&i===mine);box.querySelector('button').onclick=aloud;
     [a,...o].sort(()=>Math.random()-.5).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
-      if(over)return;record(q,c,c===a);marked(b,c===a);
+      if(over)return;if(c!==a)miss_(q,a);record(q,c,c===a);marked(b,c===a);
       if(c!==a){tried=true;msg.textContent='Look back at the story and try again.';return}
-      over=true;hush();box.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(!tried)right++;playTime(10);msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid go-next';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx);autoNext(nx)}});
+      over=true;hush();box.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(!tried)right++;msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid go-next';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx);autoNext(nx)}});
     setTimeout(()=>{if(!over&&at===run&&i===mine&&box.isConnected)aloud()},500);
   };show();
 }
-let moreGames=false;
+/* games only a grade 1 should see; everything else suits both grades, getting harder in grade 2 */
+const GRADE1=['balloons','eggs','train','shapes','rhyme','sound','living','helper-job','plate','paint','bonjour'];
+const fits=h=>gradeNow()===1||!GRADE1.includes(h);
 function hub(){
-  el('<h1>Play</h1>');
-  const group=(name,list)=>{if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
-  el('<a class="btn battle-tile" href="#battle">⚔ Battle Arena</a>');
-  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['arcade','arcade','Arcade','#5f3dc4'],['read','stories','Stories','#0b7285']]);
-  const more=el(`<button type="button" class="decorate" aria-expanded="${moreGames}">${moreGames?'✔ Less':'➕ More games'}</button>`);
-  more.onclick=()=>{moreGames=!moreGames;render()};if(!moreGames)return;
-  group('',[['watch','watch','Watch','#1c7ed6'],['strips','strips','Comics','#364fc7'],['words','words','My words','#087f5b'],['problems','problems','Story problems','#c2255c'],['facts','facts','Quick facts','#c92a2a'],['code','code','Code the path','#1971c2']]);
-  group('',[['shapes','shapes','Shape hunt','#7048e8'],['coins','coins','Piggy bank','#c2255c'],['spell','spell','Word builder','#0b7285'],['rhyme','rhyme','Rhyme time','#5f3dc4'],
-    ...Object.entries(SUBJECT_GAMES).map(([k,c])=>[c.route,{phonics:'sound',science:'living',social:'job',health:'plate',arts:'paint',french:'french'}[k],c.name,{phonics:'#2b8a3e',science:'#087f5b',social:'#c92a2a',health:'#e8590c',arts:'#7048e8',french:'#364fc7'}[k]])]);
+  el('<h1>Play</h1>');el(`<p class="sub">Grade ${gradeNow()} games</p>`);
+  const group=(name,list)=>{list=list.filter(x=>fits(x[0]));if(!list.length)return;if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
+  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['memory','memory','Memory match','#5f3dc4'],['shapes','shapes','Shape hunt','#7048e8'],['coins','coins','Piggy bank','#c2255c'],['code','code','Code the path','#1971c2'],['strips','strips','Comics','#364fc7']]);
 }
+/* reading and drills for the subject on screen, shown under its lessons */
+const PRACTISE={read:['stories','Stories','#0b7285'],words:['words','My words','#087f5b'],spell:['spell','Word builder','#0b7285'],rhyme:['rhyme','Rhyme time','#5f3dc4'],problems:['problems','Story problems','#c2255c'],facts:['facts','Quick facts','#c92a2a'],watch:['watch','Watch','#1c7ed6'],sound:['sound','Sound it out','#2b8a3e'],living:['living','Living or not','#087f5b'],'helper-job':['job','Who helps?','#c92a2a'],plate:['plate','Healthy plate','#e8590c'],paint:['paint','Colour mixing','#7048e8'],bonjour:['french','French words','#364fc7']};
+function practise(subject,g){
+  const own=SUBJECT_GAMES[subject],list=subject==='math'?['problems','facts','watch',...(g===2?['read','words','spell']:[])]:subject==='english'?['read','words','spell','rhyme']:subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
+  const open=list.filter(fits);if(!open.length)return;
+  el('<h2>Practise</h2>');el(`<div class="big-tiles">${open.map(h=>{const [icon,name,colour]=PRACTISE[h];return tile(h,icon,own&&h===own.route?own.name:name,colour)}).join('')}</div>`);
+}
+const LEARN_PAGES=/^(home|lesson|quiz|today|read|story|words|problems|facts|watch|spell|rhyme|sound|living|helper-job|plate|paint|bonjour)/;
 function subjectGame(key){const c=SUBJECT_GAMES[key],first=COURSES.find(x=>x[0]===key)[3];
   round(c.name,first+'-0','',()=>{const [icon,thing,answer,...wrong]=fresh(c.route,()=>pick(c.items),x=>x[1]);
     return {show:`<span class="car">${pic(icon)}</span><b class="price">${thing}</b>`,ask:`${thing}. ${c.ask}`,answer,yes:`Yes! ${answer}.`,options:[answer,...wrong].sort(()=>Math.random()-.5).map(x=>[x,x])}},()=>subjectGame(key))}
@@ -1014,8 +1023,8 @@ function hud(){
 function playMatch(key){if(!match||match.key!==key)match={key,n:0,hearts:3};hud()}
 function gameOver(won,again_){
   run++;hush();view.innerHTML='';const stars=won?match.hearts:0;match=null;
-  el(`<section class="card" style="text-align:center"><div class="winner">${figure(pal,HATS[purse.on.hat]||'',won?'wave':'stand')}</div><h1>${won?'You win!':'Out of hearts'}</h1>${won?`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:'<p>So close! Have another go.</p>'}<div class="row" style="justify-content:center"><button type="button" class="solid go-next">Play again</button><a class="btn" href="#games-list">More games</a></div></section>`);
-  view.querySelector('.card button').onclick=again_;view.querySelector('a[href="#games-list"]').setAttribute('href','#hub');
+  el(`<section class="card" style="text-align:center"><div class="winner">${figure(pal,HATS[purse.on.hat]||'',won?'wave':'stand')}</div><h1>${won?'You win!':'Out of hearts'}</h1>${won?`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:'<p>So close! Have another go.</p>'}<div class="row" style="justify-content:center"><button type="button" class="solid go-next">Play again</button><a class="btn" href="#games-list">More games</a><a class="btn" href="#home">Home</a></div></section>`);
+  view.querySelector('.card button').onclick=again_;{const a=view.querySelector('a[href="#games-list"]');a.setAttribute('href','#games');if(LEARN_PAGES.test(location.hash.slice(1))){a.textContent='Back to Learn';a.setAttribute('href','#home')}}
   if(won){party('jingle');earn(3)}else sfx('oops');
   if(pal.sound)speak(won?'You win! Great job.':'Good try. Have another go.');
 }
@@ -1048,7 +1057,7 @@ function shapes(){round('Shape hunt','3-0','',()=>{
   const names=Object.keys(shapeSvg).sort(()=>Math.random()-.5).slice(0,3),ans=pick(names);
   return {show:`<span class="car">${pic('🔍')}</span>`,ask:`Tap the ${ans}.`,answer:ans,yes:`Yes! That is the ${ans}.`,options:names.map(n=>[n,shape(n),n])}},shapes)}
 function coins(){
-  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick([15,20,25,30,35,40]));let paid=0;
+  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick(gradeNow()===2?[45,50,65,70,85,95]:[15,20,25,30,35,40]));let paid=0;
   el('<h1>Piggy bank</h1>');playMatch('coins');el('<p class="sub" id="sub" aria-live="polite"></p>');
   const stage=el(`<div class="board"><span class="car">${pic(pick(['🧸','🪀','🎨','🍪']))}</span><b class="price">${price}¢</b><span class="car pig">${pic('🐷')}</span><b class="price total">0¢</b></div>`),pig=stage.querySelector('.pig'),total=stage.querySelector('.total');
   const row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
@@ -1113,7 +1122,7 @@ function target(){
   if(h==='spell')return [q('.picks button'),'Tap the next letter in the word.'];
   if(h==='rhyme')return [q('.picks button'),'Say each word, then tap the one that rhymes.'];
   if(h==='helper')return [q('form .btn'),'Pick a helper, then tap Done.'];
-  if(h==='arcade')return [q('.screen')||q('.btn'),'Tap the game to start.'];
+  if(h==='memory')return [q('.memory button'),'Tap two cards to find a pair.'];
   if(h==='problems'||h==='facts')return [q('.pick button, .row button'),'Tap one to start.'];
   if(h==='code')return [q('.pad button'),'Add arrows, then press Go.'];
   if(h.startsWith('cafe'))return [q('.broken')||q('.rooms button')||q('.btn'),'Tap the floor to walk. Tap a yellow mark to fix it.'];
@@ -1181,7 +1190,7 @@ function words(){
 /* two English games */
 function spell(){
   const me=++run;view.innerHTML='';
-  const [word_,icon]=fresh('spell',()=>pick([['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
+  const [word_,icon]=fresh('spell',()=>pick(gradeNow()===2?[['frog','🐸'],['star','⭐'],['tree','🌳'],['drum','🥁'],['plug','🔌'],['clock','🕐']]:[['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
   el('<h1>Word builder</h1>');playMatch('spell');el('<p class="sub" id="sub" aria-live="polite"></p>');
   el(`<div class="board"><span class="car">${pic(icon)}</span></div>`);
   const slots=el(`<div class="board slots">${'<span></span>'.repeat(word_.length)}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
@@ -1247,7 +1256,8 @@ function hero(g){
 let today=null;try{today=JSON.parse(localStorage.getItem('kk-today')||'null')}catch(e){}
 if(today&&today.day!==new Date().toDateString())today=null;
 const keepToday=()=>{try{localStorage.setItem('kk-today',JSON.stringify(today))}catch(e){}};
-const gameFor=u=>u>=21?SUBJECT_GAMES[courseOf(u)[0]].route:u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
+const gameFor=u=>(h=>fits(h)?h:['coins','spell','memory'][u%3])(gameFor0(u));
+const gameFor0=u=>u>=21?SUBJECT_GAMES[courseOf(u)[0]].route:u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
 const stepHash=()=>today.step===0?`lesson-${today.u}-${today.i}`:today.step===1?gameFor(today.u):today.step===2?'today-quiz':'today-done';
 const go_=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
 // next lesson in order, with a refresher when an old one has not been practised for a while
@@ -1280,166 +1290,33 @@ function adventureQuiz(){
   const {u,i}=today,id=u+'-'+i;let n=0;
   el(`<section><span class="small">Step 3 of 3</span><h1>A few questions</h1></section>`);const box=el('<section class="card"></section>');
   const next=()=>{
-    if(n===5){today.step=3;keepToday();earn(5);go_('today-done');return}
+    if(n===5){today.step=3;keepToday();earn(5);const kept=missed;go_('today-done');setTimeout(()=>{const c=view.querySelector('.card.hero .review');if(c&&kept.length){missed=kept;c.outerHTML=review()}},80);return}
     const L=[0,1,2,1,2][n++];question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
 }
 function adventureDone(){
   if(!today||today.step!==3){home();return}
-  el(`<section class="card hero" style="text-align:center">${pal.name?face(pal.kind):''}<h1>🎉 Adventure complete!</h1><p>You learned, played and answered. You earned 5 bonus coins!</p></section>`);
-  arcadeButton();
+  el(`<section class="card hero" style="text-align:center">${pal.name?face(pal.kind):''}<h1>🎉 Adventure complete!</h1><p>You learned, played and answered. You earned 5 bonus coins!</p>${review()}</section>`);
   el('<a class="btn solid" href="#home">Back home</a>');
   sfx('jingle');speak('Adventure complete! Great job today.');
 }
-/* arcade: real games, played with lives earned in lessons. 60 points of work (3 right answers) is one life; no timer. */
-const MAXPLAY=900;let play=0,best={};try{play=Math.min(MAXPLAY,+localStorage.getItem('kk-play')||0);best=JSON.parse(localStorage.getItem('kk-best')||'{}')}catch(e){}
-const keepPlay=()=>{try{localStorage.setItem('kk-play',play);localStorage.setItem('kk-best',JSON.stringify(best))}catch(e){}};
-/* admin never runs out of coins or lives */
+/* admin never runs out of coins */
 const unlimited=()=>roleNow()==='admin';
-const livesNow=()=>unlimited()?99:Math.floor(play/60),lifeText=()=>unlimited()?'unlimited lives':`${livesNow()} ${livesNow()===1?'life':'lives'}`;
-function playTime(s){play=Math.min(MAXPLAY,play+s);keepPlay();const c=view.querySelector('.playleft');if(c)c.textContent=lifeText()}
-// time on lessons counts too: one life for every four minutes spent learning, only while someone is active
-let lastTouch=Date.now();['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>lastTouch=Date.now(),{passive:true}));
-setInterval(()=>{if(!document.hidden&&Date.now()-lastTouch<60000&&/^#(lesson-|quiz-|today-quiz|story-)/.test(location.hash))playTime(.25)},1000);
-function arcadeButton(){el(`<a class="btn arcade" href="#arcade"><span>🕹️ Arcade · <b class="playleft">${lifeText()}</b></span></a>`)}
-const GAMES={
-  catch:{name:'Star catcher',how:'Slide to catch stars. Dodge clouds.',goal:15,hearts:3,win:'catch 15 stars'},hop:{name:'Rock hop',how:'Tap to jump over the rocks.',goal:12,hearts:3,win:'jump 12 rocks'},
-  snake:{name:'Scoop snake',how:'Swipe or tap to turn. Eat scoops.',goal:10,hearts:3,win:'eat 10 scoops'},memory:{name:'Memory match',how:'Find the two that match.',goal:6,hearts:6,win:'find all 6 pairs'},
-  mole:{name:'Scoop pop',how:'Tap each scoop before it hides.',goal:15,hearts:5,win:'pop 15 scoops'}};
-function arcade(){
-  el('<h1>🕹️ Arcade</h1>');
-  if(livesNow())el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
-  if(!livesNow()){el('<section class="card"><p>No lives yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
-  const tabs=el('<div class="row" style="justify-content:center"></div>'),info=el('<p class="sub" aria-live="polite"></p>');
-  const cv=el('<canvas class="screen" width="320" height="400" tabindex="0" aria-label="Game screen"></canvas>'),x=cv.getContext('2d'),me=run;
-  // draw with as many dots as the screen really has, or it looks blurry on phones
-  const sharp=Math.min(3,Math.max(1,window.devicePixelRatio||1));cv.width=320*sharp;cv.height=400*sharp;x.scale(sharp,sharp);
-  const art=new Image();art.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">${tint(pal.kind)}</svg>`);
-  const me_=(a,b)=>art.complete&&art.naturalWidth?x.drawImage(art,a-28,b-28,56,56):(game==='catch'?basket(a,b):ball(a,b));
-  let game='catch',on=false,px=160,y=0,vy=0,things=[],score=0,safe=0,wait=0,last=0;
-  let hearts=3,won=null,prev=[],period=.3,cards=[],open=[],snake=[],dir=[0,-1],turn=[0,-1],food=[8,6],mole=null,left=0;
-  /* drawn shapes, not emojis: iPhones can leave emojis invisible on a canvas */
-  const shape_=(fill,line,path)=>{x.beginPath();path();x.fillStyle=fill;x.fill();x.lineWidth=3;x.strokeStyle=line;x.stroke()};
-  const star=(a,b,r_=19)=>shape_('#ffd43b','#8a6100',()=>{for(let i=0;i<10;i++){const t=i*Math.PI/5-Math.PI/2,d=i%2?r_*.48:r_;x[i?'lineTo':'moveTo'](a+d*Math.cos(t),b+d*Math.sin(t))}x.closePath()});
-  const cloud=(a,b)=>{const puffs=()=>[[-13,2,11],[1,-6,14],[15,2,10]].forEach(([dx,dy,r_])=>{x.moveTo(a+dx+r_,b+dy);x.arc(a+dx,b+dy,r_,0,7)});x.beginPath();puffs();x.lineWidth=5;x.strokeStyle='#2f3b47';x.stroke();x.fillStyle='#6b7a88';x.fill();x.strokeStyle='#1c6fb0';x.lineWidth=4;[-11,1,13].forEach(dx=>{x.beginPath();x.moveTo(a+dx,b+16);x.lineTo(a+dx-4,b+25);x.stroke()})};
-  const rock=(a,b)=>shape_('#7b7f86','#2f3237',()=>{x.moveTo(a-18,b+15);x.lineTo(a-12,b-6);x.lineTo(a+2,b-15);x.lineTo(a+16,b-4);x.lineTo(a+19,b+15);x.closePath()});
-  const basket=(a,b)=>shape_('#c9853f','#5b3710',()=>{x.moveTo(a-30,b-12);x.lineTo(a+30,b-12);x.lineTo(a+21,b+22);x.lineTo(a-21,b+22);x.closePath()});
-  const ball=(a,b)=>shape_('#1c7ed6','#0b4f8a',()=>x.arc(a,b,20,0,7));
-  const heart=(a,b)=>shape_('#e5484d','#8f1d22',()=>{x.moveTo(a,b+8);x.bezierCurveTo(a-16,b-4,a-6,b-15,a,b-5);x.bezierCurveTo(a+6,b-15,a+16,b-4,a,b+8)});
-  const DRAW={star,cloud,rock};
-  const scoop=(a,b,r_=17,fill='#f7a1c4')=>{shape_('#d9a35b','#8a5a2b',()=>{x.moveTo(a-r_*.7,b+2);x.lineTo(a+r_*.7,b+2);x.lineTo(a,b+r_*1.5);x.closePath()});shape_(fill,'#8a4a62',()=>x.arc(a,b-r_*.3,r_*.8,0,7))};
-  // shading used by everything on this screen
-  const shine=(a,b,r_,c)=>{const g=x.createRadialGradient(a-r_*.35,b-r_*.4,r_*.1,a,b,r_*1.1);g.addColorStop(0,shade(c,70));g.addColorStop(.45,c);g.addColorStop(1,shade(c,-55));return g};
-  const under=(a,b,rx,ry)=>{x.fillStyle='#0003';x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()};
-  const sweet=(a,b,r_,c)=>{under(a,b+r_*1.5,r_*.8,r_*.25);const g=x.createLinearGradient(a-r_,b,a+r_,b);g.addColorStop(0,'#f1c27d');g.addColorStop(1,'#b5793a');
-    x.fillStyle=g;x.beginPath();x.moveTo(a-r_*.72,b);x.lineTo(a+r_*.72,b);x.lineTo(a,b+r_*1.55);x.closePath();x.fill();x.strokeStyle='#8a5a2b';x.lineWidth=1.5;x.stroke();
-    x.beginPath();x.moveTo(a-r_*.45,b+r_*.5);x.lineTo(a+r_*.2,b+r_*1.2);x.moveTo(a+r_*.45,b+r_*.5);x.lineTo(a-r_*.2,b+r_*1.2);x.stroke();
-    x.fillStyle=shine(a,b-r_*.35,r_*.85,c);x.beginPath();x.arc(a,b-r_*.35,r_*.85,0,7);x.fill();x.strokeStyle=shade(c,-70);x.stroke();
-    x.fillStyle='#e03131';x.beginPath();x.arc(a,b-r_*1.2,r_*.24,0,7);x.fill()};
-  const garden=()=>{x.fillStyle='#8a5a2b';x.fillRect(0,40,320,360);for(let c=0;c<16;c++)for(let w=0;w<17;w++){x.fillStyle=(c+w)%2?'#a9e34b':'#b8ea66';x.fillRect(c*20,40+w*20,20,20)}
-    x.fillStyle='#74b816';x.fillRect(0,380,320,6);x.fillStyle='#5c940d';for(let i=0;i<20;i++){const a=(i*97)%312+4,b=48+(i*53)%324;x.fillRect(a,b,2,5);x.fillRect(a+4,b+1,2,4)}};
-  // the snake glides between squares instead of jumping
-  function drawSnake(){
-    if(!snake.length)return;const k=on?Math.max(0,Math.min(1,1-wait/period)):1,at_=i=>{const to=snake[i],from=prev[Math.min(i,prev.length-1)]||to;return [from[0]*20+10+(to[0]-from[0])*20*k,from[1]*20+50+(to[1]-from[1])*20*k]};
-    const pts=snake.map((_,i)=>at_(i)),path=()=>{x.beginPath();pts.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));if(pts.length<2)x.lineTo(...pts[0])};
-    x.lineCap=x.lineJoin='round';x.strokeStyle='#0003';x.lineWidth=20;x.save();x.translate(2,5);path();x.stroke();x.restore();
-    [['#1b5e20',21],['#40c057',17],['#8ce99a',6]].forEach(([c,w])=>{x.strokeStyle=c;x.lineWidth=w;path();x.stroke()});
-    pts.slice(1).forEach(([a,b],i)=>{if(i%2)return;x.fillStyle='#2b8a3e';x.beginPath();x.arc(a,b,4,0,7);x.fill()});
-    const [a,b]=pts[0];x.fillStyle=shine(a,b,14,'#40c057');x.beginPath();x.arc(a,b,13,0,7);x.fill();x.lineWidth=2;x.strokeStyle='#1b5e20';x.stroke();
-    const [dx,dy]=dir;x.strokeStyle='#e03131';x.lineWidth=2.5;x.beginPath();x.moveTo(a+dx*13,b+dy*13);x.lineTo(a+dx*19,b+dy*19);x.stroke();
-    [-1,1].forEach(side=>{const ex=a+dx*3-dy*6*side,ey=b+dy*3+dx*6*side;x.fillStyle='#fff';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();x.fillStyle='#212529';x.beginPath();x.arc(ex+dx*2,ey+dy*2,2.6,0,7);x.fill()});
-  }
-  const burger=(a,b)=>{shape_('#e8a33d','#8a5a00',()=>x.arc(a,b-2,19,Math.PI,0));shape_('#7a3f1d','#4a2410',()=>x.rect(a-20,b+1,40,8));shape_('#e8a33d','#8a5a00',()=>x.rect(a-18,b+11,36,8))};
-  const fish=(a,b)=>shape_('#ff922b','#9c4a06',()=>{x.ellipse(a-4,b,16,11,0,0,7);x.moveTo(a+9,b);x.lineTo(a+22,b-11);x.lineTo(a+22,b+11);x.closePath()});
-  const PAIRS=[(a,b)=>star(a,b),(a,b)=>heart(a,b+4),(a,b)=>scoop(a,b-4),burger,fish,cloud];
-  const card=i=>[12+(i%3)*101,48+Math.floor(i/3)*86];
-  const hole=i=>[62+(i%3)*98,130+Math.floor(i/3)*100];
-  const label=(t,a,b,size=18,fill='#14232b')=>{x.fillStyle=fill;x.font=`bold ${size}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b)};
-  function paint(){
-    const sky=x.createLinearGradient(0,0,0,400);sky.addColorStop(0,'#74c0fc');sky.addColorStop(1,'#fff3d6');x.fillStyle=sky;x.fillRect(0,0,320,400);
-    const puff=(a,b,k)=>{x.fillStyle='#ffffffd0';[[0,0,14],[16,-7,18],[34,0,13]].forEach(([dx,dy,r_])=>{x.beginPath();x.arc(a+dx*k,b+dy*k,r_*k,0,7);x.fill()})};
-    const hill=(y_,c,o)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,400);x.lineTo(0,y_);for(let a=0;a<=320;a+=80)x.quadraticCurveTo(a+40,y_-50+((a/80+o)%2)*40,a+80,y_);x.lineTo(320,400);x.fill()};
-    if(game!=='snake'){puff(30,75,1);puff(215,120,.8);puff(120,190,.55);hill(318,'#8ce99a',0);hill(352,'#51cf66',1)}
-    if(game==='hop'){x.fillStyle='#8a5a2b';x.fillRect(0,340,320,60);x.fillStyle='#69db7c';x.fillRect(0,338,320,9);under(60,340,24,6);me_(60,316-y);things.forEach(t=>{under(t.x,340,24,6);rock(t.x,t.y)})}
-    if(game==='catch'){under(px,392,30,6);me_(px,365);things.forEach(t=>DRAW[t.e](t.x,t.y))}
-    if(game==='memory')cards.forEach((c,i)=>{const [a,b]=card(i),up=c.done||open.includes(i);x.fillStyle='#0003';x.beginPath();x.roundRect(a+2,b+5,94,78,14);x.fill();
-      const g=x.createLinearGradient(a,b,a,b+78);g.addColorStop(0,up?'#fff':'#4dabf7');g.addColorStop(1,up?'#e9ecef':'#1864ab');x.fillStyle=g;x.beginPath();x.roundRect(a,b,94,78,14);x.fill();x.lineWidth=3;x.strokeStyle=c.done?'#2f9e44':'#0b4f8a';x.stroke();
-      if(up)PAIRS[c.v](a+47,b+38);else{x.strokeStyle='#ffffff70';x.lineWidth=2;x.beginPath();x.roundRect(a+8,b+8,78,62,9);x.stroke();label('?',a+47,b+40,32,'#fff')}});
-    if(game==='snake'){garden();sweet(food[0]*20+10,food[1]*20+46,11,'#f783ac');drawSnake()}
-    if(game==='mole')for(let i=0;i<9;i++){const [a,b]=hole(i);under(a,b+22,44,16);x.fillStyle='#a5673f';x.beginPath();x.ellipse(a,b+18,40,15,0,0,7);x.fill();x.fillStyle='#4a2c17';x.beginPath();x.ellipse(a,b+17,30,10,0,0,7);x.fill();if(mole===i)sweet(a,b-12,26,'#f783ac')}
-    x.fillStyle='#ffffffe0';x.beginPath();x.roundRect(5,4,310,32,12);x.fill();
-    x.fillStyle='#14232b';x.font='bold 17px sans-serif';x.textAlign='left';x.textBaseline='middle';x.fillText((game==='memory'?'Pairs ':game==='catch'?'Stars ':game==='hop'?'Rocks ':'Scoops ')+score+' / '+GAMES[game].goal,14,21);
-    for(let i=0;i<GAMES[game].hearts;i++){const a=300-i*(GAMES[game].hearts>3?19:26),k=GAMES[game].hearts>3?.8:1.05;x.save();x.translate(a,23);x.scale(k,k);heart(0,0);if(i>=hearts){x.fillStyle='#dee2e6';x.fill()}x.restore()}
-    if(!on){x.fillStyle='#000b';x.beginPath();x.roundRect(14,112,292,170,20);x.fill();
-      if(won===null){label(livesNow()?'Tap to start':'Out of lives',160,150,24,'#fff');label(livesNow()?GAMES[game].how:'Do a lesson to earn more.',160,192,14,'#fff');label(livesNow()?'Win: '+GAMES[game].win:'',160,218,14,'#ffd43b');label(livesNow()?'Uses 1 life':'',160,252,13,'#ced4da')}
-      else{label(won?'You win!':'Out of hearts',160,148,28,'#fff');if(won)for(let i=0;i<3;i++){x.globalAlpha=i<Math.ceil(3*hearts/GAMES[game].hearts)?1:.25;star(112+i*48,196,22);x.globalAlpha=1}else label('So close!',160,194,18,'#ffd43b');label(livesNow()?'Tap to play again':'Do a lesson to earn more.',160,250,16,'#fff')}}
-  }
-  function end(win){on=false;mole=null;won=!!win;best[game]=Math.max(best[game]||0,score);keepPlay();info.textContent=`${win?'You did it!':'Good try!'} You scored ${score}. Best: ${best[game]}.`;if(win){party('jingle');earn(2)}else sfx('oops');paint()}
-  function reset(){on=false;won=null;hearts=GAMES[game].hearts;px=160;y=vy=0;things=[];score=0;safe=0;wait=0;open=[];cards=[];mole=null;snake=[];info.textContent=best[game]?`Best: ${best[game]}`:'';paint()}
-  function lose(){hearts=Math.max(0,hearts-1);safe=1;sfx('oops');if(!hearts)end(false)}
-  function goal(){score++;sfx('yay');if(score>=GAMES[game].goal)end(true)}
-  function grow(){snake=[[8,12],[8,13],[8,14]];prev=snake.slice();dir=turn=[0,-1]}
-  function feed(){do food=[r(0,15),r(0,16)];while(snake.some(p=>p[0]===food[0]&&p[1]===food[1]))}
-  function slither(){
-    dir=turn;const head=[snake[0][0]+dir[0],snake[0][1]+dir[1]];
-    if(head[0]<0||head[0]>15||head[1]<0||head[1]>16||snake.slice(0,-1).some(p=>p[0]===head[0]&&p[1]===head[1])){lose();if(on){grow();wait=1.2}return}
-    prev=snake.slice();
-    snake.unshift(head);if(head[0]===food[0]&&head[1]===food[1]){feed();goal()}else snake.pop();
-  }
-  const steer=(a,b)=>{if(a!==-dir[0]||b!==-dir[1])turn=[a,b]};
-  function flip(i){
-    if(i<0||i>11||cards[i].done||open.includes(i)||open.length===2)return;open.push(i);
-    if(open.length===2){const [a,b]=open;
-      if(cards[a].v===cards[b].v){cards[a].done=cards[b].done=true;open=[];goal()}
-      else setTimeout(()=>{if(me===run&&open[0]===a){open=[];if(on)lose();paint()}},900)}
-    paint();
-  }
-  function step(now){
-    if(!on||me!==run||game==='memory')return keepPlay();
-    const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;safe=Math.max(0,safe-dt);
-    const fast=1+Math.min(score,80)/40;wait-=dt;
-    if(game==='snake'){if(wait<=0){wait=period=Math.max(.17,.32-score*.01);slither()}}
-    else if(game==='mole'){if(wait<=0){if(mole!==null)lose();if(!on)return;if(!left)return end(false);left--;let n=r(0,8);while(n===mole)n=r(0,8);mole=n;wait=Math.max(.75,1.4-score*.03)}}
-    else{
-    if(wait<=0){
-      if(game==='catch'){things.push({e:Math.random()<.72?'star':'cloud',x:24+Math.random()*272,y:-20});wait=.8/fast}
-      else{things.push({e:'rock',x:345,y:324});wait=(1.3+Math.random()*.9)/fast}
-    }
-    if(game==='catch'){
-      things.forEach(t=>t.y+=130*fast*dt);
-      things=things.filter(t=>{if(on&&t.y>345&&t.y<395&&Math.abs(t.x-px)<34){if(t.e==='star')goal();else lose();return false}return t.y<420});
-    }else{
-      vy-=1500*dt;y=Math.max(0,y+vy*dt);if(!y)vy=0;
-      things.forEach(t=>t.x-=150*fast*dt);
-      for(const t of things){if(!t.done&&!safe&&Math.abs(t.x-60)<26&&y<30){t.done=true;lose()}if(on&&!t.done&&t.x<34){t.done=true;goal()}}
-      things=things.filter(t=>t.x>-30);
-    }
-    }
-    if(!on)return;
-    paint();requestAnimationFrame(step);
-  }
-  const start=()=>{if(!livesNow())return;reset();cv.scrollIntoView({block:'center'});
-    play=Math.max(0,play-60);keepPlay();view.querySelectorAll('.playleft').forEach(c=>c.textContent=lifeText());
-    if(game==='memory')cards=[0,1,2,3,4,5,0,1,2,3,4,5].sort(()=>Math.random()-.5).map(v=>({v}));
-    if(game==='snake'){grow();feed();wait=.6}
-    if(game==='mole'){left=26;wait=.5}
-    on=true;paint();last=performance.now();requestAnimationFrame(step)};
-  const spot_=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*400/b.height]};
-  const at=e=>{px=Math.max(24,Math.min(296,spot_(e)[0]))};
-  const act=()=>{if(!on)start();else if(game==='hop'&&y===0)vy=520};
-  let from=null;
-  cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});const was=on,[a,b]=spot_(e);act();from=[a,b];
-    if(game==='catch')at(e);
-    if(!was)return;
-    if(game==='memory')flip([...Array(12).keys()].find(i=>{const [cx,cy]=card(i);return a>=cx&&a<=cx+94&&b>=cy&&b<=cy+78})??-1);
-    if(game==='mole'&&mole!==null){const [hx_,hy]=hole(mole);if(Math.abs(a-hx_)<46&&Math.abs(b-hy)<52){mole=null;goal();paint()}}
-    // snake: tap on the side you want to turn to
-    if(game==='snake'&&snake.length){const dx=a-(snake[0][0]*20+10),dy=b-(snake[0][1]*20+50);if(dir[0])steer(0,Math.sign(dy)||1);else steer(Math.sign(dx)||1,0)}};
-  cv.onpointermove=e=>{if(!on)return;if(game==='catch')at(e);if(game==='snake'&&from&&e.buttons){const [a,b]=spot_(e),dx=a-from[0],dy=b-from[1];if(Math.hypot(dx,dy)>24){Math.abs(dx)>Math.abs(dy)?steer(Math.sign(dx),0):steer(0,Math.sign(dy));from=[a,b]}}};
-  cv.onkeydown=e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k||[' ','Enter'].includes(e.key))e.preventDefault();
-    if(!on){if(k||[' ','Enter'].includes(e.key))start();return}
-    if(game==='snake'&&k)steer(...k);if(game==='hop'&&[' ','ArrowUp','Enter'].includes(e.key))act();if(game==='catch'&&k&&k[0])px=Math.max(24,Math.min(296,px+k[0]*30))};
-  Object.entries(GAMES).forEach(([k,g],i)=>{const b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{keepPlay();game=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));reset()};tabs.append(b)});
-  reset();art.onload=()=>{if(!on&&me===run)paint()};
+/* memory match: six pairs, six hearts. Finding them all wins */
+function memory(){
+  const me=++run;view.innerHTML='';match=null;hush();
+  const all=['🐱','🐶','🌞','🐷','🎩','🚌','🦊','🐝','📦','🍎','⭐','🐸'].sort(()=>Math.random()-.5).slice(0,6);
+  el('<h1>Memory match</h1>');const hudBox=el('<div class="hud"></div>'),msg=el('<p class="sub" id="sub" aria-live="polite">Find the two that match.</p>'),grid=el('<div class="memory"></div>');
+  let found=0,hearts=6,open=[];
+  const paint=()=>hudBox.innerHTML=`<span class="rounds" aria-label="${found} of 6 pairs">${all.map((_,i)=>`<i class="${i<found?'got':''}"></i>`).join('')}</span><span class="hearts" aria-label="${hearts} hearts left">${[0,1,2,3,4,5].map(i=>`<svg viewBox="-18 -17 36 30" class="${i<hearts?'':'lost'}"><path d="M0 11C-22-3-9-19 0-7 9-19 22-3 0 11Z"/></svg>`).join('')}</span>`;
+  const shut=b=>{b.classList.remove('up');b.textContent='?';b.setAttribute('aria-label','Hidden card')};
+  const end=won=>setTimeout(()=>{if(me!==run)return;match={hearts:won?Math.max(1,Math.ceil(hearts/2)):0};gameOver(won,memory)},900);
+  [...all,...all].sort(()=>Math.random()-.5).forEach(e=>{const b=document.createElement('button');b.type='button';b.dataset.v=e;shut(b);
+    b.onclick=()=>{if(b.classList.contains('up')||open.length===2||!hearts)return;b.classList.add('up');b.textContent=e;b.removeAttribute('aria-label');sfx('tap');open.push(b);
+      if(open.length<2)return;const [x,y]=open;
+      if(x.dataset.v===y.dataset.v){open=[];found++;x.classList.add('done');y.classList.add('done');sfx('yay');paint();if(found===6)end(true)}
+      else setTimeout(()=>{if(me!==run)return;shut(x);shut(y);open=[];hearts--;paint();sfx('oops');if(!hearts)end(false)},900)};
+    grid.append(b)});
+  paint();if(pal.sound)speak('Find the two that match.');
 }
 /* ---- the children's screens: big pictures, one or two words ---- */
 const ART={
@@ -1469,7 +1346,7 @@ const ART={
   stories:'<rect x="10" y="6" width="44" height="52" rx="6" fill="#b197fc"/><path d="M18 6v52" stroke="#fff" stroke-width="4"/><path d="m38 18 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffd43b"/>',
   words:'<rect x="4" y="12" width="56" height="40" rx="8" fill="#63e6be"/><text x="32" y="42" font-size="26" font-weight="900" text-anchor="middle" fill="#0b5c45">ABC</text>',
   watch:'<rect x="4" y="10" width="56" height="44" rx="10" fill="#4dabf7"/><path d="M25 21v22l19-11Z" fill="#fff"/>',
-  arcade:'<rect x="12" y="34" width="40" height="24" rx="6" fill="#845ef7"/><path d="M32 36V20" stroke="#495057" stroke-width="6"/><circle cx="32" cy="14" r="11" fill="#fa5252"/><circle cx="43" cy="46" r="4" fill="#ffd43b"/>',
+  memory:'<rect x="4" y="8" width="26" height="34" rx="5" fill="#4dabf7" stroke="#1864ab" stroke-width="3"/><rect x="34" y="22" width="26" height="34" rx="5" fill="#fff" stroke="#1864ab" stroke-width="3"/><path d="m47 30 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ffd43b"/>',
   strips:'<rect x="4" y="10" width="26" height="44" rx="4" fill="#fff" stroke="#364fc7" stroke-width="4"/><rect x="34" y="10" width="26" height="44" rx="4" fill="#fff" stroke="#364fc7" stroke-width="4"/><circle cx="17" cy="34" r="8" fill="#ffa94d"/><path d="M40 24h14v12h-6l-4 7v-7h-4Z" fill="#ffd43b"/>',
   helper:'<circle cx="32" cy="34" r="24" fill="#ffa94d"/><path d="M12 22 14 4l16 10ZM52 22 50 4 34 14Z" fill="#e8590c"/><circle cx="23" cy="32" r="4" fill="#212529"/><circle cx="41" cy="32" r="4" fill="#212529"/><path d="M23 43q9 9 18 0" stroke="#212529" stroke-width="4" fill="none" stroke-linecap="round"/>',
   trophy:'<path d="M18 8h28v18a14 14 0 0 1-28 0ZM28 38h8v10h-8ZM18 48h28v8H18Z" fill="#fab005"/><path d="M18 14H8q0 14 12 16M46 14h10q0 14-12 16" stroke="#fab005" stroke-width="5" fill="none"/>'};
@@ -1940,14 +1817,14 @@ function fight(g,n){
         await wait(350);await attack('foe',foeMove());
         if(me!==run)return;if(mine<=0){await faint('me');return end(false)}
         choose()};
-      autoNext(next,ok?700:2500)}});
+      if(ok){next.hidden=true;autoNext(next,500)}else autoNext(next,2500)}});
   }
   function end(won){
     if(me!==run)return;
     const before=bLevel(),first=won&&n===(battler.beat[g]||0);
     if(won){battler.xp+=foe.boss?120:40;if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
     keepBattle();
-    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}<div class="learn"></div><a class="btn solid" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
+    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
     box.querySelector('.again').onclick=()=>render();
     if(bLevel()>before)teach(box.querySelector('.learn'));
     if(pal.sound)speak(won?'You won! Great job.':'Good try. Battle again.');
@@ -2001,6 +1878,7 @@ function home(){
   const h=view.querySelector('.hero');h.classList.add('quiet');
   if(units_.length>1){const turn=el(`<div class="row turn"><button type="button" data-to="${here-1}" aria-label="Unit before">◀</button><span>${here+1} of ${units_.length}</span><button type="button" data-to="${here+1}" aria-label="Next unit">▶</button></div>`);
     turn.querySelectorAll('button').forEach(b=>{const to=+b.dataset.to;b.disabled=to<0||to>=units_.length;b.onclick=()=>{unitAt[subject+g]=to;render()}})}
+  practise(subject,g);
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
@@ -2450,7 +2328,7 @@ function startPreview(){
     set('kk-done',Object.fromEntries([...gradeLessons(1),...gradeLessons(2)].map(id=>[id,NEED])));
     const demo={kind:'dog',name:'Biscuit',coat:'#f4f1ea',ears:'#5c3a21',mark:'patch',markc:'#5c3a21'};
     set('kk-pal',demo);set('kk-crew',{1:demo,2:{kind:'girl',name:'Maya',skin:'#c98b62',hair:'#2b1d16',shirt:'#7c4dce'}});
-    set('kk-purse',{coins:500,owned:[],on:{}});set('kk-role','admin');set('kk-play',String(MAXPLAY));
+    set('kk-purse',{coins:500,owned:[],on:{}});set('kk-role','admin');
     location.hash='preview';location.reload();
   }catch(e){}
 }
@@ -2464,7 +2342,7 @@ function preview(){
     const box=el('<section class="card"></section>');grownUp(box,startPreview);return;
   }
   el('<p>Everything is unlocked. Nothing you do here is kept.</p>');
-  el(`<div class="tiles">${[['home','🏠','Lessons'],['games','🎮','Games'],['arcade','🕹️','Arcade'],['cafe','🍦','Restaurant'],['helper','🧒','Helpers'],['read','📖','Stories'],['report','📊','Progress report'],['watch','✨','Watch numbers']].map(([h,e,n])=>`<a href="#${h}"><span aria-hidden="true">${e}</span>${n}</a>`).join('')}</div>`);
+  el(`<div class="tiles">${[['home','🏠','Lessons'],['games','🎮','Games'],['cafe','🍦','Restaurant'],['helper','🧒','Helpers'],['read','📖','Stories'],['report','📊','Progress report'],['watch','✨','Watch numbers']].map(([h,e,n])=>`<a href="#${h}"><span aria-hidden="true">${e}</span>${n}</a>`).join('')}</div>`);
   const b=el('<button class="solid">Leave admin</button>');b.onclick=()=>endPreview();
 }
 /* who is using it. A grown-up question guards the other views; this is not real security */
@@ -2899,15 +2777,17 @@ function drawIcons(root){
     bits.forEach((t,i)=>{if(i%2){const s=document.createElement('span');const art=PICS[t];s.className=art?'pc':'ic';if(art&&artName[t]){s.setAttribute('role','img');s.setAttribute('aria-label',artName[t])}else s.setAttribute('aria-hidden','true');s.innerHTML=art?`<svg viewBox="0 0 48 48">${art}</svg><i hidden>${t}</i>`:`<svg viewBox="0 0 24 24">${ICON[EMOJI[t]]}</svg>`;f.append(s)}else if(t)f.append(t)});n.replaceWith(f)});
 }
 const LESSON=[0,0,1,1,2];
+/* the unit as four steps, so the next one is plain to see */
+function steps_(u,now){el(`<nav class="steps4" aria-label="Unit steps">${[0,1,2,3].map(i=>{const done=i<3&&starred(u+'-'+i);return `<a href="#${i<3?`lesson-${u}-${i}`:`quiz-${u}`}" class="${done?'done':''}" ${i===now?'aria-current="step"':''}>${done?'★ ':''}${i<3?'Lesson '+(i+1):'Quiz'}</a>`}).join('<i>›</i>')}</nav>`)}
 function lessonRound(box,u,i,l){
   const id=u+'-'+i,to=i<2?`lesson-${u}-${i+1}`:`quiz-${u}`,label=i<2?'Next lesson':'Take the unit quiz';let n=0,right=0;
   const count=document.createElement('p');count.className='small';box.before(count);
   const next=()=>{
     if(n===LESSON.length){
       const all=right===LESSON.length,stay=document.querySelector('.advbar');count.textContent='';
-      box.innerHTML=`<div style="text-align:center"><div class="bigstars">${'★'.repeat(all?3:right>2?2:1)}</div><h2>${all?'You got them all! Amazing!':'Well done! You finished.'}</h2><p>${right} of ${LESSON.length} right on the first try.</p><div class="row" style="justify-content:center"><button type="button">Practise again</button><a class="btn solid go-next" href="#${to}">${label}</a></div></div>`;
+      box.innerHTML=`<div style="text-align:center"><div class="bigstars">${'★'.repeat(all?3:right>2?2:1)}</div><h2>${all?'You got them all! Amazing!':'Well done! You finished.'}</h2><p>${right} of ${LESSON.length} right on the first try.</p>${review()}<div class="row" style="justify-content:center"><a class="btn solid go-next" href="#${to}">${label}</a><button type="button">Practise again</button><a class="btn" href="#home">Home</a></div></div>`;box.scrollIntoView({block:'center'});
       box.querySelector('button').onclick=()=>render();party('jingle');if(pal.sound)speak(all?'You got them all! Amazing!':'Well done! You finished.');
-      const at=run;if(all&&!stay)setTimeout(()=>{if(at===run)location.hash=to},4500);
+      const at=run;if(all&&!stay&&!missed.length)setTimeout(()=>{if(at===run)location.hash=to},4500);
       return}
     const L=LESSON[n++];count.textContent=`Question ${n} of ${LESSON.length}`;
     question(box,fresh(id+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),id,next);
@@ -2917,20 +2797,20 @@ function lessonRound(box,u,i,l){
 }
 function render(){
   
-  let h=location.hash.slice(1)||'start';if(/^quest/.test(h))h='battle';if(h==='shop'||h==='restaurant')h='cafe';
-  document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();match=null;
+  let h=location.hash.slice(1)||'start';if(/^quest/.test(h))h='battle';if(h==='shop'||h==='restaurant')h='cafe';if(h==='arcade'||!fits(h))h='games';
+  document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();match=null;missed=[];
   const L=h.match(/^lesson-(\d+)-(\d)$/),Q=h.match(/^quiz-(\d+)$/);
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
-    const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
+    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
     el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
     lessonRound(box,u,i,l);
   }else if(Q&&units[Q[1]]){
-    const u=+Q[1];let n=0,right=0;
-    el(`<h1>Quiz: ${units[u][0]}</h1>`);const box=el('<section class="card"></section>');
+    const u=+Q[1];let n=0;
+    el(`<h1>Quiz: ${units[u][0]}</h1>`);steps_(u,3);const box=el('<section class="card"></section>');
     const next=()=>{
-      if(n===6){const after_=units[u+1]&&course(u+1)===course(u);box.innerHTML=`<h2>Quiz done!</h2><p>Great work!</p><div class="row">${after_?`<a class="btn solid go-next" href="#lesson-${u+1}-0">Next unit</a>`:'<a class="btn solid go-next" href="#home">Back to my lessons</a>'}<a class="btn" href="#report">See progress</a></div>`;party('jingle');return}
+      if(n===6){const after_=units[u+1]&&course(u+1)===course(u);box.innerHTML=`<h2>Quiz done! 🎉</h2><p><b>${6-Math.min(6,missed.length)} of 6 right.</b></p>${review()}<div class="row">${after_?`<a class="btn solid go-next" href="#lesson-${u+1}-0">Next unit</a>`:'<a class="btn solid go-next" href="#home">Back to my lessons</a>'}<a class="btn" href="#home">Home</a><a class="btn" href="#report">See progress</a></div>`;party('jingle');return}
       const i=n%3,id=u+'-'+i,L=Math.min(2,Math.floor(n/3));n++;question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
   }else if(h==='game'){
     shop();
@@ -2970,8 +2850,8 @@ function render(){
     adventureQuiz();
   }else if(h==='today-done'){
     adventureDone();
-  }else if(h==='arcade'){
-    arcade();
+  }else if(h==='memory'){
+    memory();
   }else if(h==='parent'){
     parentView();
   }else if(h==='teacher'){
@@ -3026,7 +2906,7 @@ const soundLabel=()=>{soundBtn.innerHTML=pal.sound?'🔊':'🔇';soundBtn.setAtt
 soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
 /* the bottom bar: five places, a picture and one word each */
 document.getElementById('dock').innerHTML=PLACES.map(([h,k,n])=>`<a href="#${h}" data-k="${k}">${art(k)}<span>${n}</span></a>`).join('');
-const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^(battle|quest)/.test(h)?'battle':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
+const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':LEARN_PAGES.test(h)?'learn':/^(battle|quest)/.test(h)?'battle':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
   document.querySelectorAll('#dock a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))};
 addEventListener('hashchange',dockNow);dockNow();soundLabel();drawIcons(document.querySelector('header'));
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;

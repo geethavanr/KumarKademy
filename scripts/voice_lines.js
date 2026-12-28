@@ -31,13 +31,14 @@ const list=await p.evaluate(()=>{
   range(1,10,n=>add(`${n}`));
   range(3,8,h=>add(`The carton has ${h} eggs. Drag or tap eggs until there are ten. Yes! ${h} and ${10-h} make 10.`));add('Ten! How many eggs did you put in?');
   range(1,8,i=>add(`${i*5} cents. That is too much. You have ${i*5} cents.`));add('You have 0 cents.');
-  [15,20,25,30,35,40].forEach(c=>add(`This costs ${c} cents. Tap coins to pay for it. Yes! You paid ${c} cents.`));
+  [15,20,25,30,35,40,45,50,65,70,85,95].forEach(c=>add(`This costs ${c} cents. Tap coins to pay for it. Yes! You paid ${c} cents.`));
   add('Good try. Look again. Good try. Count again.');
   // pattern train, shape hunt, rhymes, spelling
+  add('Find the two that match.');
   add('What goes in the last car? Yes! The train is off.');
   Object.keys(shapeSvg).forEach(n=>add(`Tap the ${n}. Yes! That is the ${n}.`));
   [['cat','hat'],['dog','log'],['bee','tree'],['star','car'],['fox','box'],['moon','spoon'],['cake','snake']].forEach(([a,z])=>add(`What rhymes with ${a}? Yes! ${a} and ${z} rhyme.`));
-  ['cat','dog','sun','pig','hat','bus','bed','fox','cup','bee','box','bat'].forEach(w=>add(`Spell the word ${w}. Tap the letters in order. Yes! That spells ${w}. Good try. Listen: ${w}`));
+  ['cat','dog','sun','pig','hat','bus','bed','fox','cup','bee','box','bat','frog','star','tree','drum','plug','clock'].forEach(w=>add(`Spell the word ${w}. Tap the letters in order. Yes! That spells ${w}. Good try. Listen: ${w}`));
   [...'abcdefghijklmnopqrstuvwxyz'].forEach(c=>add(c));
   // code the path
   add('Yum! You made it. Not there yet. Change your steps and try again. Bonk! That way is blocked. Fix that step.');
