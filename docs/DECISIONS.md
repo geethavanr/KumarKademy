@@ -32,3 +32,4 @@
 - 28 Dec: Quest is the Battle Arena, progressing like gyms then a champion; finishing the champion is finishing the grade, with a graduation. The number of gyms fits the units (seven). How gyms relate to lessons and tests is still to be discussed.
 - 28 Dec: Learn holds reading and practice (under each subject); Play holds only games. Quest is its own tab, not also in Play.
 - 28 Dec: every activity ends, with a score, the questions missed, and a button to what is next. A right answer in Quest attacks by itself.
+- 28 Dec: the boy and girl helpers have a picture-based maker (hair, face, extras, outfits), drawn by us; some looks open from grade 2.
