@@ -247,6 +247,8 @@ form.row .done{font-size:28px;min-height:72px;flex:1}
 .picks button{box-shadow:0 6px 0 #00000026;border-radius:20px}.picks .money{border-radius:50%}.picks button:active{translate:0 5px;box-shadow:0 1px 0 #00000026}
 .winner .figure{width:130px;height:170px}
 .row.picks{display:flex;justify-content:center}.row.picks button{min-width:96px;min-height:92px;font-size:34px;padding:8px 12px}.row.picks .pc{width:1.7em;height:1.7em}.row.picks small{font-size:22px}
+/* pictures inside a line of text stay text sized */
+.card .who .pc svg,.hero.quiet .who .pc svg{width:100%;height:100%}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -1462,7 +1464,7 @@ const ART={
   learn:'<path d="M32 16C24 8 12 8 4 12v40c8-4 20-4 28 4 8-8 20-8 28-4V12c-8-4-20-4-28 4Z" fill="#fff" stroke="#1864ab" stroke-width="5" stroke-linejoin="round"/><path d="M32 16v40M11 23h13M11 32h13M40 23h13M40 32h13" stroke="#4dabf7" stroke-width="4" stroke-linecap="round"/>',
   play:'<rect x="4" y="16" width="56" height="34" rx="17" fill="#ff922b"/><path d="M18 25v16M10 33h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="43" cy="29" r="5" fill="#fff"/><circle cx="50" cy="39" r="5" fill="#ffd43b"/>',
   quest:'<g stroke="#3a2a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8l34 36-5 5L5 13V8ZM54 8L20 44l5 5 34-36V8Z" fill="#ced4da"/><path d="M36 54l18-18M28 54L10 36M46 46l10 10M18 46L8 56" fill="none" stroke-width="6" stroke="#8a5a2b"/></g>',
-  shop:'<path d="M18 30h28L32 62Z" fill="#e8a33d"/><circle cx="32" cy="22" r="17" fill="#f783ac"/><circle cx="32" cy="7" r="6" fill="#e03131"/>',
+  shop:'',
   stories:'<rect x="10" y="6" width="44" height="52" rx="6" fill="#b197fc"/><path d="M18 6v52" stroke="#fff" stroke-width="4"/><path d="m38 18 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffd43b"/>',
   words:'<rect x="4" y="12" width="56" height="40" rx="8" fill="#63e6be"/><text x="32" y="42" font-size="26" font-weight="900" text-anchor="middle" fill="#0b5c45">ABC</text>',
   watch:'<rect x="4" y="10" width="56" height="44" rx="10" fill="#4dabf7"/><path d="M25 21v22l19-11Z" fill="#fff"/>',
@@ -1894,6 +1896,8 @@ const spin=(type,values,dur,extra='')=>calm.matches?'':`<animateTransform attrib
 const scoop=(x,y,r_,k)=>sh(`M${x-r_} ${y+r_*.45}C${x-r_*1.25} ${y-r_*1.25} ${x+r_*1.25} ${y-r_*1.25} ${x+r_} ${y+r_*.45}q${-r_*.22} ${r_*.5} ${-r_*.5} ${r_*.1}q${-r_*.22} ${r_*.55} ${-r_*.5} ${r_*.1}q${-r_*.25} ${r_*.45} ${-r_*.5} 0q${-r_*.25} ${r_*.45} ${-r_*.5} ${-r_*.2}Z`,k,2.4)+ln(`M${x-r_*.6} ${y-r_*.2}q${r_*.15} ${-r_*.55} ${r_*.65} ${-r_*.6}`,'#fff',r_*.22,.75);
 const cherry_=(x,y,s=1)=>put_(x,y,ln('M0 0q2-10 10-13','#2f7d32',2.4)+ov(0,3,6,6,'#e8344a',2.2)+ov(-2,1,1.8,1.8,'#fff',0),s);
 const waffle=(x,y,k1,k2,s=1)=>put_(x,y,sh('M-17 0L0 44 17 0Z','#e0a24e',2.6)+ln('M-14 7L6 29M-9 0L11 20M14 7L-6 29M9 0L-11 20','#a86a26',2)+sh('M-19-4q19 9 38 0v7q-19 9-38 0Z','#f0b866',2.4)+scoop(0,-13,18,k1)+(k2?scoop(0,-31,14,k2):'')+cherry_(0,k2?-48:-32),s);
+// the Shop button shows the same cone the shop sells
+const CONE=(x,y,s)=>waffle(x,y,'#fff0b3','#f7a1c4',s);ART.shop=CONE(32,35,.55);
 const shake_=(x,y,k,s=1)=>put_(x,y,ln('M7-34l9-22','#e8344a',5)+sh('M-15-24h30l-6 42q-9 5-18 0Z','#e7f5ff',2.6)+sh('M-13-13h26l-4.500 30q-8.500 4-17 0Z',k,0)+ov(0,21,13,4,'#e7f5ff',2.4)+scoop(0,-30,15,'#fff')+cherry_(-2,-45,.9)+ln('M-9-18l3 30','#fff',3,.8),s);
 const sundae=(x,y,s=1)=>put_(x,y,scoop(-10,-18,11,'#f7a1c4')+scoop(10,-18,11,'#a5673f')+scoop(0,-27,12,'#fff0b3')+cherry_(0,-41,.9)+sh('M-22-13h44q-3 20-22 22-19-2-22-22Z','#c5f6fa',2.6)+sh('M-4 9h8v8h-8ZM-13 17h26v5h-26Z','#c5f6fa',2.2),s);
 const cake=(x,y)=>put_(x,y,sh('M-30 0v-24q30 12 60 0V0q-30 12-60 0Z','#f7c59f')+sh('M-30-24q30-14 60 0-30 12-60 0Z','#fff0f6')+sh('M-30-24q10 4 12 4v7q-5 4-7-2-3 4-5-1ZM4-18q8 0 12-2v10q-6 5-7-2-3 3-5-6Z','#f783ac',2)+ln('M-28-9q28 11 56 0','#f06595',4)+cherry_(-10,-30,.8)+cherry_(10,-30,.8));
@@ -2593,7 +2597,7 @@ const PICS=(()=>{
   '🍪':c(24,24,18,'#d9a066')+[[17,16],[30,19],[20,30],[33,31]].map(([x,y])=>d(x,y,3)).join(''),
   '🍬':p('M13 24L3 15v18ZM35 24l10-9v18Z','#74c0fc')+e(24,24,13,10,'#f783ac')+p('M19 16q8 8 2 16M28 15q8 8 2 17'),
   '🎂':r(8,24,32,19,'#ffc9de')+p('M8 30q4 6 8 0t8 0 8 0 8 0','none',2)+r(21,13,6,11,'#74c0fc',1)+drop(24,3,4,'#ffa94d'),
-  '🍦':p('M14 24l10 22 10-22Z','#d9a066')+c(24,18,12,'#ffc9de')+c(24,9,5,'#e03131',2),
+  '🍦':CONE(24,26,.42),
   '🥛':p('M12 8h24l-3 36H15Z','#e7f5ff')+p('M13.500 20h21L33 44H15Z','#fff'),
   '🥤':cup('#f783ac'),
   '🥚':e(24,26,14,18,'#fff4d6'),
