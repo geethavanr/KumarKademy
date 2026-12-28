@@ -7,7 +7,7 @@
 - **Ice cream shop:** graduated helpers relax here. Coins buy hats and decorations.
 - **Friends:** grown-up check, then a shop code. Shows looks and star counts only. No chat, names or photos. A snapshot, not live.
 - **Arcade:** Star catcher, Rock hop, Scoop snake, Memory match and Scoop pop. Lives are earned by learning (3 right answers or 4 minutes of lessons earn one, up to 15). No timer. A mistake costs a life in the action games; a round costs one in the puzzle games.
-- **Restaurant:** a dining room and a kitchen the helper walks around. Things break, and a question from a lesson fixes them. Coins buy decorations. Graduated helpers sit at the tables.
+- **Restaurant:** a dining room and a kitchen seen from the front, fully drawn. The helper walks round furniture (also behind the counter) and uses the fridge, sink, blender, grill and ice cream machine. Things break, and a lesson question fixes them. Coins buy decorations. Graduated helpers visit.
 - **Subjects (grade 1):** math, English, phonics, science, social studies, health, arts and French (French words use a French voice). Each new subject has two units and one game. Graduation still counts math and English only.
 - **Admin:** unlimited coins and lives.
 - **English:** story time with recorded read-along, tap-a-word meanings, vocabulary list, Word builder, Rhyme time.
@@ -47,6 +47,6 @@
 - **Restaurant actions:** the room is one wide rectangle. Wave, Dance and Jump for your helper; High five, milkshake, cherry and dancing together with a friend at a table. The view zooms in while they move.
 - **Sparkle Quest** (ideas from Prodigy, with our own creatures and nothing to buy): a map of six lands seen from a corner. Three right answers, easy then harder, send sparkles and make a friend. XP and levels, 12 friends, one comes along. No fighting and no losing.
 - **Children's screens (27 Dec):** home with big picture tiles; a bottom bar with Home, Learn, Play, Quest and Shop; grade and subject buttons; lessons as a path of round stepping stones; questions read aloud on their own when sound is on. Progress, worksheets, roles, light or dark, About and Log in are under Grown-ups.
-- **Battle Arena:** turn-based battles from the quest map, open after grade 2 is finished, the same as Sparkle Quest. Three moves: easy, medium and hard questions hit for 1, 2 or 3. A wrong answer gives the other side a turn. Winning gives coins and XP.
+- **Battle Arena (28 Dec):** pick a partner creature (our own), then fight up each grade's ladder of five that ends with a legendary (grade 1 Solaris, grade 2 Aurorion). Moves have types, damage, attack animations and super-effective hits; the partner levels up and learns or forgets moves. Questions mix every subject of the grade. Open from grade 1; grade 2's ladder opens for grade 2.
 - Shading and shadows throughout; each quest land has its own scenery; every game on Play has its own picture.
 - After an answer: the right one turns green and the rest grey; a wrong pick greys out; the next button pulses. Watch has Bigger adding (carry the 1) and Reading (letters push together). Two-digit sum hints show the carried 1.

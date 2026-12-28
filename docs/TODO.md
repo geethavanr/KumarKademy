@@ -30,7 +30,7 @@
 - [ ] Printable worksheets
 - [ ] Accounts, then friends (parent approves) and K Strips sharing (teacher approves); teacher view of a school's K Strips
 - [ ] Videos on each lesson (parent links already go to the lesson)
-- [ ] Draw the remaining picture emojis (story and word pictures) as simple art
+- [x] Draw the remaining picture emojis (story and word pictures) as simple art
 - [ ] Read through the new subject questions (phonics, science, social studies, health, arts, French)
 - [ ] Video scripts and videos for the new subjects
 - [ ] Later: parent and teacher logins with Google (Supabase). One parent login with a profile for each child; children switch with a picture tap, no password (liked on 27 Dec)

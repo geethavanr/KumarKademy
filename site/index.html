@@ -192,7 +192,16 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 @media(max-width:520px){header nav{gap:6px}#backbtn,#helpbtn,#soundbtn,#grownbtn{min-width:48px}}
 .row.chips[data-scroll]{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;min-width:0}.row.chips[data-scroll] button{flex:none}
 @media(max-width:520px){.wrap{gap:12px}.welcome>svg{width:84px;height:104px}.welcome h1{font-size:28px}.big-tiles{gap:10px}.big-tiles a{padding:10px 6px;gap:4px;font-size:22px;border-radius:24px}.big-tiles .art{width:70px;height:70px;padding:10px}.small-tiles a{font-size:18px;padding:8px 6px}.small-tiles .art{width:48px;height:48px;padding:7px}}
-.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.moves button{flex-direction:column;background:var(--move);border-color:#0003;color:#111;min-height:88px;padding:6px}.moves b{font:600 20px var(--head)}.moves span{font-size:14px}.duel svg{color:var(--fg)}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.moves button span{display:block}
+.btn.battle-tile{display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px;min-height:78px;border-radius:24px;background:linear-gradient(135deg,#7048e8,#e8485a);color:#fff;border-color:#3a2a24}
+.beast{width:100%;height:auto;display:block;overflow:visible}.beast.dim{filter:brightness(0) opacity(.45)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.picks button,.ladder button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:22px;min-height:0;font-size:16px;border:3px solid #3a2a24}
+.picks button{background:linear-gradient(var(--card),var(--move))}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ladder .beast{height:110px}
+.ladder button.boss{grid-column:1/-1;background:radial-gradient(circle at 50% 30%,#ffb347,#6b1f4d 75%);color:#fff;font-size:22px}.ladder button.boss .beast{height:200px}.ladder button:disabled{opacity:.75}
+.card.partner{display:flex;gap:14px;align-items:center}.card.partner>.beast{width:130px;flex:none}
+.arena3d svg{touch-action:manipulation}.moves button{flex-direction:column;background:var(--move);border-color:#0003;color:#111;min-height:88px;padding:6px}.moves b{font:600 20px var(--head)}.moves span{font-size:14px}.duel svg{color:var(--fg)}
 /* depth: tiles look like glossy buttons, scenes like little windows */
 .big-tiles a{position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff40,#ffffff00 46%,#00000030),var(--tile);border:3px solid #ffffff55;box-shadow:0 7px 0 #00000033,0 12px 18px #00000022;text-shadow:0 2px 3px #00000055}
 .big-tiles a::after{content:"";position:absolute;right:-30px;top:-34px;width:100px;height:100px;border-radius:50%;background:#ffffff26}
@@ -925,6 +934,7 @@ let moreGames=false;
 function hub(){
   el('<h1>Play</h1>');
   const group=(name,list)=>{if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
+  el('<a class="btn battle-tile" href="#battle">⚔ Battle Arena</a>');
   group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['arcade','arcade','Arcade','#5f3dc4'],['read','stories','Stories','#0b7285']]);
   const more=el(`<button type="button" class="decorate" aria-expanded="${moreGames}">${moreGames?'✔ Less':'➕ More games'}</button>`);
   more.onclick=()=>{moreGames=!moreGames;render()};if(!moreGames)return;
@@ -1383,7 +1393,7 @@ function questMap(){
   el(`<section><h1>Sparkle Quest</h1><p>Pick a land. Answer questions to make friends with who lives there.</p></section>`);
   const lv=questLevel(),have=quest.xp%60;
   el(`<section class="card"><p><b>Level ${lv}</b> · ${quest.friends.length} of 12 friends</p><div class="bar" role="img" aria-label="${have} of 60 to the next level"><i style="width:${have/60*100}%"></i></div></section>`);
-  el(`<a class="btn arena${battleOpen()?' solid':''}" href="#battle">${battleOpen()?'⚔ Battle Arena':'🔒 Battle Arena · finish grade 2'}</a>`);
+  el('<a class="btn arena solid" href="#battle">⚔ Battle Arena</a>');
   const buddy=creatureInfo(quest.buddy),tall=innerWidth<600;
   const W=tall?500:900,H=tall?780:470,at=i=>tall?[[130,140],[370,190],[130,380],[370,430],[130,620],[370,670]][i]:[[170,160],[450,125],[730,160],[170,345],[450,330],[730,345]][i];
   const trail=(tall?[0,1,3,2,4,5]:[0,1,2,5,4,3]).map((n,i)=>(i?'L':'M')+at(n).join(' ')).join('');
@@ -1479,41 +1489,192 @@ function grownPage(){
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
   mode.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}label()};
 }
-/* ---- Battle Arena: turns, like a card or pet game. Opens after grade 2. A harder question is a stronger move. Nobody gets hurt: energy runs out and you try again. ---- */
-/* quests and battles wait until grade 2 is finished, so younger children get nothing about fighting */
+/* ---- Battle Arena: our own creatures, turn by turn. You pick a move, answer a question from your grade, and the move lands.
+   Each grade has a ladder of five that ends with its own legendary. Nobody gets hurt: a worn-out creature just rests. ---- */
+/* quests (not battles) wait until grade 2 is finished */
 const battleOpen=()=>unlimited()||inPreview()||graduated(2);
 function questLocked(){el('<h1>Sparkle Quest</h1>');el('<section class="card" style="text-align:center"><p><b>🔒 Locked</b></p><p>Finish grade 2 to open Sparkle Quest.</p></section>');hear('Finish grade 2 to open Sparkle Quest.');el('<a class="btn solid" href="#home">Go to my lessons</a>')}
-const MOVES=[['Sparkle',1,0,'#ffd43b','Easy'],['Splash',2,1,'#4dabf7','Medium'],['Thunder',3,2,'#9775fa','Hard']];
+const TYPES={fire:['Fire','#ff7a3d'],water:['Water','#3b9cf2'],leaf:['Leaf','#4cbf5a'],spark:['Spark','#ffc928'],star:['Star','#a979f0'],plain:['Strike','#aeb4bf']};
+const BEATS={fire:'leaf',leaf:'water',water:'fire',spark:'water',star:'spark'};
+/* name, type, damage, question level, how it looks */
+const MOVEDEX={tackle:['Tackle','plain',9,0,'dash'],ember:['Ember','fire',12,0,'ball'],flare:['Flare Burst','fire',17,1,'ball'],inferno:['Inferno','fire',23,2,'pillar'],
+  splash:['Splash','water',12,0,'ball'],wave:['Big Wave','water',17,1,'wave'],geyser:['Geyser','water',23,2,'pillar'],
+  leaf:['Leaf Toss','leaf',12,0,'leaves'],vine:['Vine Whip','leaf',17,1,'slash'],bloom:['Bloom Storm','leaf',23,2,'leaves'],
+  zap:['Zap','spark',13,0,'bolt'],thunder:['Thunder','spark',22,2,'bolt'],twinkle:['Twinkle','star',13,0,'stars'],comet:['Comet','star',24,2,'meteor'],roar:['Mighty Roar','plain',15,1,'ring']};
+/* ---- the creatures: drawn facing right, standing on 0,0, about 170 tall ---- */
+const beastEye=(x,y,r_,iris)=>ov(x,y,r_,r_*1.15,'#fff',2.6)+ov(x+r_*.15,y+1,r_*.68,r_*.8,iris,0)+ov(x+r_*.2,y+1.500,r_*.38,r_*.46,'#1c100a',0)+ov(x+r_*.45,y-r_*.45,r_*.28,r_*.28,'#fff',0);
+const flame=(x,y,s,k1='#ff7a3d',k2='#ffd43b')=>at_(x,y,`<g>${sh('M0 0C-24-4-24-32-8-44-10-30-2-28 0-28-8-46 6-62 16-70 12-52 30-38 24-20 22-6 12 0 0 0Z',k1)}${sh('M2-3C-10-6-10-20 0-28q0 10 6 10-2-12 6-18 0 12 6 20 2 14-18 16Z',k2,0)}${spin('scale','1 1;.93 1.08;1.04 .96;1 1','.7s')}</g>`,s);
+const at_=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${a}</g>`;
+const feet=(k,w=30)=>ov(-w,-8,17,11,k)+ov(w,-8,17,11,k)+ln(`M${-w-5}-4v6M${-w+5}-4v6M${w-5}-4v6M${w+5}-4v6`,INK,1.800,.6);
+const BEASTS={
+  emberpup:{name:'Emberpup',type:'fire',art:()=>{const k='#ff8a3d',d='#e8651f';return flame(-54,-44,1.1)+sh('M-32-18Q-66-24-58-54',  'none',14)+ln('M-32-18Q-66-24-58-54',k,9)+sh('M-36-12Q-50-78 0-80T36-12Q0 6-36-12Z',k)+sh('M-18-14q-6-44 18-48t20 48q-19 12-38 0Z','#ffe3bf',2.400)+feet(d)+sh('M-34-116L-46-170-8-140ZM28-138L60-168 52-112Z',k)+sh('M-32-124l-6-28 20 18ZM34-134l18-20-4 30Z','#ffd8a8',2)+sh('M-48-102Q-46-146 6-146T60-104Q64-70 8-68T-48-102Z',k)+sh('M-6-90Q10-112 36-102t26 12q-6 22-34 22t-34-22Z','#fff0dc',2.400)+beastEye(-10,-110,13,'#c2410c')+beastEye(34,-112,12,'#c2410c')+sh('M34-92q10-6 14 1-5 8-14-1Z',INK,2)+ln('M24-80q10 9 24 1',INK,2.600)+ov(-32,-90,8,5,'#ff6b81',0)}},
+  bubblet:{name:'Bubblet',type:'water',art:()=>{const k='#5ec2f2',d='#2f95d6';return sh('M-30-24Q-84-10-74-60q18 26 44 12Z',d)+sh('M-38-14Q-48-80 2-80T40-14Q2 6-38-14Z',k)+ov(4,-38,23,27,'#e6f7ff',2.400)+feet(d)+sh('M-44-88q-32-6-30-34 24 0 40 20ZM48-88q32-6 30-34-24 0-40 20Z',d)+sh('M-50-108Q-50-154 4-154T58-108Q58-70 4-70T-50-108Z',k)+sh('M-6-150q-4-24 14-30 0 14 14 16-8 14-28 14Z','#a5e1ff')+beastEye(-16,-112,14,'#1d6fb8')+beastEye(28,-112,13,'#1d6fb8')+ln('M-4-88q10 10 22 0',INK,2.800)+ov(-36,-92,9,6,'#ff8fa3',0)+ov(46,-92,8,6,'#ff8fa3',0)+[[-70,-150,9],[66,-160,6],[74,-132,4]].map(([x,y,r_],i)=>`<g>${ov(x,y,r_,r_,'#d6f1ff',2)}${spin('translate',`0 0;0 -8;0 0`,`${1.6+i*.4}s`)}</g>`).join('')}},
+  sproutle:{name:'Sproutle',type:'leaf',art:()=>{const k='#7bd66a',d='#43a047';return sh('M-30-22Q-78-18-80-52q26 2 52 14Z',k)+sh('M-40-14Q-52-76 0-78T40-14Q0 8-40-14Z',k)+ov(2,-36,23,27,'#f1ffd6',2.400)+feet(d)+[[-30,-62],[-42,-40]].map(([x,y])=>sh(`M${x} ${y}l-20-8 14 20Z`,d)).join('')+sh('M-46-106Q-46-148 4-148T56-108Q62-72 6-72T-46-106Z',k)+`<g>${sh('M2-146Q-40-150-44-190q42-2 50 40Z',d)}${sh('M6-146Q22-196 62-184q-8 40-52 40Z','#66bb6a')}${ln('M-34-180q20 8 34 28M50-176q-24 8-42 28','#2e7d32',2.400)}${spin('rotate','-4 4 -146;4 4 -146;-4 4 -146','2.4s')}</g>`+beastEye(-14,-108,13,'#2e7d32')+beastEye(28,-108,12,'#2e7d32')+ov(38,-88,3,2,INK,0)+ln('M-4-86q14 12 34 0',INK,2.800)+ov(-32,-90,8,5,'#ff8fa3',0)}},
+  zappit:{name:'Zappit',type:'spark',art:()=>{const k='#ffd43b',d='#f0a500';return sh('M-30-30l-42-4 20-18-24-10 36-20-4 20 24 6Z',d)+sh('M-34-14Q-44-72 2-74T36-14Q2 6-34-14Z',k)+ov(4,-36,20,24,'#fff8d6',2.400)+feet(d,26)+sh('M-24-124Q-58-176-36-190q26 8 34 60ZM22-128q10-52 36-62 18 16-12 66Z',k)+sh('M-36-182q8 2 14 16l-16 4ZM54-182q-10 2-16 16l16 6Z',INK,0)+sh('M-42-100Q-42-136 4-136T52-100Q52-68 4-68T-42-100Z',k)+beastEye(-14,-104,12,'#8a4b00')+beastEye(26,-104,12,'#8a4b00')+ov(-32,-86,9,7,'#ff6b4a',2)+ov(44,-86,9,7,'#ff6b4a',2)+ln('M-2-84q4 7 9 0 5 7 9 0',INK,2.600)}},
+  pebblor:{name:'Pebblor',type:'plain',art:()=>{const k='#b9bec9',d='#8d93a3';return sh('M-52-44l-30 4-6 30 26 8 16-18ZM52-44l30 4 6 30-26 8-16-18Z',d)+sh('M-58-30L-64-90-30-130 20-138 58-108 64-44 40-10-34-8Z',k)+sh('M20-138l38 30 6 64-24 34 4-60Z',d,0)+ln('M-30-130l14 20M20-138l-6 22M-64-90l22 6M-20-30l12-14 18 6',INK,2.400,.6)+feet(d,34)+sh('M-26-134l-6-28 22 16 8-28 14 28 20-16-4 32Z','#b197fc')+beastEye(-18,-88,12,'#495057')+beastEye(24,-90,12,'#495057')+ln('M-36-108l28 8M42-112l-28 10',INK,5)+sh('M-12-62q14-8 30 0l-4 12h-22Z','#5c1f2b',2.600)+ln('M-6-60v5M8-60v5','#fff',4)}},
+  flutter:{name:'Flutterby',type:'star',art:()=>{const k='#c79bff',d='#9157e0',wing=(m)=>`<g transform="scale(${m} 1)">${sh('M14-96C40-190 118-160 86-104 118-86 88-36 20-72Z','#f3d9fa')}${ov(62,-126,14,14,'#ffd43b',2.400)}${ov(58,-74,9,9,'#74c0fc',2.400)}</g>`;return `<g>${wing(1)}${wing(-1)}${sh('M-24-40Q-30-86 2-90T28-40Q18-14 2-14T-24-40Z',k)}${ln('M-20-52q22 10 44 0M-20-36q22 10 42 0',d,5)}${sh('M-38-108Q-38-144 2-144T42-108Q42-76 2-76T-38-108Z',k)}${ln('M-14-140q-6-28-28-30M18-140q6-28 28-30',INK,3.500)}${ov(-44,-171,8,8,'#ffd43b',2.400)}${ov(48,-171,8,8,'#ffd43b',2.400)}${beastEye(-12,-112,12,'#5b2a9d')}${beastEye(22,-112,12,'#5b2a9d')}${ln('M-4-90q8 8 18 0',INK,2.600)}${spin('translate','0 0;0 -12;0 0','1.8s')}</g>`}},
+  inkling:{name:'Inkwell',type:'water',art:()=>{const k='#5c6bc0',d='#3949ab';return [-44,-18,12,40].map((x,i)=>ln(`M${x*.5}-40Q${x} -20 ${x+(i<2?-16:16)}-4`,INK,17)+ln(`M${x*.5}-40Q${x} -20 ${x+(i<2?-16:16)}-4`,i%2?k:d,11)).join('')+sh('M-52-60Q-66-160 0-162T52-60Q0-26-52-60Z',k)+sh('M20-156Q60-134 52-60q-10 6-24 10 20-50-8-106Z',d,0)+ov(-24,-134,12,18,'#9fa8da',0)+beastEye(-18,-94,15,'#1a237e')+beastEye(24,-94,14,'#1a237e')+ov(3,-64,8,9,'#1a1f4d',2.600)}},
+  cindertail:{name:'Cindertail',type:'fire',art:()=>{const k='#d9480f',d='#a62f05';return flame(-66,-58,1.5,'#ff922b','#ffe066')+ln('M-38-34Q-70-30-66-62',INK,17)+ln('M-38-34Q-70-30-66-62',k,11)+sh('M-48-18Q-58-92 4-92T46-18Q4 6-48-18Z',k)+ov(2,-44,24,30,'#ffd8a8',2.400)+feet(d,34)+sh('M-24-138q-20-34 2-46 2 20 24 32ZM30-140q4-38 30-38-10 18-4 40Z',d)+sh('M-42-112Q-40-150 8-150T56-118L84-100Q80-76 40-74T-42-112Z',k)+beastEye(0,-116,12,'#ffb300')+ln('M-16-134l30 10',INK,5)+ov(68,-100,3,3,INK,0)+sh('M34-86q24 8 44-6-8 20-44 6Z','#fff',2.400)+[-20,0,20].map(x=>sh(`M${x-10}-148l10-20 8 20Z`,'#ffd43b',2.400)).join('')}},
+  solaris:{name:'Solaris',type:'fire',boss:'The Sun Phoenix',art:()=>{const wing=m=>`<g transform="scale(${m} 1)"><g>${sh('M20-108C60-200 130-232 178-216 150-198 156-190 170-186 140-170 138-160 154-152 120-142 116-128 132-114 96-108 82-92 92-72 62-78 36-72 22-64Z','#ff7a1a',3.500)}${sh('M26-104C60-170 104-194 140-196 116-176 122-166 130-160 104-150 100-136 108-124 80-116 68-104 72-88 52-90 38-84 28-76Z','#ffc928',0)}${sh('M30-98C50-138 72-154 96-160 80-138 84-128 88-124 66-116 56-104 56-92Z','#fff3a0',0)}${spin('rotate',`-7 20 -90;9 20 -90;-7 20 -90`,'1.6s')}</g></g>`;
+    return `<circle cy="-130" r="120" fill="url(#g-glow)">${anim_('r','110;140;110','2s')}</circle>`+wing(1)+wing(-1)+[-26,0,26].map((x,i)=>flame(x*1.6,-12,1.2+(i===1?.6:0))).join('')+sh('M-42-50Q-54-128 0-132T42-50Q22-18 0-18T-42-50Z','#ff922b',3.500)+sh('M-24-48q-6-52 24-56t24 56q-24 22-48 0Z','#ffe066',2.400)+ln('M-12-84l12 10 12-10M-14-66l14 12 14-12','#f08c00',3)+[[-18,-18],[18,-18]].map(([x,y])=>ln(`M${x} ${y-14}v22M${x-12} ${y+12}l12-6 12 6`,'#b45309',6)).join('')+sh('M-10-190Q-44-222-28-248q4 24 22 28Q-10-256 16-268q-8 28 4 40 6-20 28-22-18 20-12 48Z','#ff6b1a',3.500)+sh('M-36-154Q-38-198 2-198T42-154Q40-118 2-118T-36-154Z','#ffb03a',3.500)+beastEye(-16,-160,12,'#d9480f')+beastEye(20,-160,12,'#d9480f')+ln('M-34-180l28 12M38-180l-28 12',INK,5.500)+sh('M-10-144l12-6 14 6-12 24Z','#ffd43b',3)+ln('M-8-142h22',INK,2)}},
+  aurorion:{name:'Aurorion',type:'star',boss:'The Sky Dragon',art:()=>{const k='#5f7cf0',d='#3b4cc0',wing=m=>`<g transform="scale(${m} 1)"><g>${sh('M22-112L84-224 112-184 176-204 160-160 188-130 146-128 150-92 112-104 98-64 34-66Z','#7b4fe0',3.500)}${sh('M32-102L84-200 100-166 156-182 142-150 162-134 130-132 132-108 104-118 90-84 42-82Z','#63e6c8',0)}${ln('M30-104L84-224M30-100l150-102M30-94l154-36M30-88l116-6',INK,3)}${spin('rotate','-5 24 -92;8 24 -92;-5 24 -92','2.2s')}</g></g>`;
+    return `<circle cy="-130" r="130" fill="url(#g-glow)">${anim_('r','118;150;118','2.6s')}</circle>`+wing(1)+wing(-1)+ln('M-20-30Q-110-4-112-66q0-30 28-26',INK,26)+ln('M-20-30Q-110-4-112-66q0-30 28-26',k,19)+sh('M-86-108l8 24-26-2Z','#63e6c8')+sh('M-48-18Q-64-118 0-124T48-18Q0 10-48-18Z',k,3.500)+sh('M-24-22q-10-70 24-86t24 86q-24 16-48 0Z','#c5d0ff',2.400)+ln('M-20-46h40M-22-66h44M-18-86h36',d,3,.7)+feet(d,36)+sh('M-34-184q-34-16-36-56 30 8 48 36ZM34-184q34-16 36-56-30 8-48 36Z','#ffe066',3)+sh('M-42-150Q-44-200 0-200T42-150L30-118Q0-102-30-118Z',k,3.500)+sh('M-24-134Q0-148 24-134L20-116Q0-106-20-116Z','#c5d0ff',2.400)+beastEye(-18,-160,12,'#00bfa5')+beastEye(18,-160,12,'#00bfa5')+ln('M-36-178l28 10M36-178l-28 10',INK,5)+ov(-8,-128,2.500,2.500,INK,0)+ov(8,-128,2.500,2.500,INK,0)+sh('M-14-118l5 10 5-9M4-117l5 9 5-10','#fff',2)+sh('M0-226l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z','#63e6c8',3)}}
+};
+const beast=id=>BEASTS[id].art();
+const beastIcon=(id,cls='')=>`<svg class="beast ${cls}" viewBox="${BEASTS[id].boss?'-195 -275 390 290':'-95 -200 190 215'}" aria-hidden="true">${beast(id)}</svg>`;
+const STARTERS={emberpup:['tackle','ember'],bubblet:['tackle','splash'],sproutle:['tackle','leaf']};
+const LEARN={fire:['flare','roar','zap','inferno','comet'],water:['wave','roar','twinkle','geyser','comet'],leaf:['vine','roar','zap','bloom','comet']};
+/* each grade's ladder: [creature, energy, hit, arena] */
+const LADDERS={1:[['pebblor',34,5,'meadow'],['flutter',42,6,'woods'],['zappit',50,7,'meadow'],['inkling',60,8,'lake'],['solaris',120,10,'sun']],
+  2:[['cindertail',60,9,'cave'],['zappit',72,10,'lake'],['flutter',84,11,'woods'],['pebblor',96,12,'cave'],['aurorion',170,14,'sky']]};
+let battler={partner:'',moves:[],xp:0,beat:{1:0,2:0}};try{Object.assign(battler,JSON.parse(localStorage.getItem('kk-battle')||'{}'))}catch(e){}
+const keepBattle=()=>{try{localStorage.setItem('kk-battle',JSON.stringify(battler))}catch(e){}};
+const bLevel=()=>1+Math.floor(battler.xp/40),maxHp=()=>40+bLevel()*6;
+const ladderOpen=g=>g===1||unlimited()||inPreview()||gradeNow()===2||graduated(1);
+/* every subject of the grade takes a turn */
+let subjectTurn=0;
+function battleQuestion(g,L){
+  const courses=COURSES.filter(c=>c[2]===g),c=courses[subjectTurn++%courses.length],u=c[3]+r(0,c[4]-1),i=r(0,units[u][1].length-1),id=u+'-'+i;
+  return {id,subject:c[1],q:fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||''))};
+}
+/* ---- the arenas ---- */
+function arenaArt(kind){
+  const sets={meadow:['#8fd3ff','#e6f7ff','#8ce99a','#51cf66'],woods:['#a5d8ff','#e9fac8','#69db7c','#2f9e44'],lake:['#74c0fc','#d0ebff','#96f2d7','#20c997'],cave:['#5c4a72','#a68bb8','#b39a86','#7d6655'],sun:['#7a1f3d','#ffb347','#d9774a','#a8432a'],sky:['#0b1040','#4b3f9e','#8fa0e8','#4c5ac0']}[kind];
+  const [top,low,ground,dark_]=sets,night=kind==='sky'||kind==='cave';
+  let s=`<linearGradient id="arena-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${low}"/></linearGradient><rect width="900" height="300" fill="url(#arena-sky)"/>`;
+  if(night)s+=many(40,i=>`<circle cx="${(i*197)%890+5}" cy="${(i*61)%190+8}" r="${i%3?1.6:2.8}" fill="#fff">${anim_('opacity','1;.2;1',`${1.4+i%5*.4}s`)}</circle>`);
+  else s+=[[110,58,1],[520,44,.7],[760,86,.85]].map(([x,y,k],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g fill="#fff">${ov(0,0,46,20,'#fff',0)}${ov(30,-12,30,22,'#fff',0)}${ov(-24,-6,24,16,'#fff',0)}${spin('translate','-18 0;18 0;-18 0',`${16+i*5}s`)}</g></g>`).join('');
+  if(kind==='sun')s+=`<circle cx="450" cy="190" r="190" fill="url(#g-glow)"/>`+ov(450,200,80,80,'#ffd43b',0)+many(14,i=>`<path d="M450 200L${450+620*Math.cos(Math.PI+i/13*Math.PI)} ${200+620*Math.sin(Math.PI+i/13*Math.PI)}" stroke="#ffe066" stroke-width="22" opacity=".16">${anim_('opacity','.08;.26;.08',`${2+i%3}s`)}</path>`);
+  if(kind==='sky')s+=['#63e6c8','#a979f0','#74c0fc'].map((k,i)=>`<path d="M-20 ${70+i*38}q240 ${-80+i*20} 470 0t470 -10" stroke="${k}" stroke-width="26" opacity=".35" fill="none" stroke-linecap="round">${anim_('opacity','.15;.5;.15',`${3+i}s`)}</path>`).join('');
+  s+=sh(`M-10 250q130-130 260-30 110-120 240-10 150-110 270 0 90-50 150 10v90H-10Z`,shade(dark_,-10),0)+sh('M-10 270q230-70 460-20t460-30v90H-10Z',dark_,2.400);
+  if(kind==='woods'||kind==='meadow')s+=many(9,i=>{const x=i*112+20,y=262+(i*37)%24;return kind==='woods'||i%3===0?at_(x,y,rc(-7,-22,14,24,'#8a5a2b',3,2.400)+sh('M-32-18L0-82 32-18Z','#2f9e44')+sh('M-26-44L0-100 26-44Z','#40c057'),.9):''});
+  if(kind==='cave')s+=many(10,i=>sh(`M${i*96} 0h${46+i%3*14}l${-24} ${50+i*37%60}Z`,'#4a3a5e',2.400))+[[90,240],[800,226],[520,236]].map(([x,y])=>sh(`M${x-16} ${y+30}l6-46 12-16 12 24-6 38Z`,'#63e6c8')).join('');
+  s+=`<path d="M0 282q450-44 900 0v140H0Z" fill="${ground}"/><path d="M0 282q450-44 900 0" fill="none" stroke="${INK}" stroke-width="3"/>`+many(5,i=>ln(`M${450+(i-2)*60} 268L${450+(i-2)*300} 420`,shade(ground,-22),3,.6))+ln('M40 330q400-28 820 0M10 385q420-30 880 0',shade(ground,-22),3,.6);
+  if(kind==='meadow')s+=many(16,i=>{const x=(i*233)%880+10,y=300+(i*71)%112;return at_(x,y,ov(-6,0,5,5,'#fff',1.600)+ov(6,0,5,5,'#fff',1.600)+ov(0,-6,5,5,'#fff',1.600)+ov(0,5,5,5,'#fff',1.600)+ov(0,0,4,4,'#ffd43b',1.600))});
+  if(kind==='lake')s+=ov(800,372,130,30,'#74c0fc')+ov(770,368,22,7,'#40c057',2.400);
+  return s;
+}
+const platform=(x,y,w,top)=>ov(x,y+14,w,w*.27,shade(top,-70))+ov(x,y,w,w*.27,top)+ov(x,y,w*.76,w*.19,shade(top,30),2)+soft(x,y+2,w*.5,w*.11);
+/* ---- the lobby ---- */
 function battle(){
-  if(!battleOpen()){questLocked();return}
-  const rival=pick(LANDS.flatMap(l=>l.who).filter(c=>c[0]!==quest.buddy)),buddy=creatureInfo(quest.buddy),me=run,me_=pal;
-  const full_=[5,6];let mine=full_[0],theirs=full_[1];
-  el(`<section><span class="small">Battle Arena · ${quest.wins||0} won</span><h1>${rival[0]} wants to battle!</h1></section>`);
-  const stage=el(`<div class="duel"><svg viewBox="0 0 900 420" role="img" aria-label="Battle with ${rival[0]}">${scene(LANDS.findIndex(l=>l.who.includes(rival)))}${pad(240,352,190,'#ffd8a8')}${pad(670,178,135,'#d0bfff')}<g transform="translate(160 170)">${figure(me_,HATS[purse.on.hat]||'','stand').replace('<svg ','<svg width="160" height="200" ')}</g>${buddy?`<g transform="translate(345 300)">${creature(buddy,true)}</g>`:''}<g transform="translate(670 112)"><g class="wild">${creature(rival,false)}</g></g><g class="meters"></g><g class="magic"></g></svg></div>`);
-  const svg=stage.firstChild,wild=svg.querySelector('.wild'),magic=svg.querySelector('.magic');
-  const meter=(x,y,now,max,name)=>`<rect x="${x}" y="${y+5}" width="264" height="74" rx="20" fill="#000" opacity=".2"/><rect x="${x}" y="${y}" width="264" height="74" rx="20" fill="#fff" stroke="#343a40" stroke-width="3"/>${txt(x+132,y+29,23,name+'  '+now+'/'+max,'#212529')}<rect x="${x+18}" y="${y+42}" width="228" height="18" rx="9" fill="#dee2e6"/><rect x="${x+18}" y="${y+42}" width="${228*now/max}" height="18" rx="9" fill="${now/max>.4?'#40c057':'#fa5252'}"/><rect x="${x+18}" y="${y+42}" width="${228*now/max}" height="18" rx="9" fill="url(#g-dark)"/>`;
-  const meters=()=>svg.querySelector('.meters').innerHTML=meter(20,18,theirs,full_[1],rival[0])+meter(616,326,mine,full_[0],'You');meters();
-  const box=el('<section class="card" aria-live="polite"></section>');
-  const fly=(from,to,colour,size,then)=>{const t0=performance.now(),dur=calm.matches?1:700;
-    const step=now=>{if(me!==run)return;const k=Math.min(1,(now-t0)/dur);
-      magic.innerHTML=k<1?[0,1,2,3,4].map(i=>{const j=Math.max(0,k-i*.06);return `<circle cx="${from[0]+(to[0]-from[0])*j}" cy="${from[1]+(to[1]-from[1])*j-Math.sin(j*Math.PI)*110}" r="${size*7+8-i*3}" fill="${colour}" opacity="${1-i*.17}"/>`}).join(''):'';
-      if(k<1)requestAnimationFrame(step);else then()};requestAnimationFrame(step)};
-  const shake=node=>{if(calm.matches)return;const t0=performance.now(),base=node.getAttribute('transform')||'';const step=now=>{const k=(now-t0)/450;node.setAttribute('transform',k<1?`${base} translate(${Math.sin(k*30)*14} 0)`:base);if(k<1&&me===run)requestAnimationFrame(step)};requestAnimationFrame(step)};
-  const end=won=>{if(won){quest.wins=(quest.wins||0)+1;quest.xp+=20;keepQuest();earn(8);sfx('jingle')}
-    box.innerHTML=`<h2>${won?'You win!':'Good try!'}</h2><p>${won?'8 coins and 20 XP.':rival[0]+' won this one. Try again.'}</p><button type="button" class="solid">Battle again</button><a class="btn" href="#quest">Back to the map</a>`;
-    box.querySelector('button').onclick=()=>render();if(pal.sound)speak(won?'You win! Great job.':'Good try. Battle again.')};
-  const turn=note=>{box.innerHTML=`<h2>${note||'Pick your move'}</h2><div class="moves">${MOVES.map(([n,p,,c,d],i)=>`<button type="button" data-m="${i}" style="--move:${c}"><b>${n}</b><span>${d} · ${'★'.repeat(p)}</span></button>`).join('')}</div>`;
-    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>attack(MOVES[+b.dataset.m]))};
-  const attack=([name,power,L,colour])=>{
-    const u=pick([...gradeUnits(1),...gradeUnits(2)].slice(-7)),i=r(0,units[u][1].length-1),id=u+'-'+i,q=fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||''));
-    window.lastQ=q;question(box,q,id,()=>{},true,'Next');
+  if(!battler.partner||!BEASTS[battler.partner]){
+    el('<section><h1>Pick your partner</h1></section>');
+    const box=el(`<div class="picks">${Object.keys(STARTERS).map(id=>`<button type="button" data-pick="${id}" style="--move:${TYPES[BEASTS[id].type][1]}">${beastIcon(id)}<b>${BEASTS[id].name}</b><span>${TYPES[BEASTS[id].type][0]}</span></button>`).join('')}</div>`);
+    box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{battler.partner=b.dataset.pick;battler.moves=[...STARTERS[b.dataset.pick]];keepBattle();sfx('jingle');render()});
+    hear('Pick your battle partner.');return;
+  }
+  const me_=BEASTS[battler.partner];
+  el('<section><h1>Battle Arena</h1></section>');
+  el(`<section class="card partner">${beastIcon(battler.partner)}<div><h2>${me_.name}</h2><p>Level ${bLevel()} · ${maxHp()} energy</p><p class="small">${battler.moves.map(m=>MOVEDEX[m][0]).join(' · ')}</p></div></section>`);
+  [1,2].forEach(g=>{const open=ladderOpen(g),beat=battler.beat[g]||0;
+    el(`<h2>Grade ${g}${open?'':' 🔒'}</h2>`);
+    if(!open){el('<p>Finish grade 1 to open these.</p>');return}
+    const row=el(`<div class="ladder">${LADDERS[g].map(([id,hp],n)=>{const b=BEASTS[id],ok=n<=beat||unlimited();return `<button type="button" data-fight="${g}-${n}" class="${b.boss?'boss':''}" ${ok?'':'disabled'} aria-label="${ok?(b.boss?'Legendary '+b.name:b.name)+(n<beat?', beaten':''):'Locked'}">${beastIcon(id,ok?'':'dim')}<b>${ok||b.boss?b.name:'?'}</b><span>${b.boss?'★ Legendary':n<beat?'✓ Beaten':ok?'Battle!':'🔒'}</span></button>`}).join('')}</div>`);
+    row.querySelectorAll('[data-fight]').forEach(x=>x.onclick=()=>{location.hash='battle-'+x.dataset.fight})});
+}
+/* ---- one battle ---- */
+function fight(g,n){
+  if(!battler.partner||!ladderOpen(g)||(n>(battler.beat[g]||0)&&!unlimited())){location.hash='battle';return}
+  const [foeId,foeHp,foeHit,where_]=LADDERS[g][n],foe=BEASTS[foeId],pal_=BEASTS[battler.partner],me=run;
+  let mine=maxHp(),theirs=foeHp,busy=false;
+  const wait=ms=>new Promise(ok=>setTimeout(ok,calm.matches?30:ms));
+  el(`<section><h1 class="tucked">${foe.boss?foe.name+', '+foe.boss:'A wild '+foe.name}</h1></section>`);
+  const AT={me:[230,372],foe:[665,268]},size={me:1,foe:foe.boss?.9:.82};
+  const stage=el(`<div class="duel arena3d"><svg viewBox="0 0 900 420" role="img" aria-label="${pal_.name} battles ${foe.name}"><g class="cam">${arenaArt(where_)}${platform(665,268,150,where_==='sky'?'#c5d0ff':'#ffe8a1')}${platform(230,372,190,where_==='sky'?'#c5d0ff':'#ffd8a8')}<g transform="translate(${AT.foe}) scale(${-size.foe} ${size.foe})"><g class="actor foe"><g class="tintme">${beast(foeId)}</g></g></g><g transform="translate(${AT.me}) scale(${size.me})"><g class="actor me"><g class="tintme">${beast(battler.partner)}</g></g></g><g class="magic"></g></g><g class="meters"></g><g class="banner"></g></svg></div>`);
+  const svg=stage.firstChild,cam=svg.querySelector('.cam'),magic=svg.querySelector('.magic'),banner=svg.querySelector('.banner'),actor={me:svg.querySelector('.actor.me'),foe:svg.querySelector('.actor.foe')};
+  const meter=(x,y,now,max,name,type,sub)=>{const k=Math.max(0,now/max);return `<g transform="translate(${x} ${y})">${rc(0,0,300,sub?84:66,'#fffdf7',18,4)}${ov(28,24,13,13,TYPES[type][1],2.600)}<text x="50" y="32" font-size="24" font-weight="900" fill="#212529">${name}</text><text x="284" y="31" font-size="18" font-weight="800" text-anchor="end" fill="#495057">${sub||''}</text>${rc(16,44,268,15,'#dee2e6',7,2.600)}<rect x="18" y="46" width="${264*k}" height="11" rx="5.500" fill="${k>.5?'#40c057':k>.22?'#fab005':'#fa5252'}"/>${sub?`<text x="284" y="78" font-size="17" font-weight="800" text-anchor="end" fill="#212529">${now} / ${max}</text>`:''}</g>`};
+  let shown={me:mine,foe:theirs};
+  const meters=()=>svg.querySelector('.meters').innerHTML=meter(14,14,Math.round(shown.foe),foeHp,foe.name,foe.type,'')+meter(586,322,Math.round(shown.me),maxHp(),pal_.name,pal_.type,'Lv '+bLevel());
+  meters();
+  const box=el('<section class="card battlebox" aria-live="polite"></section>');
+  /* run a little animation for ms milliseconds */
+  const play=(ms,fn)=>new Promise(ok=>{if(calm.matches){fn(1);ok();return}const t0=performance.now();const step=now=>{if(me!==run){ok();return}const k=Math.min(1,(now-t0)/ms);fn(k);if(k<1)requestAnimationFrame(step);else ok()};requestAnimationFrame(step)});
+  const pose=(who,x=0,y=0,sx=1,sy=1,rot=0)=>actor[who].setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${sx} ${sy})`);
+  const look=(k,dy=0)=>cam.setAttribute('transform',`translate(${450*(1-k)} ${250*(1-k)-dy}) scale(${k})`);
+  const say=(text,colour='#fff',ms=900)=>{banner.innerHTML=`<text x="450" y="200" font-size="54" font-weight="900" text-anchor="middle" fill="${colour}" stroke="${INK}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">${text}</text>`;return wait(ms).then(()=>{banner.innerHTML=''})};
+  const star_=(x,y,r_,fill)=>`<path d="${[...Array(10)].map((_,i)=>{const t=i*Math.PI/5-Math.PI/2,d=i%2?r_*.45:r_;return (i?'L':'M')+(x+d*Math.cos(t)).toFixed(1)+' '+(y+d*Math.sin(t)).toFixed(1)}).join('')}Z" fill="${fill}" stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"/>`;
+  /* what a move looks like on its way from a to b */
+  function effect(kind,type,a,b,k){
+    const c=TYPES[type][1],lerp=j=>[a[0]+(b[0]-a[0])*j,a[1]+(b[1]-a[1])*j-Math.sin(j*Math.PI)*70],orb=(j,r_)=>{const [x,y]=lerp(j);return type==='fire'?flame(x,y+r_,r_/34):ov(x,y,r_,r_,c,3.500)+ov(x-r_*.3,y-r_*.3,r_*.34,r_*.34,'#fff',0)};
+    if(kind==='ball')return [4,3,2,1].map(i=>`<g opacity="${1-i*.2}">${orb(Math.max(0,k-i*.07),34-i*5)}</g>`).join('')+orb(k,38);
+    if(kind==='leaves')return many(14,i=>{const j=Math.max(0,Math.min(1,k*1.5-i*.035));if(!j||j===1)return '';const [x,y]=lerp(j);return `<g transform="translate(${x+Math.sin(i*2+k*9)*30} ${y+Math.cos(i*3+k*8)*30}) rotate(${k*720+i*47})">${sh('M-18 0Q0-16 18 0 0 16-18 0Z',i%3?'#51cf66':'#94d82d',2.600)}${ln('M-14 0h26','#2b8a3e',2)}</g>`});
+    if(kind==='stars')return many(9,i=>{const j=Math.max(0,Math.min(1,k*1.5-i*.06));if(!j||j===1)return '';const [x,y]=lerp(j);return star_(x+Math.sin(i*5)*38,y+Math.cos(i*7)*38,14+i%3*6,i%2?'#ffd43b':'#e5b3ff')});
+    if(kind==='bolt'){if(k<.25)return '';const [x,y]=[b[0],b[1]],j=Math.floor(k*14)%2?14:-14;return `<rect x="-200" y="-200" width="1300" height="820" fill="#fff8c0" opacity="${Math.floor(k*14)%2?.35:0}"/>`+sh(`M${x-10+j} -30L${x+34} ${y-150}H${x+6}L${x+50} ${y-70}H${x+18}L${x} ${y+40} ${x-14} ${y-62}H${x+8}L${x-46} ${y-146}H${x-18}Z`,'#ffe033',4)}
+    if(kind==='pillar'){const h=Math.sin(Math.min(1,k*1.2)*Math.PI);return [-46,0,46].map((dx,i)=>type==='water'?sh(`M${b[0]+dx-24} ${b[1]+50}Q${b[0]+dx-34} ${b[1]-150*h} ${b[0]+dx} ${b[1]-180*h*(i===1?1.3:1)}q34 ${40*h} 24 ${230*h}Z`,i===1?'#74c0fc':'#4dabf7'):flame(b[0]+dx,b[1]+56,h*(i===1?3.6:2.6))).join('')}
+    if(kind==='wave'){const [x]=lerp(k);return sh(`M${x-150} ${b[1]+70}Q${x-90} ${b[1]-130} ${x+10} ${b[1]-90}q50 24 24 66-6-40-38-32-28 12-14 66Z`,'#4dabf7',4)+ln(`M${x-90} ${b[1]-60}q40-44 90-30`,'#e7f5ff',9)+many(7,i=>ov(x+10+i*14,b[1]-90+((i*41)%70),7,7,'#d0ebff',2.400))}
+    if(kind==='meteor'){const x=b[0]-330*(1-k),y=b[1]-360*(1-k);return ln(`M${x-120} ${y-130}L${x} ${y}`,'#e5b3ff',34,.5)+ln(`M${x-80} ${y-88}L${x} ${y}`,'#ffd43b',20,.8)+star_(x,y,44,'#ffe066')}
+    if(kind==='ring')return [0,.18,.36].map(d=>{const j=k-d;return j>0&&j<.8?`<circle cx="${a[0]+(b[0]-a[0])*j*1.2}" cy="${a[1]+(b[1]-a[1])*j*1.2}" r="${20+j*120}" fill="none" stroke="#fff" stroke-width="${10*(1-j)}"/>`:''}).join('');
+    if(kind==='slash'){return k<.3?'':[0,1,2].map(i=>ln(`M${b[0]-90+i*36} ${b[1]-80}q${80*Math.min(1,(k-.3)*2)} ${20} ${100*Math.min(1,(k-.3)*2)} ${150*Math.min(1,(k-.3)*2)}`,'#fff',13-i*2)+ln(`M${b[0]-90+i*36} ${b[1]-80}q${80*Math.min(1,(k-.3)*2)} ${20} ${100*Math.min(1,(k-.3)*2)} ${150*Math.min(1,(k-.3)*2)}`,c,5)).join('')}
+    return '';
+  }
+  async function attack(by,[name,type,power,,kind]){
+    const to=by==='me'?'foe':'me',dir=by==='me'?1:-1,a=[AT[by][0]+dir*60,AT[by][1]-90],b=[AT[to][0],AT[to][1]-80],target=by==='me'?foe:pal_;
+    await say(`${(by==='me'?pal_:foe).name} used ${name}!`,'#fff',700);
+    // wind up, then strike
+    await play(330,k=>{pose(by,-Math.sin(k*Math.PI/2)*34,0,1+k*.08,1-k*.12);look(1+k*.1)});
+    sfx(by==='me'?'yay':'tap');
+    if(kind==='dash'){await play(260,k=>pose(by,-34+k*(by==='me'?360:250),-Math.sin(k*Math.PI)*60*(by==='me'?1:-.2)+k*(by==='me'?-70:-110),1,1,k*10))}
+    else{play(240,k=>pose(by,-34+Math.sin(k*Math.PI)*90,-Math.sin(k*Math.PI)*24));await play(kind==='bolt'||kind==='pillar'?850:680,k=>{magic.innerHTML=effect(kind,type,a,b,k)})}
+    magic.innerHTML='';
+    // the hit
+    const mult=BEATS[type]===target.type?1.5:BEATS[target.type]===type?.7:1,dmg=Math.max(1,Math.round(power*mult)),hp=to==='me'?mine:theirs,after=Math.max(0,hp-dmg);
+    if(to==='me')mine=after;else theirs=after;
+    sfx('oops');const burst=c_=>star_(b[0],b[1],30+c_*70,'#fff')+star_(b[0],b[1],18+c_*40,TYPES[type][1]);
+    await play(560,k=>{magic.innerHTML=k<.45?burst(k/.45):'';const j=(1-k)*26;pose(to,Math.sin(k*40)*j-(1-k)*16,0,1-(k<.3?.08:0),1+(k<.3?.08:0));look(1.1-k*.1,Math.sin(k*46)*j*.5);
+      actor[to].style.filter=k<.5&&Math.floor(k*16)%2?'brightness(2.4)':'';
+      magic.innerHTML+=`<text x="${b[0]}" y="${b[1]-80-k*50}" font-size="${mult>1?70:56}" font-weight="900" text-anchor="middle" fill="${mult>1?'#ffd43b':'#fff'}" stroke="#c92a2a" stroke-width="10" paint-order="stroke" stroke-linejoin="round">-${dmg}</text>`;
+      shown[to]=hp+(after-hp)*Math.min(1,k*1.6);meters();if(by!=='me'||kind==='dash')pose(by,(1-k)*(kind==='dash'?200:0),(1-k)*(kind==='dash'?-60:0))});
+    magic.innerHTML='';actor[to].style.filter='';pose('me');pose('foe');look(1);shown[to]=after;meters();
+    if(mult>1)await say('Super effective!','#ffd43b',800);else if(mult<1)await say('Not very strong…','#ced4da',700);
+  }
+  const faint=who=>play(700,k=>{pose(who,0,k*70,1,1-k*.7);actor[who].style.opacity=1-k});
+  const foeMove=()=>{const pool={fire:['ember','flare','tackle'],water:['splash','wave','tackle'],leaf:['leaf','vine','tackle'],spark:['zap','tackle'],star:['twinkle','stars','tackle'],plain:['tackle','roar']}[foe.type].filter(m=>MOVEDEX[m]);
+    const big=foe.boss?pick(foe.type==='fire'?['inferno','flare','roar']:['comet','twinkle','geyser']):pick(pool),m=MOVEDEX[big];return [m[0],m[1],foeHit,m[3],m[4]]};
+  const choose=()=>{busy=false;box.innerHTML=`<h2>What should ${pal_.name} do?</h2><div class="moves">${battler.moves.map((m,i)=>{const [name,type,power,L]=MOVEDEX[m];return `<button type="button" data-m="${i}" style="--move:${TYPES[type][1]}"><b>${name}</b><span>${TYPES[type][0]} · ${power} power</span><span>${['Easy','Medium','Hard'][L]} question</span></button>`}).join('')}</div><a class="btn" href="#battle">Run away</a>`;
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>ask(MOVEDEX[battler.moves[+b.dataset.m]]))};
+  function ask(move){
+    if(busy)return;busy=true;
+    const {id,subject,q}=battleQuestion(g,move[3]);
+    window.lastQ=q;question(box,q,id,()=>{},true,'Next');box.insertAdjacentHTML('afterbegin',`<p class="small">${subject} · for ${move[0]}</p>`);
     box.querySelectorAll('.row button').forEach(b=>{const old=b.onclick;b.onclick=()=>{const had=box.querySelector(':scope>button:last-child');old();
       const next=box.querySelector(':scope>button:last-child');if(!next||next===had||next.textContent!=='Next')return;
-      const ok=b.textContent===String(q.a);next.textContent=ok?`Cast ${name}`:`${rival[0]}'s turn`;
-      next.onclick=()=>{next.disabled=true;stage.scrollIntoView({block:'nearest'});
-        if(ok){sfx('yay');fly([300,230],[670,112],colour,power,()=>{theirs=Math.max(0,theirs-power);meters();shake(wild.parentNode);setTimeout(()=>{if(me===run)theirs?turn(`${name} hit!`):end(true)},500)})}
-        else{sfx('oops');fly([670,112],[240,240],'#868e96',1,()=>{mine=Math.max(0,mine-1);meters();setTimeout(()=>{if(me===run)mine?turn('Your turn again'):end(false)},500)})}}}})};
-  turn();
+      const ok=b.textContent===String(q.a);next.textContent=ok?`Use ${move[0]}!`:'Keep going';
+      next.onclick=async()=>{next.disabled=true;stage.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+        if(ok)await attack('me',move);else await say('The move missed!','#ced4da',900);
+        if(me!==run)return;if(theirs<=0){await faint('foe');return end(true)}
+        await wait(350);await attack('foe',foeMove());
+        if(me!==run)return;if(mine<=0){await faint('me');return end(false)}
+        choose()}}});
+  }
+  function end(won){
+    if(me!==run)return;
+    const before=bLevel(),first=won&&n===(battler.beat[g]||0);
+    if(won){battler.xp+=foe.boss?120:40;if(first)battler.beat[g]=n+1;earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
+    keepBattle();
+    box.innerHTML=`<h2>${won?(foe.boss?'🏆 You beat the legendary '+foe.name+'!':'You won!'):'Good try!'}</h2><p>${won?(foe.boss?'You are a Grade '+g+' champion. 30 coins!':foe.name+' is worn out. 8 coins!'):foe.name+' won this time. Your partner got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}<div class="learn"></div><a class="btn solid" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
+    box.querySelector('.again').onclick=()=>render();
+    if(bLevel()>before)teach(box.querySelector('.learn'));
+    if(pal.sound)speak(won?'You won! Great job.':'Good try. Battle again.');
+  }
+  /* a new move: keep four, so one may have to be forgotten */
+  function teach(spot_){
+    const m=LEARN[pal_.type].find(k=>!battler.moves.includes(k)&&!(battler.skipped||[]).includes(k));if(!m)return;
+    const [name,type,power]=MOVEDEX[m],full_=battler.moves.length>=4;
+    spot_.innerHTML=`<p><b>${pal_.name} wants to learn ${name}!</b> (${TYPES[type][0]} · ${power} power)</p>${full_?'<p>Pick a move to forget.</p>':''}<div class="row chips">${full_?battler.moves.map((k,i)=>`<button type="button" data-forget="${i}">Forget ${MOVEDEX[k][0]}</button>`).join(''):`<button type="button" data-learn>Learn ${name}</button>`}<button type="button" data-skip>Not now</button></div>`;
+    const done_=text=>{keepBattle();spot_.innerHTML=`<p><b>${text}</b></p>`;sfx('jingle')};
+    spot_.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>{const old=MOVEDEX[battler.moves[+b.dataset.forget]][0];battler.moves[+b.dataset.forget]=m;done_(`Forgot ${old} and learned ${name}!`)});
+    const learn_=spot_.querySelector('[data-learn]');if(learn_)learn_.onclick=()=>{battler.moves.push(m);done_(`Learned ${name}!`)};
+    spot_.querySelector('[data-skip]').onclick=()=>{spot_.innerHTML=''};
+  }
+  /* they arrive */
+  (async()=>{busy=true;box.innerHTML='<h2>Get ready…</h2>';
+    if(!calm.matches){actor.foe.style.opacity=0;
+      if(foe.boss){const dim=k=>banner.innerHTML=`<rect width="900" height="420" fill="#0b0620" opacity="${k}"/>`;dim(.85);await say('A legendary appears…','#ffd43b',1300);sfx('jingle');
+        await play(1100,k=>{actor.foe.style.opacity=k;pose('foe',0,-(1-k)*260);look(1.45-k*.35,-(1-k)*60)});
+        await play(700,k=>{magic.innerHTML=effect('ring',foe.type,[AT.foe[0],AT.foe[1]-130],[AT.foe[0]-200,AT.foe[1]],k);pose('foe',0,0,1+Math.sin(k*Math.PI)*.18,1+Math.sin(k*Math.PI)*.18);look(1.1-k*.1,Math.sin(k*60)*8)});magic.innerHTML='';await say(foe.name.toUpperCase()+'!','#ffd43b',1100)}
+      else await play(600,k=>{actor.foe.style.opacity=k;pose('foe',-(1-k)*240,-Math.sin(k*Math.PI)*40)});
+      actor.foe.style.opacity=1;await play(500,k=>pose('me',-(1-k)*260,-Math.sin(k*Math.PI)*70));pose('me');pose('foe');look(1)}
+    if(me===run)choose()})();
 }
 const unitAt={};
 let pickOpen=false;
@@ -2465,6 +2626,8 @@ function render(){
     encounter(+h.slice(6));
   }else if(h==='battle'){
     battle();
+  }else if(/^battle-[12]-[0-4]$/.test(h)){
+    fight(+h[7],+h[9]);
   }else if(h==='games'){
     hub();
   }else if(Object.values(SUBJECT_GAMES).some(c=>c.route===h)){
@@ -2553,7 +2716,7 @@ const soundLabel=()=>{soundBtn.innerHTML=pal.sound?'🔊':'🔇';soundBtn.setAtt
 soundBtn.onclick=()=>{pal.sound=!pal.sound;keep();soundLabel();if(pal.sound)sfx('yay');else hush()};
 /* the bottom bar: five places, a picture and one word each */
 document.getElementById('dock').innerHTML=PLACES.map(([h,k,n])=>`<a href="#${h}" data-k="${k}">${art(k)}<span>${n}</span></a>`).join('');
-const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^(quest|battle)/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
+const dockNow=()=>{const h=location.hash.slice(1)||'start',k=h==='start'?'home':/^(home|lesson|quiz|today)/.test(h)?'learn':/^battle/.test(h)?'play':/^quest/.test(h)?'quest':/^(cafe|shop|restaurant)/.test(h)?'shop':/^(grown|parent|teacher|report|about|login|scripts|worksheets|preview|helper)/.test(h)?'':'play';
   document.querySelectorAll('#dock a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))};
 addEventListener('hashchange',dockNow);dockNow();soundLabel();drawIcons(document.querySelector('header'));
 addEventListener('hashchange',render);render();wake();document.getElementById('helpbtn').onclick=openHelp;

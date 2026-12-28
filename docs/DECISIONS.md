@@ -20,3 +20,6 @@
 - Characters (28 Dec): he found big eyes and the old pets creepy. Cute, flat, clean-outline comic style (Bitstrips as inspiration), with dogs and cats that look like real dogs and cats. A customisable person is wanted too.
 - Graphics (27 Dec): he wants depth and shadows but light on memory. Pictures instead of small line icons for games. The helper shown on the home page is the child's own pet.
 - Answer feedback (27 Dec): green/grey buttons, pulsing next button, pictures for carrying and reading.
+- 28 Dec: art should look like professional children's animation, detailed and properly drawn, never plain rectangles and circles. Club Penguin is the reference for rooms (front view, walk and use things), Pokemon for battles.
+- 28 Dec: battles need no age limit; each grade fights at its own level up to its own legendary. Sparkle Quest still opens after grade 2.
+- 28 Dec: no emojis as pictures; draw them.

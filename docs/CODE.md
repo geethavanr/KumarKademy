@@ -58,12 +58,11 @@ A child's typed name is never spoken. Chimes and jingles are made in the browser
 Every lesson's question maker takes a level (0, 1, 2; none means any). Banks are written easiest first, so a level is a third of the list. Check with `tests/questions.js`.
 
 In the restaurant, move characters with SVG `transform` attributes from `requestAnimationFrame`. iPhones do not run CSS animations on an SVG inside an SVG. Check with `tests/actions.js`.
-## Corner view
+## Restaurant drawing
+Both rooms are a front view, 900 by 620, floor from y 262. `sh`, `ov`, `rc` draw with the shared dark outline. Furniture is a list of items (`diningThings`, `tableThings`, `kitchenThings`) with a feet line `y` (depth order) and a `box` the helper walks round (`route`). `STATIONS` are the things to use.
 
-The restaurant floor is a 600 by 600 square. `P(u,v)` puts a floor point on screen and `UV(x,y)` goes back. Walls and floor are drawn flat and leaned with `wallL`, `wallR` and `flat`; furniture is made with `block`. Quest: `LANDS`, `questMap`, `encounter`, saved in `kk-quest`; check with `tests/quest.js`.
-## Navigation
-
-`PLACES` and `ART` draw the bottom bar (`#dock`) and the home tiles (`tile`). `startPage` is home, `home` is Learn, `hub` is Play, `grownPage` holds the grown-up links, the role picker and light or dark.
+## Battle
+`BEASTS`, `MOVEDEX`, `LADDERS` hold creatures, moves and opponents; `fight()` runs a battle. Progress is in `kk-battle`. Check with `tests/battle.js`.
 
 Graphics: the shared gradients are in the hidden `#lights` svg before `<main>`; `soft()` draws a shadow. No blur filters, so it stays light on old tablets. `scene()`, `pad()`, `island()` and `DECO` draw the quest.
 - `marked()` colours answer buttons; `.go-next` pulses (tests use reduced motion so it holds still). `column()` and `BIG`/`READS` in `watch()` draw carrying and reading; new numbers or words need recording.
