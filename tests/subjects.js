@@ -10,7 +10,7 @@ for(const s of await p.evaluate(()=>COURSES.filter(c=>c[2]===1).map(c=>c[0]))){
   if(s==='science')await p.screenshot({path:path.join(out,'subject-home.png')})}
 for(const [k,route] of await p.evaluate(()=>Object.entries(SUBJECT_GAMES).map(([k,c])=>[k,c.route]))){
   await p.goto(u+'#'+route);await p.waitForTimeout(900);await p.click('.picks button[data-right]');await p.waitForTimeout(1300);
-  if(!await p.locator('button:text-is("Play again")').count())bad.push('game not won '+k);
+  if(!await p.locator('.rounds i.got').count())bad.push('round not won '+k);
   if(k==='science')await p.screenshot({path:path.join(out,'subject-game.png')})}
 await p.goto(u+'#lesson-31-0');await p.waitForTimeout(400);await p.screenshot({path:path.join(out,'subject-lesson.png')});
 if(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)>1)bad.push('overflow');

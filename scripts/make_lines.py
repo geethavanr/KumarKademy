@@ -4,6 +4,7 @@
 """
 import base64, json, os, pathlib, re, subprocess, sys
 from kokoro_onnx import Kokoro
+import say_alone
 
 root = pathlib.Path(__file__).resolve().parent.parent
 out = root / "src/voice"
@@ -16,6 +17,7 @@ for n in packs:
     f = out / f"{n}.js"
     if f.exists():
         packs[n] = json.loads(f.read_text().split(",", 1)[1].rsplit(")", 1)[0])
+say_alone.kokoro = kokoro
 lines = json.load(open(sys.argv[1]))
 # two can run at once: "make_lines.py lines.json 0 2" and "... 1 2", each writing its own files
 part, parts = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, 1)
@@ -35,8 +37,15 @@ for h, text, *lang in lines:
     happy = text.endswith("!") or re.match(r"(Yes|Yay|Level|Thank)\b", text)
     spoken = text.upper() + "." if len(text) == 1 and text.isalpha() else text
     french = lang == ["fr"]  # French words get the French voice
-    audio, rate = kokoro.create(spoken, voice="ff_siwis" if french else "af_heart", speed=0.85 if french else 1.0 if happy else 0.9,
-                                lang="fr-fr" if french else "en-us")
+    audio = None
+    if not french and re.fullmatch(r"[A-Za-z][A-Za-z']+\.?", text):  # one word: say it without a stray "uh"
+        try:
+            audio, rate = say_alone.alone(text.rstrip("."), tries=4)
+        except (SystemExit, AssertionError, StopIteration):
+            pass  # not in the pronunciation list: record it the plain way
+    if audio is None:
+        audio, rate = kokoro.create(spoken, voice="ff_siwis" if french else "af_heart", speed=0.85 if french else 1.0 if happy else 0.9,
+                                    lang="fr-fr" if french else "en-us")
     tune = ["-af", "rubberband=pitch=1.08"] if happy else []
     mp3 = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-", *tune,
                           "-b:a", "32k", "-f", "mp3", "-"], input=audio.astype("float32").tobytes(),

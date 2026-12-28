@@ -10,6 +10,7 @@
 - Comics are called K Strips. Sharing, when accounts exist, needs a teacher's approval (to stop bullying). Friends need a parent's approval. Teachers approve only students.
 - Simple drawn icons, not emojis, for buttons and menus. Keep screens uncluttered and easy to get around.
 - The shop is a restaurant (27 Dec): bigger, walk around, dining room and kitchen, things to repair with lesson questions.
+- Right answers move on by themselves; lessons end after 5 questions; games have hearts and an ending (28 Dec).
 - Arcade runs on lives earned by work, not a timer. Admin has unlimited coins and lives.
 - Every spoken line uses the recorded story voice, never the device voice.
 - Questions should be at least a little challenging (27 Dec): no answers that give themselves away, wrong answers close to the right one, and each set climbs from easy to hardest.

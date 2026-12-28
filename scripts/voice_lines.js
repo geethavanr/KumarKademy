@@ -8,6 +8,14 @@ const list=await p.evaluate(()=>{
   const range=(a,z,f)=>{for(let i=a;i<=z;i++)f(i)};
   // lessons: question read aloud, hints and answers
   units.forEach(u=>u[1].forEach(l=>range(1,3000,()=>{const q=l[6]();if(q.say)add(q.say);const [pic,words]=hint(q);add(words);add(`The answer is ${q.a}. ${pic?words:'Tap it, and say it out loud.'}`)})));
+  // word answers are read out after the question
+  const wordy=t=>/[a-z]{2,}/i.test(t);
+  units.forEach(u=>u[1].forEach(l=>range(1,600,()=>{const q=l[6]();if(q.c.some(c=>wordy(String(c)))){add(q.say||q.q);q.c.forEach(c=>add(c))}})));
+  ASK_.forEach(s=>s.forEach(q=>q.slice(1).forEach(c=>add(c))));
+  ['cat','hat','dog','log','bee','tree','star','car','fox','box','moon','spoon','cake','snake',...Object.keys(shapeSvg)].forEach(add);
+  Object.values(SUBJECT_GAMES).forEach(c=>c.items.forEach(([,thing,...answers])=>{add(`${thing}. ${c.ask}`);answers.forEach(add)}));
+  add('You got them all! Amazing!');add('Well done! You finished.');
+  add('You win! Great job.');add('Good try. Have another go.');
   // story problems and the questions after stories
   Object.values(KINDS_).forEach(k=>range(1,40000,()=>add(k.make().text)));
   ASK_.forEach(s=>s.forEach(q=>add(q[0])));

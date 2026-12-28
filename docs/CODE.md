@@ -27,7 +27,9 @@ That file holds the six stories and the dictionary words. To remake it after cha
     pip install kokoro-onnx pocketsphinx    # also needs ffmpeg and node
     # put kokoro-v1.0.onnx and voices-v1.0.bin in models/, from
     # github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
-    python3 scripts/make_voice.py
+    python3 scripts/make_voice.py          # --words redoes only the single words
+
+Single words are cut out of "Say, word." (`scripts/say_alone.py`), because a word spoken on its own starts with an "uh".
 
 New names that the aligner does not know go in the `add_word` list in that script.
 

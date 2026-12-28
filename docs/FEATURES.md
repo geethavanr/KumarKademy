@@ -1,11 +1,12 @@
 # What is built
 
-- **Lessons:** 21 units of 3 lessons. Video placeholder, reading, practice with new numbers each time, unit quiz.
+- **Lessons:** 21 units of 3 lessons. Video placeholder, reading, practice with new numbers each time (5 questions, easy to hard, then well done and on to the next lesson), unit quiz. A right answer moves on by itself. Word answers are read aloud one by one, lit up as they are read. Stories have a Story questions button.
 - **Grades and stars:** 3 right answers in a lesson's practice earns a star. All stars in a grade gives a graduation ceremony. Grades are not locked.
 - **Today's adventure:** the next lesson or a refresher (not practised for 3+ days), then a game, then 5 questions.
 - **Helpers:** cat, dog, robot, boy, girl, picked per grade. Cats and dogs have fur, ears, markings and eye colour.
 - **Ice cream shop:** graduated helpers relax here. Coins buy hats and decorations.
 - **Friends:** grown-up check, then a shop code. Shows looks and star counts only. No chat, names or photos. A snapshot, not live.
+- **Game endings:** every game has 5 rounds (or a set goal), 3 hearts, and a You win or Good try screen. Pictures are drawn by us.
 - **Arcade:** Star catcher, Rock hop, Scoop snake, Memory match and Scoop pop. Lives are earned by learning (3 right answers or 4 minutes of lessons earn one, up to 15). No timer. A mistake costs a life in the action games; a round costs one in the puzzle games.
 - **Restaurant:** a dining room and a kitchen seen from the front, fully drawn. The helper walks round furniture (also behind the counter) and uses the fridge, sink, blender, grill and ice cream machine. Things break, and a lesson question fixes them. Coins buy decorations. Graduated helpers visit.
 - **Subjects (grade 1):** math, English, phonics, science, social studies, health, arts and French (French words use a French voice). Each new subject has two units and one game. Graduation still counts math and English only.
@@ -49,3 +50,4 @@
 - **Quest: Battle Arena (28 Dec):** pick a first Kmon (our own creatures), then seven gyms and a champion for each grade. A gym is the test for one math unit and one English unit plus a few from the other subjects (grade 2: math). Seven badges; beating the champion plays the graduation. Each gym Kmon you beat joins you, with its own level and moves. Moves have types, damage and attack animations; Kmons blink, sway and breathe. Grade 2 opens after the grade 1 champion, or when the child is on grade 2. Champions: Solaris (grade 1), Aurorion (grade 2).
 - Shading and shadows throughout; every game on Play has its own picture.
 - After an answer: the right one turns green and the rest grey; a wrong pick greys out; the next button pulses. Watch has Bigger adding (carry the 1) and Reading (letters push together). Two-digit sum hints show the carried 1.
+- **28 Dec:** single words are spoken cleanly (no "uh" first); right answers move on and the battle attacks by itself; answers are read aloud; games reworked with hearts and endings; sharper snake on phones.

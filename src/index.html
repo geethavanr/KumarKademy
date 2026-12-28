@@ -232,6 +232,17 @@ form.row .done{font-size:28px;min-height:72px;flex:1}
 @media (max-width:520px){.card:has(>.problem){display:flex;align-items:center;gap:10px;padding:10px 12px}.card:has(>.problem)>.problem{flex:1}.starline{font-size:24px;margin:0}.bag{min-height:110px}.card.who{display:none}.dots{max-width:220px;gap:6px}.dots i{width:30px;height:30px}h1{font-size:28px}.card .problem{font-size:18px}.card .row>button:not(.hear):not(.ware):not(.breed){min-width:88px}.card .row{justify-content:center}.row.rooms{flex-wrap:nowrap}.row.rooms button{font-size:15px;min-width:0}.strip .panel{max-width:220px}.pick{justify-content:center}}
 .pc{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em}.pc svg{display:block;width:100%;height:100%}
 .things .pc,.car .pc{width:1.3em;height:1.3em}
+.row button.reading{outline:5px solid #f5c518;outline-offset:2px;background:#fff3bf;color:#212529;scale:1.07}
+.bigstars{font-size:56px;color:#f5b700;letter-spacing:6px;text-shadow:0 3px 0 #a66f00}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 14px;margin-bottom:10px;box-shadow:0 4px 0 #0000001a}
+.rounds{display:flex;gap:7px}.rounds i{width:18px;height:18px;border-radius:50%;background:var(--line)}.rounds i.got{background:#40c057;box-shadow:inset 0 -3px 4px #0004}.rounds i.now{background:#ffd43b;scale:1.2}
+.hearts{display:flex;gap:4px}.hearts svg{width:30px;height:26px;fill:#f03e3e;stroke:#a61e1e;stroke-width:2}.hearts svg.lost{fill:var(--line);stroke:none}
+.pic{width:52px;height:52px;display:block;margin:0 auto;overflow:visible;filter:none}.board .pic{width:58px;height:58px}.board .car{line-height:1}
+.balloon{box-shadow:none}.board.slots{min-height:0;background:var(--card);padding:8px 14px}.board:has(>.car:only-child){min-height:100px;padding:8px}
+.board{background:linear-gradient(#d0ebff 0 68%,#8ce99a 68%);color:#14232b;border-color:#74c0fc;box-shadow:inset 0 -8px 0 #0000000f}.board .price{background:#fff;border-radius:12px;padding:4px 12px}
+.picks button{box-shadow:0 6px 0 #00000026;border-radius:20px}.picks .money{border-radius:50%}.picks button:active{translate:0 5px;box-shadow:0 1px 0 #00000026}
+.winner .figure{width:130px;height:170px}
+.row.picks{display:flex;justify-content:center}.row.picks button{min-width:96px;min-height:92px;font-size:34px;padding:8px 12px}.row.picks .pc{width:1.7em;height:1.7em}.row.picks small{font-size:22px}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -411,20 +422,37 @@ function fresh(key,make,sig=x=>String(x)){
 // green for the right answer with the others greyed; a wrong pick greys out by itself
 function marked(b,right){const out=x=>{x.disabled=true;x.classList.add('out')};
   if(right){b.parentNode.querySelectorAll('button').forEach(x=>{if(x!==b)out(x)});b.classList.remove('out');b.classList.add('correct');b.disabled=true}else out(b)}
+// a right answer moves on by itself; the button is still there for anyone who wants to tap it sooner
+function autoNext(btn,ms=1400){const at=run;setTimeout(()=>{if(at===run&&btn.isConnected&&!btn.disabled)btn.click()},ms)}
+// reads the question, then each answer, lighting up the one being said
+const wordy=b=>/[a-z]{2,}/i.test(b.getAttribute('aria-label')||b.textContent);
+async function readOut(text,btns,live){
+  if(!pal.sound)return;let turn;const still=()=>voiceTurn===turn&&live(),say_=t=>{const p=speak(t);turn=voiceTurn;return p};
+  await say_(text);
+  for(const b of btns){if(!still()||!b.isConnected)return;b.classList.add('reading');await say_(b.getAttribute('aria-label')||b.textContent);b.classList.remove('reading')}
+}
 function question(box,q,id,done,quiz,label){
   box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
   const msg=box.querySelector('p');let first=true,over=false,misses=0;
-  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h);const at=run;setTimeout(()=>{if(pal.sound&&at===run&&h.isConnected&&!over)speak(q.say)},600)}
+  if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h);const at=run;setTimeout(()=>{if(pal.sound&&at===run&&h.isConnected&&!over&&![...box.querySelectorAll('.row button')].some(wordy))speak(q.say)},600)}
+  const clearRead=()=>box.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));
   q.c.forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
-    if(over)return;const ok=c===q.a;record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
+    if(over)return;hush();clearRead();const ok=c===q.a;record(q.q+(q.dots?` (${q.dots} dots)`:''),c,ok);
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
     msg.textContent=ok?'Yes, you got it!':quiz?'Good try. The answer is '+q.a+'.':'Let’s look again. Try another one.';
     msg.style.color=ok?'var(--ok)':'var(--warm)';
     marked(b,ok);if(quiz&&!ok)[...b.parentNode.children].filter(x=>x.textContent===String(q.a)).forEach(x=>marked(x,true));
     if(!ok)explain(box,q,quiz?2:++misses);
     touched(id);if(ok)playTime(20);if(ok&&!quiz)progress(id);
-    if(ok||quiz){over=true;const n=document.createElement('button');n.className='go-next';n.textContent=label||'Next question';box.append(n);n.onclick=done}
+    if(ok||quiz){over=true;const n=document.createElement('button');n.className='go-next';n.textContent=label||'Next question';box.append(n);n.onclick=done;autoNext(n,ok?1400:3500)}
   }});
+  const choices_=[...box.querySelectorAll('.row button')];
+  if(choices_.some(wordy)){
+    const at=run,aloud=()=>readOut(q.say||q.q,choices_,()=>!over&&at===run);
+    let h=[...box.querySelectorAll(':scope>button')].find(x=>x.textContent.includes('Hear it'));
+    if(!h){h=document.createElement('button');box.querySelector('h3').after(h)}h.textContent='🔊 Hear it';h.onclick=()=>{clearRead();aloud()};
+    setTimeout(()=>{if(at===run&&h.isConnected&&!over)aloud()},600);
+  }
 }
 /* ---- characters: one drawing function for every helper, with a mood; figure() adds the body and pose ---- */
 const DEF={cat:{coat:'#f5a623',ears:'#e8890c',earshape:'pointy'},dog:{coat:'#c9904f',ears:'#8a5a2b',earshape:'floppy'},robot:{colour:'#8fb3c7'},boy:{hairstyle:'short'},girl:{hairstyle:'pigtails'}};
@@ -719,7 +747,7 @@ function dress(after){
   const back=el('<button type="button">◀ Pick a different helper</button>');back.onclick=()=>setup(after);
 }
 function shop(){
-  const me=++run;view.innerHTML='';
+  const me=++run;view.innerHTML='';playMatch('shop');
   const level=1+Math.floor(pal.wins/3),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
   el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name?pal.name+"'s button shop":'Button shop';
   const guest=pick(Object.keys(body).filter(k=>k!==pal.kind));
@@ -742,8 +770,8 @@ function shop(){
     if(locked)return;const inn=[...tray.querySelectorAll('.coin')],n=inn.length,s=stats['0-0']||(stats['0-0']=[0,0]);s[1]++;record(`Button shop: give ${want} buttons`,n,n===want);
     if(n===want){s[0]++;save();pal.wins++;keep();locked=true;give.disabled=true;party(pal.wins%3===0?'jingle':'yay');anim(who,[{transform:'none'},{transform:'translateY(-30px)'},{transform:'none'},{transform:'translateY(-20px)'},{transform:'none'}],800);anim(tray,[{transform:'none'},{transform:'scale(1.08)'},{transform:'none'}],500);
       say(pal.wins%3===0?`Level up! Your shop is now level ${1+pal.wins/3}.`:`Thank you! That is exactly ${want}.`);
-      const nx=document.createElement('button');nx.textContent='Next customer';nx.onclick=shop;bar.prepend(nx);nx.focus();return}
-    save();locked=true;sfx('oops');const told=say(`Let's count them together. You have ${n}. The customer wants ${want}.`);
+      match.n++;match.paint();const nx=document.createElement('button');nx.className='go-next';nx.textContent=match.n<5?'Next customer':'Close the shop';nx.onclick=()=>match&&match.n>=5?gameOver(true,shop):shop();bar.prepend(nx);nx.focus();autoNext(nx,3000);return}
+    save();locked=true;sfx('oops');if(miss(shop))return;const told=say(`Let's count them together. You have ${n}. The customer wants ${want}.`);
     let k=0;const step=()=>{if(me!==run)return;if(k<n){anim(inn[k],[{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],400);inn[k].textContent=++k;setTimeout(step,450)}else{locked=false;say(n<want?`We need more. Add ${want-n}.`:`That is too many. Take away ${n-want}.`)}};
     if(told)Promise.race([told,new Promise(ok=>setTimeout(ok,8000))]).then(step);else setTimeout(step,900);
   };
@@ -767,13 +795,13 @@ function grab(item,target,done){
   item.onclick=e=>{if(e.detail===0)done()};
 }
 function flyFrom(e,rect){const b=e.getBoundingClientRect();anim(e,[{transform:`translate(${rect.left-b.left}px,${rect.top-b.top}px)`},{transform:`translate(0,-30px) scale(1.25)`,offset:.75},{transform:'none'}],450)}
-function choices(box,answer,onRight,id,question){
+function choices(box,answer,onRight,id,question,onWrong){
   box.innerHTML='';let first=true,over=false;
   const set=[answer,answer+1,answer>1?answer-1:answer+2].sort(()=>Math.random()-.5);
   set.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{
     if(over)return;const ok=n===answer;record(question,n,ok);
     if(first){const s=stats[id]||(stats[id]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
-    if(ok){over=true;onRight()}else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Count again.')}};box.append(b)});
+    if(ok){over=true;onRight()}else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Count again.');if(onWrong&&onWrong())over=true}};box.append(b)});
 }
 function again(box,fn){const b=document.createElement('button');b.className='btn solid go-next';b.textContent='Play again';b.onclick=fn;box.innerHTML='';box.append(b);b.focus()}
 /* ---- learning aids: see docs/RESEARCH.md for why each one is here ---- */
@@ -838,7 +866,7 @@ function problemRound(kind,n,first){
     if(over)return;const ok=c===p.a;record(p.text,c,ok);marked(b,ok);
     if(!ok){misses++;msg.textContent=misses>1?`Count the jumps. The answer is ${p.a}.`:'Good try. Use the number line.';box.querySelectorAll('.hint').forEach(x=>x.remove());const d=document.createElement('div');d.className='hint';d.innerHTML=line(...p.line);box.append(d);return}
     over=true;playTime(20);party();msg.textContent=`Yes! ${p.eq}`;
-    const next=document.createElement('button');next.className='solid go-next';next.textContent='Next story';next.onclick=()=>problemRound(kind,n+1,first+(misses?0:1));box.append(next);
+    const next=document.createElement('button');next.className='solid go-next';next.textContent='Next story';next.onclick=()=>problemRound(kind,n+1,first+(misses?0:1));box.append(next);autoNext(next,2200);
   }});
 }
 /* quick facts: one minute, beat your own best. No clock pressure on lessons. */
@@ -920,11 +948,12 @@ function quizStory(n,after){
     if(i===ASK_[n].length){box.innerHTML=`<h2>${right===i?'🌟 You understood it all!':'Good reading!'}</h2><p>${right} of ${i} right on the first try.</p>`;party();return}
     const [q,a,...o]=ASK_[n][i];let tried=false,over=false;
     box.innerHTML=`<h2>Think about it</h2><h3>${q}</h3><button type="button">🔊 Hear it</button><div class="row"></div><p aria-live="polite"></p>`;
-    box.querySelector('button').onclick=()=>speak(q);const msg=box.querySelector('p');
+    const msg=box.querySelector('p'),at=run,mine=i,aloud=()=>readOut(q,[...box.querySelectorAll('.row button')],()=>!over&&at===run&&i===mine);box.querySelector('button').onclick=aloud;
     [a,...o].sort(()=>Math.random()-.5).forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
       if(over)return;record(q,c,c===a);marked(b,c===a);
       if(c!==a){tried=true;msg.textContent='Look back at the story and try again.';return}
-      over=true;if(!tried)right++;playTime(10);msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid go-next';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx)}});
+      over=true;hush();box.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(!tried)right++;playTime(10);msg.textContent='Yes!';const nx=document.createElement('button');nx.className='solid go-next';nx.textContent='Next';nx.onclick=()=>{i++;show()};box.append(nx);autoNext(nx)}});
+    setTimeout(()=>{if(!over&&at===run&&i===mine&&box.isConnected)aloud()},500);
   };show();
 }
 let moreGames=false;
@@ -940,66 +969,88 @@ function hub(){
     ...Object.entries(SUBJECT_GAMES).map(([k,c])=>[c.route,{phonics:'sound',science:'living',social:'job',health:'plate',arts:'paint',french:'french'}[k],c.name,{phonics:'#2b8a3e',science:'#087f5b',social:'#c92a2a',health:'#e8590c',arts:'#7048e8',french:'#364fc7'}[k]])]);
 }
 function subjectGame(key){const c=SUBJECT_GAMES[key],first=COURSES.find(x=>x[0]===key)[3];
-  round(c.name,first+'-0','',()=>{const [pic,thing,answer,...wrong]=fresh(c.route,()=>pick(c.items),x=>x[1]);
-    return {show:`<span class="car">${pic}</span><b class="price">${thing}</b>`,ask:`${thing}. ${c.ask}`,answer,yes:`Yes! ${answer}.`,options:[answer,...wrong].sort(()=>Math.random()-.5).map(x=>[x,x])}},()=>subjectGame(key))}
+  round(c.name,first+'-0','',()=>{const [icon,thing,answer,...wrong]=fresh(c.route,()=>pick(c.items),x=>x[1]);
+    return {show:`<span class="car">${pic(icon)}</span><b class="price">${thing}</b>`,ask:`${thing}. ${c.ask}`,answer,yes:`Yes! ${answer}.`,options:[answer,...wrong].sort(()=>Math.random()-.5).map(x=>[x,x])}},()=>subjectGame(key))}
 function balloons(){
   const me=++run;view.innerHTML='';const [n,take]=fresh('balloons',()=>[r(5,10),r(1,4)]),colours=['#e5484d','#5b9bd5','#4caf6d','#f5a623','#9775e8'];let popped=0;
-  el('<h1>Balloon pop</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  el('<h1>Balloon pop</h1>');playMatch('balloons');el('<p class="sub" id="sub" aria-live="polite"></p>');
   const sky=el('<div class="sky"></div>'),box=el('<div class="row" style="justify-content:center"></div>');
   for(let i=0;i<n;i++){const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Balloon '+(i+1));b.style.setProperty('--c',colours[i%5]);b.style.animationDelay=-r(0,2000)+'ms';
     b.onclick=()=>{if(popped===take||b.classList.contains('popped'))return;b.classList.add('popped');popped++;b.textContent='💥';
       if(popped<take)say(String(popped));else{say(`You popped ${take}. How many balloons are left?`);
-        choices(box,n-take,()=>{say(`Yes! ${n} take away ${take} is ${n-take}.`);party();sky.querySelectorAll('.balloon:not(.popped)').forEach((x,i)=>anim(x,[{transform:'none'},{transform:'translateY(-500px)'}],1400,{delay:i*90,fill:'forwards'}));setTimeout(()=>me===run&&again(box,balloons),1500)},'1-1',`Balloon pop: ${n} take away ${take}`)}};
+        choices(box,n-take,()=>{say(`Yes! ${n} take away ${take} is ${n-take}.`);party();sky.querySelectorAll('.balloon:not(.popped)').forEach((x,i)=>anim(x,[{transform:'none'},{transform:'translateY(-500px)'}],1400,{delay:i*90,fill:'forwards'}));cleared(balloons,2200)},'1-1',`Balloon pop: ${n} take away ${take}`,()=>miss(balloons))}};
     sky.append(b);anim(b,[{transform:'translateY(260px)',opacity:0},{transform:'none',opacity:1}],700,{delay:i*80,fill:'backwards'})}
   say(`There are ${n} balloons. Pop ${take} of them.`);
 }
 function eggs(){
   const me=++run;view.innerHTML='';const have=fresh('eggs',()=>r(3,8)),need=10-have;let added=0;
-  el('<h1>Fill the ten</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  el('<h1>Fill the ten</h1>');playMatch('eggs');el('<p class="sub" id="sub" aria-live="polite"></p>');
   const carton=el('<div class="carton" role="group" aria-label="Egg carton with ten spaces"></div>'),nest=el('<div class="nest"></div>'),box=el('<div class="row" style="justify-content:center"></div>');
   for(let i=0;i<10;i++){const s=document.createElement('span');if(i<have)s.innerHTML='<b class="egg"></b>';carton.append(s)}
   for(let i=0;i<need+2;i++){const b=document.createElement('button');b.className='egg loose';b.setAttribute('aria-label','Loose egg');
     grab(b,carton,()=>{if(added===need)return;const from=b.getBoundingClientRect(),slot=carton.children[have+added];b.remove();slot.innerHTML='<b class="egg new"></b>';flyFrom(slot.firstChild,from);added++;
       if(added<need)say(String(have+added));else{say('Ten! How many eggs did you put in?');nest.hidden=true;
-        choices(box,need,()=>{say(`Yes! ${have} and ${need} make 10.`);party();[...carton.children].forEach((x,i)=>setTimeout(()=>{if(me!==run)return;x.innerHTML='<b class="chick">🐥</b>';anim(x.firstChild,[{transform:'scale(0)'},{transform:'scale(1.4)'},{transform:'none'}],400)},i*140));setTimeout(()=>me===run&&again(box,eggs),1700)},'1-0',`Fill the ten: ${have} and how many make 10`)}});
+        choices(box,need,()=>{say(`Yes! ${have} and ${need} make 10.`);party();[...carton.children].forEach((x,i)=>setTimeout(()=>{if(me!==run)return;x.innerHTML=`<b class="chick">${pic('🐥')}</b>`;anim(x.firstChild,[{transform:'scale(0)'},{transform:'scale(1.4)'},{transform:'none'}],400)},i*140));cleared(eggs,2600)},'1-0',`Fill the ten: ${have} and how many make 10`,()=>miss(eggs))}});
     nest.append(b)}
   say(`The carton has ${have} eggs. Drag or tap eggs until there are ten.`);
 }
 /* three more grade 1 games */
+/* pictures: the drawn set (drawIcons) swaps each emoji for its drawing */
+const pic=e=>e;
+/* ---- a game is five rounds with three hearts: it can be won, and it can be lost ---- */
+let match=null;
+function hud(){
+  const d=el('<div class="hud"></div>');
+  match.paint=()=>d.innerHTML=`<span class="rounds" aria-label="Round ${Math.min(5,match.n+1)} of 5">${[0,1,2,3,4].map(i=>`<i class="${i<match.n?'got':i===match.n?'now':''}"></i>`).join('')}</span><span class="hearts" aria-label="${match.hearts} hearts left">${[0,1,2].map(i=>`<svg viewBox="-18 -17 36 30" class="${i<match.hearts?'':'lost'}"><path d="M0 11C-22-3-9-19 0-7 9-19 22-3 0 11Z"/></svg>`).join('')}</span>`;
+  match.paint();
+}
+function playMatch(key){if(!match||match.key!==key)match={key,n:0,hearts:3};hud()}
+function gameOver(won,again_){
+  run++;hush();view.innerHTML='';const stars=won?match.hearts:0;match=null;
+  el(`<section class="card" style="text-align:center"><div class="winner">${figure(pal,HATS[purse.on.hat]||'',won?'wave':'stand')}</div><h1>${won?'You win!':'Out of hearts'}</h1>${won?`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:'<p>So close! Have another go.</p>'}<div class="row" style="justify-content:center"><button type="button" class="solid go-next">Play again</button><a class="btn" href="#games-list">More games</a></div></section>`);
+  view.querySelector('.card button').onclick=again_;view.querySelector('a[href="#games-list"]').setAttribute('href','#hub');
+  if(won){party('jingle');earn(3)}else sfx('oops');
+  if(pal.sound)speak(won?'You win! Great job.':'Good try. Have another go.');
+}
+// a wrong tap costs a heart; says whether that was the last one
+function miss(again_){if(!match)return false;match.hearts=Math.max(0,match.hearts-1);match.paint();if(match.hearts)return false;const at=run;setTimeout(()=>at===run&&gameOver(false,again_),900);return true}
+function cleared(again_,wait=1800){if(!match)return;match.n++;match.paint();const at=run;setTimeout(()=>{if(at===run)match.n>=5?gameOver(true,again_):again_()},wait)}
 function round(title,stat,label,make,self){
   const me=++run;view.innerHTML='';const g=make();
-  el(`<h1>${title}</h1>`);el('<p class="sub" id="sub" aria-live="polite"></p>');
+  el(`<h1>${title}</h1>`);playMatch(title);el('<p class="sub" id="sub" aria-live="polite"></p>');
   const stage=el(`<div class="board">${g.show}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
   let first=true,over=false;
   [...stage.children].forEach((x,i)=>anim(x,[{transform:'translateX(300px)',opacity:0},{transform:'none',opacity:1}],500,{delay:i*110,fill:'backwards'}));
   g.options.forEach(([value,html,name])=>{const b=document.createElement('button');b.innerHTML=html;if(name)b.setAttribute('aria-label',name);if(value===g.answer)b.dataset.right='1';
     b.onclick=()=>{if(over)return;const ok=value===g.answer;record(`${title}: ${g.ask}`,name||value,ok);marked(b,ok);
       if(first){const s=stats[stat]||(stats[stat]=[0,0]);s[1]++;if(ok)s[0]++;save();first=false}
-      if(ok){over=true;party();anim(b,[{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],500);g.win&&g.win(stage);say(g.yes);setTimeout(()=>me===run&&again(next,self),900)}
-      else{anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Look again.')}};
+      if(ok){over=true;hush();row.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));party();anim(b,[{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],500);g.win&&g.win(stage);say(g.yes);cleared(self)}
+      else{hush();anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Look again.');if(miss(self))over=true}};
     row.append(b)});
-  say(g.ask);
+  const btns=[...row.children];
+  if(btns.some(wordy)){const sb=document.getElementById('sub');sb.textContent=g.ask;setTimeout(()=>{if(me===run&&!over)readOut(g.ask,btns,()=>me===run&&!over)},500)}
+  else say(g.ask);
 }
 const shapeSvg={circle:'<circle cx="30" cy="30" r="26"/>',square:'<rect x="6" y="6" width="48" height="48"/>',triangle:'<path d="M30 4 56 54H4Z"/>',rectangle:'<rect x="2" y="15" width="56" height="30"/>',hexagon:'<path d="M17 6h26l14 24-14 24H17L3 30Z"/>'};
 const shape=n=>`<svg class="shape" viewBox="0 0 60 60" aria-hidden="true">${shapeSvg[n]}</svg>`;
 function train(){round('Pattern train','2-0','',()=>{
   const all=['🍎','🍌','🍇','⭐','🐸','🚗'].sort(()=>Math.random()-.5),kinds=pick([[0,1],[0,0,1],[0,1,2]]),seq=[...Array(7)].map((_,i)=>all[kinds[i%kinds.length]]),ans=seq[6];
-  return {show:'<span class="car">🚂</span>'+seq.slice(0,6).map(x=>`<span class="car">${x}</span>`).join('')+'<span class="car gap">?</span>',ask:'What goes in the last car?',answer:ans,yes:'Yes! The train is off.',
-    options:all.slice(0,3).sort(()=>Math.random()-.5).map(x=>[x,x]),win:s=>{s.querySelector('.gap').textContent=ans;[...s.children].forEach(c=>anim(c,[{transform:'none'},{transform:'translateX(-40px)'},{transform:'none'}],700))}}},train)}
+  return {show:`<span class="car">${pic('🚂')}</span>`+seq.slice(0,6).map(x=>`<span class="car">${pic(x)}</span>`).join('')+'<span class="car gap">?</span>',ask:'What goes in the last car?',answer:ans,yes:'Yes! The train is off.',
+    options:all.slice(0,3).sort(()=>Math.random()-.5).map(x=>[x,pic(x)]),win:s=>{s.querySelector('.gap').innerHTML=pic(ans);[...s.children].forEach(c=>anim(c,[{transform:'none'},{transform:'translateX(-40px)'},{transform:'none'}],700))}}},train)}
 function shapes(){round('Shape hunt','3-0','',()=>{
   const names=Object.keys(shapeSvg).sort(()=>Math.random()-.5).slice(0,3),ans=pick(names);
-  return {show:'<span class="car">🔍</span>',ask:`Tap the ${ans}.`,answer:ans,yes:`Yes! That is the ${ans}.`,options:names.map(n=>[n,shape(n),n])}},shapes)}
+  return {show:`<span class="car">${pic('🔍')}</span>`,ask:`Tap the ${ans}.`,answer:ans,yes:`Yes! That is the ${ans}.`,options:names.map(n=>[n,shape(n),n])}},shapes)}
 function coins(){
   const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick([15,20,25,30,35,40]));let paid=0;
-  el('<h1>Piggy bank</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
-  const stage=el(`<div class="board"><span class="car">${pick(['🧸','🪀','🎨','🍪'])}</span><b class="price">${price}¢</b><span class="car pig">🐷</span><b class="price total">0¢</b></div>`),pig=stage.querySelector('.pig'),total=stage.querySelector('.total');
+  el('<h1>Piggy bank</h1>');playMatch('coins');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  const stage=el(`<div class="board"><span class="car">${pic(pick(['🧸','🪀','🎨','🍪']))}</span><b class="price">${price}¢</b><span class="car pig">${pic('🐷')}</span><b class="price total">0¢</b></div>`),pig=stage.querySelector('.pig'),total=stage.querySelector('.total');
   const row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
   [[5,'nickel'],[10,'dime'],[25,'quarter']].forEach(([v,name])=>{const b=document.createElement('button');b.className='money '+name;b.textContent=v+'¢';b.setAttribute('aria-label',name+', '+v+' cents');b.dataset.v=v;
-    b.onclick=()=>{if(paid>=price)return;if(paid+v>price){anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say(`That is too much. You have ${paid} cents.`);return}
+    b.onclick=()=>{if(paid>=price)return;if(paid+v>price){anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say(`That is too much. You have ${paid} cents.`);if(miss(coins))paid=price;return}
       const ghost=b.cloneNode(true),a=b.getBoundingClientRect(),z=pig.getBoundingClientRect();ghost.className+=' ghost';ghost.style.left=a.left+'px';ghost.style.top=a.top+'px';document.body.append(ghost);
       const f=anim(ghost,[{transform:'none'},{transform:`translate(${z.left-a.left}px,${z.top-a.top}px) scale(.4)`}],500);if(f)f.onfinish=()=>ghost.remove();else ghost.remove();
       paid+=v;total.textContent=paid+'¢';anim(pig,[{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],300,{delay:450});
-      if(paid===price){party();say(`Yes! You paid ${price} cents.`);record(`Piggy bank: pay ${price}¢`,paid,true);const s=stats['6-2']||(stats['6-2']=[0,0]);s[0]++;s[1]++;save();setTimeout(()=>me===run&&again(next,coins),900)}else say(`${paid} cents.`)};
+      if(paid===price){party();say(`Yes! You paid ${price} cents.`);record(`Piggy bank: pay ${price}¢`,paid,true);const s=stats['6-2']||(stats['6-2']=[0,0]);s[0]++;s[1]++;save();cleared(coins)}else say(`${paid} cents.`)};
     row.append(b)});
   say(`This costs ${price} cents. Tap coins to pay for it.`);
 }
@@ -1101,12 +1152,14 @@ function story(n){
   function read(){
     stop();const me=turn,here=run,starts=[];let at=0;spans.forEach(x=>{starts.push(at);at+=x.textContent.length+1});
     const live=()=>me===turn&&here===run;
-    const done=()=>{if(!live())return;turn++;clearTimeout(timer);light(-1);spans.forEach(x=>{const k=plain(x.textContent);if(meanings[k])learn(k,title)});if(!asked){asked=true;quizStory(n,after)}card.innerHTML='<div class="big">🌟</div><p>You read the whole story! Now tap the yellow words.</p>';party()};
+    const done=()=>{if(!live())return;turn++;clearTimeout(timer);light(-1);spans.forEach(x=>{const k=plain(x.textContent);if(meanings[k])learn(k,title)});if(!asked){asked=true;ask.hidden=true;quizStory(n,after)}card.innerHTML='<div class="big">🌟</div><p>You read the whole story! Now tap the yellow words.</p>';party()};
     const rec=VOICE.story[n];
     const follow=()=>{if(!live()||player.paused)return;let i=rec.t.length-1;while(i>0&&rec.t[i]>player.currentTime+.05)i--;light(i);requestAnimationFrame(follow)};
     player.src='data:audio/mpeg;base64,'+rec.a;player.onplaying=()=>requestAnimationFrame(follow);player.onended=()=>{player.onended=null;done()};
     player.play().catch(()=>{if(live())card.innerHTML='<p>The sound did not start. Tap Read to me again.</p>'});
   }
+  const ask=document.createElement('button');ask.className='solid';ask.textContent='❓ Story questions';bar.append(ask);
+  ask.onclick=()=>{stop();asked=true;ask.hidden=true;quizStory(n,after);after.previousElementSibling.scrollIntoView({block:'nearest'})};
   const [go,halt]=bar.children;go.onclick=read;halt.onclick=stop;
 }
 function words(){
@@ -1116,30 +1169,30 @@ function words(){
   list.forEach(w=>{const c=el(`<section class="card"><h2>${meanings[w][0]} ${w}</h2><p>${meanings[w][1]}</p><p class="small"></p><div class="row"><button>🔊 Hear it</button><button></button></div></section>`);
     c.querySelector('.small').textContent='Seen in: '+vocab[w].seen.join(', ');const [hear,know]=c.querySelectorAll('button');
     const paint=()=>{know.textContent=vocab[w].known?'⭐ I know it':'I know it now';know.setAttribute('aria-pressed',vocab[w].known)};paint();
-    hear.onclick=()=>speak(`${w}. ${meanings[w][1]}`);know.onclick=()=>{vocab[w].known=!vocab[w].known;keepWords();paint();count()}});
+    hear.onclick=()=>playClip(`${w}. ${meanings[w][1]}`,`${w}. ${meanings[w][1]}`);know.onclick=()=>{vocab[w].known=!vocab[w].known;keepWords();paint();count()}});
 }
 /* two English games */
 function spell(){
   const me=++run;view.innerHTML='';
-  const [word_,pic]=fresh('spell',()=>pick([['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
-  el('<h1>Word builder</h1>');el('<p class="sub" id="sub" aria-live="polite"></p>');
-  el(`<div class="board"><span class="car">${pic}</span></div>`);
+  const [word_,icon]=fresh('spell',()=>pick([['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
+  el('<h1>Word builder</h1>');playMatch('spell');el('<p class="sub" id="sub" aria-live="polite"></p>');
+  el(`<div class="board"><span class="car">${pic(icon)}</span></div>`);
   const slots=el(`<div class="board slots">${'<span></span>'.repeat(word_.length)}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
   let at=0,missed=false;
   const extra=[...'abcdefghijklmnopqrstuvwxyz'].filter(c=>!word_.includes(c)).sort(()=>Math.random()-.5).slice(0,2);
   [...word_,...extra].sort(()=>Math.random()-.5).forEach(c=>{const b=document.createElement('button');b.textContent=c;
     grab(b,slots,()=>{if(at===word_.length)return;
-      if(c!==word_[at]){missed=true;b.style.transform='';anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Listen: '+word_);return}
+      if(c!==word_[at]){missed=true;b.style.transform='';anim(b,[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],300);say('Good try. Listen: '+word_);if(miss(spell))at=word_.length;return}
       const from=b.getBoundingClientRect(),s=slots.children[at++];b.remove();s.textContent=c;flyFrom(s,from);
-      if(at<word_.length)say(c);else{const st=stats['20-0']||(stats['20-0']=[0,0]);st[1]++;if(!missed)st[0]++;save();record(`Word builder: spell ${word_}`,word_,!missed);party();say(`Yes! That spells ${word_}.`);setTimeout(()=>me===run&&again(next,spell),900)}});
+      if(at<word_.length)say(c);else{const st=stats['20-0']||(stats['20-0']=[0,0]);st[1]++;if(!missed)st[0]++;save();record(`Word builder: spell ${word_}`,word_,!missed);party();say(`Yes! That spells ${word_}.`);cleared(spell)}});
     row.append(b)});
   say(`Spell the word ${word_}. Tap the letters in order.`);
 }
 function rhyme(){round('Rhyme time','17-0','',()=>{
   const sets=[[['cat','🐱'],['hat','🎩']],[['dog','🐶'],['log','🪵']],[['bee','🐝'],['tree','🌳']],[['star','⭐'],['car','🚗']],[['fox','🦊'],['box','📦']],[['moon','🌙'],['spoon','🥄']],[['cake','🎂'],['snake','🐍']]];
   const i=fresh('rhyme',()=>r(0,sets.length-1)),[first,match]=sets[i],others=sets.filter((_,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,2).map(x=>x[1]);
-  const card=([w,p])=>[w,`<span>${p}<small>${w}</small></span>`,w];
-  return {show:`<span class="car">${first[1]}</span><b class="price">${first[0]}</b>`,ask:`What rhymes with ${first[0]}?`,answer:match[0],yes:`Yes! ${first[0]} and ${match[0]} rhyme.`,options:[match,...others].sort(()=>Math.random()-.5).map(card)}},rhyme)}
+  const card=([w,p])=>[w,`<span>${pic(p)}<small>${w}</small></span>`,w];
+  return {show:`<span class="car">${pic(first[1])}</span><b class="price">${first[0]}</b>`,ask:`What rhymes with ${first[0]}?`,answer:match[0],yes:`Yes! ${first[0]} and ${match[0]} rhyme.`,options:[match,...others].sort(()=>Math.random()-.5).map(card)}},rhyme)}
 /* a star per finished lesson, a cap and gown moment per finished grade */
 let done={};try{done=JSON.parse(localStorage.getItem('kk-done')||'{}')}catch(e){}
 const NEED=3;
@@ -1242,19 +1295,21 @@ let lastTouch=Date.now();['pointerdown','keydown','scroll'].forEach(t=>addEventL
 setInterval(()=>{if(!document.hidden&&Date.now()-lastTouch<60000&&/^#(lesson-|quiz-|today-quiz|story-)/.test(location.hash))playTime(.25)},1000);
 function arcadeButton(){el(`<a class="btn arcade" href="#arcade"><span>🕹️ Arcade · <b class="playleft">${lifeText()}</b></span></a>`)}
 const GAMES={
-  catch:{name:'Star catcher',how:'Slide to catch stars. Dodge clouds.'},hop:{name:'Rock hop',how:'Tap to jump over the rocks.'},
-  snake:{name:'Scoop snake',how:'Swipe or tap to turn. Eat scoops.'},memory:{name:'Memory match',how:'Find the two that match.',round:true},
-  mole:{name:'Scoop pop',how:'Tap each scoop as it pops up.',round:true}};
+  catch:{name:'Star catcher',how:'Slide to catch stars. Dodge clouds.',goal:15,hearts:3,win:'catch 15 stars'},hop:{name:'Rock hop',how:'Tap to jump over the rocks.',goal:12,hearts:3,win:'jump 12 rocks'},
+  snake:{name:'Scoop snake',how:'Swipe or tap to turn. Eat scoops.',goal:10,hearts:3,win:'eat 10 scoops'},memory:{name:'Memory match',how:'Find the two that match.',goal:6,hearts:6,win:'find all 6 pairs'},
+  mole:{name:'Scoop pop',how:'Tap each scoop before it hides.',goal:15,hearts:5,win:'pop 15 scoops'}};
 function arcade(){
   el('<h1>🕹️ Arcade</h1>');
   if(livesNow())el(`<p>You have <b class="playleft">${lifeText()}</b>. Three right answers earn one more.</p>`);
   if(!livesNow()){el('<section class="card"><p>No lives yet. Right answers and time on lessons earn more.</p></section>');el('<a class="btn solid" href="#home">Go to my lessons</a>');return}
   const tabs=el('<div class="row" style="justify-content:center"></div>'),info=el('<p class="sub" aria-live="polite"></p>');
   const cv=el('<canvas class="screen" width="320" height="400" tabindex="0" aria-label="Game screen"></canvas>'),x=cv.getContext('2d'),me=run;
-  const art=new Image();if(pal.name)art.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">${tint(pal.kind)}</svg>`);
+  // draw with as many dots as the screen really has, or it looks blurry on phones
+  const sharp=Math.min(3,Math.max(1,window.devicePixelRatio||1));cv.width=320*sharp;cv.height=400*sharp;x.scale(sharp,sharp);
+  const art=new Image();art.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">${tint(pal.kind)}</svg>`);
   const me_=(a,b)=>art.complete&&art.naturalWidth?x.drawImage(art,a-28,b-28,56,56):(game==='catch'?basket(a,b):ball(a,b));
   let game='catch',on=false,px=160,y=0,vy=0,things=[],score=0,safe=0,wait=0,last=0;
-  let cards=[],open=[],snake=[],dir=[0,-1],turn=[0,-1],food=[8,6],mole=null,left=0;
+  let hearts=3,won=null,prev=[],period=.3,cards=[],open=[],snake=[],dir=[0,-1],turn=[0,-1],food=[8,6],mole=null,left=0;
   /* drawn shapes, not emojis: iPhones can leave emojis invisible on a canvas */
   const shape_=(fill,line,path)=>{x.beginPath();path();x.fillStyle=fill;x.fill();x.lineWidth=3;x.strokeStyle=line;x.stroke()};
   const star=(a,b,r_=19)=>shape_('#ffd43b','#8a6100',()=>{for(let i=0;i<10;i++){const t=i*Math.PI/5-Math.PI/2,d=i%2?r_*.48:r_;x[i?'lineTo':'moveTo'](a+d*Math.cos(t),b+d*Math.sin(t))}x.closePath()});
@@ -1265,6 +1320,27 @@ function arcade(){
   const heart=(a,b)=>shape_('#e5484d','#8f1d22',()=>{x.moveTo(a,b+8);x.bezierCurveTo(a-16,b-4,a-6,b-15,a,b-5);x.bezierCurveTo(a+6,b-15,a+16,b-4,a,b+8)});
   const DRAW={star,cloud,rock};
   const scoop=(a,b,r_=17,fill='#f7a1c4')=>{shape_('#d9a35b','#8a5a2b',()=>{x.moveTo(a-r_*.7,b+2);x.lineTo(a+r_*.7,b+2);x.lineTo(a,b+r_*1.5);x.closePath()});shape_(fill,'#8a4a62',()=>x.arc(a,b-r_*.3,r_*.8,0,7))};
+  // shading used by everything on this screen
+  const shine=(a,b,r_,c)=>{const g=x.createRadialGradient(a-r_*.35,b-r_*.4,r_*.1,a,b,r_*1.1);g.addColorStop(0,shade(c,70));g.addColorStop(.45,c);g.addColorStop(1,shade(c,-55));return g};
+  const under=(a,b,rx,ry)=>{x.fillStyle='#0003';x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()};
+  const sweet=(a,b,r_,c)=>{under(a,b+r_*1.5,r_*.8,r_*.25);const g=x.createLinearGradient(a-r_,b,a+r_,b);g.addColorStop(0,'#f1c27d');g.addColorStop(1,'#b5793a');
+    x.fillStyle=g;x.beginPath();x.moveTo(a-r_*.72,b);x.lineTo(a+r_*.72,b);x.lineTo(a,b+r_*1.55);x.closePath();x.fill();x.strokeStyle='#8a5a2b';x.lineWidth=1.5;x.stroke();
+    x.beginPath();x.moveTo(a-r_*.45,b+r_*.5);x.lineTo(a+r_*.2,b+r_*1.2);x.moveTo(a+r_*.45,b+r_*.5);x.lineTo(a-r_*.2,b+r_*1.2);x.stroke();
+    x.fillStyle=shine(a,b-r_*.35,r_*.85,c);x.beginPath();x.arc(a,b-r_*.35,r_*.85,0,7);x.fill();x.strokeStyle=shade(c,-70);x.stroke();
+    x.fillStyle='#e03131';x.beginPath();x.arc(a,b-r_*1.2,r_*.24,0,7);x.fill()};
+  const garden=()=>{x.fillStyle='#8a5a2b';x.fillRect(0,40,320,360);for(let c=0;c<16;c++)for(let w=0;w<17;w++){x.fillStyle=(c+w)%2?'#a9e34b':'#b8ea66';x.fillRect(c*20,40+w*20,20,20)}
+    x.fillStyle='#74b816';x.fillRect(0,380,320,6);x.fillStyle='#5c940d';for(let i=0;i<20;i++){const a=(i*97)%312+4,b=48+(i*53)%324;x.fillRect(a,b,2,5);x.fillRect(a+4,b+1,2,4)}};
+  // the snake glides between squares instead of jumping
+  function drawSnake(){
+    if(!snake.length)return;const k=on?Math.max(0,Math.min(1,1-wait/period)):1,at_=i=>{const to=snake[i],from=prev[Math.min(i,prev.length-1)]||to;return [from[0]*20+10+(to[0]-from[0])*20*k,from[1]*20+50+(to[1]-from[1])*20*k]};
+    const pts=snake.map((_,i)=>at_(i)),path=()=>{x.beginPath();pts.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));if(pts.length<2)x.lineTo(...pts[0])};
+    x.lineCap=x.lineJoin='round';x.strokeStyle='#0003';x.lineWidth=20;x.save();x.translate(2,5);path();x.stroke();x.restore();
+    [['#1b5e20',21],['#40c057',17],['#8ce99a',6]].forEach(([c,w])=>{x.strokeStyle=c;x.lineWidth=w;path();x.stroke()});
+    pts.slice(1).forEach(([a,b],i)=>{if(i%2)return;x.fillStyle='#2b8a3e';x.beginPath();x.arc(a,b,4,0,7);x.fill()});
+    const [a,b]=pts[0];x.fillStyle=shine(a,b,14,'#40c057');x.beginPath();x.arc(a,b,13,0,7);x.fill();x.lineWidth=2;x.strokeStyle='#1b5e20';x.stroke();
+    const [dx,dy]=dir;x.strokeStyle='#e03131';x.lineWidth=2.5;x.beginPath();x.moveTo(a+dx*13,b+dy*13);x.lineTo(a+dx*19,b+dy*19);x.stroke();
+    [-1,1].forEach(side=>{const ex=a+dx*3-dy*6*side,ey=b+dy*3+dx*6*side;x.fillStyle='#fff';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();x.fillStyle='#212529';x.beginPath();x.arc(ex+dx*2,ey+dy*2,2.6,0,7);x.fill()});
+  }
   const burger=(a,b)=>{shape_('#e8a33d','#8a5a00',()=>x.arc(a,b-2,19,Math.PI,0));shape_('#7a3f1d','#4a2410',()=>x.rect(a-20,b+1,40,8));shape_('#e8a33d','#8a5a00',()=>x.rect(a-18,b+11,36,8))};
   const fish=(a,b)=>shape_('#ff922b','#9c4a06',()=>{x.ellipse(a-4,b,16,11,0,0,7);x.moveTo(a+9,b);x.lineTo(a+22,b-11);x.lineTo(a+22,b+11);x.closePath()});
   const PAIRS=[(a,b)=>star(a,b),(a,b)=>heart(a,b+4),(a,b)=>scoop(a,b-4),burger,fish,cloud];
@@ -1272,40 +1348,50 @@ function arcade(){
   const hole=i=>[62+(i%3)*98,130+Math.floor(i/3)*100];
   const label=(t,a,b,size=18,fill='#14232b')=>{x.fillStyle=fill;x.font=`bold ${size}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b)};
   function paint(){
-    const sky=x.createLinearGradient(0,0,0,400);sky.addColorStop(0,'#a9d8ff');sky.addColorStop(1,'#ffe8c9');x.fillStyle=sky;x.fillRect(0,0,320,400);
-    if(game==='hop'){x.fillStyle='#6fbf73';x.fillRect(0,340,320,60);me_(60,316-y);things.forEach(t=>rock(t.x,t.y))}
-    if(game==='catch'){me_(px,365);things.forEach(t=>DRAW[t.e](t.x,t.y))}
-    if(game==='memory')cards.forEach((c,i)=>{const [a,b]=card(i),up=c.done||open.includes(i);shape_(up?'#fff':'#1c7ed6','#0b4f8a',()=>x.rect(a,b,94,78));if(up)PAIRS[c.v](a+47,b+38);else label('?',a+47,b+40,30,'#fff')});
-    if(game==='snake'){x.fillStyle='#d8f5c8';x.fillRect(0,40,320,360);scoop(food[0]*20+10,food[1]*20+48,12);snake.slice(1).forEach(([a,b],i)=>shape_(['#f7a1c4','#fff0b3','#a8e6cf'][i%3],'#8a6d5a',()=>x.arc(a*20+10,b*20+50,9,0,7)));const [a,b]=snake[0]||[8,12];if(art.complete&&art.naturalWidth)x.drawImage(art,a*20-5,b*20+35,30,30);else ball(a*20+10,b*20+50)}
-    if(game==='mole')for(let i=0;i<9;i++){const [a,b]=hole(i);shape_('#8a5a2b','#5b3710',()=>x.ellipse(a,b+18,38,13,0,0,7));if(mole===i)scoop(a,b-8,28)}
-    x.fillStyle='#14232b';x.font='bold 18px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText(game==='memory'?'Pairs '+score+' of 6':game==='mole'?'Scoops '+score:'Score '+score,10,10);
-    for(let i=0;i<Math.min(livesNow(),5);i++)heart(298-i*24,20);if(livesNow()>5){x.textAlign='right';x.textBaseline='top';x.fillStyle='#14232b';x.font='bold 18px sans-serif';x.fillText(unlimited()?'∞':livesNow(),180,11)}
-    if(!on){x.fillStyle='#000c';x.fillRect(0,130,320,130);label(livesNow()?'Tap to start':'Out of lives',160,165,22,'#fff');label(livesNow()?GAMES[game].how:'Do a lesson to earn more.',160,205,15,'#fff');if(GAMES[game].round&&livesNow())label('Uses 1 life',160,232,13,'#ffd43b')}
+    const sky=x.createLinearGradient(0,0,0,400);sky.addColorStop(0,'#74c0fc');sky.addColorStop(1,'#fff3d6');x.fillStyle=sky;x.fillRect(0,0,320,400);
+    const puff=(a,b,k)=>{x.fillStyle='#ffffffd0';[[0,0,14],[16,-7,18],[34,0,13]].forEach(([dx,dy,r_])=>{x.beginPath();x.arc(a+dx*k,b+dy*k,r_*k,0,7);x.fill()})};
+    const hill=(y_,c,o)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,400);x.lineTo(0,y_);for(let a=0;a<=320;a+=80)x.quadraticCurveTo(a+40,y_-50+((a/80+o)%2)*40,a+80,y_);x.lineTo(320,400);x.fill()};
+    if(game!=='snake'){puff(30,75,1);puff(215,120,.8);puff(120,190,.55);hill(318,'#8ce99a',0);hill(352,'#51cf66',1)}
+    if(game==='hop'){x.fillStyle='#8a5a2b';x.fillRect(0,340,320,60);x.fillStyle='#69db7c';x.fillRect(0,338,320,9);under(60,340,24,6);me_(60,316-y);things.forEach(t=>{under(t.x,340,24,6);rock(t.x,t.y)})}
+    if(game==='catch'){under(px,392,30,6);me_(px,365);things.forEach(t=>DRAW[t.e](t.x,t.y))}
+    if(game==='memory')cards.forEach((c,i)=>{const [a,b]=card(i),up=c.done||open.includes(i);x.fillStyle='#0003';x.beginPath();x.roundRect(a+2,b+5,94,78,14);x.fill();
+      const g=x.createLinearGradient(a,b,a,b+78);g.addColorStop(0,up?'#fff':'#4dabf7');g.addColorStop(1,up?'#e9ecef':'#1864ab');x.fillStyle=g;x.beginPath();x.roundRect(a,b,94,78,14);x.fill();x.lineWidth=3;x.strokeStyle=c.done?'#2f9e44':'#0b4f8a';x.stroke();
+      if(up)PAIRS[c.v](a+47,b+38);else{x.strokeStyle='#ffffff70';x.lineWidth=2;x.beginPath();x.roundRect(a+8,b+8,78,62,9);x.stroke();label('?',a+47,b+40,32,'#fff')}});
+    if(game==='snake'){garden();sweet(food[0]*20+10,food[1]*20+46,11,'#f783ac');drawSnake()}
+    if(game==='mole')for(let i=0;i<9;i++){const [a,b]=hole(i);under(a,b+22,44,16);x.fillStyle='#a5673f';x.beginPath();x.ellipse(a,b+18,40,15,0,0,7);x.fill();x.fillStyle='#4a2c17';x.beginPath();x.ellipse(a,b+17,30,10,0,0,7);x.fill();if(mole===i)sweet(a,b-12,26,'#f783ac')}
+    x.fillStyle='#ffffffe0';x.beginPath();x.roundRect(5,4,310,32,12);x.fill();
+    x.fillStyle='#14232b';x.font='bold 17px sans-serif';x.textAlign='left';x.textBaseline='middle';x.fillText((game==='memory'?'Pairs ':game==='catch'?'Stars ':game==='hop'?'Rocks ':'Scoops ')+score+' / '+GAMES[game].goal,14,21);
+    for(let i=0;i<GAMES[game].hearts;i++){const a=300-i*(GAMES[game].hearts>3?19:26),k=GAMES[game].hearts>3?.8:1.05;x.save();x.translate(a,23);x.scale(k,k);heart(0,0);if(i>=hearts){x.fillStyle='#dee2e6';x.fill()}x.restore()}
+    if(!on){x.fillStyle='#000b';x.beginPath();x.roundRect(14,112,292,170,20);x.fill();
+      if(won===null){label(livesNow()?'Tap to start':'Out of lives',160,150,24,'#fff');label(livesNow()?GAMES[game].how:'Do a lesson to earn more.',160,192,14,'#fff');label(livesNow()?'Win: '+GAMES[game].win:'',160,218,14,'#ffd43b');label(livesNow()?'Uses 1 life':'',160,252,13,'#ced4da')}
+      else{label(won?'You win!':'Out of hearts',160,148,28,'#fff');if(won)for(let i=0;i<3;i++){x.globalAlpha=i<Math.ceil(3*hearts/GAMES[game].hearts)?1:.25;star(112+i*48,196,22);x.globalAlpha=1}else label('So close!',160,194,18,'#ffd43b');label(livesNow()?'Tap to play again':'Do a lesson to earn more.',160,250,16,'#fff')}}
   }
-  function end(done){on=false;mole=null;best[game]=Math.max(best[game]||0,score);keepPlay();info.textContent=`${done||''} You scored ${score}. Best: ${best[game]}.`;if(done)party('jingle');paint()}
-  function reset(){on=false;px=160;y=vy=0;things=[];score=0;safe=0;wait=0;open=[];cards=[];mole=null;snake=[];info.textContent=best[game]?`Best: ${best[game]}`:'';paint()}
-  function lose(){play=Math.max(0,play-60);safe=1;sfx('oops');keepPlay();view.querySelectorAll('.playleft').forEach(c=>c.textContent=lifeText())}
-  function grow(){snake=[[8,12],[8,13],[8,14]];dir=turn=[0,-1]}
+  function end(win){on=false;mole=null;won=!!win;best[game]=Math.max(best[game]||0,score);keepPlay();info.textContent=`${win?'You did it!':'Good try!'} You scored ${score}. Best: ${best[game]}.`;if(win){party('jingle');earn(2)}else sfx('oops');paint()}
+  function reset(){on=false;won=null;hearts=GAMES[game].hearts;px=160;y=vy=0;things=[];score=0;safe=0;wait=0;open=[];cards=[];mole=null;snake=[];info.textContent=best[game]?`Best: ${best[game]}`:'';paint()}
+  function lose(){hearts=Math.max(0,hearts-1);safe=1;sfx('oops');if(!hearts)end(false)}
+  function goal(){score++;sfx('yay');if(score>=GAMES[game].goal)end(true)}
+  function grow(){snake=[[8,12],[8,13],[8,14]];prev=snake.slice();dir=turn=[0,-1]}
   function feed(){do food=[r(0,15),r(0,16)];while(snake.some(p=>p[0]===food[0]&&p[1]===food[1]))}
   function slither(){
     dir=turn;const head=[snake[0][0]+dir[0],snake[0][1]+dir[1]];
-    if(head[0]<0||head[0]>15||head[1]<0||head[1]>16||snake.slice(0,-1).some(p=>p[0]===head[0]&&p[1]===head[1])){lose();grow();wait=1;return}
-    snake.unshift(head);if(head[0]===food[0]&&head[1]===food[1]){score++;sfx('yay');feed()}else snake.pop();
+    if(head[0]<0||head[0]>15||head[1]<0||head[1]>16||snake.slice(0,-1).some(p=>p[0]===head[0]&&p[1]===head[1])){lose();if(on){grow();wait=1.2}return}
+    prev=snake.slice();
+    snake.unshift(head);if(head[0]===food[0]&&head[1]===food[1]){feed();goal()}else snake.pop();
   }
   const steer=(a,b)=>{if(a!==-dir[0]||b!==-dir[1])turn=[a,b]};
   function flip(i){
     if(i<0||i>11||cards[i].done||open.includes(i)||open.length===2)return;open.push(i);
     if(open.length===2){const [a,b]=open;
-      if(cards[a].v===cards[b].v){cards[a].done=cards[b].done=true;open=[];score++;sfx('yay');if(score===6){paint();return end('You found them all!')}}
-      else setTimeout(()=>{if(me===run&&open[0]===a){open=[];paint()}},900)}
+      if(cards[a].v===cards[b].v){cards[a].done=cards[b].done=true;open=[];goal()}
+      else setTimeout(()=>{if(me===run&&open[0]===a){open=[];if(on)lose();paint()}},900)}
     paint();
   }
   function step(now){
     if(!on||me!==run||game==='memory')return keepPlay();
-    const dt=Math.min(.05,(now-last)/1000);last=now;safe=Math.max(0,safe-dt);
+    const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;safe=Math.max(0,safe-dt);
     const fast=1+Math.min(score,80)/40;wait-=dt;
-    if(game==='snake'){if(wait<=0){wait=Math.max(.16,.34-score*.008);slither()}}
-    else if(game==='mole'){if(wait<=0){if(!left)return end();left--;let n=r(0,8);while(n===mole)n=r(0,8);mole=n;wait=Math.max(.75,1.4-score*.03)}}
+    if(game==='snake'){if(wait<=0){wait=period=Math.max(.17,.32-score*.01);slither()}}
+    else if(game==='mole'){if(wait<=0){if(mole!==null)lose();if(!on)return;if(!left)return end(false);left--;let n=r(0,8);while(n===mole)n=r(0,8);mole=n;wait=Math.max(.75,1.4-score*.03)}}
     else{
     if(wait<=0){
       if(game==='catch'){things.push({e:Math.random()<.72?'star':'cloud',x:24+Math.random()*272,y:-20});wait=.8/fast}
@@ -1313,22 +1399,22 @@ function arcade(){
     }
     if(game==='catch'){
       things.forEach(t=>t.y+=130*fast*dt);
-      things=things.filter(t=>{if(t.y>345&&t.y<395&&Math.abs(t.x-px)<34){if(t.e==='star'){score++;sfx('yay')}else lose();return false}return t.y<420});
+      things=things.filter(t=>{if(on&&t.y>345&&t.y<395&&Math.abs(t.x-px)<34){if(t.e==='star')goal();else lose();return false}return t.y<420});
     }else{
       vy-=1500*dt;y=Math.max(0,y+vy*dt);if(!y)vy=0;
       things.forEach(t=>t.x-=150*fast*dt);
-      for(const t of things){if(!t.done&&!safe&&Math.abs(t.x-60)<26&&y<30){t.done=true;lose()}if(!t.done&&t.x<34){t.done=true;score++}}
+      for(const t of things){if(!t.done&&!safe&&Math.abs(t.x-60)<26&&y<30){t.done=true;lose()}if(on&&!t.done&&t.x<34){t.done=true;goal()}}
       things=things.filter(t=>t.x>-30);
     }
     }
-    if(!livesNow()&&!GAMES[game].round)return end();
+    if(!on)return;
     paint();requestAnimationFrame(step);
   }
   const start=()=>{if(!livesNow())return;reset();cv.scrollIntoView({block:'center'});
-    if(GAMES[game].round){play=Math.max(0,play-60);keepPlay();view.querySelectorAll('.playleft').forEach(c=>c.textContent=lifeText())}
+    play=Math.max(0,play-60);keepPlay();view.querySelectorAll('.playleft').forEach(c=>c.textContent=lifeText());
     if(game==='memory')cards=[0,1,2,3,4,5,0,1,2,3,4,5].sort(()=>Math.random()-.5).map(v=>({v}));
     if(game==='snake'){grow();feed();wait=.6}
-    if(game==='mole'){left=20;wait=.5}
+    if(game==='mole'){left=26;wait=.5}
     on=true;paint();last=performance.now();requestAnimationFrame(step)};
   const spot_=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*400/b.height]};
   const at=e=>{px=Math.max(24,Math.min(296,spot_(e)[0]))};
@@ -1338,7 +1424,7 @@ function arcade(){
     if(game==='catch')at(e);
     if(!was)return;
     if(game==='memory')flip([...Array(12).keys()].find(i=>{const [cx,cy]=card(i);return a>=cx&&a<=cx+94&&b>=cy&&b<=cy+78})??-1);
-    if(game==='mole'&&mole!==null){const [hx_,hy]=hole(mole);if(Math.abs(a-hx_)<46&&Math.abs(b-hy)<52){score++;sfx('yay');mole=null;paint()}}
+    if(game==='mole'&&mole!==null){const [hx_,hy]=hole(mole);if(Math.abs(a-hx_)<46&&Math.abs(b-hy)<52){mole=null;goal();paint()}}
     // snake: tap on the side you want to turn to
     if(game==='snake'&&snake.length){const dx=a-(snake[0][0]*20+10),dy=b-(snake[0][1]*20+50);if(dir[0])steer(0,Math.sign(dy)||1);else steer(Math.sign(dx)||1,0)}};
   cv.onpointermove=e=>{if(!on)return;if(game==='catch')at(e);if(game==='snake'&&from&&e.buttons){const [a,b]=spot_(e),dx=a-from[0],dy=b-from[1];if(Math.hypot(dx,dy)>24){Math.abs(dx)>Math.abs(dy)?steer(Math.sign(dx),0):steer(0,Math.sign(dy));from=[a,b]}}};
@@ -1651,7 +1737,8 @@ function fight(g,n){
         if(me!==run)return;if(theirs<=0){await faint('foe');await play(900,k=>pose('me',0,-Math.abs(Math.sin(k*Math.PI*2))*60,1,1));pose('me');return end(true)}
         await wait(350);await attack('foe',foeMove());
         if(me!==run)return;if(mine<=0){await faint('me');return end(false)}
-        choose()}}});
+        choose()};
+      autoNext(next,ok?700:2500)}});
   }
   function end(won){
     if(me!==run)return;
@@ -2607,23 +2694,39 @@ function drawIcons(root){
   list.forEach(n=>{const bits=n.data.split(emojiRe),f=document.createDocumentFragment();
     bits.forEach((t,i)=>{if(i%2){const s=document.createElement('span');const art=PICS[t];s.className=art?'pc':'ic';if(art&&artName[t]){s.setAttribute('role','img');s.setAttribute('aria-label',artName[t])}else s.setAttribute('aria-hidden','true');s.innerHTML=art?`<svg viewBox="0 0 48 48">${art}</svg><i hidden>${t}</i>`:`<svg viewBox="0 0 24 24">${ICON[EMOJI[t]]}</svg>`;f.append(s)}else if(t)f.append(t)});n.replaceWith(f)});
 }
+const LESSON=[0,0,1,1,2];
+function lessonRound(box,u,i,l){
+  const id=u+'-'+i,to=i<2?`lesson-${u}-${i+1}`:`quiz-${u}`,label=i<2?'Next lesson':'Take the unit quiz';let n=0,right=0;
+  const count=document.createElement('p');count.className='small';box.before(count);
+  const next=()=>{
+    if(n===LESSON.length){
+      const all=right===LESSON.length,stay=document.querySelector('.advbar');count.textContent='';
+      box.innerHTML=`<div style="text-align:center"><div class="bigstars">${'★'.repeat(all?3:right>2?2:1)}</div><h2>${all?'You got them all! Amazing!':'Well done! You finished.'}</h2><p>${right} of ${LESSON.length} right on the first try.</p><div class="row" style="justify-content:center"><button type="button">Practise again</button><a class="btn solid go-next" href="#${to}">${label}</a></div></div>`;
+      box.querySelector('button').onclick=()=>render();party('jingle');if(pal.sound)speak(all?'You got them all! Amazing!':'Well done! You finished.');
+      const at=run;if(all&&!stay)setTimeout(()=>{if(at===run)location.hash=to},4500);
+      return}
+    const L=LESSON[n++];count.textContent=`Question ${n} of ${LESSON.length}`;
+    question(box,fresh(id+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),id,next);
+    let first=true;box.querySelectorAll('.row button').forEach(b=>{const old=b.onclick,ok=b.textContent;b.onclick=()=>{const was=first;old();if(was&&b.classList.contains('correct'))right++;if(b.disabled)first=false}});
+  };
+  next();
+}
 function render(){
   
   let h=location.hash.slice(1)||'start';if(/^quest/.test(h))h='battle';if(h==='shop'||h==='restaurant')h='cafe';
-  document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();
+  document.getElementById('backbtn').hidden=h==='start';view.innerHTML='';window.scrollTo(0,0);run++;hush();match=null;
   const L=h.match(/^lesson-(\d+)-(\d)$/),Q=h.match(/^quiz-(\d+)$/);
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
     const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
     el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
-    let turn=0;const next=()=>{const L=turn++%3;question(box,fresh(u+'-'+i+'.'+L,()=>l[6](L),q=>q.q+q.a+(q.dots||'')),u+'-'+i,next)};next();
-    el(`<div><a class="btn onward${starred(u+'-'+i)?' solid go-next':''}" href="#${i<2?`lesson-${u}-${i+1}`:`quiz-${u}`}">${i<2?'Next lesson':'Take the unit quiz'}</a></div>`);
+    lessonRound(box,u,i,l);
   }else if(Q&&units[Q[1]]){
     const u=+Q[1];let n=0,right=0;
     el(`<h1>Quiz: ${units[u][0]}</h1>`);const box=el('<section class="card"></section>');
     const next=()=>{
-      if(n===6){box.innerHTML='<h2>Quiz done!</h2><p>Great work. See how each skill went.</p><a class="btn solid" href="#report">See progress</a>';return}
+      if(n===6){const after_=units[u+1]&&course(u+1)===course(u);box.innerHTML=`<h2>Quiz done!</h2><p>Great work!</p><div class="row">${after_?`<a class="btn solid go-next" href="#lesson-${u+1}-0">Next unit</a>`:'<a class="btn solid go-next" href="#home">Back to my lessons</a>'}<a class="btn" href="#report">See progress</a></div>`;party('jingle');return}
       const i=n%3,id=u+'-'+i,L=Math.min(2,Math.floor(n/3));n++;question(box,fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||'')),id,next,true)};next();
   }else if(h==='game'){
     shop();

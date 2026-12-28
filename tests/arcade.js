@@ -10,8 +10,8 @@ for(const k of await p.evaluate(()=>Object.keys(GAMES))){
   await p.evaluate(()=>{play=900});const before=await lives();await p.locator('.screen').scrollIntoViewIfNeeded();await tapAt(160,200);await p.waitForTimeout(1500);
   if(k==='memory'){for(let i=0;i<12;i++){await tapAt(59+(i%3)*101,87+Math.floor(i/3)*86);await p.waitForTimeout(i%2?1000:100)}}
   if(k==='mole'){for(let i=0;i<9;i++)await tapAt(62+(i%3)*98,122+Math.floor(i/3)*100)}
-  if(k==='snake'){await tapAt(300,200);await p.waitForTimeout(3500);if(await lives()>=before)bad.push('snake never crashed')}
-  if((k==='memory'||k==='mole')&&await lives()!==before-1)bad.push(k+' should use one life, used '+(before-await lives()));
+  if(k==='snake'){await tapAt(300,200);await p.waitForTimeout(3500);await p.locator('.screen').screenshot({path:path.join(out,'arcade-snake-turn.png')})}
+  if(await lives()!==before-1)bad.push(k+' should use one life, used '+(before-await lives()));
   await p.locator('.screen').screenshot({path:path.join(out,`arcade-${k}.png`)});
 }
 console.log('problems:',bad,'errors:',errors);await b.close();process.exit(bad.length||errors.length?1:0)})();
