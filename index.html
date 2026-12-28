@@ -212,10 +212,7 @@ header nav .btn,header nav button{min-width:52px;min-height:52px;padding:0 10px;
 .tucked{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .turn{justify-content:center;align-items:center}.turn span{font-weight:800}
 .resto{border:4px solid #3a2a24;border-radius:26px;overflow:hidden}
-.resto svg [fill="url(#g-ball)"],.resto svg [fill="url(#g-shine)"],.resto svg [fill="url(#g-dark)"]{display:none}
 .decorate{align-self:center}
-.resto svg .scenery rect,.resto svg .scenery circle{stroke:#3a2a24;stroke-width:2}
-.resto svg .scenery [fill="transparent"],.resto svg .scenery [stroke-width="30"]{stroke:none}
 .no-quest #dock a[href="#quest"],.arena.hidden,.hero progress{display:none}
 .pickwhat{align-self:center}.row[hidden]{display:none}
 form.row .done{font-size:28px;min-height:72px;flex:1}
@@ -1597,115 +1594,222 @@ const HATS={party:'<path d="M50 -8 68 24H32Z" fill="#e5484d"/><circle cx="50" cy
   flower:'<text x="50" y="22" font-size="30" text-anchor="middle">🌸</text>'};
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 /* ---- the restaurant: two big rooms the helper walks around. Coins decorate it, lessons repair it. ---- */
-const ROOM_W=900,ROOM_H=620;
-/* The room is seen from a corner (isometric). The floor is a 600 by 600 square (u,v) turned into a diamond on screen. */
+/* ---- the restaurant: two rooms seen from the front, drawn like a picture book. The helper walks on the floor and uses things. ---- */
+const ROOM_W=900,ROOM_H=620,HORIZON=262;
 const soft=(x,y,rx,ry,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g-shadow)" opacity="${o}"/>`;
-const P=(u,v)=>[450+.75*(u-v),190+.35*(u+v)],UV=(x,y)=>{const a=(x-450)/.75,b=(y-190)/.35;return [(a+b)/2,(b-a)/2]};
-const inRoom=(x,y)=>{let [u,v]=UV(x,y);u=Math.max(40,Math.min(560,u));v=Math.max(40,Math.min(560,v));if(u<370&&v<150)v=150;if(u<130&&v>160&&v<400)u=130;return P(u,v)};
 const shade=(k,d)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(k.slice(i,i+2),16)+d)).toString(16).padStart(2,'0')).join('');
-// a block standing on the floor: a shadow, then top and the two faces we can see, each shaded
-function block(u,v,du,dv,h,k,z=0){const q=(a,b,c)=>{const [x,y]=P(a,b);return x.toFixed(1)+' '+(y-c).toFixed(1)},face=(pts,fill,g)=>{const d=`M${pts.join('L')}Z`;return `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`};
-  const cast=z?'':`<path d="M${[q(u,v+dv,0),q(u+du,v,0),q(u+du+34,v+8,0),q(u+du+34,v+dv+34,0),q(u+8,v+dv+34,0)].join('L')}Z" fill="#000" opacity=".16"/>`;
-  return cast+face([q(u,v+dv,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],shade(k,-22),'g-dark')+face([q(u+du,v,z),q(u+du,v+dv,z),q(u+du,v+dv,z+h),q(u+du,v,z+h)],shade(k,-52),'g-dark')+face([q(u,v,z+h),q(u+du,v,z+h),q(u+du,v+dv,z+h),q(u,v+dv,z+h)],k,'g-shine')}
-const wallL=s=>`<g transform="matrix(1 -.4667 0 1 0 230)">${s}</g>`,wallR=s=>`<g transform="matrix(1 .4667 0 1 450 20)">${s}</g>`,flat=s=>`<g transform="matrix(.75 .35 -.75 .35 450 190)">${s}</g>`;
-// shade where walls meet the floor and each other, and a thick floor slab
-const edges='<path d="M0 400 450 190 900 400" stroke="#000" opacity=".1" stroke-width="30" fill="none"/><path d="M0 400 450 190 900 400" stroke="#000" opacity=".2" stroke-width="9" fill="none"/><path d="M450 20v170" stroke="#000" opacity=".12" stroke-width="22"/><path d="M450 20v170" stroke="#000" opacity=".2" stroke-width="3"/><path d="M0 400 450 610v26L0 426Z" fill="#8a5a2b"/><path d="M450 610 900 400v26L450 636Z" fill="#6b4226"/><path d="M0 400 450 610 900 400" stroke="#fff" opacity=".55" stroke-width="3" fill="none"/>';
-// trim along both walls: lower panelling, a rail, and a crown at the top
-const trim=(low,rail)=>{const one=`<rect y="118" width="450" height="52" fill="${low}" opacity=".9"/><rect y="118" width="450" height="52" fill="url(#g-dark)"/>${[0,1,2,3,4].map(i=>`<rect x="${i*90+10}" y="128" width="70" height="34" rx="4" fill="none" stroke="#000" opacity=".16" stroke-width="3"/>`).join('')}<rect y="112" width="450" height="9" fill="${rail}"/><rect y="121" width="450" height="3" fill="#000" opacity=".18"/><rect width="450" height="10" fill="${rail}"/><rect y="10" width="450" height="4" fill="#000" opacity=".15"/>`;return wallL(one)+wallR(one+'<rect y="0" width="450" height="170" fill="#000" opacity=".05"/>')};
 const txt=(x,y,size,t,fill='#343a40')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="800" text-anchor="middle" fill="${fill}">${t}</text>`;
-const scoops=(x,y,list,r_=13)=>list.map((k,i)=>`<circle cx="${x+i*r_*1.5}" cy="${y}" r="${r_}" fill="${k}"/>`).join('');
-const FOOD={
-  cone:(x,y)=>`<path d="M${x-12} ${y}h24l-12 30Z" fill="#d9a35b"/><circle cx="${x}" cy="${y-6}" r="14" fill="#f7a1c4"/>`,
-  shake:(x,y)=>`<path d="M${x+4} ${y-26} ${x-1} ${y-8}" stroke="#e03131" stroke-width="4"/><path d="M${x-13} ${y-10}h26l-4 40h-18Z" fill="#f7a1c4" stroke="#b0577a"/><ellipse cx="${x}" cy="${y-10}" rx="14" ry="6" fill="#fff"/>`,
-  burger:(x,y)=>`<path d="M${x-20} ${y+4}a20 16 0 0 1 40 0Z" fill="#e8a33d"/><rect x="${x-21}" y="${y+5}" width="42" height="5" rx="2" fill="#51b848"/><rect x="${x-20}" y="${y+10}" width="40" height="8" rx="4" fill="#7a3f1d"/><rect x="${x-19}" y="${y+19}" width="38" height="9" rx="4" fill="#e8a33d"/>`,
-  fries:(x,y)=>[-10,-4,2,8].map((d,i)=>`<rect x="${x+d}" y="${y-14-(i%2)*7}" width="5" height="30" fill="#ffd43b" stroke="#c99400"/>`).join('')+`<path d="M${x-15} ${y}h30l-5 30h-20Z" fill="#e03131"/>`,
-  pizza:(x,y)=>`<path d="M${x-20} ${y-6}h40L${x} ${y+30}Z" fill="#ffd966" stroke="#d9822b" stroke-width="4"/>${[[-6,2],[7,4],[0,15]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="4" fill="#c92a2a"/>`).join('')}`};
+/* the pen: every shape gets the same warm outline */
+const sh=(d,f,w=3,extra='')=>`<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const ln=(d,c=INK,w=3,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const rc=(x,y,w,h,f,q=8,sw=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const ov=(x,y,rx,ry,f,sw=3)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${sw?` stroke="${INK}" stroke-width="${sw}"`:''}/>`;
+const veil=(x,y,w,h,q=8,c='#000',o=.16)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" opacity="${o}"/>`;
+const put_=(x,y,art,s=1)=>`<g transform="translate(${x} ${y})${s!==1?` scale(${s})`:''}">${art}</g>`;
+const anim_=(attr,values,dur,extra='')=>calm.matches?'':`<animate attributeName="${attr}" values="${values}" dur="${dur}" repeatCount="indefinite" ${extra}/>`;
+const spin=(type,values,dur,extra='')=>calm.matches?'':`<animateTransform attributeName="transform" type="${type}" values="${values}" dur="${dur}" repeatCount="indefinite" ${extra}/>`;
+/* food, drawn around its own middle */
+const scoop=(x,y,r_,k)=>sh(`M${x-r_} ${y+r_*.45}C${x-r_*1.25} ${y-r_*1.25} ${x+r_*1.25} ${y-r_*1.25} ${x+r_} ${y+r_*.45}q${-r_*.22} ${r_*.5} ${-r_*.5} ${r_*.1}q${-r_*.22} ${r_*.55} ${-r_*.5} ${r_*.1}q${-r_*.25} ${r_*.45} ${-r_*.5} 0q${-r_*.25} ${r_*.45} ${-r_*.5} ${-r_*.2}Z`,k,2.4)+ln(`M${x-r_*.6} ${y-r_*.2}q${r_*.15} ${-r_*.55} ${r_*.65} ${-r_*.6}`,'#fff',r_*.22,.75);
+const cherry_=(x,y,s=1)=>put_(x,y,ln('M0 0q2-10 10-13','#2f7d32',2.4)+ov(0,3,6,6,'#e8344a',2.2)+ov(-2,1,1.8,1.8,'#fff',0),s);
+const waffle=(x,y,k1,k2,s=1)=>put_(x,y,sh('M-17 0L0 44 17 0Z','#e0a24e',2.6)+ln('M-14 7L6 29M-9 0L11 20M14 7L-6 29M9 0L-11 20','#a86a26',2)+sh('M-19-4q19 9 38 0v7q-19 9-38 0Z','#f0b866',2.4)+scoop(0,-13,18,k1)+(k2?scoop(0,-31,14,k2):'')+cherry_(0,k2?-48:-32),s);
+const shake_=(x,y,k,s=1)=>put_(x,y,ln('M7-34l9-22','#e8344a',5)+sh('M-15-24h30l-6 42q-9 5-18 0Z','#e7f5ff',2.6)+sh('M-13-13h26l-4.500 30q-8.500 4-17 0Z',k,0)+ov(0,21,13,4,'#e7f5ff',2.4)+scoop(0,-30,15,'#fff')+cherry_(-2,-45,.9)+ln('M-9-18l3 30','#fff',3,.8),s);
+const sundae=(x,y,s=1)=>put_(x,y,scoop(-10,-18,11,'#f7a1c4')+scoop(10,-18,11,'#a5673f')+scoop(0,-27,12,'#fff0b3')+cherry_(0,-41,.9)+sh('M-22-13h44q-3 20-22 22-19-2-22-22Z','#c5f6fa',2.6)+sh('M-4 9h8v8h-8ZM-13 17h26v5h-26Z','#c5f6fa',2.2),s);
+const cake=(x,y)=>put_(x,y,sh('M-30 0v-24q30 12 60 0V0q-30 12-60 0Z','#f7c59f')+sh('M-30-24q30-14 60 0-30 12-60 0Z','#fff0f6')+sh('M-30-24q10 4 12 4v7q-5 4-7-2-3 4-5-1ZM4-18q8 0 12-2v10q-6 5-7-2-3 3-5-6Z','#f783ac',2)+ln('M-28-9q28 11 56 0','#f06595',4)+cherry_(-10,-30,.8)+cherry_(10,-30,.8));
+const burger_=(x,y,s=1)=>put_(x,y,sh('M-24-4q0-22 24-22t24 22Z','#e8a33d')+ln('M-10-19l2-1M2-21l2 1M12-17l2 1','#fff2cc',3)+sh('M-25-4q6 8 12 1t13 1 13-1 12-1l-1 6h-48Z','#69db7c',2.4)+rc(-24,0,48,9,'#7a3f1d',4,2.4)+sh('M-23 9h46q-2 10-12 10h-22q-10 0-12-10Z','#e8a33d'),s);
+/* ---- the dining room ---- */
+const sky=(x,y,w,h,extra)=>rc(x,y,w,h,'#8fd3ff',0,0)+put_(0,0,`<g>${ov(x+w*.3,y+h*.26,24,11,'#fff',0)}${ov(x+w*.3+16,y+h*.22,14,11,'#fff',0)}${spin('translate','-14 0;22 0;-14 0','14s')}</g>`)+sh(`M${x} ${y+h*.78}q${w*.25} ${-h*.3} ${w*.55} 0t${w*.45} ${-h*.06}V${y+h}H${x}Z`,'#8ce99a',2)+sh(`M${x} ${y+h*.9}q${w*.4} ${-h*.22} ${w} 0V${y+h}H${x}Z`,'#51cf66',2)+(extra?ov(x+w*.75,y+h*.24,14,14,'#ffd43b',2):'');
+function cafeWindow(x,y,w,h,sunny){
+  return sh(`M${x-12} ${y+h+4}V${y+52}Q${x-12} ${y-14} ${x+w/2} ${y-14}T${x+w+12} ${y+52}V${y+h+4}Z`,'#b9743f')+
+  `<clipPath id="win"><path d="M${x} ${y+h-4}V${y+54}Q${x} ${y} ${x+w/2} ${y}T${x+w} ${y+54}V${y+h-4}Z"/></clipPath><g clip-path="url(#win)">${sky(x,y,w,h,sunny)}</g>`+
+  ln(`M${x} ${y+h-4}V${y+54}Q${x} ${y} ${x+w/2} ${y}T${x+w} ${y+54}V${y+h-4}Z`,INK,3)+ln(`M${x+w/2} ${y}v${h-4}M${x} ${y+h*.55}h${w}`,'#fff',6)+ln(`M${x+12} ${y+h*.42}l22-30`,'#fff',5,.6)+
+  [1,-1].map(d=>{const e=d>0?x-18:x+w+18;return sh(`M${e} ${y-8}h${d*56}q${-d*4} ${h*.45} ${-d*38} ${h*.6}q${d*20} ${h*.18} ${d*18} ${h*.42}h${-d*36}Z`,'#ff6b81')+ln(`M${e+d*16} ${y}q${d*4} ${h*.35} ${-d*6} ${h*.55}M${e+d*34} ${y}q0 ${h*.3} ${-d*14} ${h*.55}M${e+d*10} ${y+h*.68}l${d*8} ${h*.3}`,'#c92a4a',3,.55)+rc(e+(d>0?0:-26),y+h*.57,26,11,'#ffd43b',5,2.4)}).join('')+
+  rc(x-30,y-16,w+60,11,'#8a5a2b',5)+ov(x-30,y-11,8,8,'#ffd43b',2.4)+ov(x+w+30,y-11,8,8,'#ffd43b',2.4)+rc(x-20,y+h-2,w+40,16,'#d9a066',6)+
+  /* a cat asleep on the sill, breathing */
+  put_(x+w-42,y+h-6,`<g>${sh('M-30 4q-2-26 26-26t30 26Z','#f5a623')}${ln('M-6-20q4 6 0 11M6-21q4 6 0 12','#c97a0e',3)}${sh('M-34 4q-4-22 14-22t14 22Z','#f5a623')}${sh('M-32-11l-1-13 11 7ZM-8-11l1-13-11 7Z','#f5a623',2.4)}${ln('M-28-6q4 3 8 0M-18-6q4 3 8 0',INK,2.2)}${ov(-18,-1,2,1.5,'#e8344a',0)}${ln('M22 2q18 2 12-12',INK,9)}${ln('M22 2q18 2 12-12','#f5a623',5)}${spin('scale','1 1;1 1.04;1 1','3s','additive="sum"')}</g>`);
+}
+const menuBoard=(x,y)=>rc(x-8,y-8,236,146,'#b9743f',14)+rc(x,y,220,130,'#2f5d50',8)+ln(`M${x+10} ${y+120}h60`,'#fff',3,.25)+txt(x+110,y+27,23,'MENU','#fff')+ln(`M${x+52} ${y+34}q58 8 116 0`,'#ffd43b',3)+waffle(x+38,y+72,'#f7a1c4',null,.82)+shake_(x+108,y+92,'#da77f2',.8)+burger_(x+178,y+92,.85)+[38,108,178].map(a=>ln(`M${x+a-16} ${y+118}h32`,'#fff',3,.7)).join('')+rc(x+92,y-18,36,14,'#ced4da',5,2.4);
+const pendant=(x,kind,drop=64)=>{
+  if(kind==='l-chand')return ln(`M${x} 0v40`,INK,3)+[-52,-26,26,52].map(d=>sh(`M${x+d-7} ${d*d>900?62:76}h14l-2 9h-10Z`,'#e9bc2f',2)+sh(`M${x+d} ${d*d>900?36:50}q9 12 0 24-9-12 0-24Z`,'#ffe066',2)).join('')+ln(`M${x-52} 74q26 26 52 4 26 22 52-4M${x} 40v40`,'#e9bc2f',6)+ov(x,82,9,9,'#ffd43b');
+  const body=kind==='l-lamp'?sh(`M${x-36} ${drop+18}q0-40 36-40t36 40Z`,'#20c997')+ln(`M${x-24} ${drop+6}q6-20 22-22`,'#fff',4,.6):sh(`M${x-14} ${drop-20}h28l24 38h-76Z`,'#ff6b6b')+ln(`M${x-14} ${drop-12}l-14 24`,'#fff',4,.6);
+  return `<g>${ln(`M${x} 0v${drop-20}`,INK,3)}<ellipse cx="${x}" cy="${drop+26}" rx="62" ry="46" fill="url(#g-glow)"/>${ov(x,drop+19,13,10,'#fff3bf',2.4)}${body}${spin('rotate',`-2.500 ${x} 0;2.500 ${x} 0;-2.500 ${x} 0`,'5s')}</g>`};
+const bunting=()=>ln('M0 6q112 34 225 0t225 0 225 0 225 0','#8a5a2b',3)+many(30,i=>{const x=i*30+8,y=6+17*Math.sin((x%225)/225*Math.PI);return sh(`M${x} ${y}h20l-10 22Z`,['#ff6b6b','#ffd43b','#69db7c','#74c0fc','#da77f2'][i%5],2.2)});
+const stringLights=()=>ln('M0 8q150 44 300 0t300 0 300 0','#495057',3)+many(24,i=>{const x=i*38+16,y=8+22*Math.sin((x%300)/300*Math.PI),k=['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4];return `<g><circle cx="${x}" cy="${y+10}" r="14" fill="${k}" opacity=".3">${anim_('opacity','.1;.5;.1',`${1.2+i%3*.4}s`)}</circle>${rc(x-4,y-2,8,7,'#495057',2,1.6)}${ov(x,y+11,6,8,k,2)}</g>`});
+function wallArt(w,base){
+  let p=`<rect width="900" height="${HORIZON}" fill="${base}"/>`;
+  if(w==='w-stripe')p+=many(15,i=>`<rect x="${i*62}" width="30" height="${HORIZON}" fill="#fff" opacity=".5"/>`);
+  else if(w==='w-stars')p+=many(46,i=>{const x=(i*191)%880+10,y=(i*53)%170+12;return i%5?`<circle cx="${x}" cy="${y}" r="${i%3?2:3}" fill="#ffe066">${anim_('opacity','1;.3;1',`${2+i%3}s`)}</circle>`:`<path d="M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#ffe066"/>`});
+  else if(w==='w-brick')p+=many(9,row=>many(12,i=>`<rect x="${i*84-(row%2?42:0)+2}" y="${row*30+2}" width="80" height="26" rx="5" fill="${(i+row)%3?'#cd7258':'#b85a43'}"/><path d="M${i*84-(row%2?42:0)+8} ${row*30+7}h50" stroke="#fff" opacity=".22" stroke-width="3" stroke-linecap="round"/>`));
+  else if(w==='w-gold')p+=many(8,i=>`<rect x="${i*114+14}" y="18" width="86" height="160" rx="14" fill="none" stroke="#fff3bf" stroke-width="4"/>`)+`<rect width="900" height="${HORIZON}" fill="url(#shine)"/>`;
+  else p+=many(34,i=>{const x=(i%17)*56+22,y=i<17?44:122;return `<g fill="#fff" opacity=".2" transform="translate(${x} ${y+(i%2)*14})"><circle r="4"/><circle cx="-7" r="4"/><circle cx="7" r="4"/><circle cy="-7" r="4"/><circle cy="7" r="4"/></g>`});
+  return p+`<rect width="900" height="40" fill="url(#g-ceil)"/>`;
+}
+function floorArt(f){
+  const H=HORIZON,vx=450,far=x=>vx+(x-vx)*.62,rows=[0,26,58,96,142,198,266,358].map(v=>H+v),cols=(n,w)=>Array.from({length:n+1},(_,i)=>vx+(i-n/2)*w);
+  const quad=(x1,x2,y1,y2,fill,st='none')=>{const a=y=>.62+.38*(y-H)/358,X=(x,y)=>(vx+(x-vx)*a(y)).toFixed(1);return `<path d="M${X(x1,y1)} ${y1}L${X(x2,y1)} ${y1} ${X(x2,y2)} ${y2} ${X(x1,y2)} ${y2}Z" fill="${fill}" stroke="${st}" stroke-width="1.600"/>`};
+  const base=chosen('floor')?.[4]||'#c98f58',tiles=(a,b,st)=>rows.slice(0,-1).map((y,r_)=>cols(16,104).slice(0,-1).map((x,i)=>quad(x,x+104,y,rows[r_+1],(i+r_)%2?a:b,st)).join('')).join('');
+  let s=`<rect y="${H}" width="900" height="${ROOM_H-H}" fill="${base}"/>`;
+  if(f==='f-check')s+=tiles('#e5484d','#fff5f5','#00000022');
+  else if(f==='f-blue')s+=tiles('#4dabf7','#74c0fc','#d0ebff');
+  else if(f==='f-gold')s+=tiles('#e9bc2f','#f7d04a','#fff3bf')+`<rect y="${H}" width="900" height="${ROOM_H-H}" fill="url(#shine)"/>`;
+  else if(f==='f-cloud')s+=many(34,i=>{const x=(i*197)%880+10,y=H+24+(i*89)%320;return `<g fill="#fff"><ellipse cx="${x}" cy="${y}" rx="52" ry="18"/><ellipse cx="${x-18}" cy="${y-9}" rx="24" ry="14"/><ellipse cx="${x+14}" cy="${y-12}" rx="28" ry="17"/></g>`});
+  else s+=rows.slice(0,-1).map((y,r_)=>cols(12,150).slice(0,-1).map((x,i)=>{const o=(r_*67)%150,k=shade(base,((i*3+r_*5)%4)*7-10);return quad(x+o-75,x+o+75,y,rows[r_+1],k,shade(base,-55))}).join('')+`<path d="M${(r_*211)%700+80} ${y+11}q26 4 58 0" stroke="${shade(base,-40)}" stroke-width="2" fill="none" opacity=".7"/>`).join('');
+  return s+`<rect y="${H}" width="900" height="60" fill="url(#g-ceil)"/>`;
+}
+/* lower wall panelling and the skirting board */
+const panelling=(wood)=>rc(-6,188,912,HORIZON-188,wood,0)+many(12,i=>rc(i*76+8,200,60,44,shade(wood,14),7,2)+ln(`M${i*76+14} 207h46`,'#fff',2.5,.35))+rc(-6,182,912,12,shade(wood,45),5)+rc(-6,HORIZON-9,912,11,shade(wood,-35),3);
+/* a swing door with a round window and a sign over it */
+const doorway=(x,label,wood,glow)=>rc(x-60,66,120,HORIZON-64,shade(wood,45),10)+rc(x-50,76,100,HORIZON-76,wood,6)+ov(x,128,27,27,'#ffd8a8')+ov(x,128,21,21,glow,2)+ln(`M${x-13} 122l12-11`,'#fff',4,.7)+rc(x-36,170,72,64,shade(wood,-16),8,2.400)+rc(x-41,160,9,30,'#ffd43b',4,2.400)+rc(x-58,36,116,34,'#fff4e0',12)+txt(x,60,21,label,'#8a3b12')+ov(x-48,53,3,3,'#c92a2a',0)+ov(x+48,53,3,3,'#c92a2a',0)+ov(x,HORIZON+12,66,13,'#c0563f')+ov(x,HORIZON+12,48,8,'#e8785e',0);
 function diningArt(){
-  const w=purse.on.walls,f=purse.on.floor,c=purse.on.counter,l=purse.on.lights,x=id=>purse.on[id];
-  const wall=chosen('walls')?.[4]||'#e8a07c',floor=chosen('floor')?.[4]||'#b9764a';
-  // one wall drawn flat, then leaned into place
-  let p=`<rect width="450" height="170" fill="${wall}"/>`;
-  if(w==='w-stripe')p+=many(9,i=>`<rect x="${i*50}" width="25" height="170" fill="#ffe3ec"/>`);
-  if(w==='w-stars')p+=many(30,i=>`<circle cx="${(i*151)%442+4}" cy="${(i*47)%160+6}" r="${i%3?2:3.5}" fill="#ffe066"/>`);
-  if(w==='w-brick')p+=many(7,row=>`<path d="M0 ${row*24}h450${many(8,i=>`M${i*56+(row%2?28:14)} ${row*24}v24`)}" stroke="#f3d9cf" stroke-width="2" fill="none"/>`);
-  if(w==='w-gold')p+=many(6,i=>`<rect x="${i*75+10}" y="10" width="55" height="150" rx="8" fill="none" stroke="#fff3bf" stroke-width="3"/>`)+'<rect width="450" height="170" fill="url(#shine)"/>';
-  if(!w)p+=[[18,20],[46,38],[402,22],[424,52],[196,12]].map(([a,b])=>`<rect x="${a}" y="${b}" width="28" height="13" rx="3" fill="#d97f62" stroke="${INK}" stroke-width="2"/>`).join('');
-  let s=wallL(p)+wallR(p+'<rect width="450" height="170" fill="#0000000f"/>');
-  let fl=`<rect width="600" height="600" fill="${floor}"/>`;
-  if(!f)fl+=many(12,i=>`<path d="M0 ${i*50}h600M${(i*197)%540+30} ${i*50}v50M${(i*331+270)%540+20} ${i*50}v50" stroke="${INK}" stroke-width="3" fill="none"/>`);
-  if(f==='f-wood')fl+=many(24,i=>`<path d="M0 ${i*25}h600M${(i*197)%560+20} ${i*25}v25M${(i*331+240)%560} ${i*25}v25" stroke="#8a5a2b" stroke-width="2" fill="none"/>`);
-  if(f==='f-check')fl+=many(12,row=>many(12,i=>(i+row)%2?'':`<rect x="${i*50}" y="${row*50}" width="50" height="50" fill="#fff"/>`));
-  if(f==='f-blue')fl+=many(12,i=>`<path d="M0 ${i*50}h600M${i*50} 0v600" stroke="#d0ebff" stroke-width="2" fill="none"/>`);
-  if(f==='f-cloud')fl+=many(30,i=>`<ellipse cx="${(i*197)%540+30}" cy="${(i*131)%540+30}" rx="44" ry="30" fill="#fff"/>`);
-  if(f==='f-gold')fl+='<rect width="600" height="600" fill="url(#shine)"/>'+many(11,i=>`<path d="M${i*60} 0v600M0 ${i*60}h600" stroke="#fff3bf" stroke-width="2"/>`);
-  
-  fl+=`<ellipse cx="330" cy="350" rx="180" ry="160" fill="#8aa653" stroke="${INK}" stroke-width="4"/><path d="M175 300q90 60 160 20t150 40M200 430q80-30 130 10t110 0" stroke="#748f42" stroke-width="5" fill="none"/>`;
-  s+=flat(fl)+trim(f==='f-wood'?'#b07a45':'#8c4a3c','#f6dcb4')+edges;
-  // left wall: window and menu
-  let lw=`<rect x="34" y="22" width="132" height="117" rx="14" fill="#a5673f"/><rect x="40" y="28" width="120" height="105" rx="10" fill="${x('x-window')?'#74c0fc':'#cfe8fb'}" stroke="#fff" stroke-width="8"/><path d="M48 70 86 36M52 100 122 38" stroke="#fff" stroke-width="7" opacity=".45" stroke-linecap="round"/><path d="M100 28v105M40 80h120" stroke="#fff" stroke-width="5"/><path d="M34 20q34 18 24 62-6 36-24 54Z M166 20q-34 18-24 62 6 36 24 54Z" fill="#e64980"/><path d="M34 20q34 18 24 62-6 36-24 54Z M166 20q-34 18-24 62 6 36 24 54Z" fill="url(#g-dark)"/><rect x="28" y="16" width="144" height="9" rx="4" fill="#495057"/><rect x="30" y="136" width="140" height="10" rx="4" fill="#fff4e0"/>`;
-  if(x('x-window'))lw+='<ellipse cx="70" cy="55" rx="20" ry="10" fill="#fff"/><ellipse cx="130" cy="108" rx="20" ry="10" fill="#fff"/><circle cx="134" cy="53" r="13" fill="#ffd43b"/>';
-  lw+='<rect x="205" y="30" width="220" height="96" rx="12" fill="#2b3a42" stroke="#fff" stroke-width="5"/>'+txt(315,53,20,'MENU','#fff')+FOOD.cone(230,82)+FOOD.shake(272,84)+FOOD.burger(315,72)+FOOD.fries(358,82)+FOOD.pizza(400,80);
-  s+=wallL(lw);
-  // right wall: the door to the kitchen
-  let rw='<rect x="335" y="35" width="85" height="135" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="377" cy="80" r="21" fill="#cfe8fb" stroke="#fff" stroke-width="4"/><circle cx="350" cy="115" r="6" fill="#ffd43b"/>'+txt(377,27,18,'KITCHEN','#495057');
-  if(x('x-rainbow'))rw+=['#e03131','#f59f00','#ffd43b','#40c057','#339af0','#7950f2'].map((k,i)=>`<path d="M${40+i*8} 150a${68-i*8} ${68-i*8} 0 0 1 ${136-i*16} 0" stroke="${k}" stroke-width="8" fill="none"/>`).join('');
-  s+=wallR(rw);
-  // a comfy sofa by the left wall, and a plant in the corner
-  s+=block(14,190,28,170,84,'#b7333c')+block(42,190,56,170,34,'#d4444c')+block(14,176,84,18,54,'#8f2730')+block(14,358,84,18,54,'#8f2730');
-  s+=[0,1,2].map(i=>{const [a,b]=P(42,220+i*55);return `<circle cx="${a}" cy="${b-60}" r="4" fill="#5c1a20"/>`}).join('');
-  {const [a,b]=P(34,44);s+=`<g transform="translate(${a} ${b})" stroke="${INK}" stroke-width="3" stroke-linejoin="round">${soft(0,4,34,11)}<path d="M0-42C-42-52-40-104-16-100C-20-134 24-134 18-102C44-108 44-54 0-42Z" fill="#4f9a4a"/><path d="M-20-42h40l-7 44h-26Z" fill="#c96f46"/></g>`}
-  // counter with stools of ice cream on the wall behind it
-  const front=chosen('counter')?.[4]||'#b9b2a8';
-  if(c)s+=wallR([['#f7a1c4',45],['#fff0b3',115],['#a5673f',185],['#a8e6cf',255]].map(([k,cx])=>scoops(cx,62,[k,k,k],11)).join(''));
-  s+=block(70,35,280,75,70,front.length===7?front:'#b9845a')+block(62,30,296,86,12,c==='c-gold'?'#fff3bf':'#f8f1e4',70);
-  // on the counter: a till, a cake under glass and a jar of sweets
-  s+=block(92,48,52,42,30,'#4c6ef5',82)+block(100,58,34,22,14,'#dbe4ff',112);
-  {const [a,b]=P(225,70);s+=`<g transform="translate(${a} ${b-82})">${soft(4,4,34,11)}<ellipse rx="30" ry="10" fill="#dee2e6"/><path d="M-19-3v-18q19-9 38 0v18q-19 9-38 0Z" fill="#f783ac"/><path d="M-19-21q19-9 38 0-4 12-10 4-4 10-10 2-6 8-9-1-5 6-9-5Z" fill="#fff0f6"/><circle cy="-30" r="5" fill="#e03131"/><path d="M-27-2a27 36 0 0 1 54 0" fill="#d0ebff" opacity=".35" stroke="#fff" stroke-width="2.5"/></g>`}
-  {const [a,b]=P(305,70);s+=`<g transform="translate(${a} ${b-82})">${soft(4,4,22,8)}<rect x="-15" y="-36" width="30" height="38" rx="9" fill="#d0ebff" opacity=".8" stroke="#74c0fc" stroke-width="2"/>${[[-6,-8,'#ff6b6b'],[6,-6,'#ffd43b'],[0,-18,'#69db7c'],[-7,-24,'#b197fc'],[7,-22,'#ffa94d']].map(([x,y,k])=>`<circle cx="${x}" cy="${y}" r="6" fill="${k}"/>`).join('')}<rect x="-13" y="-44" width="26" height="9" rx="3" fill="#e03131"/></g>`}
-  const [sx,sy]=P(210,112);
-  s+=`<g transform="translate(${sx} ${sy-30}) skewY(25)">${txt(0,6,22,'ORDER HERE','#343a40')}</g>`;
-  if(c==='c-pink')s+=many(6,i=>{const [a,b]=P(90+i*48,111);return `<path d="M${a} ${b-58}v46" stroke="#fff" stroke-width="7" opacity=".75"/>`});
-  const string=many(16,i=>`<circle cx="${i*28+12}" cy="${14+(i%2)*8}" r="6" fill="${['#ffd43b','#ff6b6b','#69db7c','#74c0fc'][i%4]}"/>`);
-  if(l==='l-string')s+=wallL(string)+wallR(string);
-  else s+=[[250,250],[650,250]].map(([cx])=>`<path d="M${cx} 0v42" stroke="${INK}" stroke-width="4"/>`+(!l?`<circle cx="${cx}" cy="72" r="15" fill="#fff3bf" stroke="${INK}" stroke-width="3"/><path d="M${cx-34} 68q4-30 34-30t34 30Z" fill="#3f6f66" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`:l==='l-lamp'?`<path d="M${cx-30} 70a30 28 0 0 1 60 0Z" fill="#2f9e8f"/><ellipse cx="${cx}" cy="72" rx="18" ry="7" fill="#fff3bf"/>`:l==='l-chand'?`<path d="M${cx-56} 46q56 46 112 0" stroke="#e9bc2f" stroke-width="5" fill="none"/>`+[-56,-28,0,28,56].map(d=>`<circle cx="${cx+d}" cy="${d?50:74}" r="9" fill="#fff3bf" stroke="#e9bc2f"/>`).join(''):`<circle cx="${cx}" cy="54" r="13" fill="#fff3bf" stroke="#868e96" stroke-width="2"/>`)).join('');
-  const at=(u,v,dy,art)=>{const [a,b]=P(u,v);return `<g transform="translate(${a} ${b+dy})">${art}</g>`};
-  if(x('x-balloons'))s+=at(355,70,-84,[['#ff6b6b',-14,-62],['#74c0fc',12,-78],['#ffd43b',8,-40]].map(([k,cx,cy])=>`<path d="M0 0 ${cx} ${cy}" stroke="#495057"/><ellipse cx="${cx}" cy="${cy}" rx="15" ry="20" fill="${k}"/>`).join(''));
-  if(x('x-plant'))s+=[[28,28],[28,572]].map(([u,v])=>at(u,v,-52,'<g transform="translate(-22 0) scale(1.6)"><path d="M14 26q-24-18-10-30 6 14 10 20-4-30 10-32 10 18-2 32 18-18 22-6-4 16-24 18" fill="#37b24d"/><path d="M2 24h26l-5 26H7Z" fill="#c0654a"/></g>')).join('');
-  if(x('x-juke'))s+=at(580,205,-92,'<g transform="translate(-28 0) scale(1.3)"><path d="M0 70V26a22 22 0 0 1 44 0v44Z" fill="#e03131"/><path d="M8 32a14 14 0 0 1 28 0v10H8Z" fill="#ffd43b"/><path d="M10 50h24M10 56h24M10 62h24" stroke="#fff" stroke-width="3"/></g>');
-  if(x('x-fish'))s+=at(34,190,-72,'<g transform="translate(-48 0) scale(1.5)"><rect width="64" height="38" rx="4" fill="#74c0fc" stroke="#495057" stroke-width="3"/><path d="M12 14l12 6-12 6 3-6Z M50 24l-12 6 12 6-3-6Z" fill="#ff922b"/><rect y="38" width="64" height="10" fill="#495057"/></g>');
+  const w=purse.on.walls,f=purse.on.floor,l=purse.on.lights,x=id=>purse.on[id];
+  const wall=chosen('walls')?.[4]||'#ffc078';
+  let s=wallArt(w,wall);
+  if(x('x-rainbow'))s+=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa'].map((k,i)=>ln(`M${300+i*10} 184a${150-i*10} ${150-i*10} 0 0 1 ${300-i*20} 0`,k,10)).join('');
+  s+=panelling(f==='f-wood'?'#b07a45':'#9c5b46')+cafeWindow(76,46,168,128,x('x-window'))+menuBoard(340,44)+doorway(775,'KITCHEN','#b9743f','#d0ebff')+floorArt(f);
+  s+=ov(775,HORIZON+14,66,13,'#c0563f')+ov(775,HORIZON+14,46,8,'#e8785e',0);
+  /* a woven rug with a fringe */
+  s+=many(40,i=>{const a=i/40*Math.PI*2;return ln(`M${450+232*Math.cos(a)} ${492+88*Math.sin(a)}l${14*Math.cos(a)} ${8*Math.sin(a)}`,'#a61e4d',3)})+ov(450,492,232,88,'#e64980')+ov(450,492,204,75,'#ffc9de',2.400)+ov(450,492,170,61,'#f783ac',2.400)+ov(450,492,112,39,'#ffe3ec',2.400)+many(12,i=>{const a=i/12*Math.PI*2;return put_(450+141*Math.cos(a),492+50*Math.sin(a),ov(0,0,9,6,'#fff',2)+ov(0,0,3,2,'#ffd43b',0))});
+  s+=l==='l-string'?stringLights():bunting()+pendant(292,l)+pendant(626,l);
+  return s;
+}
+/* furniture that stands on the floor: drawn with its feet at 0,0 */
+function sofaArt(){
+  const k='#f0523f',d=shade(k,-30),h=shade(k,26);
+  return soft(0,2,112,18)+sh('M-70-6l-6 12M70-6l6 12','#8a5a2b',7)+sh('M-82-60q-4-58 40-58 22-12 42 0 20-12 42 0 44 0 40 58Z',d)+sh('M-76-62q0-48 36-48 30 0 36 16v34Z',k)+sh('M4-60v-34q6-16 36-16 36 0 36 48Z',k)+ln('M-66-86q4-16 22-16M14-92q10-12 26-10',h,6)+rc(-84,-52,168,44,d,14)+rc(-80,-70,82,32,h,14)+rc(-2,-70,82,32,h,14)+[1,-1].map(m=>put_(m*86,0,sh('M-21-6v-58q0-22 21-22t21 22v58q-21 8-42 0Z',k)+ov(0,-64,21,19,h)+ov(0,-64,9,8,k,2.400))).join('')+put_(-46,-72,`<g transform="rotate(-14)">${rc(-22,-20,44,40,'#ffd43b',12)}${ov(0,0,7,7,'#f08c00',2)}</g>`)+put_(48,-72,`<g transform="rotate(12)">${rc(-21,-19,42,38,'#4dabf7',12)}${ln('M-12-8l24 16M12-8l-24 16','#d0ebff',3)}</g>`);
+}
+function plantArt(){
+  const leaf=(a,len,k)=>put_(0,-52,`<g transform="rotate(${a})">${sh(`M0 0C-26 ${-len*.3} -22 ${-len*.85} 0 ${-len}C22 ${-len*.85} 26 ${-len*.3} 0 0Z`,k)}${ln(`M0-6v${-len*.75}`,'#1f6f34',2.400,.7)}</g>`);
+  return soft(0,2,44,12)+`<g>${leaf(-58,66,'#37b24d')}${leaf(58,66,'#37b24d')}${leaf(-26,88,'#51cf66')}${leaf(28,82,'#51cf66')}${leaf(0,100,'#40c057')}${spin('rotate','-1.500 0 -52;1.500 0 -52;-1.500 0 -52','6s')}</g>`+sh('M-30-50h60l-10 50q-20 8-40 0Z','#e8743b')+rc(-34,-60,68,15,'#f08c50',6)+ln('M-20-40l5 28','#fff',4,.45);
+}
+function counterArt(){
+  const c=purse.on.counter,x=id=>purse.on[id],front=c?(chosen('counter')?.[4]||'#c98f58'):'#e8985a',top=c==='c-gold'?'#ffe680':'#fdf6e8';
+  let s=soft(0,2,215,18)+rc(-180,-84,360,84,front,10)+veil(-180,-84,360,14,4)+many(4,i=>rc(-166+i*86,-62,72,46,shade(front.length===7?front:'#c98f58',20),9,2.400)+ln(`M${-156+i*86}-53h46`,'#fff',3,.45))+rc(-184,-8,368,9,shade(front,-45),3)+rc(-194,-100,388,19,top,8)+ln('M-180-95h120M10-95h60','#fff',4,.9);
+  if(c==='c-pink')s+=many(9,i=>ln(`M${-158+i*40}-78l-14 66`,'#fff',7,.55));
+  /* cash register */
+  s+=put_(-128,-98,sh('M-36 0l5-34h62l5 34Z','#4c6ef5')+rc(-28,-62,38,24,'#364fc7',6)+rc(-23,-58,28,16,'#b2f2bb',3,2)+txt(-9,-46,12,'$4','#2b8a3e')+many(9,i=>rc(-24+(i%3)*14,-28+Math.floor(i/3)*8,9,5,['#fff','#ffd43b','#ff8787'][Math.floor(i/3)],2,1.400))+rc(-38,-5,76,9,'#364fc7',3)+rc(20,-50,14,18,'#fff',2,2)+ln('M23-44h8M23-39h6','#868e96',1.600));
+  /* cake under glass */
+  s+=put_(-30,-98,sh('M-10 0h20l-4-12h-12Z','#ced4da',2.400)+ov(0,-13,42,8,'#e9ecef')+cake(0,-16)+`<path d="M-41-15a41 50 0 0 1 82 0" fill="#d0ebff" fill-opacity=".25" stroke="${INK}" stroke-width="2.600"/>`+ln('M-30-30q4-22 20-28','#fff',4,.85)+ov(0,-68,6,6,'#e8344a',2.400));
+  /* gumball machine */
+  s+=put_(74,-98,sh('M-22 0l5-28h34l5 28Z','#e8344a')+rc(-8,-20,16,12,'#ced4da',3,2)+ov(0,-13,2.500,2.500,INK,0)+ov(0,-52,27,27,'#e7f5ff')+[[-13,-40,'#ff6b6b'],[0,-36,'#ffd43b'],[13,-40,'#69db7c'],[-18,-52,'#b197fc'],[-6,-49,'#4dabf7'],[7,-50,'#ffa94d'],[18,-52,'#f783ac'],[-10,-61,'#69db7c'],[3,-63,'#ff6b6b'],[14,-62,'#ffd43b']].map(([a,b,k])=>ov(a,b,6.500,6.500,k,1.600)).join('')+ln('M-18-64q6-11 18-12','#fff',4,.9)+rc(-12,-86,24,9,'#e8344a',4,2.400));
+  s+=shake_(132,-121,'#f7a1c4')+waffle(166,-138,'#fff0b3','#f7a1c4',.85)+rc(152,-106,28,8,'#ced4da',3,2);
+  if(x('x-balloons'))s+=[['#ff6b6b',-176,-196],['#74c0fc',-150,-214],['#ffd43b',-198,-170]].map(([k,cx,cy],i)=>`<g>${ln(`M-172-98Q${cx+12} ${cy+50} ${cx} ${cy+24}`,INK,1.800)}${ov(cx,cy,19,24,k)}${sh(`M${cx-4} ${cy+29}l4-6 4 6Z`,k,2)}${ov(cx-6,cy-9,4,7,'#fff',0)}${spin('translate',`0 0;${i-1} -6;0 0`,`${3+i*.6}s`)}</g>`).join('');
+  return s;
+}
+function jukeArt(){return soft(0,2,46,10)+sh('M-38 0v-84q0-42 38-42t38 42v84Z','#e8344a')+sh('M-28-58v-26q0-30 28-30t28 30v26Z','#ffd43b',2.400)+[-14,0,14].map((d,i)=>ov(d,-78,6,6,['#4dabf7','#da77f2','#69db7c'][i],2)).join('')+rc(-28,-52,56,42,'#8a1c2b',8)+many(4,i=>ln(`M-20 ${-44+i*9}h40`,'#ffc9c9',3))+[0,1].map(i=>`<text x="${i?30:-34}" y="-120" font-size="24" fill="#7048e8">♪${anim_('y','-118;-150',`${1.6+i*.5}s`)}${anim_('opacity','1;0',`${1.6+i*.5}s`)}</text>`).join('')}
+function tankArt(){return soft(0,2,70,11)+rc(-56,-36,112,36,'#8a5a2b')+rc(-62,-112,124,78,'#74c0fc',10)+sh('M-58-40q20-8 30 0t30 0 30 0 24 0v4h-114Z','#ffe8a1',2)+ln('M-44-40q-8-20 2-36M42-40q8-16-2-30','#2f9e44',5)+[['#ff922b',-10,-84,5],['#f06595',14,-62,7]].map(([k,cx,cy,d])=>`<g>${sh(`M${cx-12} ${cy}q14-14 26 0-12 14-26 0ZM${cx-12} ${cy}l-11-9v18Z`,k,2.200)}${ov(cx+6,cy-2,2,2,INK,0)}${spin('translate','-16 0;16 0;-16 0',`${d}s`)}</g>`).join('')+rc(-66,-120,132,11,'#495057',5)+ln('M-52-102v46','#fff',5,.6)}
+const item=(y,x,art,box,cls)=>({y,x,art,box,cls});
+function diningThings(){
+  const x=id=>purse.on[id];
+  const list=[item(392,420,counterArt(),[226,352,614,396]),item(440,108,sofaArt(),[0,398,214,446]),item(318,866,plantArt(),[832,285,900,322],'')];
+  if(x('x-plant'))list.push(item(590,42,plantArt(),[0,555,86,600]));
+  if(x('x-juke'))list.push(item(400,790,jukeArt(),[744,372,836,404]));
+  if(x('x-fish'))list.push(item(596,832,tankArt(),[762,560,900,600]));
+  return list;
+}
+/* ---- the kitchen ---- */
+function kitchenWall(){
+  let s=`<rect width="900" height="${HORIZON}" fill="#cdeefd"/>`+many(5,r_=>many(18,i=>`<rect x="${i*52+(r_%2?-26:0)}" y="${r_*34+92}" width="50" height="32" rx="6" fill="${(i*5+r_)%7?'#eaf8ff':'#bfe6fb'}" stroke="#a5d8f0" stroke-width="2"/>`))+`<rect width="900" height="${HORIZON}" fill="url(#g-ceil)"/>`;
+  /* a real shelf: a plank on two brackets, with things standing on it */
+  const shelf=(x,w,y,things)=>[x+22,x+w-34].map(a=>sh(`M${a} ${y+10}h12v26q-4-18-12-22Z`,'#8a5a2b',2.600)).join('')+things+rc(x,y,w,13,'#c98f58',4)+ln(`M${x+8} ${y+4}h${w-16}`,'#fff',2.500,.45);
+  const jar=(x,y,k,lid)=>rc(x-15,y-36,30,36,'#e7f5ff',9,2.600)+rc(x-12,y-26,24,23,k,6,0)+rc(x-12,y-44,24,10,lid,3,2.400)+rc(x-9,y-22,18,11,'#fff',3,1.600)+ln(`M${x-9} ${y-30}v20`,'#fff',3,.9);
+  const books=(x,y)=>[['#e8344a',0,40],['#4dabf7',13,46],['#40c057',26,36]].map(([k,d,h])=>rc(x+d,y-h,12,h,k,3,2.400)+ln(`M${x+d+3} ${y-h+8}h6`,'#fff',2.400)).join('');
+  const bowls=(x,y)=>sh(`M${x-24} ${y-20}h48q-4 20-24 20t-24-20Z`,'#ff922b',2.600)+sh(`M${x-18} ${y-32}h36q-3 12-18 12t-18-12Z`,'#ffd43b',2.600);
+  s+=shelf(34,210,70,jar(66,70,'#ff8787','#e8344a')+jar(108,70,'#ffd43b','#f08c00')+bowls(166,70)+books(196,70));
+  s+=shelf(668,196,70,put_(718,70,sh('M-22 0v-28q22-10 44 0V0Z','#40c057',2.600)+ov(0,-32,8,5,'#2b8a3e',2.400)+ln('M22-24q16 0 10 14','#2b8a3e',5)+ln('M-22-20l-14-8','#40c057',8))+jar(784,70,'#b197fc','#7048e8')+jar(826,70,'#8ce99a','#2f9e44'));
+  /* window over the sink */
+  s+=rc(288,40,150,106,'#c98f58',12)+sky(298,50,130,86,true)+ln('M363 50v86M298 93h130','#fff',6)+rc(298,50,130,86,'none',4)+ln('M310 80l18-22','#fff',5,.6)+[1,-1].map(d=>sh(`M${d>0?298:428} 46h${d*40}q${-d*6} 36 ${-d*40} 44Z`,'#ffd43b',2.600)).join('')+rc(280,140,166,13,'#c98f58',5);
+  /* pans on a rail over the grill */
+  s+=ln('M476 66h150','#495057',8)+[[500,22,'#adb5bd'],[552,28,'#495057'],[604,18,'#e8785e']].map(([x,r_,k])=>ln(`M${x} 66v18`,INK,3)+rc(x-5,80,10,28,shade(k,-20),4,2.400)+ov(x,108+r_,r_,r_,k)+ov(x,108+r_,r_*.6,r_*.6,shade(k,-30),2)).join('');
   return s;
 }
 function kitchenArt(){
-  const tiles=many(5,row=>`<path d="M0 ${row*40}h450${many(11,i=>`M${(i+1)*40} ${row*40}v40`)}" stroke="#fff" stroke-width="3" fill="none"/>`),p='<rect width="450" height="170" fill="#dbeafe"/>'+tiles;
-  let s=wallL(p)+wallR(p+'<rect width="450" height="170" fill="#0000000f"/>')+flat('<rect width="600" height="600" fill="#ced4da"/>'+many(12,row=>many(12,i=>(i+row)%2?'':`<rect x="${i*50}" y="${row*50}" width="50" height="50" fill="#f1f3f5"/>`))+'<ellipse cx="300" cy="300" rx="320" ry="320" fill="url(#g-light)" opacity=".6"/>')+edges;
-  {const shelf=x=>`<rect x="${x}" y="66" width="170" height="9" rx="3" fill="#a5673f"/><rect x="${x}" y="75" width="170" height="5" fill="#000" opacity=".15"/>`+['#ff6b6b','#ffd43b','#69db7c','#b197fc','#ffa94d'].map((k,i)=>`<rect x="${x+10+i*31}" y="${38+(i%2)*6}" width="22" height="${28-(i%2)*6}" rx="6" fill="${k}"/><rect x="${x+10+i*31}" y="${38+(i%2)*6}" width="22" height="${28-(i%2)*6}" rx="6" fill="url(#g-ball)"/><rect x="${x+12+i*31}" y="${33+(i%2)*6}" width="18" height="6" rx="2" fill="#495057"/>`).join('');s+=wallL(shelf(150))+wallR(shelf(20))}
-  s+=wallL('<rect x="20" y="35" width="85" height="135" rx="8" fill="#8a5a2b" stroke="#5b3710" stroke-width="5"/><circle cx="62" cy="80" r="21" fill="#cfe8fb" stroke="#fff" stroke-width="4"/>'+txt(62,27,18,'DINING','#495057'));
-  const sign=(u,v,h,t)=>{const [a,b]=P(u,v);return txt(a,b-h,17,t,'#212529')};
-  const at=(u,v,h,art)=>{const [a,b]=P(u,v);return `<g transform="translate(${a} ${b-h})">${art}</g>`};
-  // along the left wall: blender, sink, grill (back to front)
-  s+=block(20,45,90,95,70,'#c9853f')+at(65,95,70,'<path d="M-23-58h46l-7 52h-32Z" fill="#f7a1c4" stroke="#5b8fb0" stroke-width="3"/><rect x="-19" y="-8" width="38" height="16" rx="4" fill="#495057"/><rect x="-27" y="-68" width="54" height="12" rx="5" fill="#495057"/>');
-  s+=block(20,185,95,130,70,'#adb5bd')+at(65,250,70,'<ellipse rx="42" ry="18" fill="#868e96"/><ellipse rx="32" ry="12" fill="#cfe8fb"/><path d="M-30-4v-36q0-16 30-6v14" stroke="#868e96" stroke-width="8" fill="none"/>')+sign(115,250,28,'SINK');
-  s+=block(20,350,100,140,66,'#495057')+block(26,358,88,124,8,'#212529',66)+[385,420,455].map(v=>at(70,v,76,'<ellipse rx="17" ry="8" fill="#7a3f1d"/>')).join('')+txt(P(120,420)[0],P(120,420)[1]-28,17,'GRILL','#fff');
-  // along the right wall: fridge and ice cream freezer
-  s+=block(190,20,110,85,170,'#f1f3f5')+at(245,105,100,'<path d="M-40-12 40 26M30-30v40" stroke="#868e96" stroke-width="5"/>')+sign(245,105,40,'FRIDGE');
-  s+=block(350,20,160,95,72,'#a5d8ff')+['#f7a1c4','#fff0b3','#a5673f','#a8e6cf'].map((k,i)=>at(375+i*37,60,82,`<circle r="14" fill="${k}" stroke="#0003"/>`)).join('')+sign(430,115,28,'ICE CREAM');
+  let s=kitchenWall()+rc(-6,HORIZON-12,912,14,'#8a5a2b',3);
+  const H=HORIZON,X=(x,y)=>(450+(x-450)*(.62+.38*(y-H)/358)).toFixed(1),rows=[0,28,62,102,150,208,278,358].map(v=>H+v);
+  s+=rows.slice(0,-1).map((y,r_)=>many(18,i=>{const a=(i-9)*96+450,b=rows[r_+1];return `<path d="M${X(a,y)} ${y}L${X(a+96,y)} ${y} ${X(a+96,b)} ${b} ${X(a,b)} ${b}Z" fill="${(i+r_)%2?'#ffd8a8':'#fff4e6'}" stroke="#e8b98a" stroke-width="1.600"/>`})).join('')+`<rect y="${H}" width="900" height="56" fill="url(#g-ceil)"/>`;
+  s+=kitchenDoor()+ov(450,500,190,58,'#63c7b2')+ov(450,500,160,46,'#96dccc',2.400)+ov(450,500,120,32,'#63c7b2',2.400);
   return s;
 }
-// a table with its chairs, and any friend sitting at it, drawn from the back to the front
-const TABLES=[[190,460],[450,300]].map(([u,v])=>{const [x,y]=P(u,v);return [x,y-45]});
-function tableSet([cx,cy],guest){
-  const seat=chosen('seats'),t=chosen('tables'),sk=seat?.[4]||'#adb5bd',tk=t?.[4]||'#dee2e6',id=seat?.[0]||'s-stool';
-  const chair=dx=>`<g transform="translate(${cx+dx} ${cy})">${id==='s-stool'?'':`<rect x="-24" y="-6" width="48" height="13" rx="6" fill="${sk}"/><rect x="-24" y="-6" width="48" height="13" rx="6" fill="url(#g-shine)"/>`}${id==='s-booth'?`<rect x="-34" y="-62" width="68" height="94" rx="20" fill="${sk}"/>`:id==='s-stool'?`<rect x="-22" y="0" width="44" height="12" rx="6" fill="${sk}"/><path d="M-12 12-18 46M12 12l6 34" stroke="${sk}" stroke-width="7"/>`:`<rect x="-24" y="-56" width="48" height="62" rx="${id==='s-gold'?22:8}" fill="${sk}" stroke="#0004" stroke-width="2"/><path d="M-18 6v40M18 6v40" stroke="${sk}" stroke-width="8"/>`}</g>`;
-  return soft(cx,cy+48,100,28)+chair(-70)+chair(70)+(guest||'')+`<path d="M${cx} ${cy}v48M${cx-28} ${cy+48}h56" stroke="${t?.[0]==='t-gold'?'#b08d00':'#868e96'}" stroke-width="9"/><ellipse cx="${cx}" cy="${cy+6}" rx="72" ry="19" fill="${shade(tk.length===7?tk:'#dee2e6',-60)}"/><ellipse cx="${cx}" cy="${cy}" rx="72" ry="19" fill="${tk}" stroke="#0004" stroke-width="2"/><ellipse cx="${cx}" cy="${cy}" rx="72" ry="19" fill="url(#g-shine)"/><ellipse cx="${cx}" cy="${cy}" rx="58" ry="14" fill="none" stroke="#fff" opacity=".7" stroke-width="2"/>${soft(cx-22,cy+1,22,7)}${soft(cx+30,cy+1,20,7)}`+FOOD.shake(cx-26,cy-30)+FOOD.cone(cx+26,cy-30);
+/* each station: drawn with its feet at 0,0. "on" is what it does when the helper uses it */
+const metal='#dfe6ee';
+function fridgeArt(on){
+  let s=soft(0,2,76,13)+rc(-62,-204,124,200,'#74d3c4',20)+veil(36,-200,22,192,8)+rc(-52,-8,20,10,'#495057',3,2.400)+rc(32,-8,20,10,'#495057',3,2.400);
+  if(on){
+    s+=rc(-50,-190,100,176,'#eefbff',8)+[-140,-92,-48].map(y=>ln(`M-48 ${y}h96`,'#a5d8ff',5)).join('')+rc(-40,-182,24,40,'#fff',5,2.400)+rc(-40,-166,24,13,'#4dabf7',0,0)+put_(8,-142,cake(0,-6),.8)+ov(-28,-105,13,13,'#fa5252',2.400)+ov(-3,-103,11,11,'#ffd43b',2.400)+sh('M12-94l30-20v20Z','#ffd43b',2.400)+ov(24,-99,3,3,'#f08c00',0)+sundae(-24,-66,.9)+shake_(18,-70,'#f7a1c4',.75)+sh('M-38-20l8-24h8l4 24ZM-10-20l4-26 14 4-6 22Z','#ff922b',2.400)+ov(26,-28,18,12,'#69db7c',2.400)+`<rect x="-50" y="-190" width="100" height="176" rx="8" fill="url(#g-cold)"/>`;
+    s+=sh('M-62-200l-54 18v178l54 6Z','#96e0d3')+[-146,-96,-46].map(y=>ln(`M-108 ${y}l42-6`,'#fff',6)).join('')+rc(-100,-140,14,30,'#ff8787',4,2.400)+rc(-84,-94,14,30,'#ffd43b',4,2.400);
+  }else s+=ln('M-62-128h124',INK,3)+rc(-46,-188,13,44,'#fff',6,2.600)+rc(-46,-112,13,60,'#fff',6,2.600)+ln('M18-188q24 2 30 16','#fff',6,.6)+put_(10,-92,`<g transform="rotate(-6)">${rc(-18,-22,36,44,'#fff',3,2)}${ov(0,-8,8,8,'#ffd43b',1.600)}${ln('M-10 8q10 8 20 0','#f06595',2.600)}</g>`)+ov(36,-110,8,8,'#e8344a',2)+ov(-12,-50,8,8,'#ffd43b',2)+ov(26,-164,8,8,'#4dabf7',2);
+  return s+'';
+}
+const cupboard=(w,k)=>soft(0,2,w/2+12,11)+rc(-w/2,-76,w,72,k,9)+veil(-w/2,-76,w,12,4)+[-1,1].map(m=>rc(m<0?-w/2+9:5,-60,w/2-14,48,shade(k,18),7,2.400)+ov(m*9,-36,4,4,'#ffd43b',2)).join('')+rc(-w/2+4,-7,w-8,8,shade(k,-45),2,2.400)+rc(-w/2-8,-90,w+16,17,'#fdf6e8',7)+ln(`M${-w/2} -85h${w*.4}`,'#fff',4,.9);
+function sinkArt(on){
+  let s=cupboard(126,'#5aa9e6')+ov(0,-88,44,8,'#adb5bd')+ov(0,-88,34,5,'#74c0fc',0);
+  s+=ln('M-22-90v-42q0-20 22-20t22 16',INK,13)+ln('M-22-90v-42q0-20 22-20t22 16','#ced4da',8)+ov(-44,-98,9,7,'#e8344a',2.400)+ov(-4,-98,0,0,'none',0)+ov(40,-98,9,7,'#4dabf7',2.400)+rc(15,-138,16,10,'#adb5bd',3,2.400);
+  if(on)s+=`<path d="M23-128v38" stroke="#4dabf7" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M21-126v34" stroke="#d0ebff" stroke-width="4" stroke-dasharray="7 9" fill="none">${anim_('stroke-dashoffset','32;0','.45s')}</path>`+[[-1,0],[1,.2],[-1,.35],[1,.5]].map(([m,d],i)=>`<circle cx="23" cy="-90" r="4" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="1.600">${anim_('cx',`23;${23+m*(16+i*4)}`,'.7s',`begin="${d}s"`)}${anim_('cy',`-90;${-112-i*3};-86`,'.7s',`begin="${d}s"`)}</circle>`).join('')+[[-14,8],[2,11],[-26,6]].map(([a,r_])=>`<circle cx="${a}" cy="-92" r="${r_}" fill="#fff" stroke="#74c0fc" stroke-width="2">${anim_('r',`${r_};${r_+3};${r_}`,'1s')}</circle>`).join('');
+  return s+'';
+}
+function blenderArt(on){
+  let jug=sh('M-28-100h56l-9 68h-38Z','#e7f5ff',3,'fill-opacity=".75"')+(on?`<path d="M-24-74q12-12 24 0t24-4l-5 44h-38Z" fill="#f783ac">${anim_('d','M-24-74q12-12 24 0t24-4l-5 44h-38Z;M-24-70q12 6 24-8t24 2l-5 46h-38Z;M-24-74q12-12 24 0t24-4l-5 44h-38Z','.3s')}</path>`+ln('M-14-62q14 14 28 0M-8-48q8 8 16 0','#ffd1e3',4):ov(-9,-44,10,10,'#fa5252',2.400)+ov(9,-42,9,9,'#fa5252',2.400)+sh('M-10-60q16-8 20 6-12 6-20-6Z','#ffe066',2.400))+ln('M-20-92l5 48','#fff',5,.8)+sh('M26-90q24 2 14 38l-16 4','none',6)+rc(-31,-112,62,13,'#e8344a',5)+rc(-9,-122,18,11,'#e8344a',4,2.400);
+  if(on)jug=`<g>${jug}${spin('translate','-2 0;2 0;-2 0','.12s')}</g>`;
+  return cupboard(116,'#f0a04b')+put_(0,-88,sh('M-27 0l6-30h42l6 30Z','#495057')+ov(0,-13,8,8,on?'#69db7c':'#ced4da',2.400)+jug)+(on?many(5,i=>`<circle cx="${-48+i*24}" cy="-200" r="4" fill="#f783ac">${anim_('cy','-190;-232',`${.8+i*.15}s`)}${anim_('opacity','1;0',`${.8+i*.15}s`)}</circle>`)+txt(0,-236,22,'Whirr!','#c2255c'):'');
+}
+function grillArt(on){
+  let s=soft(0,2,86,13)+rc(-72,-76,144,72,'#59636e',10)+veil(48,-72,20,64,6)+rc(-58,-56,92,38,'#2b3035',8)+rc(-50,-50,76,26,on?'#ff922b':'#495057',4,2)+ln('M-44-42h64M-44-33h64','#2b3035',3)+[-44,-12,20].map(x=>ov(x,-66,7,7,'#ced4da',2.400)+ln(`M${x}-66v-5`,INK,2)).join('')+ov(52,-36,9,9,'#e8344a',2.400)+rc(-62,-7,18,9,'#343a40',3,2.400)+rc(44,-7,18,9,'#343a40',3,2.400)+rc(-80,-94,160,20,'#343a40',8)+ln('M-68-89h136M-68-82h136','#868e96',2.500);
+  const patty=(x)=>ov(x,-95,19,7,'#8a4a25',2.600)+ln(`M${x-9}-97l6 4M${x+3}-97l6 4`,'#4a2410',2.400);
+  s+=patty(-44)+patty(42);
+  s+=on?`<g>${burger_(0,-112,.9)}${spin('rotate','0 0 -112;180 0 -112;360 0 -112','.8s')}${calm.matches?'':'<animateMotion path="M0 0q-4-96 0 0" dur=".8s" repeatCount="indefinite"/>'}</g>`+rc(14,-106,30,8,'#ced4da',3,2.400)+ln('M44-102l30-12','#8a5a2b',8):patty(0);
+  s+=[-44,0,42].map((x,i)=>`<path d="M${x}-104q-10-12 0-22t0-22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity="${on?.95:.4}">${anim_('opacity',on?'0;1;0':'0;.55;0',`${1.6+i*.4}s`)}</path>`).join('')+(on?txt(0,-190,22,'Sizzle!','#d9480f'):'');
+  return s;
+}
+function creamArt(on){
+  const tubs=['#f7a1c4','#fff0b3','#a5673f','#a8e6cf'];
+  let s=cupboard(132,'#f783ac')+tubs.map((k,i)=>rc(-62+i*32,-104,28,16,'#e9ecef',4,2.400)+scoop(-48+i*32,-106,13,k)).join('');
+  s+=rc(-34,-190,68,52,metal,14)+rc(-42,-200,84,16,'#4dabf7',7)+sh('M-24-138h48l-6 12h-36Z','#adb5bd',2.600)+ov(-14,-166,9,9,'#f7a1c4',2.400)+ov(14,-166,9,9,'#a5673f',2.400)+rc(-4,-126,8,7,'#495057',2,2)+ln('M-28-138v34M28-138v34','#868e96',6);
+  if(on)s+=ln('M0-119v12','#f7a1c4',9)+waffle(0,-119+22,'#f7a1c4',null,.8)+`<circle cx="0" cy="-116" r="5" fill="#f7a1c4">${anim_('cy','-118;-108','.4s')}</circle>`+[-30,30].map(x=>put_(x,-150,`<path d="M0-7l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#ffd43b">${anim_('opacity','1;0;1','.6s')}</path>`)).join('');
+  return s+'';
+}
+const STATIONS={fridge:{name:'fridge',x:92,w:64,art:fridgeArt,sound:'tap',say:'Open the fridge'},sink:{name:'sink',x:244,w:66,art:sinkArt,sound:'tap',say:'Turn on the water'},blender:{name:'blender',x:392,w:62,art:blenderArt,sound:'jingle',say:'Turn on the blender'},grill:{name:'grill',x:548,w:80,art:grillArt,sound:'jingle',say:'Flip a burger'},freezer:{name:'ice cream machine',x:702,w:68,art:creamArt,sound:'yay',say:'Make an ice cream cone'}};
+function islandArt(){
+  return soft(0,4,150,18)+[-108,96].map(x=>rc(x,-60,12,60,'#a5673f',4)).join('')+rc(-100,-24,200,10,'#c98f58',4)+rc(-132,-76,264,22,'#e8b47a',9)+ln('M-118-70h96','#fff',3,.6)
+    +put_(-72,-84,sh('M-36-14h72q-6 24-36 24t-36-24Z','#4dabf7')+ov(-16,-24,13,13,'#fa5252',2.400)+ov(14,-23,12,12,'#ffa94d',2.400)+sh('M-6-20q4-24 26-20-6 10-26 20Z','#ffd43b',2.400)+ov(0,-18,11,11,'#8ce99a',2.400))
+    +put_(22,-80,ov(0,0,40,10,'#fff4d6',2.400)+ov(-8,-2,16,4,'#ffe8b0',0))+put_(30,-92,`<g transform="rotate(-8)">${rc(-34,-8,68,15,'#d9a066',7,2.400)}${rc(-48,-4,16,7,'#a5673f',3,2)}${rc(32,-4,16,7,'#a5673f',3,2)}</g>`)
+    +put_(98,-76,sh('M-18-40h36l-4 40h-28Z','#ff8787')+ln('M-8-40l-6-26M2-40v-30M10-40l8-24','#8a5a2b',5)+ov(-14,-68,6,9,'#ced4da',2)+ov(2,-74,7,8,'#c98f58',2));
+}
+const kitchenThings=()=>[item(496,450,islandArt(),[308,466,592,506],''),...Object.entries(STATIONS).map(([k,v])=>({...item(312,v.x,v.art(false),[v.x-v.w-6,262,v.x+v.w+6,322],'station'),key:k}))];
+/* a table with its chairs */
+const TABLES=[[262,540],[650,540]];
+function tableSet(){
+  const seat=chosen('seats'),t=chosen('tables'),id=seat?.[0]||'s-stool',sk=seat?.[4]||'#4dabf7',tk=t?.[4]||'#c98f58',hi=shade(sk,36),lo=shade(sk,-34);
+  const chair=m=>put_(m*92,0,soft(0,4,34,9)+(id==='s-stool'?ln('M-14-38l-7 40M14-38l7 40M-17-14h34',INK,9)+ln('M-14-38l-7 40M14-38l7 40M-17-14h34','#c98f58',4)+ov(0,-42,27,11,lo)+ov(0,-48,27,11,sk)+ln('M-15-51q10-4 22-2',hi,4):
+    id==='s-booth'?sh('M-32 2v-92q0-28 32-28t32 28v92Z',sk)+ln('M-18-92q2-14 18-14',hi,6)+[[-10,-76],[10,-76],[0,-60]].map(([a,b])=>ov(a,b,3,3,lo,0)).join('')+rc(-34,-42,68,24,hi,11)+rc(-30,-20,60,22,lo,6):
+    ln('M-20-36v38M20-36v38',INK,11)+ln('M-20-36v38M20-36v38',lo,6)+(id==='s-gold'?sh('M-24-42q-10-70 24-78 34 8 24 78Z',sk)+sh('M-13-52q-6-46 13-52 19 6 13 52Z','#e8344a',2.600)+ov(0,-121,7,7,'#fff3bf',2.400):sh('M-23-42v-62q0-12 23-12t23 12v62h-9v-48q-14-7-28 0v48Z',sk)+rc(-14,-82,28,13,lo,5,2.400))+rc(-28,-46,56,17,sk,8)+ln('M-18-42h24',hi,4)));
+  return soft(0,6,96,20)+chair(-1)+chair(1)+sh('M-10-60h20l4 54h-28Z',shade(tk,-40))+ov(0,0,38,10,shade(tk,-40))+ov(0,-60,80,21,shade(tk,-30))+ov(0,-68,80,21,tk)+ln('M-60-72q24-12 62-12',shade(tk,40),5)+(t?.[0]==='t-marble'?ln('M-46-66q20-10 30 2t36-4M10-58q14-6 34 0','#adb5bd',2.500):t?.[0]==='t-pink'?many(8,i=>ov(-56+i*16,-68+(i%2?5:-5),3,2,'#fff',0)):ln('M-52-62q30 8 70 2M-20-76q30-4 58 4',shade(tk,-30),2.200,.8))+ov(-34,-66,21,6,'#fff',2.400)+ov(36,-66,21,6,'#fff',2.400)+sundae(-34,-88,1)+shake_(36,-88,'#f7a1c4');
+}
+const tableThings=()=>TABLES.map(([x,y])=>item(y,x,tableSet(),[x-126,y-30,x+126,y+12],'table'));
+/* ---- walking: the floor, and a way round whatever is in the way ---- */
+const FLOOR_=[36,292,864,600];
+const inBox=(x,y,b)=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3];
+function freeSpot(x,y,boxes){
+  x=Math.max(FLOOR_[0],Math.min(FLOOR_[2],x));y=Math.max(FLOOR_[1],Math.min(FLOOR_[3],y));
+  for(let n=0;n<3;n++){const b=boxes.find(b=>inBox(x,y,b));if(!b)break;
+    const out=[[b[0]-2,y],[b[2]+2,y],[x,b[1]-2],[x,b[3]+2]].filter(([a,c])=>a>=FLOOR_[0]&&a<=FLOOR_[2]&&c>=FLOOR_[1]&&c<=FLOOR_[3]).sort((p,q)=>Math.hypot(p[0]-x,p[1]-y)-Math.hypot(q[0]-x,q[1]-y))[0];
+    if(!out)break;[x,y]=out}
+  return [x,y];
+}
+function crosses(a,c,b){let t0=0,t1=1;const d=[c[0]-a[0],c[1]-a[1]];for(let i=0;i<2;i++){if(!d[i]){if(a[i]<=b[i]||a[i]>=b[i+2])return false;continue}let u=(b[i]-a[i])/d[i],v=(b[i+2]-a[i])/d[i];if(u>v)[u,v]=[v,u];t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>=t1-1e-6)return false}return true}
+function route(from,to,boxes){
+  const nodes=[from,to];boxes.forEach(b=>[[b[0]-6,b[1]-6],[b[2]+6,b[1]-6],[b[0]-6,b[3]+6],[b[2]+6,b[3]+6]].forEach(([x,y])=>{if(x>=FLOOR_[0]&&x<=FLOOR_[2]&&y>=FLOOR_[1]&&y<=FLOOR_[3]&&!boxes.some(o=>inBox(x,y,o)))nodes.push([x,y])}));
+  const dist=nodes.map((_,i)=>i?1e9:0),prev=[],left=new Set(nodes.keys());
+  while(left.size){let u=-1;left.forEach(i=>{if(u<0||dist[i]<dist[u])u=i});left.delete(u);if(u===1||dist[u]>=1e9)break;
+    left.forEach(v=>{if(boxes.some(b=>crosses(nodes[u],nodes[v],b)))return;const d=dist[u]+Math.hypot(nodes[v][0]-nodes[u][0],nodes[v][1]-nodes[u][1]);if(d<dist[v]){dist[v]=d;prev[v]=u}})}
+  if(prev[1]===undefined)return [to];const path=[];for(let i=1;i;i=prev[i])path.unshift(nodes[i]);return path;
 }
 /* things that can break: where the trouble shows, and where the helper stands to mend it */
-const BREAKS=(()=>{const on=(u,v,h)=>{const [x,y]=P(u,v);return [Math.round(x),Math.round(y-h)]},b=(name,room,at,u,v)=>({name,room,at,stand:P(u,v)});return {
-  light:b('light','dining',[650,54],455,190),window:b('window','dining',[100,213],60,460),
-  till:b('counter','dining',on(320,75,105),320,160),table:b('table','dining',on(330,370,20),370,420),
-  grill:b('grill','kitchen',on(70,420,110),180,420),sink:b('sink','kitchen',on(65,250,110),180,255),
-  blender:b('blender','kitchen',on(65,95,155),170,130),fridge:b('fridge','kitchen',on(245,60,200),250,170),
-  freezer:b('freezer','kitchen',on(430,65,115),430,175)}})();
-const DOORS={dining:{to:'kitchen',stand:P(500,60),enter:P(70,500),at:[800,285]},kitchen:{to:'dining',stand:P(60,505),enter:P(500,70),at:[62,385]}};
+const BREAKS=(()=>{const b=(name,room,at_,stand)=>({name,room,at:at_,stand});return {
+  light:b('light','dining',[626,64],[640,330]),window:b('window','dining',[160,108],[180,310]),
+  till:b('counter','dining',[292,262],[292,420]),table:b('table','dining',[650,462],[650,582]),
+  grill:b('grill','kitchen',[548,168],[548,336]),sink:b('sink','kitchen',[244,170],[244,336]),
+  blender:b('blender','kitchen',[392,150],[392,336]),fridge:b('fridge','kitchen',[92,150],[92,336]),
+  freezer:b('freezer','kitchen',[702,140],[702,336])}})();
+const DOORS={dining:{to:'kitchen',stand:[775,296],enter:[838,318],at:[775,235]},kitchen:{to:'dining',stand:[838,318],enter:[775,300],at:[838,235]}};
+const kitchenDoor=()=>put_(838-775*.82,HORIZON*.18,doorway(775,'DINING','#b9743f','#ffd8a8'),.82);
 function breakThings(){
   const now=Date.now();purse.broken=(purse.broken||[]).filter(k=>BREAKS[k]);
   if(now-(purse.brokeAt||0)<120000)return;
@@ -1718,12 +1822,14 @@ function repairLesson(){
   const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=[...gradeLessons(1),...gradeLessons(2)].filter(starred);
   return pick(current?[...known,current,current]:known);
 }
-let where='dining',spot=P(330,330);
+let where='dining',spot=[430,430];
 function restaurant(guests,onGuest,fixable){
-  const wrap=el(`<div class="resto"><svg viewBox="0 0 900 620" role="application" aria-label="Your restaurant. Tap the floor to walk."><defs><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g class="scenery"></g><g class="behind"></g><g class="walker"></g><g class="infront"></g><g class="marks"></g><g class="fx"></g></svg></div>`);
+  const wrap=el(`<div class="resto"><svg viewBox="0 0 900 620" role="application" aria-label="Your restaurant. Tap the floor to walk."><defs><radialGradient id="g-glow"><stop offset="0" stop-color="#fff3bf" stop-opacity=".85"/><stop offset="1" stop-color="#fff3bf" stop-opacity="0"/></radialGradient><linearGradient id="g-ceil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a2a24" stop-opacity=".28"/><stop offset="1" stop-color="#3a2a24" stop-opacity="0"/></linearGradient><linearGradient id="g-cold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g class="scenery"></g><g class="ground"></g><g class="stage"></g><g class="marks"></g><g class="fx"></g></svg></div>`);
   const nav=el('<div class="row rooms" style="justify-content:center"><button data-room="dining">Dining room</button><button data-room="kitchen">Kitchen</button></div>');
   const note=el('<p class="sub" aria-live="polite"></p>'),card=el('<section class="card repair" hidden></section>');
-  const svg=wrap.firstChild,[,scenery,behind,walker,infront,marks,fx]=svg.children,me=run;
+  const svg=wrap.firstChild,[,scenery,ground,stage,marks,fx]=svg.children,me=run;
+  const walker=document.createElementNS('http://www.w3.org/2000/svg','g');walker.setAttribute('class','walker');
+  let boxes=[];
   const acts=el('<div class="row acts" style="justify-content:center"></div>');
   const who=pal;
   let trip=0,x=spot[0],y=spot[1];
@@ -1733,20 +1839,23 @@ function restaurant(guests,onGuest,fixable){
   const camera=box=>{view_=box;svg.setAttribute('viewBox',`${box[0]} ${box[1]} ${box[2]} ${box[2]*ROOM_H/ROOM_W}`)};
   function zoomTo(box){const mine=++zoom,from=view_,t0=performance.now();if(calm.matches){camera(box);return}
     const step=now=>{if(mine!==zoom||me!==run)return;const k=Math.min(1,(now-t0)/350);camera(from.map((v,i)=>v+(box[i]-v)*k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-  const close=(cx,cy)=>{const w=560,h=w*ROOM_H/ROOM_W;return [Math.max(0,Math.min(ROOM_W-w,cx-w/2)),Math.max(0,Math.min(ROOM_H-h,cy-h*.6)),w]};
+  const close=(cx,cy)=>{const w=600,h=w*ROOM_H/ROOM_W;return [Math.max(0,Math.min(ROOM_W-w,cx-w/2)),Math.max(0,Math.min(ROOM_H-h,cy-h*.6)),w]};
   const draw=(p,hat,pose)=>figure(p,hat,pose).replace('<svg ','<svg x="-66" y="-170" width="132" height="180" ');
   const mover=()=>walker.querySelector('.mover');
   const pose_=(actor,pose)=>{if(actor.pose!==pose){actor.pose=pose;actor.el.innerHTML=draw(actor.who,actor.hat,pose)}};
   const own=()=>({el:mover(),who,hat:HATS[purse.on.hat]||''});
-  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${(1.08+(y-300)/900).toFixed(3)})`);
-    // furniture lower on the screen is in front of the helper
-    [...behind.children,...infront.children].forEach(t=>(+t.dataset.y+40>y?infront:behind).append(t))};
+  const depth=v=>.9+(v-300)/1100;
+  const place=(bob=0)=>{walker.setAttribute('transform',`translate(${x} ${y-bob}) scale(${depth(y).toFixed(3)})`);
+    // whatever stands lower on the screen is in front of the helper
+    const next=[...stage.children].find(t=>t!==walker&&+t.dataset.y>y)||null;if(walker.parentNode!==stage||walker.nextSibling!==next)stage.insertBefore(walker,next)};
   function walk(tx,ty,then){
-    const mine=++trip,sx=x,sy=y,d=Math.hypot(tx-sx,ty-sy),ms=calm.matches?1:Math.max(250,d*3),t0=performance.now(),actor=own();
-    stopActs();zoomTo([0,0,ROOM_W]);
-    const step=now=>{if(mine!==trip||me!==run)return;const k=Math.min(1,(now-t0)/ms);x=sx+(tx-sx)*k;y=sy+(ty-sy)*k;spot=[x,y];
-      const beat=Math.floor((now-t0)/150)%2;pose_(actor,k<1?(beat?'walk1':'walk2'):'stand');
-      actor.el.setAttribute('transform',k<1?`rotate(${beat?6:-6})`:'');place(k<1?Math.abs(Math.sin((now-t0)/150*Math.PI))*16:0);if(k<1)requestAnimationFrame(step);else then&&then()};
+    const mine=++trip,actor=own(),path=route([x,y],[tx,ty],boxes);stopActs();zoomTo([0,0,ROOM_W]);
+    let i=0,last=performance.now(),gone=0;
+    const step=now=>{if(mine!==trip||me!==run)return;let move=calm.matches?1e6:Math.min(60,now-last)*.36;last=now;gone+=move;
+      while(move>0&&i<path.length){const [px,py]=path[i],d=Math.hypot(px-x,py-y);if(d<=move){x=px;y=py;move-=d;i++}else{x+=(px-x)/d*move;y+=(py-y)/d*move;move=0}}
+      spot=[x,y];const going=i<path.length,beat=Math.floor(gone/55)%2;pose_(actor,going?(beat?'walk1':'walk2'):'stand');
+      actor.el.setAttribute('transform',going?`rotate(${(Math.sin(gone/55*Math.PI)*5).toFixed(2)})`:'');place(going?Math.abs(Math.sin(gone/55*Math.PI))*9:0);
+      if(going)requestAnimationFrame(step);else{ground.innerHTML='';then&&then()}};
     requestAnimationFrame(step);
   }
   /* actions: the helper alone, or together with a friend at a table */
@@ -1758,7 +1867,7 @@ function restaurant(guests,onGuest,fixable){
   const word_=(t,cx,cy)=>`<text x="${cx}" y="${cy}" font-size="44" font-weight="900" text-anchor="middle" fill="#e8590c" stroke="#fff" stroke-width="7" paint-order="stroke">${t}</text>`;
   function perform(kind,friend){
     stopActs();const mine=show_,a=own(),actors=friend?[a,friend]:[a],LONG=2600,t0=performance.now();
-    const k_=.82+(y-300)/900,mid=friend?[(x+friend.x)/2,(y+friend.y)/2]:[x,y];
+    const k_=depth(y),mid=friend?[(x+friend.x)/2,(y+friend.y)/2]:[x,y];
     zoomTo(close(mid[0],mid[1]-60));sfx(kind==='five'?'yay':'jingle');
     const frame=now=>{if(mine!==show_||me!==run)return;const t=calm.matches?900:now-t0;
       if(t>=LONG){stopActs();zoomTo([0,0,ROOM_W]);return}
@@ -1784,7 +1893,7 @@ function restaurant(guests,onGuest,fixable){
     requestAnimationFrame(frame);
   }
   const friends_=[];
-  const beside=(fx_,fy)=>[Math.min(800,fx_+120),Math.min(560,fy+8)];
+  const beside=(fx_,fy)=>[fx_<450?fx_+112:fx_-112,Math.min(596,fy+4)];
   const hit=(node,label,fn)=>{node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',label);node.onclick=e=>{e.stopPropagation();fn()};node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}};
   const node=(parent,html,cls)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=html;if(cls)g.setAttribute('class',cls);parent.append(g);return g};
   function mend(k){
@@ -1801,25 +1910,37 @@ function restaurant(guests,onGuest,fixable){
     walk(...door.stand,()=>{where=door.to;[x,y]=door.enter;spot=[x,y];show()});
   }
   function show(){
-    trip++;card.hidden=true;scenery.innerHTML=where==='dining'?diningArt():kitchenArt();behind.innerHTML='';infront.innerHTML='';marks.innerHTML='';
+    trip++;card.hidden=true;scenery.innerHTML=where==='dining'?diningArt():kitchenArt();ground.innerHTML='';stage.innerHTML='';marks.innerHTML='';
     walker.innerHTML=`<g class="mover">${draw(who,HATS[purse.on.hat]||'','stand')}</g>`;fx.innerHTML='';friends_.length=0;show_++;camera([0,0,ROOM_W]);
-    if(where==='dining')TABLES.forEach((spot_,i)=>{const g=node(behind,tableSet(spot_),'table');g.dataset.y=spot_[1];
-      const guest=guests[i];if(!guest)return;const fx_=spot_[0]-58,fy=spot_[1]+22;
-      const f=node(g,`<g transform="translate(${fx_} ${fy})"><g class="mover">${draw(guest.who,guest.hat,'stand')}</g><rect x="-55" y="-145" width="110" height="190" fill="transparent"/></g>`,'friend');
-      const friend={el:f.querySelector('.mover'),who:guest.who,hat:guest.hat,x:fx_,y:fy,pose:'stand'};friends_.push(friend);
-      g.insertBefore(f,g.children[2]);node(marks,`<rect x="${fx_-guest.label.length*7-10}" y="${fy+24}" width="${guest.label.length*14+20}" height="30" rx="15" fill="#fff" stroke="#495057" stroke-width="2"/>`+txt(fx_,fy+46,22,guest.label,'#212529'),'tag');hit(f,guest.aria,()=>{walk(...beside(fx_,fy),()=>perform('wave',friend));onGuest(i,kind=>{wrap.scrollIntoView({block:'nearest'});walk(...beside(fx_,fy),()=>perform(kind,friend))})})});
-    const door=node(marks,`<rect x="${DOORS[where].at[0]-48}" y="${DOORS[where].at[1]-150}" width="96" height="160" fill="transparent"/>`,'door');hit(door,'Go to the '+(where==='dining'?'kitchen':'dining room'),()=>go(DOORS[where].to));
+    const things=where==='dining'?[...diningThings(),...tableThings()]:kitchenThings();
+    const spots=[[62,540],[838,490]],seated=where==='dining'?guests.slice(0,2).map((guest,i)=>({guest,i,x:spots[i][0],y:spots[i][1]})):[];
+    boxes=[...things.map(t=>t.box),...seated.map(g=>[g.x-40,g.y-16,g.x+40,g.y+10])];
+    [...things,...seated].sort((a,b)=>a.y-b.y).forEach(t=>{
+      if(t.guest){const {guest,i,x:fx_,y:fy}=t;
+        const f=node(stage,`<g transform="translate(${fx_} ${fy}) scale(${depth(fy).toFixed(3)})">${soft(0,2,40,10)}<g class="mover">${draw(guest.who,guest.hat,'stand')}</g><rect x="-55" y="-150" width="110" height="170" fill="transparent"/></g>`,'friend');f.dataset.y=fy;
+        const friend={el:f.querySelector('.mover'),who:guest.who,hat:guest.hat,x:fx_,y:fy,pose:'stand'};friends_.push(friend);
+        const half=guest.label.length*6+12,cx=Math.max(half+6,Math.min(894-half,fx_));
+        node(marks,`<rect x="${cx-half}" y="${fy+10}" width="${half*2}" height="28" rx="14" fill="#fff" stroke="${INK}" stroke-width="2.400"/>`+txt(cx,fy+31,19,guest.label,'#212529'),'tag');
+        hit(f,guest.aria,()=>{walk(...beside(fx_,fy),()=>perform('wave',friend));onGuest(i,kind=>{wrap.scrollIntoView({block:'nearest'});walk(...beside(fx_,fy),()=>perform(kind,friend))})})}
+      else{const g=node(stage,`<g transform="translate(${t.x} ${t.y})">${t.art}</g>`,t.cls||'thing');g.dataset.y=t.y;if(t.key)station(g,t.key,t)}
+    });
+    const door=node(marks,`<rect x="${DOORS[where].at[0]-52}" y="${DOORS[where].at[1]-190}" width="104" height="215" fill="transparent"/>`,'door');hit(door,'Go to the '+(where==='dining'?'kitchen':'dining room'),()=>go(DOORS[where].to));
     const broken=fixable?purse.broken.filter(k=>BREAKS[k].room===where):[];
     broken.forEach(k=>{const b=BREAKS[k],[bx,by]=b.at;const g=node(marks,`<circle cx="${bx}" cy="${by}" r="52" fill="transparent"/><g class="alarm"><path d="M${bx-48} ${by+14}l18 -10 -4 16 16 -8M${bx+48} ${by-14}l-18 10 4 -16 -16 8" stroke="#e8590c" stroke-width="5" fill="none"/><circle cx="${bx}" cy="${by}" r="24" fill="#ffd43b" stroke="#e8590c" stroke-width="5"/>${txt(bx,by+11,32,'!','#c92a2a')}</g>`,'broken');
       g.dataset.thing=k;hit(g,`The ${b.name} is broken. Walk over and fix it.`,()=>walk(...b.stand,()=>mend(k)))});
     nav.querySelectorAll('button').forEach(btn=>{const n=fixable?purse.broken.filter(k=>BREAKS[k].room===btn.dataset.room).length:0;btn.textContent=(btn.dataset.room==='dining'?'Dining room':'Kitchen')+(n?` (${n} to fix)`:'');btn.setAttribute('aria-pressed',btn.dataset.room===where)});
-    note.textContent=broken.length?`Uh oh, the ${BREAKS[broken[0]].name} is broken. Tap it to fix it.`:'Tap the floor to walk around.';
+    note.textContent=broken.length?`Uh oh, the ${BREAKS[broken[0]].name} is broken. Tap it to fix it.`:where==='kitchen'?'Tap a kitchen thing to use it.':'Tap the floor to walk around.';
     place();
   }
+  /* walk up to a thing in the kitchen and use it */
+  let using=0;
+  function station(g,key,t){const v=STATIONS[key];g.dataset.station=key;
+    hit(g,v.say,()=>walk(v.x+(v.x<450?v.w+14:-v.w-14),356,()=>{const mine=++using,draw_=on=>{g.firstElementChild.innerHTML=v.art(on)};draw_(true);sfx(v.sound);note.textContent=v.say+'!';
+      setTimeout(()=>{if(me===run&&g.isConnected)draw_(false)},3200)}))}
   [['👋','Wave','wave'],['💃','Dance','dance'],['🤸','Jump','jump']].forEach(([icon,label,kind])=>{const b=document.createElement('button');b.textContent=icon;b.setAttribute('aria-label',label);b.title=label;b.onclick=()=>perform(kind);acts.append(b)});
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.room));
   svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;goTo(p.x,p.y)});
-  const goTo=(tx,ty)=>{const to=inRoom(tx,ty);fx.innerHTML='';walk(...to,()=>{fx.innerHTML=''});fx.innerHTML=`<ellipse cx="${to[0]}" cy="${to[1]+4}" rx="26" ry="10" fill="none" stroke="#fff" stroke-width="5"/>`};
+  const goTo=(tx,ty)=>{const to=freeSpot(tx,ty,boxes);fx.innerHTML='';walk(...to);ground.innerHTML=`<g transform="translate(${to[0]} ${to[1]})"><ellipse rx="30" ry="11" fill="#fff" opacity=".35"/><ellipse rx="30" ry="11" fill="none" stroke="#fff" stroke-width="5">${anim_('rx','34;24;34','.9s')}${anim_('ry','13;9;13','.9s')}</ellipse></g>`};
   svg.setAttribute('tabindex','0');
   svg.addEventListener('keydown',e=>{const d={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(d){e.preventDefault();card.hidden=true;goTo(x+d[0],y+d[1])}});
   if(fixable)breakThings();
