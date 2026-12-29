@@ -21,6 +21,7 @@ const list=await p.evaluate(()=>{
   ASK_.forEach(s=>s.forEach(q=>add(q[0])));
   Object.entries(meanings).forEach(([w,m])=>add(`${w}. ${m[1]}`));
   // help slides
+  add('0');
   Object.values(guides).forEach(g=>g.forEach(([,t])=>add(t)));
   // button shop
   range(1,25,n=>{add(`${n}`);add(`You have ${n}.`);add(`We need more. Add ${n}.`);add(`That is too many. Take away ${n}.`)});add('You have 0.');
