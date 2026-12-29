@@ -30,7 +30,7 @@ section,#view{display:flex;flex-direction:column;gap:12px;min-width:0}
 .small{font-size:14px;color:var(--muted)}
 .video{aspect-ratio:16/9;max-width:100%;border:3px dashed var(--accent);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-sizing:border-box;background:var(--card)}
 .video b{font-family:var(--head);font-size:22px}
-.dots{display:flex;flex-wrap:wrap;gap:8px;max-width:260px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;max-width:260px;margin-bottom:16px}
 .dots i{width:40px;height:40px;border-radius:50%;background:var(--warm)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row button{min-width:84px;justify-content:center;font-size:22px}
@@ -131,7 +131,7 @@ header nav{align-items:center;margin-left:auto}
 .preview{display:flex;justify-content:center}.preview svg{width:200px;height:200px}
 .paints{gap:14px}.paints .swatch b{width:100%}.paints .swatch button{height:44px;min-height:44px;flex:none;box-sizing:border-box}.paints .swatch button.word{width:auto;border-radius:12px;padding:0 12px}
 .hint{margin-top:10px}.nline{width:100%;height:auto;color:var(--fg)}
-.frames,.blocks{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;justify-content:center}.frame{display:grid;grid-template-columns:repeat(5,24px);gap:3px;border:2px solid var(--fg);padding:3px;border-radius:6px}.frame i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line)}.frame i.on{background:var(--warm)}
+.frames,.blocks{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;justify-content:center}.frame{display:grid;grid-template-columns:repeat(5,24px);gap:3px;border:2px solid var(--fg);padding:3px;border-radius:6px}.frame i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line)}.frame i.on{background:var(--warm)}.frame i.more{background:var(--ok)}.frame i.gone{background:linear-gradient(45deg,transparent 43%,var(--fg) 43% 57%,transparent 57%) var(--line)}
 .blocks b{width:14px;height:100px;border-radius:3px;background:repeating-linear-gradient(var(--accent) 0 9px,var(--card) 9px 10px)}.blocks span{display:grid;grid-template-columns:repeat(3,14px);gap:4px}.blocks i{width:14px;height:14px;background:var(--warm);border-radius:3px}
 .problem{font-size:21px;font-weight:700}.things{font-size:28px;line-height:1.5;overflow-wrap:anywhere}.fact{font:700 48px var(--head);margin:8px 0}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:min(360px,52vh);width:100%;margin:0 auto}.grid span{aspect-ratio:1;background:var(--card);border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.grid svg{width:90%;height:90%}
@@ -884,14 +884,17 @@ function line(a,b){
   for(let n=a;n!==end;n+=step)out+=`<path d="M${x(n)} 54Q${(x(n)+x(n+step))/2} 12 ${x(n+step)} 54" fill="none" stroke="var(--warm)" stroke-width="3"/>`;
   return `<svg class="nline" viewBox="0 0 ${w} 88" role="img" aria-label="Number line: start at ${a}, ${Math.abs(b)} jumps ${b<0?'back':'forward'}"><path d="M8 59h${w-16}" stroke="currentColor" stroke-width="3"/>${out}<circle cx="${x(a)}" cy="59" r="6" fill="var(--accent)"/></svg>`;
 }
-const frames=n=>`<div class="frames" role="img" aria-label="${n} dots in ten frames">${Array.from({length:Math.max(1,Math.ceil(n/10))},(_,f)=>`<div class="frame">${Array.from({length:10},(_,i)=>`<i class="${f*10+i<n?'on':''}"></i>`).join('')}</div>`).join('')}</div>`;
+/* n dots in ten frames; `more` are added in another colour, `gone` are the last ones crossed out */
+const frames=(n,more=0,gone=0)=>`<div class="frames" role="img" aria-label="${n} dots in ten frames${more?`, and ${more} more`:''}${gone?`, ${gone} crossed out`:''}">${Array.from({length:Math.max(1,Math.ceil((n+more)/10))},(_,f)=>`<div class="frame">${Array.from({length:10},(_,i)=>{const d=f*10+i;return `<i class="${d<n-gone?'on':d<n?'gone':d<n+more?'more':''}"></i>`}).join('')}</div>`).join('')}</div>`;
 const blocks=(t,o)=>`<div class="blocks" role="img" aria-label="${t} tens and ${o} ones">${'<b></b>'.repeat(t)}<span>${'<i></i>'.repeat(o)}</span></div>`;
 // two numbers written one above the other, with the carried one shown above the tens
 function column(a,b){const t=Math.floor,o=a%10+b%10,c=o>9?1:0,d=(x,y,v,k)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${k||'currentColor'}">${v}</text>`;
   return `<svg class="column" viewBox="0 0 150 150" role="img" aria-label="${a} plus ${b}, written in columns${c?', with 1 carried to the tens':''}" font-size="34" font-weight="800">${c?`<circle cx="72" cy="16" r="13" fill="#ffd43b"/><text x="72" y="23" font-size="20" text-anchor="middle" fill="#212529">1</text>`:''}${d(72,58,t(a/10))}${d(112,58,a%10)}${d(30,98,'+')}${d(72,98,t(b/10))}${d(112,98,b%10)}<path d="M20 108h112" stroke="currentColor" stroke-width="4"/>${d(112,142,o%10,'var(--ok)')}</svg>`}
 function hint(q){
   let m;const s=q.q;
-  if(q.dots)return [frames(q.dots),'Fill one ten first. Then count on the rest.'];
+  if(q.dots){if(m=s.match(/with (\d+) more/))return [frames(q.dots,+m[1]),'Fill one ten first. Then count the new green dots too.'];
+    if(m=s.match(/with (\d+) taken away/))return [frames(q.dots,0,+m[1]),'Do not count the crossed out dots.'];
+    return [frames(q.dots),'Fill one ten first. Then count on the rest.']}
   if(m=s.match(/(\d+) tens and (\d+) ones/))return [blocks(+m[1],+m[2]),'Count the tall tens by 10s, then count the little ones.'];
   if((m=s.match(/(\d+) \+ \? = (\d+)/))&&+m[2]<=30)return [line(+m[1],m[2]-m[1]),`Start at ${m[1]} and count the jumps to ${m[2]}.`];
   if(m=s.match(/(\d+) \+ (\d+) \+ (\d+)/))return [line(+m[1]+ +m[2],+m[3]),'Add the first two numbers. Then count on the last one.'];
@@ -2357,7 +2360,7 @@ function restaurant(guests,onGuest,fixable){
   function station(g,key,t){const v=STATIONS[key];g.dataset.station=key;
     hit(g,v.say,()=>walk(v.x+(v.x<450?v.w+14:-v.w-14),356,()=>{const mine=++using,draw_=on=>{g.firstElementChild.innerHTML=v.art(on)};draw_(true);sfx(v.sound);note.textContent=v.say+'!';
       setTimeout(()=>{if(me===run&&g.isConnected)draw_(false)},3200)}))}
-  [['👋','Wave','wave'],['💃','Dance','dance'],['🤸','Jump','jump']].forEach(([icon,label,kind])=>{const b=document.createElement('button');b.textContent=icon;b.setAttribute('aria-label',label);b.title=label;b.onclick=()=>perform(kind);acts.append(b)});
+  [['👋','Wave','wave'],['💃','Dance','dance'],['🤸','Jump','jump']].forEach(([icon,label,kind])=>{const b=document.createElement('button');b.textContent=`${icon} ${label}`;b.onclick=()=>perform(kind);acts.append(b)});
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.room));
   svg.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());card.hidden=true;goTo(p.x,p.y)});
   const goTo=(tx,ty)=>{const to=freeSpot(tx,ty,boxes);fx.innerHTML='';walk(...to);ground.innerHTML=`<g transform="translate(${to[0]} ${to[1]})"><ellipse rx="30" ry="11" fill="#fff" opacity=".35"/><ellipse rx="30" ry="11" fill="none" stroke="#fff" stroke-width="5">${anim_('rx','34;24;34','.9s')}${anim_('ry','13;9;13','.9s')}</ellipse></g>`};
