@@ -98,9 +98,9 @@ button.egg.loose{min-width:0;min-height:46px;padding:0;touch-action:none;cursor:
 @keyframes breathe{to{translate:0 -7px}}
 #help{width:min(360px,calc(100% - 32px));border:3px solid var(--accent);border-radius:22px;background:var(--card);color:var(--fg);padding:16px;text-align:center}
 #help::backdrop{background:#0008}#help p{margin:8px 0}#help .x{float:right}
-.pic{clear:both;position:relative;height:120px}.pic .big{font-size:76px}.pic .finger{position:absolute;left:56%;top:62px;font-size:40px;animation:tapit 1s ease-in-out infinite alternate}
+.howpic{clear:both;position:relative;height:120px;overflow:hidden}.howpic .big{display:block;font-size:76px;line-height:96px}.howpic .big .pc{width:1em;height:1em;vertical-align:middle}.howpic .finger{position:absolute;left:58%;top:66px;line-height:1;font-size:32px;animation:tapit 1s ease-in-out infinite alternate}
 @keyframes tapit{to{translate:-10px -18px}}
-@media (prefers-reduced-motion:reduce){.buddy svg,.pic .finger{animation:none}}
+@media (prefers-reduced-motion:reduce){.buddy svg,.howpic .finger{animation:none}}
 .story{font-size:28px;line-height:2;font-weight:700}
 .story span{border-radius:8px;padding:2px 3px;cursor:pointer}
 .story .new{background:#ffe27a;color:#222}
@@ -234,7 +234,7 @@ form.row .done{font-size:28px;min-height:72px;flex:1}
 .starline{font-size:32px;text-align:center;letter-spacing:6px}
 .card.who{display:flex;align-items:center;justify-content:center;gap:12px}.card.who svg{width:56px;height:56px}
 .strip .panel{max-width:300px;margin-inline:auto;width:100%}
-@media (max-width:520px){.card:has(>.problem){display:flex;align-items:center;gap:10px;padding:10px 12px}.card:has(>.problem)>.problem{flex:1}.starline{font-size:24px;margin:0}.bag{min-height:110px}.card.who{display:none}.dots{max-width:220px;gap:6px}.dots i{width:30px;height:30px}h1{font-size:28px}.card .problem{font-size:18px}.card .row>button:not(.hear):not(.ware):not(.breed){min-width:88px}.card .row{justify-content:center}.row.rooms{flex-wrap:nowrap}.row.rooms button{font-size:15px;min-width:0}.strip .panel{max-width:220px}.pick{justify-content:center}}
+@media (max-width:520px){.card:has(>.problem){display:flex;align-items:center;gap:10px;padding:10px 12px}.card:has(>.problem)>.problem{flex:1}.starline{font-size:24px;margin:0}.bag{min-height:110px}.card.who{display:none}.dots{max-width:220px;gap:6px}.dots i{width:30px;height:30px}h1{font-size:28px}.card .problem{font-size:18px}.card .row>button:not(.hear):not(.ware):not(.breed){min-width:88px}.card .row{justify-content:center}.row.rooms{flex-wrap:nowrap}.row.rooms button{font-size:15px;min-width:0}.strip .panel{max-width:220px}.addpanel{justify-content:center;margin:8px 0}.tools .bgs button{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:6px 4px;font-size:12px}.tools .bgs svg{width:76px;height:76px;border-radius:8px;border:1px solid var(--line)}.pick{justify-content:center}}
 .pc{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em}.pc svg{display:block;width:100%;height:100%}
 .things .pc,.car .pc{width:1.3em;height:1.3em}
 .row button.reading{outline:5px solid #f5c518;outline-offset:2px;background:#fff3bf;color:#212529;scale:1.07}
@@ -1153,11 +1153,12 @@ const guides={
   story:[['🔊','Tap Read to me and follow the lit word.'],['👆','Tap any word to hear it.'],['🟨','Tap a yellow word to learn it.']],
   spell:[['🖼️','Look at the picture and listen.'],['🔤','Tap the first letter.'],['✅','Keep going until the word is built.']],
   rhyme:[['👂','Say the word at the top.'],['🎵','Find the one that sounds the same at the end.'],['👆','Tap it.']],
+  battle:[['⚔️','Pick one of your moves.'],['🤔','Answer the question.'],['💥','A right answer attacks by itself.']],
   other:[['📖','Read or tap Hear it.'],['🤔','Think about your answer.'],['👆','Tap it.']]};
-const help=document.createElement('dialog');help.id='help';help.innerHTML='<button class="x" aria-label="Close help">✕</button><div class="pic" aria-hidden="true"></div><p class="sub"></p><p class="small"></p><div class="row" style="justify-content:center"><button>Back</button><button class="btn solid">Next</button></div>';document.body.append(help);
+const help=document.createElement('dialog');help.id='help';help.innerHTML='<button class="x" aria-label="Close help">✕</button><div class="howpic" aria-hidden="true"></div><p class="sub"></p><p class="small"></p><div class="row" style="justify-content:center"><button>Back</button><button class="btn solid">Next</button></div>';document.body.append(help);
 const [hx,hpic,htext,hstep,hrow]=help.children,[hback,hnext]=hrow.children;let slides=[],at=0;
-function slide(){const [p,t]=slides[at];hpic.innerHTML=`<span class="big">${p}</span><span class="finger">👆</span>`;htext.textContent=t;hstep.textContent=`Step ${at+1} of ${slides.length}`;hback.disabled=!at;hnext.textContent=at===slides.length-1?'Got it':'Next';speak(t)}
-function openHelp(){quiet();slides=guides[(location.hash.slice(1)||'home').replace(/-\d$/,'')]||guides.other;at=0;help.showModal();slide()}
+function slide(){const [p,t]=slides[at];hpic.innerHTML=`<span class="big">${p}</span>${p==='👆'?'':'<span class="finger">👆</span>'}`;htext.textContent=t;hstep.textContent=`Step ${at+1} of ${slides.length}`;hback.disabled=!at;hnext.textContent=at===slides.length-1?'Got it':'Next';speak(t)}
+function openHelp(){quiet();slides=guides[(location.hash.slice(1)||'home').split('-')[0]]||guides.other;at=0;help.showModal();slide()}
 help.onclose=()=>{hush();wake();const [t]=target();if(t){t.classList.add('glow')}};
 hx.onclick=()=>help.close();hback.onclick=()=>{at--;slide()};hnext.onclick=()=>{if(at===slides.length-1)help.close();else{at++;slide()}};
 /* a gentle nudge when nobody has touched the screen for a while */
@@ -2412,11 +2413,26 @@ function setRole(r_){
   view.innerHTML='';run++;hush();el(`<h1>${r_==='admin'?'Admin':r_==='parent'?'Parent':'Teacher'}</h1>`);
   const box=el('<section class="card"></section>');grownUp(box,r_==='admin'?startPreview:go);
 }
-/* ---- K Strips: a three-panel comic maker. Saved on this device only; nothing is shared ---- */
-const BGS={sky:['Sky','#cdeaff','#8ce99a'],room:['Room','#ffe8cc','#b98555'],night:['Night','#2b3a75','#1b2450'],beach:['Beach','#a5d8ff','#ffe08a'],school:['Class','#e6fcf5','#adb5bd'],plain:['Plain','#ffffff','#ffffff']};
+/* ---- K Strips: a comic maker that starts with one panel; more can be added, up to MAXPANELS. Saved on this device only; nothing is shared ---- */
+const BGS={plain:['Blank','#ffffff','#ffffff'],sky:['Park','#cdeaff','#8ce99a'],room:['Room','#ffe8cc','#b98555'],night:['Night','#2b3a75','#1b2450'],beach:['Beach','#a5d8ff','#ffe08a'],school:['Class','#e6fcf5','#adb5bd'],space:['Space','#141a3d','#8d93a8'],snow:['Snow','#d0ebff','#ffffff'],sea:['Under the sea','#4dabf7','#e9c46a'],city:['City','#ffd8a8','#868e96']};
+/* what stands in each background, behind everything the child adds */
+const dots=(list,r,c)=>list.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const SCENE={sky:'<circle cx="248" cy="48" r="24" fill="#ffd43b"/><path d="M40 70a18 18 0 0 1 32-10a22 22 0 0 1 40 8a16 16 0 0 1-4 30H46a15 15 0 0 1-6-28Z" fill="#fff"/><path d="M36 236v-50h12v50Z" fill="#8a5a2b"/><circle cx="42" cy="170" r="30" fill="#40c057"/>',
+  room:'<rect x="30" y="50" width="80" height="80" rx="6" fill="#cdeaff" stroke="#fff" stroke-width="8"/><path d="M70 50v80M30 90h80" stroke="#fff" stroke-width="5"/><rect x="200" y="60" width="60" height="44" fill="#fff" stroke="#8a5a2b" stroke-width="6"/><path d="m206 98 18-20 12 12 8-8 12 16Z" fill="#69db7c"/>',
+  night:'<circle cx="250" cy="45" r="22" fill="#fff3bf"/>'+dots([[30,40],[80,90],[130,35],[180,70],[55,150],[210,130],[280,110]],2.5,'#fff'),
+  beach:'<circle cx="55" cy="50" r="24" fill="#ffd43b"/><path d="M0 190q38-12 75 0t75 0t75 0t75 0v55H0Z" fill="#339af0"/>',
+  school:'<rect x="45" y="45" width="210" height="110" rx="6" fill="#2b6e4f" stroke="#8a5a2b" stroke-width="9"/><text x="150" y="115" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">ABC 123</text>',
+  space:dots([[30,40],[70,120],[120,60],[190,30],[230,160],[275,90],[40,200],[160,180]],2.5,'#fff')+'<circle cx="225" cy="75" r="30" fill="#ff922b"/><ellipse cx="225" cy="75" rx="50" ry="12" fill="none" stroke="#ffe066" stroke-width="5"/>'+dots([[50,262],[190,282],[260,255]],11,'#6b7189'),
+  snow:dots([[30,40],[75,110],[120,55],[170,130],[215,45],[265,100],[45,180],[250,175]],5,'#fff')+'<path d="m230 130 28 52h-18l24 46h-68l24-46h-18Z" fill="#2b8a3e"/>',
+  sea:dots([[50,60],[62,40],[240,90],[250,66],[232,50]],7,'#d0ebff')+'<path d="M40 250q-22-30 0-55t0-50M262 250q22-28 0-52t0-44" fill="none" stroke="#2b8a3e" stroke-width="10" stroke-linecap="round"/><path d="M170 100q28-30 56 0q-28 30-56 0l-22-18v36Z" fill="#ff922b"/>',
+  city:[[10,90,50],[66,130,44],[118,60,56],[182,110,46],[234,80,56]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${238-y}" fill="#495057"/>`+dots([0,1,2,3].flatMap(i=>[[x+w*.3,y+18+i*24],[x+w*.7,y+18+i*24]]).filter(([,v])=>v<225),4,'#ffe066')).join('')};
 const STICK={sun:'<circle r="20" fill="#ffd43b"/><path d="M0-32v8M0 24v8M-32 0h8M24 0h8M-23-23l6 6M17 17l6 6M23-23l-6 6M-17 17l-6 6" stroke="#f59f00" stroke-width="4"/>',tree:'<rect x="-6" y="5" width="12" height="35" fill="#8a5a2b"/><circle cy="-10" r="26" fill="#37b24d"/>',ball:'<circle r="18" fill="#ff6b6b"/><path d="M-18 0h36M0-18q14 18 0 36M0-18q-14 18 0 36" stroke="#fff" stroke-width="2" fill="none"/>',heart:'<path d="M0 20C-36-4-16-34 0-12 16-34 36-4 0 20Z" fill="#e64980"/>',star:'<path d="m0-24 7 15 16 2-12 11 3 17-14-8-14 8 3-17-12-11 16-2Z" fill="#fcc419"/>',cone:'<path d="M-14 0h28L0 32Z" fill="#d9a066"/><circle cy="-6" r="16" fill="#f783ac"/>',boom:'<path d="m0-32 9 18 21-8-10 19 14 14-22 1-2 22-12-18-18 10 6-21-18-13 23-4Z" fill="#ff922b"/>'};
-let strip={title:'',panels:[0,1,2].map(()=>({bg:'sky',items:[],pen:[]}))};
-try{const x=JSON.parse(localStorage.getItem('kk-strip'));if(x&&x.panels)strip=x}catch(e){}
+const MAXPANELS=8,blank=()=>({bg:'plain',items:[],pen:[]});
+let strip={title:'',panels:[blank()]};
+try{const x=JSON.parse(localStorage.getItem('kk-strip'));if(x&&x.panels){strip=x;
+  // empty panels at the end (comics saved when every one began with three) are dropped
+  const P=strip.panels;while(P.length>1&&!P.at(-1).items.length&&!P.at(-1).pen.length&&['sky','plain'].includes(P.at(-1).bg))P.pop();if(!P.length)P.push(blank());
+  P.forEach(q=>{if(q.bg==='sky'&&!q.items.length&&!q.pen.length)q.bg='plain'})}}catch(e){}
 const keepStrip=()=>{try{localStorage.setItem('kk-strip',JSON.stringify(strip))}catch(e){}};
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function cast(){
@@ -2431,15 +2447,18 @@ function itemArt(it){
   const lines=wrap(it.text),w=Math.max(70,Math.max(...lines.map(l=>l.length))*8.6+22),h=lines.length*17+18;
   return `<path d="M-8 ${h/2-2}l2 18 16-18Z" fill="#fff" stroke="#222" stroke-width="2"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="#222" stroke-width="2"/>${lines.map((l,i)=>`<text y="${-h/2+22+i*17}" text-anchor="middle" font-size="14" font-weight="700" fill="#222">${esc(l)}</text>`).join('')}`;
 }
-let cur=0,sel=-1,penOn=false,penColour='#222222',tray='Friends';
+let cur=0,sel=-1,penOn=false,penColour='#222222',tray='Background';
 function kstrips(){
+  cur=Math.min(cur,strip.panels.length-1);sel=-1;
   el('<h1>K Strips</h1>');el('<p class="tucked">Make your own comic. Drag things to move them. It stays on this device.</p>');
   const title=el('<input class="striptitle" maxlength="30" placeholder="Name your comic" aria-label="Comic name">');title.value=strip.title;title.oninput=()=>{strip.title=title.value;keepStrip()};
-  const row=el('<div class="strip"></div>'),tools=el('<section class="card tools"></section>');
+  const row=el('<div class="strip"></div>'),more=el('<div class="row addpanel"></div>'),tools=el('<section class="card tools"></section>');
   const panel=()=>strip.panels[cur];
   const svg=(P,i)=>{const [,sky,ground]=BGS[P.bg];
-    return `<svg viewBox="0 0 300 300" data-panel="${i}" role="img" aria-label="Panel ${i+1}"><rect width="300" height="300" fill="${sky}"/><path d="M0 232q150-22 300 0v68H0Z" fill="${ground}"/>${P.bg==='night'?'<circle cx="250" cy="45" r="22" fill="#fff3bf"/>':''}${P.items.map((it,n)=>`<g class="item${i===cur&&n===sel?' on':''}" data-n="${n}" transform="translate(${it.x} ${it.y}) scale(${it.flip?-it.s:it.s} ${it.s})">${it.t==='bubble'&&it.flip?`<g transform="scale(-1 1)">${itemArt(it)}</g>`:itemArt(it)}</g>`).join('')}${P.pen.map(l=>`<polyline points="${l.p}" fill="none" stroke="${l.c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`};
-  function drawPanels(){row.innerHTML=strip.panels.map((P,i)=>`<div class="panel${i===cur?' on':''}">${svg(P,i)}</div>`).join('');row.querySelectorAll('svg[data-panel]').forEach(hook)}
+    return `<svg viewBox="0 0 300 300" data-panel="${i}" role="img" aria-label="Panel ${i+1}"><rect width="300" height="300" fill="${sky}"/><path d="M0 232q150-22 300 0v68H0Z" fill="${ground}"/>${SCENE[P.bg]||''}${P.items.map((it,n)=>`<g class="item${i===cur&&n===sel?' on':''}" data-n="${n}" transform="translate(${it.x} ${it.y}) scale(${it.flip?-it.s:it.s} ${it.s})">${it.t==='bubble'&&it.flip?`<g transform="scale(-1 1)">${itemArt(it)}</g>`:itemArt(it)}</g>`).join('')}${P.pen.map(l=>`<polyline points="${l.p}" fill="none" stroke="${l.c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`};
+  function drawPanels(){row.innerHTML=strip.panels.map((P,i)=>`<div class="panel${i===cur?' on':''}">${svg(P,i)}</div>`).join('');row.querySelectorAll('svg[data-panel]').forEach(hook);
+    more.innerHTML='';if(strip.panels.length<MAXPANELS)btn(more,'＋ Add a panel',()=>{strip.panels.push(blank());cur=strip.panels.length-1;sel=-1;changed();row.lastElementChild.scrollIntoView({block:'nearest'})});
+  }
   function hook(s){
     const i=+s.dataset.panel;
     const at=e=>{const b=s.getBoundingClientRect();return [Math.round((e.clientX-b.left)*300/b.width),Math.round((e.clientY-b.top)*300/b.height)]};
@@ -2472,15 +2491,16 @@ function kstrips(){
         const m=group('Feeling');Object.entries(MOODS).forEach(([v,n])=>btn(m,n,()=>{it.mood=v;changed()},it.mood===v))}
       if(it.t==='bubble'){const w=group('Words'),x=document.createElement('input');x.maxLength=60;x.value=it.text;x.setAttribute('aria-label','Words in the bubble');x.oninput=()=>{it.text=x.value;keepStrip();drawPanels()};w.append(x)}
     }
-    const picker=group('');picker.classList.add('trays');['Friends','Things','Places','Draw'].forEach(t=>btn(picker,t,()=>{tray=t;if(t!=='Draw')penOn=false;drawTools();drawPanels()},tray===t));
+    const picker=group('');picker.classList.add('trays');['Background','Friends','Things','Draw'].forEach(t=>btn(picker,t,()=>{tray=t;if(t!=='Draw')penOn=false;drawTools();drawPanels()},tray===t));
     const before=tools.children.length;
     const c=group('Add a character');cast().forEach(([n,who])=>btn(c,n,()=>add({t:'pal',who,pose:'stand',mood:'happy',x:100+panel().items.length*37%140,y:190,s:1})));
     const s_=group('Add');btn(s_,'Speech bubble',()=>add({t:'bubble',text:'Hi!',x:150,y:55,s:1}));Object.keys(STICK).forEach(k=>btn(s_,k[0].toUpperCase()+k.slice(1),()=>add({t:'sticker',kind:k,x:150,y:120,s:1})));
-    const b=group('Background');Object.entries(BGS).forEach(([k,[n]])=>btn(b,n,()=>{panel().bg=k;changed()},panel().bg===k));
+    const b=group('Background');b.classList.add('bgs');Object.entries(BGS).forEach(([k,[n,sky,ground]])=>{const x=btn(b,'',()=>{panel().bg=k;changed()},panel().bg===k);x.innerHTML=`<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="${sky}"/><path d="M0 232q150-22 300 0v68H0Z" fill="${ground}"/>${SCENE[k]||''}</svg><span>${n}</span>`});
     const pn=group('Draw');btn(pn,penOn?'Stop drawing':'Draw with pen',()=>{penOn=!penOn;sel=-1;changed()},penOn);
     if(penOn){['#222222','#e03131','#1c7ed6','#2f9e44','#f59f00','#ffffff'].forEach(col=>{const x=btn(pn,'',()=>{penColour=col;drawTools()},penColour===col);x.style.background=col;x.className='ink';x.setAttribute('aria-label','Pen colour '+col)});btn(pn,'Undo line',()=>{panel().pen.pop();changed()})}
-    [...tools.children].slice(before).forEach((d,i)=>d.hidden=['Friends','Things','Places','Draw'][i]!==tray);
-    const z=group('Start over');btn(z,'Clear this panel',e=>{const t=e.currentTarget;if(t.dataset.sure){strip.panels[cur]={bg:'sky',items:[],pen:[]};sel=-1;changed()}else{t.dataset.sure=1;t.textContent='Tap again to clear'}});
+    [...tools.children].slice(before).forEach((d,i)=>d.hidden=['Friends','Things','Background','Draw'][i]!==tray);
+    const z=group('Start over');btn(z,'Clear this panel',e=>{const t=e.currentTarget;if(t.dataset.sure){strip.panels[cur]=blank();sel=-1;changed()}else{t.dataset.sure=1;t.textContent='Tap again to clear'}});
+    if(strip.panels.length>1)btn(z,'Remove this panel',e=>{const t=e.currentTarget;if(t.dataset.sure){strip.panels.splice(cur,1);cur=Math.min(cur,strip.panels.length-1);sel=-1;changed()}else{t.dataset.sure=1;t.textContent='Tap again to remove'}});
   }
   drawPanels();drawTools();
 }
