@@ -3551,7 +3551,7 @@ function fight(g,n,extra){
     else{play(260,k=>pose(by,-34+Math.sin(k*Math.PI)*90,-Math.sin(k*Math.PI)*24));await play({bolt:950,pillar:1250,wave:1100,meteor:1050,slash:800,leaves:1100,stars:1100,ring:850}[kind]||820,k=>{magic.innerHTML=attackFx(kind,type,from,b,k,power)})}
     magic.innerHTML='';
     // the hit
-    const mult=typeMult(type,target.type),mineStats=mineOf(fighter),dmg=gym?Math.max(1,Math.round(power*mult*(by==='me'?1+(lv(fighter)-1)*.1:1))):by==='me'?Math.round(1.7*damage(power,type,mineStats,foeStats,target.type)):damage(power,type,foeStats,mineStats,target.type),hp=to==='me'?mine:theirs,after=Math.max(0,hp-dmg);
+    const mult=typeMult(type,target.type),mineStats=mineOf(fighter),dmg=gym?Math.max(1,Math.round(power*mult*(by==='me'?1+(lv(fighter)-1)*.14:1))):by==='me'?Math.round(1.7*damage(power,type,mineStats,foeStats,target.type)):damage(power,type,foeStats,mineStats,target.type),hp=to==='me'?mine:theirs,after=Math.max(0,hp-dmg);
     if(to==='me')mine=after;else theirs=after;
     sfx('oops');actor[to].classList.add('is-hurt');
     await play(820,k=>{magic.innerHTML=hitFx(type,b[0],b[1],k,power);dusk(.5*(1-k));const j=(1-k)*30;pose(to,Math.sin(k*48)*j-(1-k)*16,0,1-(k<.25?.1:0),1+(k<.25?.1:0));look(1.14-k*.14,Math.sin(k*52)*j*.6);
