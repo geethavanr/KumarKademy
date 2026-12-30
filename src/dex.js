@@ -42,7 +42,7 @@ function mon(name,type,shape,stage,boss){
     star:F('M0-68L10-40L40-36L16-18L24 10L0-6L-24 10L-16-18L-40-36L-10-40Z',gold),
     plain:F('M-18 6L-26-34L-6-64L10-40L26-48L22 2Z',light)+F('M-6-64L10-40L0 4L-18 6Z',base,3)}[type];
   /* a fierce eye for grown forms, a huge soft one for babies */
-  const fierce=(x,y,k=1)=>at(x,y,k,F('M-16-4Q-4-14 18-10Q10 8-6 8Q-14 4-16-4Z','#fff',3)+F(E_(3,-3,6,8),boss?'#e8132b':type==='water'?'#0b6bcb':'#d9480f',0)+F(E_(4,-3,2.5,7),OUT,0)+flat_(E_(6,-7,2.5),'#fff')+stroke_('M-24-14L22-15',OUT,7));
+  const fierce=(x,y,k=1)=>blink(at(x,y,k,F('M-16-4Q-4-14 18-10Q10 8-6 8Q-14 4-16-4Z','#fff',3)+F(E_(3,-3,6,8),boss?'#e8132b':type==='water'?'#0b6bcb':'#d9480f',0)+F(E_(4,-3,2.5,7),OUT,0)+flat_(E_(6,-7,2.5),'#fff')+stroke_('M-24-14L22-15',OUT,7)),y,4,[[x,y,15*k]]);
   const cute=(x,y,r_)=>F(E_(x,y,r_,r_*1.18),OUT,0)+F(E_(x,y+r_*.28,r_*.74,r_*.7),deep,0)+flat_(E_(x+r_*.3,y-r_*.45,r_*.4),'#fff')+flat_(E_(x-r_*.34,y+r_*.4,r_*.18),'#fff');
   /* what grows on top of a head, and the shape of its face: both change from one species to the next */
   const tops=[
@@ -181,10 +181,10 @@ function mon(name,type,shape,stage,boss){
       const rock=(d)=>`<g transform="scale(${d} 1)">${tube(big?'M62-146Q112-134 108-78':'M42-98Q76-90 74-52',big?36:24,base)}${C(big?'M80-92L134-96L152-30L128-6H92L74-36Z':'M56-62L90-66L102-22L86-6H62L50-28Z',dark)}${stroke_(big?'M94-10v-22M114-8v-24M132-12v-20':'M66-8v-16M80-8v-16',base,4)}${C(big?'M48-168L104-188L130-142L92-116L52-126Z':'M34-108L68-122L84-92L60-76L36-84Z',dark)}${big?at(98,-180,.85,elem,26):''}</g>`;
       art=(epic?sway(at(-34,-176,1.3,elem,-22),2,'2s')+sway(at(36,-178,1.15,elem,24),2,'2.3s'):'')+[-1,1].map(d=>`<g transform="scale(${d} 1)">${F(big?'M14-62L56-64L66-6H12Z':'M8-42L36-42L42-6H8Z',dark)}</g>`).join('')+
         C(big?'M-46-56L-74-150L-34-184H36L76-150L46-56Z':'M-30-38L-48-100L-22-120H26L50-100L32-38Z',base)+F(big?'M-22-138L2-160L26-138L16-96L-12-96Z':'M-14-92L2-108L18-92L12-64L-8-64Z',gold,3.5)+F(E_(2,big?-124:-84,big?12:8),'#fff',0)+stroke_(big?'M-48-140L-22-112L-32-78M52-142L30-108L40-74':'M-30-92L-16-74M34-94L20-72',dark,4)+
-        rock(-1)+rock(1)+at(4,big?-196:-130,big?1:.9,C('M-32-16L-18-36H20L34-16L26 16H-22Z',base)+F('M-28-18L-52-52L-16-32ZM30-18L56-52L18-32Z',light)+F('M-24-10L26-10L20 6H-18Z',deep,3)+flat_(E_(-8,-2,6,4),boss?'#ff4d4d':'#ffe45c')+flat_(E_(12,-2,6,4),boss?'#ff4d4d':'#ffe45c'));
+        rock(-1)+rock(1)+at(4,big?-196:-130,big?1:.9,C('M-32-16L-18-36H20L34-16L26 16H-22Z',base)+F('M-28-18L-52-52L-16-32ZM30-18L56-52L18-32Z',light)+F('M-24-10L26-10L20 6H-18Z',deep,3)+blink(flat_(E_(-8,-2,6,4),boss?'#ff4d4d':'#ffe45c')+flat_(E_(12,-2,6,4),boss?'#ff4d4d':'#ffe45c'),-2,5,[[-8,-2,8],[12,-2,8]],'#ffe45c'));
     }else{
       const hand=(x,y,k,d)=>`<g transform="translate(${x} ${y}) scale(${d*k} ${k})">${sway(F('M-18-10Q4-30 24-14L48-22L32-2L52 6L30 10L42 28L14 16Q-10 22-18-10Z',base)+at(0,-16,.42,elem),6,'2s')}</g>`;
-      art=`<g>${epic?[...Array(5)].map((_,i)=>{const t=Math.PI*(1.1+i*.2);return sway(at(+(Math.cos(t)*128).toFixed(0),+(-130+Math.sin(t)*112).toFixed(0),.6,elem),8,(1.4+i*.2)+'s')}).join(''):''}
+      art=`<g>
         ${C(big?'M-52-150Q-66-96-110-44Q-72-58-70-38Q-62-52-44-48Q-56-20-32-2Q-26-34-4-36Q-10-12 14 4Q18-30 36-40Q40-18 66-16Q52-40 58-58Q78-52 96-58Q60-90 52-150Z':'M-36-110Q-44-70-76-34Q-50-42-46-24Q-34-40-20-34Q-28-14-8 0Q-2-26 16-30Q18-12 38-8Q32-30 40-42Q56-38 68-42Q44-68 38-110Z',deep)}
         ${F(big?'M-26-146Q-36-90-54-62Q-30-68-22-52Q-10-70 4-58Q12-74 34-62Q22-94 26-146Z':'M-16-102Q-24-66-36-48Q-20-52-14-40Q-4-52 6-44Q12-54 26-46Q16-68 18-102Z',dark,0)}
         ${big?C('M-64-172L-22-156L-40-124ZM64-172L22-156L40-124Z',base):''}${hand(big?-100:-66,big?-112:-78,big?1.15:.8,-1)}${hand(big?104:70,big?-112:-78,big?1.15:.8,1)}
@@ -208,7 +208,7 @@ function mon(name,type,shape,stage,boss){
     const [sx,sy]=[[1,1],[1.16,.86],[.86,1.13]][(v+si)%3];
     art=`<g transform="scale(${sx} ${sy})">${at_&&gear?at(at_[0],at_[1],big2?1.1:.8,gear):''}${art}</g>`;
   }
-  const aura=boss?`<ellipse cx="0" cy="-118" rx="150" ry="140" fill="url(#fx-${type})" opacity=".6"/>`+[...Array(9)].map((_,i)=>{const t=(i/8)*Math.PI+Math.PI;return F(`M${Math.cos(t)*108} ${-118+Math.sin(t)*108}L${Math.cos(t-.06)*150} ${-118+Math.sin(t-.06)*150}L${Math.cos(t+.09)*116} ${-118+Math.sin(t+.09)*116}Z`,gold==='#3a3560'?light:gold,3)}).join(''):'';
+  const aura=boss?`<ellipse cx="0" cy="-118" rx="150" ry="140" fill="url(#fx-${type})" opacity=".5"/>`:'';
   return breathe(`<g transform="scale(${boss?1.02:s===0?.9:s>1?.86:1})">${aura}${art}</g>`);
 }
 /* three eggs per region: each hatches one special Kmon, after its task */

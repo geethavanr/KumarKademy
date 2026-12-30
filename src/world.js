@@ -40,7 +40,7 @@ function squad(){const have=team(),p=(battler.party||have).filter(id=>have.inclu
 const movesOf=id=>id===battler.partner?battler.moves:(battler.sets||{})[id]||(id==='solaris'?['ember','flare','roar','inferno']:id==='aurorion'?['twinkle','roar','geyser','comet']:['tackle',FIRST_MOVES[BEASTS[id].type]]);
 const HOWTO=['Walk the map. Tall grass hides wild Kmons.','In battle, pick a move and answer its question. Right answers hit.','To catch a wild Kmon, tire it out, then throw a Kmon orb.','Win the 8 gyms in order, then beat the champion.','Lessons, games and treats in the shop all make your Kmons stronger.'];
 function kmonNav(here){el(`<nav class="kmon-nav" aria-label="Quest">${[['world','map','Map'],['battle','gyms','Gyms'],['kteam','team','Team'],['kdex','kdex','Kdex'],['versus','friends','Friends']].map(([h,e,n])=>`<a href="#${h}" ${h===here?'aria-current="page"':''}>${art(e)}${n}</a>`).join('')}</nav>`);
-  el(`<details class="info howto" ${battler.helped?'':'open'}><summary>How to play</summary><ol>${HOWTO.map(t=>`<li>${t}</li>`).join('')}</ol>${typeChart()}</details>`);if(!battler.helped){battler.helped=1;keepBattle()}}
+  el(`<details class="info howto"><summary>How to play</summary><ol>${HOWTO.map(t=>`<li>${t}</li>`).join('')}</ol>${typeChart()}</details>`);if(!battler.helped){battler.helped=1;keepBattle()}}
 let restGrade=0;
 function kteamPage(){
   if(!battler.partner){location.hash='battle';return}
@@ -73,11 +73,8 @@ function kdexPage(){
 }
 const LEADERS=['Rosa','Milo','Priya','Dex','Nadia','Theo','Imani','Kenji'],CHAMP_NAMES={1:'Juniper',2:'Orion',3:'Frost',4:'Sierra',5:'Volta',6:'Marina',7:'Cyrus',8:'Aurelia'};
 /* a leader brings one Kmon at first and three by the end, the ace last; the champion brings four. After you win, they come back stronger */
-function gymTeam(g,n){
-  const R=REGION[g],ace=LADDERS[g][n][0],again=champion(g),level=GYM_LEVEL[n]+(again?20:0),size=n===CHAMP?4:again?3:[1,1,2,2,2,3,3,3][n];
-  const rest=[...Array(size-1)].map((_,i)=>{const id=R.wild[(n*3+i*4+g+1)%R.wild.length];return {id:id===ace?R.wild[(n+i+2)%R.wild.length]:id,level:level-2}});
-  return [...rest,{id:ace,level}];
-}
+function gymTeam(g,n){return [{id:LADDERS[g][n][0],level:GYM_LEVEL[n]+(champion(g)?20:0)}]}
+const gymSize=(n,level)=>n===CHAMP?[52+level*8,Math.round(7+level*.6)]:[30+n*5+(level-1)*6,Math.round(4+n*.5+level*.5)];
 /* who is out in the tall grass: more families with every badge, and the unchosen starters after the champion */
 const wildPool=g=>{const R=REGION[g];return [...R.wild.slice(0,5+(battler.beat[g]||0)),...(champion(g)?R.starters.filter(id=>!team().includes(id)):[])]};
 function wildLevel(g,id){const k=BEASTS[id].kind;return k==='legend'?46:k==='myth'?52:Math.max(2,Math.min(44,bLevel()+1,GYM_LEVEL[Math.min(battler.beat[g]||0,8)]-1-Math.floor(Math.random()*3)))}

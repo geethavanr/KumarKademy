@@ -1703,9 +1703,8 @@ const KINFO={emberpup:['Emberpup','fire'],bubblet:['Bubblet','water'],sproutle:[
 const FIT={bubblet:1,pebblor:.8,flutter:.89,zappit:.95,inkling:.99,cindertail:.79,shellby:.87,mossby:.95,prisma:.86,solaris:.97,aurorion:.97};
 /* the same drawing again, all dark and fatter, behind: a thick line round the whole body */
 const silhouette=a=>a.replace(/<clipPath[\s\S]*?<\/clipPath>/g,'').replace(/<circle[^>]*g-glow[\s\S]*?<\/circle>/g,'').replace(/clip-path="[^"]*"/g,'').replace(/fill="(?!none)[^"]*"/g,`fill="${OUT}"`).replace(/stroke="[^"]*"/g,`stroke="${OUT}"`).replace(/stroke-width="([\d.]+)"/g,(m,w)=>`stroke-width="${+w+6}"`);
-/* embers, bubbles, leaves, sparks or stars drifting up round it */
-const MOTES={fire:['#ffb01f','M0-7q7 6 0 13-7-7 0-13Z'],water:['#bfeaff','M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z'],leaf:['#8fd65a','M-9 0q9-10 18 0-9 10-18 0Z'],spark:['#7ff4ff','M2-10L-6 2h5l-3 9 9-13h-5Z'],star:['#ffe066','M0-9l3 6 7 3-7 3-3 6-3-6-7-3 7-3Z'],plain:['#d8cdb8','M-5 0a5 4 0 1 0 10 0a5 4 0 1 0-10 0Z']};
-const motes=(type,big)=>{if(calm.matches)return '';const [c,d]=MOTES[type],w=big?1.8:1;return [[-96,-40,0],[92,-70,.9],[-74,-140,1.7],[80,-170,2.4]].map(([x,y,t])=>`<g transform="translate(${x*w} ${y*w})"><g opacity="0"><path d="${d}" fill="${c}" stroke="${OUT}" stroke-width="1.6"/><animateTransform attributeName="transform" type="translate" values="0 20;${x<0?10:-10} -50" dur="3.2s" begin="${t}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.2s" begin="${t}s" repeatCount="indefinite"/></g></g>`).join('')};
+/* nothing floats round a Kmon: the drawing speaks for itself */
+const motes=()=>'';
 const kmonArt=(id,stage=0)=>{const a=KMON[id](),all=silhouette(a)+a,sized=FIT[id]<1?`<g transform="scale(${FIT[id]})">${all}</g>`:all;return breathe(evoArt(KINFO[id][1],stage,sized))+motes(KINFO[id][1],!!KINFO[id][2]||stage>1)};
 const BEASTS=Object.fromEntries(Object.entries(KINFO).map(([id,[name,type,boss]])=>[id,{name,type,boss,art:stage=>kmonArt(id,stage)}]));
 const beast=(id,stage=0)=>BEASTS[id].art(stage);
@@ -1916,8 +1915,9 @@ function fight(g,n,extra){
   const setFoe=(id,stage,level,hp,hit)=>{foeId=id;foeLv=level;foeStage=stage;foeGenes=roll(FLOOR[BEASTS[id].kind||'wild']);foeStats=statsOf(id,level,stage,foeGenes);foeHp=hp||foeStats.hp;foeHit=hit||7+(BEASTS[id].boss?3:0);foe={...BEASTS[id],name:kname(id,stage),boss:!!BEASTS[id].boss};meet(id,stage)};
   if(friend){const f=queue.shift();setFoe(f.id,stageFor(f.id,f.level),f.level);where_='sky'}
   else if(wild){const level=wildLevel(g,wild),stage=stageFor(wild,level);setFoe(wild,stage,level);where_=pick(['meadow','woods','lake'])}
-  else{where_=LADDERS[g][n][3];const f=queue.shift();setFoe(f.id,stageFor(f.id,f.level),f.level)}
-  let fighter=battler.partner;const bench=squad().filter(id=>id!==fighter),mineOf=id=>statsOf(id,lv(id),stageOf(id),genesOf(id)),hpOf=id=>mineOf(id).hp;
+  else{where_=LADDERS[g][n][3];const f=queue.shift();setFoe(f.id,LADDERS[g][n][4]||0,f.level,...gymSize(n,Math.min(bLevel(),cap)))}
+  const gym=!extra;
+  let fighter=battler.partner;const bench=gym?[]:squad().filter(id=>id!==fighter),mineOf=id=>statsOf(id,lv(id),stageOf(id),genesOf(id)),hpOf=id=>gym?40+lv(id)*6:mineOf(id).hp;
   const pal_={...BEASTS[fighter],name:kname(fighter,stageOf(fighter))};
   let mine=hpOf(fighter),theirs=foeHp,busy=false;
   const wait=ms=>new Promise(ok=>setTimeout(ok,calm.matches?30:ms));
@@ -1948,7 +1948,7 @@ function fight(g,n,extra){
     else{play(260,k=>pose(by,-34+Math.sin(k*Math.PI)*90,-Math.sin(k*Math.PI)*24));await play({bolt:950,pillar:1250,wave:1100,meteor:1050,slash:800,leaves:1100,stars:1100,ring:850}[kind]||820,k=>{magic.innerHTML=attackFx(kind,type,from,b,k,power)})}
     magic.innerHTML='';
     // the hit
-    const mult=typeMult(type,target.type),mineStats=mineOf(fighter),dmg=by==='me'?Math.round(1.7*damage(power,type,mineStats,foeStats,target.type)):damage(power,type,foeStats,mineStats,target.type),hp=to==='me'?mine:theirs,after=Math.max(0,hp-dmg);
+    const mult=typeMult(type,target.type),mineStats=mineOf(fighter),dmg=gym?Math.max(1,Math.round(power*mult*(by==='me'?1+(lv(fighter)-1)*.1:1))):by==='me'?Math.round(1.7*damage(power,type,mineStats,foeStats,target.type)):damage(power,type,foeStats,mineStats,target.type),hp=to==='me'?mine:theirs,after=Math.max(0,hp-dmg);
     if(to==='me')mine=after;else theirs=after;
     sfx('oops');actor[to].classList.add('is-hurt');
     await play(820,k=>{magic.innerHTML=hitFx(type,b[0],b[1],k,power);dusk(.5*(1-k));const j=(1-k)*30;pose(to,Math.sin(k*48)*j-(1-k)*16,0,1-(k<.25?.1:0),1+(k<.25?.1:0));look(1.14-k*.14,Math.sin(k*52)*j*.6);
