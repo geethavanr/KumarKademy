@@ -167,6 +167,7 @@ header nav{align-items:center;margin-left:auto}
 .swing{transform-origin:48px 140px;animation:wswing .7s ease-in .25s forwards}.rattle{animation:wrattle .12s linear 5}
 @keyframes wfade{from{opacity:0}}@keyframes wswing{to{transform:scaleX(.12) skewY(8deg)}}@keyframes wrattle{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .warea{display:grid;place-content:center;text-align:center;background:#1b1233;animation:wfade .25s ease-out}.wfx.warea p{position:static;font-size:1.3rem;display:grid;gap:4px}.warea small{font-size:.8rem;font-weight:600}
+.wask{position:fixed;left:50%;translate:-50% 0;width:min(460px,calc(100vw - 20px));box-sizing:border-box;grid-template-columns:minmax(0,1fr);bottom:10px;z-index:2;box-shadow:0 0 0 4px #1b1233;background:#fff;color:#1b1233;border-radius:14px;padding:10px;display:grid;gap:6px;justify-self:stretch;max-height:46vh;overflow:auto}.wask p{margin:0}.wask .row{align-items:center;gap:4px;flex-wrap:nowrap}.wask .row span{min-width:42px;font-size:.85rem;font-weight:800}.wask .row button{min-height:44px;min-width:44px;padding:4px 6px}.wask .row i{flex:none}.wask .row i{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #1b1233;vertical-align:middle}.wask [aria-pressed=true]{outline:4px solid #1c7ed6}.wfx.wdoor{overflow:auto}.wgym .skip{background:none;color:#fff;border-color:#fff6}
 @keyframes wpop{from{transform:scale(0)}}@keyframes wrustle{25%{transform:rotate(-14deg) scaleY(1.15)}75%{transform:rotate(14deg)}}@keyframes wflash{50%{opacity:.9}}@keyframes wbar{to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.wdoor,.swing,.rattle,.wat *,.wflash,.wbars{animation:none!important}.wbars{display:none}}.dpad{touch-action:none;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}.dpad button{height:56px;font-size:22px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.dpad button:nth-child(3){grid-column:3}.dpad button:nth-child(4){grid-column:2}.beast.mini{width:56px;height:56px}.code b{font-size:16px;word-break:break-all}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
@@ -734,8 +735,8 @@ function figure(p,extra,pose,mood){
   return `<svg class="figure" viewBox="${lying?'-27 5 162 120':'-4 -14 116 158'}" aria-hidden="true">${art}</svg>`;
 }
 const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Fair','#fbe0cc'],['Light','#f3d0b5'],['Peach','#e8b48f'],['Golden','#d9a066'],['Tan','#c98b62'],['Caramel','#b07548'],['Brown','#9a6240'],['Deep','#6b4028'],['Ebony','#4d2d1c']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Dark brown','#4a2a17'],['Ginger','#d9731f'],['Platinum','#eadcae'],['Grey','#9a9da4'],['Blue','#2f7fd6'],['Pink','#e66aa6'],['Purple','#7c4dce']]],shirt:['Shirt or collar',[['Teal','#2f9e8f'],['Red','#e5484d'],['Blue','#3f78d0'],['Yellow','#f0a500'],['Pink','#ec7fb0'],['Purple','#7c4dce'],['Black','#2e2a28']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
-let pal={kind:'cat',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
-if(pal.kind==='animal')pal.kind='cat';if(!body[pal.kind])pal.kind='boy';
+let pal={kind:'boy',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
+if(!body[pal.kind]||pal.kind==='cat'||pal.kind==='dog'||pal.kind==='animal'){pal.kind='boy';delete pal.colour}
 const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
 let voiceTurn=0,stopWait;
 const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
@@ -791,7 +792,7 @@ addEventListener('pointerdown',()=>{try{audio()}catch(e){}if(!player.src){player
 function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(/^(Good try|That is too much)/.test(t))sfx('oops');if(pal.sound)return speak(t);hush()}
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
-const HELPERS=[['cat','Cat'],['dog','Dog'],['robot','Robot'],['boy','Boy'],['girl','Girl']];
+const HELPERS=[['boy','Boy'],['girl','Girl'],['robot','Robot']];
 const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed'];
 // breeds set several things at once; every one can still be changed afterwards
 const B=(coat,ears,earshape,mark='none',markc='#f4f1ea',more={})=>({coat,ears,earshape,mark,markc,size:'medium',fluff:'no',eyes:'#4a2f1c',...more});
@@ -827,7 +828,7 @@ function setup(after){
   view.innerHTML='';el('<h1>Select your helper</h1>');
   const row=el('<div class="row pick"></div>');
   HELPERS.forEach(([k,n])=>{const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${headArt(pal.name&&pal.kind===k?pal:{kind:k})}</svg>`+n;b.setAttribute('aria-pressed',!!pal.name&&pal.kind===k);b.onclick=()=>{if(pal.kind!==k){pal.kind=k;LOOK_KEYS.forEach(p=>delete pal[p])}dressTab='';tryPose='stand';tryMood='happy';dress(after)};row.append(b)});
-  if(pal.name){const b=el('<button type="button">Remove my helper</button>');b.onclick=()=>{pal.name='';pal.kind='cat';LOOK_KEYS.forEach(p=>delete pal[p]);keep();crew={};keepCrew();setup(after)}}
+  if(pal.name){const b=el('<button type="button">Remove my helper</button>');b.onclick=()=>{pal.name='';pal.kind='boy';LOOK_KEYS.forEach(p=>delete pal[p]);keep();crew={};keepCrew();setup(after)}}
 }
 function dress(after){
   view.innerHTML='';const name=HELPERS.find(h=>h[0]===pal.kind)[1],tabs=tabsFor(pal.kind);
@@ -2000,6 +2001,8 @@ function fight(g,n,extra){
   const choose=()=>{busy=false;box.innerHTML=`<h2>What should ${pal_.name} do?</h2><div class="moves">${movesOf(fighter).map((m,i)=>{const [name,type,power,L]=MOVEDEX[m];return `<button type="button" data-m="${i}" style="--move:${TYPES[type][1]}"><b>${name}</b><span>${TYPES[type][0]} · ${power} power</span><span>${['Easy','Medium','Hard'][g<=2?0:L]} question</span></button>`}).join('')}</div><a class="btn" data-run href="#${trainer&&trainer.startsWith('tower')?'tower':friend&&!trainer?'versus':extra||fromMap?'world':'battle'}">Run away</a>`;
     box.querySelector('[data-run]').onclick=async e=>{e.preventDefault();if(busy)return;busy=true;const to=e.currentTarget.getAttribute('href');sfx('tap');stage.scrollIntoView({block:'nearest'});await say('You got away!','#fff',300);await play(600,k=>{pose('me',-k*520,-Math.abs(Math.sin(k*Math.PI*4))*26,1,1);actor.me.style.opacity=1-k*k});if(me===run)location.hash=to};
     if(wild){const hand=document.createElement('button');hand.type='button';hand.className='with-art';hand.innerHTML=art('treat')+'Make friends · '+(unlimited()?'∞':bag().treat)+' treats';box.querySelector('.moves').after(hand);hand.onclick=befriend}
+    if(bag().berry&&mine<hpOf(fighter)){const eat=document.createElement('button');eat.type='button';eat.dataset.berry=1;eat.textContent='Eat a berry · '+bag().berry+' left';box.querySelector('.moves').after(eat);
+      eat.onclick=async()=>{if(busy)return;busy=true;bag().berry--;keepBattle();sfx('jingle');mine=Math.min(hpOf(fighter),mine+Math.round(hpOf(fighter)*.5));meters();await say('Yum! '+pal_.name+' feels better.','#8ce99a',900);if(me!==run)return;await attack('foe',foeMove());if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}choose()}}
     box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>ask(MOVEDEX[movesOf(fighter)[+b.dataset.m]]))};
   /* making friends: answer a question to share a treat. Fill the hearts and it joins you. A tired one warms up faster */
   const need=()=>BEASTS[wild].boss?5:3,hearts=()=>Array.from({length:need()},(_,i)=>i<warmth?'♥':'♡').join(' ');let warmth=0;
@@ -2022,9 +2025,12 @@ function fight(g,n,extra){
       const next=box.querySelector(':scope>button:last-child');if(!next||next===had||next.textContent!=='Next')return;
       const ok=b.textContent===String(q.a);next.textContent=ok?`Use ${move[0]}!`:'Keep going';
       next.onclick=async()=>{next.disabled=true;stage.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+        /* a faster foe strikes before your answer lands */
+        const quick=speedOf(foeId,foeLv)>speedOf(fighter,lv(fighter));
+        if(quick){await say(foe.name+' is faster!','#fff',700);await attack('foe',foeMove());if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}}
         if(ok)await attack('me',move);else await say('The move missed!','#ced4da',900);
         if(me!==run)return;if(theirs<=0){await faint('foe');if(queue.length){mine=Math.min(hpOf(fighter),mine+Math.round(hpOf(fighter)*.35));await nextFoe();meters();return choose()}await play(900,k=>pose('me',0,-Math.abs(Math.sin(k*Math.PI*2))*60,1,1));pose('me');return end(true)}
-        await wait(350);await attack('foe',foeMove());
+        if(!quick){await wait(350);await attack('foe',foeMove())}
         if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}
         choose()};
       if(ok){next.hidden=true;autoNext(next,500)}else autoNext(next,2500)}});

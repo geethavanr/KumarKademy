@@ -171,6 +171,7 @@ header nav{align-items:center;margin-left:auto}
 .swing{transform-origin:48px 140px;animation:wswing .7s ease-in .25s forwards}.rattle{animation:wrattle .12s linear 5}
 @keyframes wfade{from{opacity:0}}@keyframes wswing{to{transform:scaleX(.12) skewY(8deg)}}@keyframes wrattle{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .warea{display:grid;place-content:center;text-align:center;background:#1b1233;animation:wfade .25s ease-out}.wfx.warea p{position:static;font-size:1.3rem;display:grid;gap:4px}.warea small{font-size:.8rem;font-weight:600}
+.wask{position:fixed;left:50%;translate:-50% 0;width:min(460px,calc(100vw - 20px));box-sizing:border-box;grid-template-columns:minmax(0,1fr);bottom:10px;z-index:2;box-shadow:0 0 0 4px #1b1233;background:#fff;color:#1b1233;border-radius:14px;padding:10px;display:grid;gap:6px;justify-self:stretch;max-height:46vh;overflow:auto}.wask p{margin:0}.wask .row{align-items:center;gap:4px;flex-wrap:nowrap}.wask .row span{min-width:42px;font-size:.85rem;font-weight:800}.wask .row button{min-height:44px;min-width:44px;padding:4px 6px}.wask .row i{flex:none}.wask .row i{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #1b1233;vertical-align:middle}.wask [aria-pressed=true]{outline:4px solid #1c7ed6}.wfx.wdoor{overflow:auto}.wgym .skip{background:none;color:#fff;border-color:#fff6}
 @keyframes wpop{from{transform:scale(0)}}@keyframes wrustle{25%{transform:rotate(-14deg) scaleY(1.15)}75%{transform:rotate(14deg)}}@keyframes wflash{50%{opacity:.9}}@keyframes wbar{to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.wdoor,.swing,.rattle,.wat *,.wflash,.wbars{animation:none!important}.wbars{display:none}}.dpad{touch-action:none;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}.dpad button{height:56px;font-size:22px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.dpad button:nth-child(3){grid-column:3}.dpad button:nth-child(4){grid-column:2}.beast.mini{width:56px;height:56px}.code b{font-size:16px;word-break:break-all}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
@@ -738,8 +739,8 @@ function figure(p,extra,pose,mood){
   return `<svg class="figure" viewBox="${lying?'-27 5 162 120':'-4 -14 116 158'}" aria-hidden="true">${art}</svg>`;
 }
 const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Fair','#fbe0cc'],['Light','#f3d0b5'],['Peach','#e8b48f'],['Golden','#d9a066'],['Tan','#c98b62'],['Caramel','#b07548'],['Brown','#9a6240'],['Deep','#6b4028'],['Ebony','#4d2d1c']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Dark brown','#4a2a17'],['Ginger','#d9731f'],['Platinum','#eadcae'],['Grey','#9a9da4'],['Blue','#2f7fd6'],['Pink','#e66aa6'],['Purple','#7c4dce']]],shirt:['Shirt or collar',[['Teal','#2f9e8f'],['Red','#e5484d'],['Blue','#3f78d0'],['Yellow','#f0a500'],['Pink','#ec7fb0'],['Purple','#7c4dce'],['Black','#2e2a28']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
-let pal={kind:'cat',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
-if(pal.kind==='animal')pal.kind='cat';if(!body[pal.kind])pal.kind='boy';
+let pal={kind:'boy',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
+if(!body[pal.kind]||pal.kind==='cat'||pal.kind==='dog'||pal.kind==='animal'){pal.kind='boy';delete pal.colour}
 const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
 let voiceTurn=0,stopWait;
 const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
@@ -1594,7 +1595,7 @@ addEventListener('pointerdown',()=>{try{audio()}catch(e){}if(!player.src){player
 function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(/^(Good try|That is too much)/.test(t))sfx('oops');if(pal.sound)return speak(t);hush()}
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
-const HELPERS=[['cat','Cat'],['dog','Dog'],['robot','Robot'],['boy','Boy'],['girl','Girl']];
+const HELPERS=[['boy','Boy'],['girl','Girl'],['robot','Robot']];
 const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed'];
 // breeds set several things at once; every one can still be changed afterwards
 const B=(coat,ears,earshape,mark='none',markc='#f4f1ea',more={})=>({coat,ears,earshape,mark,markc,size:'medium',fluff:'no',eyes:'#4a2f1c',...more});
@@ -1630,7 +1631,7 @@ function setup(after){
   view.innerHTML='';el('<h1>Select your helper</h1>');
   const row=el('<div class="row pick"></div>');
   HELPERS.forEach(([k,n])=>{const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${headArt(pal.name&&pal.kind===k?pal:{kind:k})}</svg>`+n;b.setAttribute('aria-pressed',!!pal.name&&pal.kind===k);b.onclick=()=>{if(pal.kind!==k){pal.kind=k;LOOK_KEYS.forEach(p=>delete pal[p])}dressTab='';tryPose='stand';tryMood='happy';dress(after)};row.append(b)});
-  if(pal.name){const b=el('<button type="button">Remove my helper</button>');b.onclick=()=>{pal.name='';pal.kind='cat';LOOK_KEYS.forEach(p=>delete pal[p]);keep();crew={};keepCrew();setup(after)}}
+  if(pal.name){const b=el('<button type="button">Remove my helper</button>');b.onclick=()=>{pal.name='';pal.kind='boy';LOOK_KEYS.forEach(p=>delete pal[p]);keep();crew={};keepCrew();setup(after)}}
 }
 function dress(after){
   view.innerHTML='';const name=HELPERS.find(h=>h[0]===pal.kind)[1],tabs=tabsFor(pal.kind);
@@ -3082,6 +3083,9 @@ function genesOf(id){
   if(!battler.genes[id]){battler.genes[id]=roll(FLOOR[id===(battler.first||battler.partner)?'starter':(BEASTS[id].kind||'wild')]);keepBattle()}
   return battler.genes[id];
 }
+/* quick shapes strike first, as in the old games */
+const SPEED={bird:90,bug:80,fish:75,wisp:72,beast:68,serpent:64,biped:58,orb:52,shell:34,golem:30};
+const speedOf=(id,level)=>Math.round((SPEED[BEASTS[id].shape]||60)*(1+level/100))+(EVOS[id]?stageFor(id,level)*4:0);
 const potential=genes=>{const n=Math.max(1,Math.min(5,Math.round(genes.reduce((a,b)=>a+b,0)/155*5)));return '★'.repeat(n)+'☆'.repeat(5-n)};
 /* HP, attack, defence, special attack, special defence: all grow with every level and jump on evolving */
 function statsOf(id,level,stage=stageFor(id,level),genes=[20,20,20,20,20]){
@@ -3226,15 +3230,19 @@ const STORY={
  8:{crew:'the Ledger Ring',open:['Summit City runs on Number Energy, and every unit is written in the city ledger.','Now it is vanishing. The city blames the Muddler. You are not so sure.','An old seal in the record hall shows {A}, keeper of true accounts, and it has gone dim.','Each gym has seen something. Win eight badges, collect the evidence, and prove who really did it.'],
    hints:CLUES,end:'Case closed. Silas Vane confessed, the ledger balances, and even the Muddler says thank you. Three shrines light the summit.'}};
 /* the legend is shown at the start, out of reach: the villain holds the key */
-const opening=g=>[...STORY[g].open.slice(0,-1),`By your house stands a sealed shrine. {A} sleeps inside. The Seal Key that opens it is held by ${STORY[g].crew}, at the eighth gym.`,STORY[g].open[STORY[g].open.length-1]];
+const opening=g=>[...STORY[g].open.slice(0,-1),`This is ${RIVALS[g]}, your rival. “I picked the Kmon that beats yours,” ${RIVALS[g]} grins. “Find me on the road, if you dare.”`,`By your house stands a sealed shrine. {A} sleeps inside. The Seal Key that opens it is held by ${STORY[g].crew}, at the eighth gym.`,STORY[g].open[STORY[g].open.length-1]];
+/* every region has a rival: same road, the starter that beats yours, and they are not going easy */
+const RIVALS={1:'Jax',2:'Jax',3:'Marina',4:'Dune',5:'Volta',6:'Finn',7:'Ash',8:'Quinn'};
+const rivalStarter=g=>{const mine=REGION[g].starters.find(id=>team().includes(id))||battler.partner,beats={fire:'water',leaf:'fire',water:'leaf'}[BEASTS[mine].type];return REGION[g].starters.find(id=>BEASTS[id].type===beats)||REGION[g].starters[0]};
 const told=(g,text)=>{const R=REGION[g];return text.replace(/\{([ABM])\}/g,(_,k)=>BEASTS[k==='M'?R.myth:R.legends[k==='A'?0:1]].name)};
 /* a story told one card at a time over the whole screen */
-function tell(g,cards,title){
+function tell(g,cards,title,done){
+  const close=()=>{fx.remove();if(done)done()};
   let i=0;const fx=document.createElement('div'),R=REGION[g];fx.className='wfx wdoor in wstory';fx.setAttribute('role','dialog');fx.setAttribute('aria-label',title);view.append(fx);
   const show=()=>{const text=cards[i].replace('{crew}',STORY[g].crew),legend=/\{[AB]\}/.test(text),villain=/Muddl|Crumb|Dot Bandit|Point Gang|Static|Baron|X Society|\bx\b|Ledger|ledger/.test(text);
     const who=legend?`<svg class="mystery" viewBox="-215 -330 430 352">${beast(R.legends[/\{B\}/.test(text)&&!/\{A\}/.test(text)?1:0])}</svg>`:villain?`<svg viewBox="-20 -14 104 90"><g style="filter:brightness(.22)">${walker([0,1],.25,false)}</g><ellipse cx="27" cy="15" rx="3" ry="2" fill="#ff6b6b"/><ellipse cx="37" cy="15" rx="3" ry="2" fill="#ff6b6b"/></svg>`:`<svg viewBox="-215 -330 430 352">${beast(battler.partner,myStage())}</svg>`;
     fx.innerHTML=`<h2>${title}</h2>${who}<p>${told(g,text)}</p><button type="button" class="solid">${i<cards.length-1?'Next':'Let’s go!'}</button>${cards.length>1&&i<cards.length-1?'<button type="button" class="skip">Skip</button>':''}`;
-    fx.querySelector('.solid').onclick=()=>{sfx('tap');if(++i<cards.length)show();else fx.remove()};const s=fx.querySelector('.skip');if(s)s.onclick=()=>fx.remove();if(pal.sound)speak(told(g,text))};
+    fx.querySelector('.solid').onclick=()=>{sfx('tap');if(++i<cards.length)show();else close()};const s=fx.querySelector('.skip');if(s)s.onclick=close;if(pal.sound)speak(told(g,text))};
   show();
 }
 /* what the Muddler says as the region is won back */
@@ -3253,7 +3261,7 @@ const ROUTES=[
   ['Tggg.,,gT.T','Tggg.,ggT.T','T,,,..ggT.T','TggTT.,,T.T','Tgg,T.TTT.T','Tgg,..,ggT.','T,,,.,gggT.','Twww.,ggTT.','Twww.,,,,T.','T,,,.TT,,T.'],
   ['TTgg.gg,T.T','Tgg,.gggT.T','T.....TTT.T','T.TTggggT.T','T.ggggg,T.T','T..,,TT,T.T','TT...,,,T.T','Tgg,.TggT.T','Tggg.TggT.T','T,,,.,,,T.T'],
   ['T,,,.www,.T','Tggg..wwT.T','TgggT.wwT.T','TTTTT..wT.T','Tww,,g.,T.T','Twwggg.,T.T','Tww,g..,T.T','T,,,..ggT.T','TggT.TggT.T','Tgg,.,,,T.T']];
-const HOME=['TTTT.TTTT.T','TBB,.BB,K.T','THB,.DB,,.T','T,......,,T','T,S,.BB,ggT','T,,,.PB,ggT','TTTTTTTTTTT'];
+const HOME=['TTTT.TTTT.T','TBB,.BB,K.T','THB,.DB,,.T','T,......,,T','T,S,.BB,ggT','T,,,.PB,ggT','T,,,,,,,,,T','TTTTTTTTTTT'];
 const BIOMES={meadow:{ground:'#9bd86f',path:'#ecd59a',tall:'#4fae45',shade:'#3f8f38',tree:'round',leaf:'#2f9e44',arena:'meadow',name:'Meadow'},
   forest:{ground:'#76b862',path:'#c9a86a',tall:'#2f8f46',shade:'#1d5c2e',tree:'pine',leaf:'#1f7a3d',arena:'woods',name:'Forest'},
   lake:{ground:'#a6dd86',path:'#ecd59a',tall:'#58b96a',shade:'#2f8f5a',tree:'round',leaf:'#2b9a66',arena:'lake',name:'Lakeside'},
@@ -3279,7 +3287,7 @@ function walker(dir,phase,bike){
   const line=(d,w,c)=>`<path d="${d}" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const dot_=(x,y,r_,c,w=2.5)=>`<circle cx="${x}" cy="${y}" r="${r_}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
   const step=Math.sin(phase*Math.PI*2),bob=bike?0:-Math.abs(Math.cos(phase*Math.PI*2))*2.5;
-  const head=(x,y)=>{const ears=o.kind==='cat'?`<path d="M${x-12} ${y-6}L${x-13} ${y-19}L${x-3} ${y-12}ZM${x+12} ${y-6}L${x+13} ${y-19}L${x+3} ${y-12}Z" fill="${skin}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`:'';
+  const head=(x,y)=>{const ears=o.kind==='robot'?`<path d="M${x} ${y-14}v-12" stroke="${ink}" stroke-width="3"/><circle cx="${x}" cy="${y-27}" r="4" fill="#ff6b6b" stroke="${ink}" stroke-width="2"/>`:o.kind==='cat'?`<path d="M${x-12} ${y-6}L${x-13} ${y-19}L${x-3} ${y-12}ZM${x+12} ${y-6}L${x+13} ${y-19}L${x+3} ${y-12}Z" fill="${skin}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`:'';
     const cap=`<path d="M${x-13} ${y-4}Q${x-13} ${y-18} ${x} ${y-18}Q${x+13} ${y-18} ${x+13} ${y-4}Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
     if(dir[1]<0)return ears+dot_(x,y,13,skin)+`<path d="M${x-13} ${y-2}Q${x} ${y+22} ${x+13} ${y-2}Z" fill="${hair}" stroke="${ink}" stroke-width="2.5"/>`+cap;
     const eye=(ex)=>`<ellipse cx="${ex}" cy="${y+2}" rx="2.2" ry="3" fill="${ink}"/>`;
@@ -3300,6 +3308,7 @@ function walker(dir,phase,bike){
 }
 const chevron=a=>`<svg viewBox="-12 -12 24 24" width="30" height="30" aria-hidden="true"><path d="M-8 4L0-5L8 4" transform="rotate(${a})" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const bag=()=>battler.bag||(battler.bag={treat:5,repel:0});
+const berries=()=>bag().berry||(bag().berry=0);
 let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
@@ -3326,7 +3335,7 @@ function worldPage(){
     const q=grid[hi].map((c,x)=>[x,hi]).filter(([x,y])=>ok(x,y)),seen=new Set(q.map(String));while(q.length){const [x,y]=q.shift();if(y===lo)return true;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const p=[x+dx,y+dy];if(ok(...p)&&!seen.has(String(p))){seen.add(String(p));q.push(p)}})}return false};
   const folk=[];for(let i=0;i<8;i++){const spots=[];grid.forEach((r,y)=>{if(M.info[y].part==='route'&&M.info[y].n===i)r.forEach((c,x)=>{if(c===','&&x<8)spots.push([x,y])})});[0,1].forEach(k=>{if(!spots.length)return;const t=i*2+k;
     /* a person is solid, so nobody stands where they would shut the road */
-    const at_=spots.map((_,j)=>spots[(g*7+t*11+j)%spots.length]).find(p=>through(i,[...folk.map(f=>f.at),p]));if(!at_)return;folk.push({i:t,turn:(g+t)%4,name:NAMES[t],line:LINES[(g+t)%4],at:at_,shirt:['#4263eb','#f76707','#0ca678','#ae3ec9'][t%4],hair:['#2b1d16','#a9541a','#e8b84a','#141414'][(t+g)%4]})})}
+    const at_=spots.map((_,j)=>spots[(g*7+t*11+j)%spots.length]).find(p=>through(i,[...folk.map(f=>f.at),p]));if(!at_)return;folk.push({i:t,turn:(g+t)%4,name:t===4||t===12?RIVALS[g]:NAMES[t],line:t===4?'So you made it. Let’s see if your Kmon is any good!':t===12?'I have been training since the meadow. This time I win!':LINES[(g+t)%4],at:at_,shirt:['#4263eb','#f76707','#0ca678','#ae3ec9'][t%4],hair:['#2b1d16','#a9541a','#e8b84a','#141414'][(t+g)%4]})})}
   const beaten=t=>(battler.beaten||[]).includes(g+'-'+t.i);
   /* ---- scenery ---- */
   const tree=(k,X,Y,leaf,v=0)=>{const cx=X+32,lit=kmix(leaf,'#f4ffb0',.34),mid=kmix(leaf,'#ffffff',.08),dark=kmix(leaf,'#0b2540',.34),
@@ -3389,7 +3398,7 @@ function worldPage(){
   card.querySelector('button').onclick=()=>tell(g,[...opening(g),...STORY[g].hints.slice(0,Math.min(beat,8))],REGIONS[g][0]);
   /* the opening once, for a new journey, and a new clue after each badge */
   battler.story=battler.story||{};
-  if(!admin&&beat===0&&battler.story[g]===undefined){battler.story[g]=0;keepBattle();tell(g,opening(g),REGIONS[g][0])}
+  if(!admin&&beat===0&&battler.story[g]===undefined){battler.story[g]=0;keepBattle();tell(g,opening(g),REGIONS[g][0],()=>goIn('home',0))} /* a new journey starts at home */
   else if(!admin&&battler.story[g]===undefined){battler.story[g]=beat;keepBattle()}
   else if(!admin&&beat>(battler.story[g]||0)){battler.story[g]=beat;keepBattle();if(beat<=8)tell(g,champion(g)?[STORY[g].end]:beat===GYMS?['You beat them and took the Seal Key! The sealed shrines are open. {A} is waiting, and so is the champion.']:[STORY[g].hints[beat-1]],champion(g)?'The end… almost':beat===GYMS?'The Seal Key':'A new clue')}
   const svg=stage.querySelector('svg'),who=svg.querySelector('.hero-on'),body=svg.querySelector('.step'),tiles=svg.querySelector('.tiles'),folkG=svg.querySelector('.folk'),box=stage.querySelector('.wbox'),where=stage.querySelector('.wplace'),mine=run;
@@ -3420,21 +3429,48 @@ function worldPage(){
   let inside=false;
   const FOLKS=[['Pia','Water Kmons can carry you across ponds and rivers.','#e64980','#2b1d16'],['Gus','A tired Kmon makes friends much faster.','#1098ad','#e8b84a'],['Nan','Have a biscuit. Winning a gym opens the lane home.','#7048e8','#c9c9d1'],['Bo','Eggs hatch when you earn stars in lessons.','#f08c00','#141414'],['Kit','Fire beats Leaf, Leaf beats Water, Water beats Fire.','#2f9e44','#a9541a']];
   const doorArt=shut=>`<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M30 214V66a70 56 0 0 1 140 0V214Z" fill="#c98b4a" stroke="#1b1233" stroke-width="6"/><path d="M48 212V74a52 42 0 0 1 104 0V212Z" fill="#ffe8a3" stroke="#1b1233" stroke-width="4"/><g class="${shut?'rattle':'swing'}"><path d="M48 212V74a52 42 0 0 1 104 0V212Z" fill="#7a4a24" stroke="#1b1233" stroke-width="4"/><path d="M66 90h68v44H66ZM66 148h68v48H66Z" fill="none" stroke="#5c3717" stroke-width="5" stroke-linejoin="round"/><circle cx="132" cy="142" r="7" fill="#ffd43b" stroke="#1b1233" stroke-width="3"/></g><path d="M16 214h168" stroke="#1b1233" stroke-width="8" stroke-linecap="round"/></svg>`;
-  const room=(kind,host)=>{const centre=kind==='centre',home_=kind==='home',wall=centre?'#ffe3e3':home_?'#ffe8cc':'#d0ebff',rug=centre?'#fa5252':home_?'#f76707':'#4263eb';
-    return `<svg viewBox="0 0 320 300" role="img" aria-label="Inside"><rect width="320" height="300" fill="#d9a066"/><path d="M0 170H320M0 204H320M0 240H320M0 276H320M60 170v34M180 204v36M100 240v36M250 170v34M270 240v36" stroke="#b07a45" stroke-width="3"/><rect width="320" height="150" fill="${wall}"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>
-    <g stroke="#1b1233" stroke-width="4" stroke-linejoin="round"><rect x="28" y="28" width="70" height="62" rx="6" fill="#a5d8ff"/><path d="M63 28v62M28 59h70"/>${centre?'<path d="M148 22h24v18h18v24h-18v18h-24V64h-18V40h18Z" fill="#fa5252"/>':'<rect x="136" y="30" width="48" height="40" rx="4" fill="#ffd43b"/><path d="M142 64l12-18l10 12l6-8l10 14Z" fill="#40c057"/>'}
+  /* what can be changed at home: [name, colour, coins] */
+  const DECOR={floor:['Floor',[['Oak','#d9a066',0],['Dark wood','#8a5a3b',20],['White tile','#e9ecef',25],['Blue carpet','#74c0fc',30]]],wall:['Walls',[['Cream','#ffe8cc',0],['Mint','#c3fae8',15],['Sky','#d0ebff',15],['Lilac','#e5dbff',20]]],
+    chair:['Sofa',[['Orange','#f76707',0],['Green','#37b24d',20],['Purple','#7048e8',25],['Pink','#f06595',25]]],rug:['Rug',[['Red','#fa5252',0],['Teal','#1098ad',15],['Gold','#fab005',30]]]};
+  const home_look=k=>{battler.home=battler.home||{own:{},on:{}};return DECOR[k][1][battler.home.on[k]||0][1]};
+  const decorate=fx=>{let pane=fx.querySelector('.wask');if(!pane){pane=document.createElement('div');pane.className='wask';fx.append(pane)}home_look('floor');
+    pane.innerHTML=`<p><b>Decorate</b> · coins: ${unlimited()?'∞':purse.coins}</p>`+Object.entries(DECOR).map(([k,[name,list]])=>`<div class="row"><span>${name}</span>${list.map(([n,c,cost],j)=>{const owned=!cost||battler.home.own[k+j]||unlimited();return `<button type="button" data-k="${k}" data-j="${j}" aria-pressed="${(battler.home.on[k]||0)===j}" aria-label="${n} ${name}${owned?'':', '+cost+' coins'}"><i style="background:${c}"></i>${owned?'':cost}</button>`}).join('')}</div>`).join('')+'<button type="button" class="solid">Done</button>';
+    pane.querySelector('.solid').onclick=()=>pane.remove();
+    pane.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const {k,j}=b.dataset,cost=DECOR[k][1][+j][2];if(cost&&!battler.home.own[k+j]&&!unlimited()){if(purse.coins<cost)return;purse.coins-=cost;keepPurse();battler.home.own[k+j]=1}
+      battler.home.on[k]=+j;keepBattle();sfx('tap');const old=fx.querySelector(':scope>svg'),mum=old.outerHTML;old.outerHTML=room('home','');decorate(fx)})};
+  /* mum and dad are drawn like you: a robot's parents are robots */
+  const parent=(mum)=>looks({kind:pal.kind==='robot'?'robot':mum?'girl':'boy',skin:pal.skin,hair:pal.hair,shirt:mum?'#d6336c':'#1971c2'},[0,1],.25)+(mum?'<path d="M36 0l12-6v14ZM36 0l-10-5v12Z" fill="#ff6b81" stroke="#1b1233" stroke-width="2"/>':'');
+  const room=(kind,host)=>{const centre=kind==='centre',home_=kind==='home',wall=centre?'#ffe3e3':home_?home_look('wall'):'#d0ebff',rug=centre?'#fa5252':home_?home_look('rug'):'#4263eb',floor=home_?home_look('floor'):'#d9a066';
+    return `<svg viewBox="0 0 320 300" role="img" aria-label="Inside"><rect width="320" height="300" fill="${floor}"/><path opacity=".35" d="M0 170H320M0 204H320M0 240H320M0 276H320M60 170v34M180 204v36M100 240v36M250 170v34M270 240v36" stroke="#b07a45" stroke-width="3"/><rect width="320" height="150" fill="${wall}"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>
+    <g stroke="#1b1233" stroke-width="4" stroke-linejoin="round"><rect x="28" y="28" width="70" height="62" rx="6" fill="#a5d8ff"/><path d="M63 28v62M28 59h70"/>${centre?'<path d="M132 36h48v30a18 18 0 0 1-18 18h-12a18 18 0 0 1-18-18Z" fill="#fff"/><path d="M180 44h6a10 10 0 0 1 0 20h-6M146 28q-6-8 0-14M162 28q-6-8 0-14" fill="none"/>':'<rect x="136" y="30" width="48" height="40" rx="4" fill="#ffd43b"/><path d="M142 64l12-18l10 12l6-8l10 14Z" fill="#40c057"/>'}
     <rect x="222" y="48" width="76" height="102" rx="4" fill="#a9713a"/><path d="M222 82h76M222 116h76"/><path d="M232 82v-22h10v22ZM246 82v-28h10v28ZM264 116v-24h12v24Z" fill="#e64980"/><circle cx="246" cy="107" r="9" fill="#69db7c"/>
-    <ellipse cx="160" cy="232" rx="104" ry="40" fill="${rug}"/><ellipse cx="160" cy="232" rx="78" ry="28" fill="none" stroke="#fff" stroke-opacity=".6"/>${centre?'<rect x="40" y="152" width="240" height="44" rx="10" fill="#fff"/><circle cx="66" cy="174" r="11" fill="#b197fc"/><circle cx="96" cy="174" r="11" fill="#ffd43b"/>':'<rect x="14" y="196" width="58" height="12" rx="6" fill="#8a5a2b"/><path d="M22 208v34M64 208v34"/><path d="M270 262q-24-4-20-34q18 4 20 22q4-24 22-24q2 30-22 36Z" fill="#40c057"/><path d="M254 260h34l-5 28h-24Z" fill="#e8590c"/>'}</g>
-    <g transform="translate(${centre?128:100} ${centre?92:140}) scale(1.6)">${host}</g><g class="visitor" transform="translate(150 188) scale(1.6)">${walker([0,-1],.25,false)}</g></svg>`};
+    ${home_?`<g><rect x="104" y="112" width="104" height="52" rx="14" fill="${home_look('chair')}"/><rect x="96" y="142" width="120" height="34" rx="10" fill="${home_look('chair')}"/></g>`:''}<ellipse cx="160" cy="232" rx="104" ry="40" fill="${rug}"/><ellipse cx="160" cy="232" rx="78" ry="28" fill="none" stroke="#fff" stroke-opacity=".6"/>${centre?'<rect x="40" y="152" width="240" height="44" rx="10" fill="#fff"/><circle cx="66" cy="174" r="11" fill="#b197fc"/><circle cx="96" cy="174" r="11" fill="#ffd43b"/>':'<rect x="14" y="196" width="58" height="12" rx="6" fill="#8a5a2b"/><path d="M22 208v34M64 208v34"/><path d="M270 262q-24-4-20-34q18 4 20 22q4-24 22-24q2 30-22 36Z" fill="#40c057"/><path d="M254 260h34l-5 28h-24Z" fill="#e8590c"/>'}</g>
+    ${home_?`<g transform="translate(66 138) scale(1.6)">${parent(true)}</g><g transform="translate(182 128) scale(1.75)">${parent(false)}</g>`:`<g transform="translate(${centre?128:100} ${centre?92:140}) scale(1.6)">${host}</g>`}<g class="visitor" transform="translate(150 188) scale(1.6)">${walker([0,-1],.25,false)}</g></svg>`};
   const EMPTY=['Nobody’s home. You hear crickets… chirp, chirp.','No answer. A sock puppet waves from the window, then hides.','A tiny voice squeaks, “We are not home!” Hmm.','Nobody’s home. The doormat says “Go away”, very politely.'];
+  /* inside a gym: up the carpet, past the torches, to the leader and their Kmon */
+  const gymRoom=(k,arena)=>{stop();talking=true;inside=true;box.hidden=true;sfx('jingle');const fx=document.createElement('div');fx.className='wfx wdoor in wgym';const col=BADGES[k],id=LADDERS[g][k][0];
+    const torch=x=>`<rect x="${x-5}" y="96" width="10" height="44" fill="#6c5a48"/><path d="M${x} 66q18 18 8 30h-16q-10-12 8-30Z" fill="#ff922b"><animate attributeName="opacity" values="1;.7;1" dur=".7s" repeatCount="indefinite"/></path>`;
+    fx.innerHTML=`<svg viewBox="0 0 320 340" role="img" aria-label="Inside gym ${k+1}"><rect width="320" height="340" fill="#3b3355"/><rect width="320" height="150" fill="#5a4f7c"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>${[0,1,2,3,4,5,6,7].map(c=>`<path d="M${c*46-10} 150L${c*56-60} 340" stroke="#4a4168" stroke-width="3"/>`).join('')}
+      <path d="M126 150h68l30 190H96Z" fill="${col}" stroke="#1b1233" stroke-width="4"/><path d="M120 14h80v70l-40 24l-40-24Z" fill="${col}" stroke="#1b1233" stroke-width="4"/><text x="160" y="62" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1b1233" stroke-width="5" paint-order="stroke">${k+1}</text>
+      ${torch(40)}${torch(280)}<rect x="96" y="140" width="128" height="26" rx="8" fill="#adb5bd" stroke="#1b1233" stroke-width="4"/>
+      <g transform="translate(112 70) scale(1.45)">${looks({kind:k%2?'girl':'boy',skin:['#c98b62','#8d5a3b','#f1c9a5'][(k+g)%3],hair:['#2b1d16','#a9541a','#e8b84a','#c9c9d1'][(k+g)%4],shirt:col},[0,1],.25)}</g>
+      <svg x="200" y="66" width="112" height="100" viewBox="-130 -215 260 232" overflow="visible">${beast(id,LADDERS[g][k][4]||0)}</svg>
+      <g transform="translate(110 215) scale(1.6)"><g>${calm.matches?'':'<animateTransform attributeName="transform" type="translate" values="0 40;0 0" dur="1.4s" fill="freeze"/>'}${walker([0,-1],.25,false)}</g></g></svg>
+      <p><b>Leader of Gym ${k+1}:</b> “${k===GYMS-1?`So you found us. ${STORY[g].crew[0].toUpperCase()+STORY[g].crew.slice(1)} will not give up the Seal Key without a fight!`:'Welcome to my gym. Show me what you and your Kmon have learned!'}”</p><button type="button" class="solid">Battle!</button><button type="button" class="skip">Not yet</button>`;
+    stage.append(fx);fx.querySelector('.solid').onclick=()=>{fromMap=true;battler.area=arena;keepBattle();location.hash=`battle-${g}-${k}`};fx.querySelector('.skip').onclick=()=>{fx.remove();inside=false;talking=false}};
   const goIn=(kind,seed)=>{stop();talking=true;inside=true;box.hidden=true;
     const fx=document.createElement('div');fx.className='wfx wdoor';const locked=kind==='house'&&seed%2===1;
-    fx.innerHTML=doorArt(locked)+`<p${locked?' role="status"':''}>${locked?EMPTY[((seed>>1)+seed)%EMPTY.length]:kind==='home'?'Going inside…':kind==='centre'?'Entering the Kmon Centre…':'Knock knock… “Come in!”'}</p>`;stage.append(fx);sfx(locked?'tap':'jingle');
+    fx.innerHTML=doorArt(locked)+`<p${locked?' role="status"':''}>${locked?EMPTY[((seed>>1)+seed)%EMPTY.length]:kind==='home'?'Going inside…':kind==='centre'?'Entering the Cozy Café…':'Knock knock… “Come in!”'}</p>`;stage.append(fx);sfx(locked?'tap':'jingle');
     const leave=()=>{fx.classList.add('out');setTimeout(()=>{fx.remove();inside=false;talking=false},calm.matches?0:350)};
     if(locked){const ok=document.createElement('button');ok.type='button';ok.className='solid';ok.textContent='OK';ok.onclick=leave;fx.append(ok);return}
     setTimeout(()=>{if(mine!==run)return;const f=FOLKS[seed%FOLKS.length],
-        [name,line,shirt,hair]=kind==='home'?['Mum','Welcome home! I packed you a snack. Be careful out there.','#d6336c','#5c3317']:kind==='centre'?['Nurse Joyful','Your team is rested and ready. Good luck!','#ff8787','#e64980']:f;
-      fx.classList.add('in');fx.innerHTML=room(kind,looks({kind:'girl',shirt,hair,skin:['#c98b62','#8d5a3b','#f1c9a5'][seed%3]},[0,1],.25))+`<p><b>${name}:</b> “${line}”</p><button type="button" class="solid">Go outside</button>`;fx.querySelector('button').onclick=leave},calm.matches?100:1100)};
+        [name,line,shirt,hair]=kind==='home'?['Mum','Welcome home! I packed you a snack. Be careful out there.','#d6336c','#5c3317']:kind==='centre'?['Barista Bea','Your Kmons are curled up for a nap. Fancy a snack? Answer a question to order one.','#ff8787','#e64980']:f;
+      fx.classList.add('in');fx.innerHTML=room(kind,looks({kind:'girl',shirt,hair,skin:['#c98b62','#8d5a3b','#f1c9a5'][seed%3]},[0,1],.25))+`<p><b>${name}:</b> “${line}”</p>${kind==='centre'?'<button type="button" data-order>Order a free snack</button><button type="button" data-shop>Buy berries and treats</button>':''}${kind==='home'?'<button type="button" data-decor>Decorate</button>':''}<button type="button" class="solid">Go outside</button>`;fx.querySelector('.solid').onclick=leave;
+      const order=fx.querySelector('[data-order]');if(order)order.onclick=()=>{if(berries()>=3){order.textContent='You already have 3 berries';order.disabled=true;return}
+        const q_=battleQuestion(g,0,0),card=document.createElement('div');card.className='wask';fx.append(card);window.lastQ=q_.q;question(card,q_.q,q_.id,()=>{if(String(lastQ.a)&&card.dataset.ok){bag().berry=berries()+1;keepBattle();order.textContent='A berry for your bag!';order.disabled=true}card.remove()},true,'Done');
+        card.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>{if(b.textContent===String(q_.q.a))card.dataset.ok=1}))};
+      const shop=fx.querySelector('[data-shop]');if(shop)shop.onclick=()=>{leave();openBag()};
+      const decor=fx.querySelector('[data-decor]');if(decor)decor.onclick=()=>decorate(fx)},calm.matches?100:1100)};
   const door=c=>/[CXYZ]/.test(c),beside=c=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>(grid[at[1]+dy]||[])[at[0]+dx]===c);
   const stop=()=>{queue=[];walkHeld=null};
   /* a trainer only sees the way they are facing: wait for them to turn away and you can slip past */
@@ -3453,10 +3489,10 @@ function worldPage(){
     const fx=document.createElement('div');fx.className='wfx warea';fx.innerHTML=`<p><b>${placeName(g,at[1],M.info)}</b><small>Checkpoint saved</small></p>`;stage.append(fx);talking=true;setTimeout(()=>{fx.remove();talking=false},calm.matches?300:900)};
   /* stand at a door and a button appears: nothing happens until you press it */
   const atDoor=()=>{const x=at[0],y=at[1]-1,c=(grid[y]||[])[x];if(!isDoor(c))return false;const n=M.info[y].n;
-    if(/[1-8]/.test(c)){const k=+c-1;if(k<=beat||admin)say(`Gym ${k+1}`,'Enter gym',()=>{fromMap=true;battler.area=BIOMES[M.info[y].area].arena;keepBattle();location.hash=`battle-${g}-${k}`});else say(`Gym ${k+1} is locked. Win gym ${beat+1} first.`)}
+    if(/[1-8]/.test(c)){const k=+c-1;if(k<=beat||admin)say(`Gym ${k+1}`,'Enter gym',()=>gymRoom(k,BIOMES[M.info[y].area].arena));else say(`Gym ${k+1} is locked. Win gym ${beat+1} first.`)}
     else if(c==='D')say('A house. Is anyone in?','Knock',()=>goIn('house',x+n));
     else if(c==='H')say('Your house.','Go inside',()=>goIn('home',0));
-    else say('The Kmon Centre.','Go inside',()=>goIn('centre',n));
+    else say('The Cozy Café.','Go inside',()=>goIn('centre',n));
     return true};
   const arrive=()=>{const c=grid[at[1]][at[0]],info=M.info[at[1]];worldAt[g]=at;battler.pos[g]=at;keepBattle();showPlace();enterArea();
     if(c==='C'){stop();if(CHAMP<=beat||admin){say('The champion awaits!');fromMap=true;location.hash=`battle-${g}-${CHAMP}`}else say(`That door is locked. Win gym ${beat+1} first.`);return true}
@@ -3490,10 +3526,10 @@ function worldPage(){
   stage.querySelector('[data-save]').onclick=()=>{battler.pos[g]=at;worldAt[g]=at;keepBattle();sfx('jingle');say('Progress saved! You will start right here next time.')};
   /* the bag: treats make friends, repel keeps wild Kmons away for a while. Both cost the coins you win */
   const bagBtn=stage.querySelector('[data-bag]'),openBag=()=>{let fx=stage.querySelector('.wbag');if(!fx){fx=document.createElement('div');fx.className='wmap wbag';stage.append(fx)}
-    const coins=unlimited()?'∞':purse.coins,row=(k,name,what,cost)=>`<div class="bagrow"><b>${name} × ${bag()[k]}</b><span>${what}</span><button type="button" data-buy="${k}" ${!unlimited()&&purse.coins<cost?'disabled':''}>Buy 1 · ${cost} coins</button></div>`;
-    fx.innerHTML=`<button type="button" class="wclose" aria-label="Close the bag">✕</button><h2>Your bag</h2><p>Coins: <b>${coins}</b>. Win battles to earn more.</p>${row('treat','Treat','Share it to make friends with a wild Kmon.',10)}${row('repel','Repel','No wild Kmons for 40 steps.',20)}<button type="button" class="solid" data-use ${bag().repel?'':'disabled'}>${battler.repel?'Repel on: '+battler.repel+' steps left':'Use a repel'}</button>`;
+    const coins=unlimited()?'∞':purse.coins,row=(k,name,what,cost)=>`<div class="bagrow"><b>${name} × ${bag()[k]||0}</b><span>${what}</span><button type="button" data-buy="${k}" ${!unlimited()&&purse.coins<cost?'disabled':''}>Buy 1 · ${cost} coins</button></div>`;
+    fx.innerHTML=`<button type="button" class="wclose" aria-label="Close the bag">✕</button><h2>Your bag</h2><p>Coins: <b>${coins}</b>. Win battles to earn more.</p>${row('treat','Treat','Share it to make friends with a wild Kmon.',10)}${row('berry','Berry','Eat one in battle to heal half your energy.',8)}${row('repel','Repel','No wild Kmons for 40 steps.',20)}<button type="button" class="solid" data-use ${bag().repel?'':'disabled'}>${battler.repel?'Repel on: '+battler.repel+' steps left':'Use a repel'}</button>`;
     fx.hidden=false;fx.querySelector('.wclose').onclick=()=>{fx.remove()};
-    fx.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,cost=k==='treat'?10:20;if(!unlimited()){if(purse.coins<cost)return;purse.coins-=cost;keepPurse()}bag()[k]++;keepBattle();sfx('jingle');openBag()});
+    fx.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,cost={treat:10,berry:8,repel:20}[k];if(!unlimited()){if(purse.coins<cost)return;purse.coins-=cost;keepPurse()}bag()[k]=(bag()[k]||0)+1;keepBattle();sfx('jingle');openBag()});
     const use=fx.querySelector('[data-use]');use.onclick=()=>{if(!bag().repel||battler.repel)return;bag().repel--;battler.repel=40;keepBattle();sfx('tap');openBag()}};
   bagBtn.onclick=openBag;
   /* the world map: the whole journey, bottom to top, with a mark where you are */
@@ -3510,7 +3546,7 @@ const isWater=id=>BEASTS[id].type==='water';
 const waterPool=(g,i)=>{const near=routePool(g,i).filter(isWater);return near.length?near:[...REGION[g].wild,...REGION[g].starters].filter(isWater)};
 const grassPool=(g,i)=>{const near=routePool(g,i).filter(id=>!isWater(id));return near.length?near:REGION[g].wild.filter(id=>!isWater(id))};
 /* a trainer brings two of the Kmons that live in this land */
-function trainerTeam(g,i){const pool=wildPool(g),level=Math.max(2,Math.min(bLevel(),GYM_LEVEL[Math.min(battler.beat[g]||0,8)]-2));return {grade:gradeNow(),trainer:g+'-'+i,list:[0,1].map(k=>({id:pool[(i*2+k+1)%pool.length],level}))}}
+function trainerTeam(g,i){const pool=wildPool(g),level=Math.max(2,Math.min(bLevel(),GYM_LEVEL[Math.min(battler.beat[g]||0,8)]-2));const list=[0,1].map(k=>({id:pool[(i*2+k+1)%pool.length],level}));if(i===4||i===12)list[1]={id:rivalStarter(g),level};return {grade:gradeNow(),trainer:g+'-'+i,list}}
 /* ---- friend battles. A code carries grade and team only, never a name. A grown-up adds the friend. ---- */
 const levelCap=(a,b)=>15+5*Math.min(a,b);
 const teamCode=()=>`KM${gradeNow()}-${squad().map(id=>id.split('~')[0]+'.'+bLevel(id)).join('_')}`;
@@ -3753,6 +3789,8 @@ function fight(g,n,extra){
   const choose=()=>{busy=false;box.innerHTML=`<h2>What should ${pal_.name} do?</h2><div class="moves">${movesOf(fighter).map((m,i)=>{const [name,type,power,L]=MOVEDEX[m];return `<button type="button" data-m="${i}" style="--move:${TYPES[type][1]}"><b>${name}</b><span>${TYPES[type][0]} · ${power} power</span><span>${['Easy','Medium','Hard'][g<=2?0:L]} question</span></button>`}).join('')}</div><a class="btn" data-run href="#${trainer&&trainer.startsWith('tower')?'tower':friend&&!trainer?'versus':extra||fromMap?'world':'battle'}">Run away</a>`;
     box.querySelector('[data-run]').onclick=async e=>{e.preventDefault();if(busy)return;busy=true;const to=e.currentTarget.getAttribute('href');sfx('tap');stage.scrollIntoView({block:'nearest'});await say('You got away!','#fff',300);await play(600,k=>{pose('me',-k*520,-Math.abs(Math.sin(k*Math.PI*4))*26,1,1);actor.me.style.opacity=1-k*k});if(me===run)location.hash=to};
     if(wild){const hand=document.createElement('button');hand.type='button';hand.className='with-art';hand.innerHTML=art('treat')+'Make friends · '+(unlimited()?'∞':bag().treat)+' treats';box.querySelector('.moves').after(hand);hand.onclick=befriend}
+    if(bag().berry&&mine<hpOf(fighter)){const eat=document.createElement('button');eat.type='button';eat.dataset.berry=1;eat.textContent='Eat a berry · '+bag().berry+' left';box.querySelector('.moves').after(eat);
+      eat.onclick=async()=>{if(busy)return;busy=true;bag().berry--;keepBattle();sfx('jingle');mine=Math.min(hpOf(fighter),mine+Math.round(hpOf(fighter)*.5));meters();await say('Yum! '+pal_.name+' feels better.','#8ce99a',900);if(me!==run)return;await attack('foe',foeMove());if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}choose()}}
     box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>ask(MOVEDEX[movesOf(fighter)[+b.dataset.m]]))};
   /* making friends: answer a question to share a treat. Fill the hearts and it joins you. A tired one warms up faster */
   const need=()=>BEASTS[wild].boss?5:3,hearts=()=>Array.from({length:need()},(_,i)=>i<warmth?'♥':'♡').join(' ');let warmth=0;
@@ -3775,9 +3813,12 @@ function fight(g,n,extra){
       const next=box.querySelector(':scope>button:last-child');if(!next||next===had||next.textContent!=='Next')return;
       const ok=b.textContent===String(q.a);next.textContent=ok?`Use ${move[0]}!`:'Keep going';
       next.onclick=async()=>{next.disabled=true;stage.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+        /* a faster foe strikes before your answer lands */
+        const quick=speedOf(foeId,foeLv)>speedOf(fighter,lv(fighter));
+        if(quick){await say(foe.name+' is faster!','#fff',700);await attack('foe',foeMove());if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}}
         if(ok)await attack('me',move);else await say('The move missed!','#ced4da',900);
         if(me!==run)return;if(theirs<=0){await faint('foe');if(queue.length){mine=Math.min(hpOf(fighter),mine+Math.round(hpOf(fighter)*.35));await nextFoe();meters();return choose()}await play(900,k=>pose('me',0,-Math.abs(Math.sin(k*Math.PI*2))*60,1,1));pose('me');return end(true)}
-        await wait(350);await attack('foe',foeMove());
+        if(!quick){await wait(350);await attack('foe',foeMove())}
         if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}
         choose()};
       if(ok){next.hidden=true;autoNext(next,500)}else autoNext(next,2500)}});

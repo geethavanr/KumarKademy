@@ -62,4 +62,5 @@
 - People are solid. A trainer who sees you in a straight line walks up. Running away returns you to the map.
 - Wants gameplay about as deep as the first Pokemon games, with more complex things on top.
 - 30 Dec, later: story per grade with the legend shown sealed at the start and the villain holding the key; routes and cities are separate areas with checkpoints; houses are real buildings with a button to go in and funny "nobody's home" lines; trainers only see the way they face; Save button; Bag with treats and repel bought with winnings; grade 1-2 battle questions short and easy; water Kmons only in water.
-- Still to build: Cozy Cafe with berries (instead of a hospital), boy/girl/robot only with matching parents, home the child upgrades (in place of the shop), a rival in every story, gym interiors, faster Kmon goes first.
+- Then built: Cozy Cafe (nap, one free snack per right answer, berries heal in battle) replaces the Kmon Centre; helper is boy, girl or robot with matching parents; home has mum and dad and decorating bought with coins, and a new journey starts inside it; a rival in every story; gym interiors; a faster foe strikes first.
+- Still to build: more rooms at home (kitchen), moving the shop into home, the rest of the hand-drawn Kmons.
