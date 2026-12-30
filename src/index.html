@@ -149,7 +149,7 @@ header nav{align-items:center;margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.panel{border:4px solid #222;border-radius:8px;overflow:hidden;line-height:0;background:#fff}.panel.on{border-color:var(--accent);outline:3px solid var(--accent)}.panel>svg{width:100%;height:auto;touch-action:none;user-select:none}.panel .item{cursor:move}.panel .item.on{filter:drop-shadow(0 0 5px #fab005)}.panel .blink{animation:none}
 .striptitle,.tools input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}.tools .row{margin-top:12px}.tools .row>b{width:100%}.tools .row button{min-width:0;min-height:44px;font-size:15px}.tools .row button.ink{width:44px;border-radius:50%;border:2px solid #0004}.tools .row button.ink[aria-pressed="true"]{outline:3px solid var(--accent)}
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
-.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}.hud{flex-wrap:wrap}.hearts{flex-wrap:wrap;justify-content:center;max-width:100%}.acct form,.acct .row{margin:8px 0}.acct fieldset{border:2px solid var(--line,#ccd);border-radius:12px;margin:8px 0;padding:8px 12px}.acct fieldset label{display:block;padding:6px 0}.acct details summary{cursor:pointer;font-weight:800;padding:10px 0}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -1035,7 +1035,9 @@ function quizStory(n,after){
 /* games only a grade 1 should see; everything else suits both grades, getting harder in grade 2 */
 const GRADE1=['balloons','eggs','train','shapes','rhyme','sound','living','helper-job','plate','paint','bonjour'];
 const LITTLE=['game','coins'],BIGGER=['target','spot'];
-const fits=h=>(gradeNow()===1||!GRADE1.includes(h))&&(gradeNow()<4||!LITTLE.includes(h))&&(gradeNow()>2||!BIGGER.includes(h));
+const GAMES=[['game','Button shop'],['balloons','Balloon pop'],['eggs','Fill the ten'],['train','Pattern train'],['memory','Memory match'],['shapes','Shape hunt'],['target','Hit the target'],['spot','Zap the spot'],['coins','Piggy bank'],['code','Code the path'],['strips','Comics']];
+const classAllows=h=>{let a=null;try{a=JSON.parse(localStorage.getItem('kk-allowed'))}catch(e){}return !a||!GAMES.some(g=>g[0]===h)||a.includes(h)};
+const fits=h=>classAllows(h)&&(gradeNow()===1||!GRADE1.includes(h))&&(gradeNow()<4||!LITTLE.includes(h))&&(gradeNow()>2||!BIGGER.includes(h));
 function hub(){
   el('<h1>Play</h1>');el(`<p class="sub">Grade ${gradeNow()} games</p>`);
   const group=(name,list)=>{list=list.filter(x=>fits(x[0]));if(!list.length)return;if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
@@ -1322,7 +1324,7 @@ function hero(g){
 let today=null;try{today=JSON.parse(localStorage.getItem('kk-today')||'null')}catch(e){}
 if(today&&today.day!==new Date().toDateString())today=null;
 const keepToday=()=>{try{localStorage.setItem('kk-today',JSON.stringify(today))}catch(e){}};
-const gameFor=u=>(h=>fits(h)?h:['coins','spell','memory'][u%3])(gameFor0(u));
+const gameFor=u=>(h=>{const spare=['coins','spell','memory'];return fits(h)?h:[spare[u%3],...spare,...GAMES.map(g=>g[0])].find(fits)||'games'})(gameFor0(u));
 const gameFor0=u=>u>=21?SUBJECT_GAMES[courseOf(u)[0]].route:u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
 const stepHash=()=>today.step===0?`lesson-${today.u}-${today.i}`:today.step===1?gameFor(today.u):today.step===2?'today-quiz':'today-done';
 const go_=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
@@ -1429,7 +1431,7 @@ function startPage(){
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
-  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in',accountsOn()?'Parents and teachers':'No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['howto','❓','How accounts work','For parents, students and teachers'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in',accountsOn()?'Parents and teachers':'No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
   const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
   const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
@@ -3056,6 +3058,8 @@ function render(){
     worksheets();
   }else if(h==='strips'){
     kstrips();
+  }else if(h==='howto'){
+    howtoPage();
   }else if(h==='checkup'){
     checkup();
   }else if(h==='target'){
