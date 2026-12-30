@@ -1429,7 +1429,7 @@ function startPage(){
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
-  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in',accountsOn()?'Parents and teachers':'No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
   const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
   const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
@@ -1655,6 +1655,7 @@ const LADDERS={1:[['pebblor',32,4,'meadow'],['flutter',38,5,'woods'],['zappit',4
   2:[['cindertail',60,9,'cave'],['prisma',68,10,'meadow'],['zappit',76,10,'lake'],['shellby',84,11,'lake'],['mossby',92,12,'woods'],['hootle',100,12,'woods'],['pebblor',108,13,'cave'],['aurorion',170,14,'sky']]};
 const GYMS=7,CHAMP=GYMS;
 __ADVENTURE38__
+__ACCOUNTS__
 let battler={partner:'',moves:[],xp:0,beat:{1:0,2:0}};try{Object.assign(battler,JSON.parse(localStorage.getItem('kk-battle')||'{}'))}catch(e){}
 /* saves made with the old five-step ladder keep their friends and their champion wins */
 if(battler.partner&&battler.v!==2){const old={1:['pebblor','flutter','zappit','inkling','solaris'],2:['cindertail','zappit','flutter','pebblor','aurorion']};
@@ -2761,6 +2762,7 @@ function aboutPage(){
   el('<a class="btn solid" href="#home">Start learning</a>');
 }
 function loginPage(){
+  if(accountsOn())return accountPage();
   el('<h1>Log in</h1>');
   el('<section class="card"><p>There are no accounts yet, so there is nothing to log in to. Progress is saved on this device.</p><p>Choose who you are in the Menu.</p></section>');
   el('<a class="btn solid" href="#home">Go to lessons</a>');
