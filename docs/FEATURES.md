@@ -51,3 +51,4 @@
 - Shading and shadows throughout; every game on Play has its own picture.
 - After an answer: the right one turns green and the rest grey; a wrong pick greys out; the next button pulses. Watch has Bigger adding (carry the 1) and Reading (letters push together). Two-digit sum hints show the carried 1.
 - **28 Dec:** single words are spoken cleanly (no "uh" first); right answers move on and the battle attacks by itself; answers are read aloud; games reworked with hearts and endings; sharper snake on phones.
+- **Progress report (29 Dec):** practise next, going well and stars, with Print for the teacher.

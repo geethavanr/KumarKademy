@@ -153,7 +153,7 @@ header nav{align-items:center;margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.panel{border:4px solid #222;border-radius:8px;overflow:hidden;line-height:0;background:#fff}.panel.on{border-color:var(--accent);outline:3px solid var(--accent)}.panel>svg{width:100%;height:auto;touch-action:none;user-select:none}.panel .item{cursor:move}.panel .item.on{filter:drop-shadow(0 0 5px #fab005)}.panel .blink{animation:none}
 .striptitle,.tools input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}.tools .row{margin-top:12px}.tools .row>b{width:100%}.tools .row button{min-width:0;min-height:44px;font-size:15px}.tools .row button.ink{width:44px;border-radius:50%;border:2px solid #0004}.tools .row button.ink[aria-pressed="true"]{outline:3px solid var(--accent)}
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
-@media print{header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -2608,6 +2608,18 @@ function parentView(){
   weakSpots();
   el('<div class="tiles"><a href="#report"><span aria-hidden="true">📊</span>Progress report</a><a href="#worksheets"><span aria-hidden="true">✏️</span>Print worksheets</a><a href="#teacher"><span aria-hidden="true">🔍</span>Problems and how to solve them</a><a href="#lesson-0-0"><span aria-hidden="true">✏️</span>Try a lesson</a><a href="#games"><span aria-hidden="true">🎮</span>Try the games</a></div>');
 }
+/* one page a parent can read or print for a teacher: what to practise, what is going well, the stars */
+function progressReport(){
+  const tried=[];units.forEach((u,a)=>u[1].forEach((l,b)=>{const s=stats[a+'-'+b];if(s&&s[1])tried.push({name:l[0],where:course(a),href:`#lesson-${a}-${b}`,right:s[0],total:s[1],share:s[0]/s[1]})}));
+  const print=el('<div class="row noprint"><button class="solid">Print for the teacher</button></div>');print.firstChild.onclick=()=>window.print();
+  el(`<p class="onpaper">KumarKademy progress report · ${new Date().toLocaleDateString([], {year:'numeric',month:'long',day:'numeric'})}<br>Child's name: ______________________</p>`);
+  el(`<section class="card">${[1,2].map(g=>`<p><b>Grade ${g}:</b> ${earned(g)} of ${gradeLessons(g).length} lesson stars</p>`).join('')}</section>`);
+  if(!tried.length){el('<p class="card">No answers yet. Try a lesson and your child\'s skills will show up here.</p>');return}
+  const list=(title,rows,colour,empty)=>{el(`<h2>${title}</h2>`);const c=el('<section class="card"></section>');
+    c.innerHTML=rows.length?rows.map(r=>`<p><a href="${r.href}"><b>${r.name}</b></a> <span class="small">${r.where}</span><br><span style="color:var(--${colour})">${r.right} of ${r.total} right</span></p>`).join(''):`<p>${empty}</p>`};
+  list('Practise next',tried.filter(r=>r.share<.7).sort((x,y)=>x.share-y.share),'warm','Nothing is stuck right now.');
+  list('Going well',tried.filter(r=>r.share>=.7).sort((x,y)=>y.share-x.share),'ok','Keep practising and strengths will show here.');
+}
 function teacherView(){
   el('<h1>Lessons and answers</h1>');el('<p>Open a unit to see a sample problem from each lesson, the answer, and one way to solve it. Class lists are not built yet.</p>');
   units.forEach((u,n)=>{
@@ -3044,15 +3056,12 @@ function render(){
   }else if(h==='report'){
     el('<section><h1>For parents</h1><p class="small">See how your child is doing. This is saved on this device only.</p></section>');
     const met=Object.keys(vocab);if(met.length)el(`<a class="card" href="#words" style="color:inherit;text-decoration:none"><b>Vocabulary</b><br>${met.length} new words met, ${met.filter(w=>vocab[w].known).length} known</a>`);
-    el('<h2>Skills</h2>');
-    let any=false;units.forEach((u,a)=>u[1].forEach((l,b)=>{const s=stats[a+'-'+b];if(!s)return;any=true;const ok=s[0]/s[1]>=.7;
-      el(`<a class="card" href="#lesson-${a}-${b}" style="color:inherit;text-decoration:none"><b>${l[0]}</b><br><span style="color:var(--${ok?'ok':'warm'})">${s[0]} of ${s[1]} right · ${ok?'Doing well':'Needs practice'}</span></a>`)}));
-    if(!any)el('<p class="card">Nothing yet. Try a lesson and your child\'s skills will show up here.</p>');
+    progressReport();
     let log=[];try{log=JSON.parse(localStorage.getItem('kk-log')||'[]')}catch(e){}
     if(log.length){el('<h2>Latest answers</h2>');const c=el('<section class="card"></section>');log.forEach(x=>{const d=document.createElement('p');d.textContent=`${x.ok?'✅':'❌'} ${x.q} Answered ${x.pick}. `;const t=document.createElement('span');t.className='small';t.textContent=new Date(x.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});d.append(t);c.append(d)})}
-    el('<button>🎓 Preview the graduation</button>').onclick=()=>graduate(1);
-    el('<a class="btn" href="#cafe-preview">Preview the restaurant</a>');
-    el('<a class="btn" href="#scripts">Video scripts (for the teacher)</a>');
+    el('<button class="noprint">🎓 Preview the graduation</button>').onclick=()=>graduate(1);
+    el('<a class="btn noprint" href="#cafe-preview">Preview the restaurant</a>');
+    el('<a class="btn noprint" href="#scripts">Video scripts (for the teacher)</a>');
   }else if(h==='scripts'){
     el('<h1>All video scripts</h1>');
     units.forEach((u,a)=>u[1].forEach((l,b)=>el(`<details class="card"><summary>${course(a)} · ${unitNo(a)}.${b+1} ${l[0]}</summary>${script(l)}</details>`)));

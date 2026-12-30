@@ -33,3 +33,5 @@
 - 28 Dec: Learn holds reading and practice (under each subject); Play holds only games. Quest is its own tab, not also in Play.
 - 28 Dec: every activity ends, with a score, the questions missed, and a button to what is next. A right answer in Quest attacks by itself.
 - 28 Dec: the boy and girl helpers have a picture-based maker (hair, face, extras, outfits), drawn by us; some looks open from grade 2.
+- 29 Dec: aim to be clearly better than Prodigy. Free for families, never nag a child to upgrade, learning is the fun. Schools pay for extras later.
+- 29 Dec: friend actions in the shop play as close-up scenes using the shop's own food.

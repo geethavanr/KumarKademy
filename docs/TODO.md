@@ -34,3 +34,12 @@
 - [ ] Read through the new subject questions (phonics, science, social studies, health, arts, French)
 - [ ] Video scripts and videos for the new subjects
 - [ ] Later: parent and teacher logins with Google (Supabase). One parent login with a profile for each child; children switch with a picture tap, no password (liked on 27 Dec)
+
+## To beat Prodigy and others (29 December)
+
+- [x] A one-page progress report a parent can print for a teacher
+- [ ] Line lessons up with the Ontario math curriculum, checked against the official document
+- [ ] A short check-up that finds where a child should start
+- [ ] Bring back missed skills for review on later days
+- [ ] His own videos on each lesson
+- [ ] Try it with a few real kids and fix what confuses them
