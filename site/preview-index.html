@@ -3183,7 +3183,7 @@ const ROUTES=[
   ['Tggg.,,gT.T','Tggg.,ggT.T','T,,,..ggT.T','TggTT.,,T.T','Tgg,T.TTT.T','Tgg,..,ggT.','T,,,.,gggT.','Twww.,ggTT.','Twww.,,,,T.','T,,,.TT,,T.'],
   ['TTgg.gg,T.T','Tgg,.gggT.T','T.....TTT.T','T.TTggggT.T','T.ggggg,T.T','T..,,TT,T.T','TT...,,,T.T','Tgg,.TggT.T','Tggg.TggT.T','T,,,.,,,T.T'],
   ['T,,,.www,.T','Tggg..wwT.T','TgggT.wwT.T','TTTTT..wT.T','Tww,,g.,T.T','Twwggg.,T.T','Tww,g..,T.T','T,,,..ggT.T','TggT.TggT.T','Tgg,.,,,T.T']];
-const HOME=['TTTT.TTTTTT','T,,,.,,,,.T','T,BB......T','T,BH..PB,,T','T,.....,,,T','T,S,.,,ggTT','TTTTTTTTTTT'];
+const HOME=['TTTT.TTTT.T','T,,,.,,,,.T','T,BB......T','T,BH..PB,,T','T,.....,,,T','T,S,.,,ggTT','TTTTTTTTTTT'];
 const BIOMES={meadow:{ground:'#9bd86f',path:'#ecd59a',tall:'#4fae45',shade:'#3f8f38',tree:'round',leaf:'#2f9e44',arena:'meadow',name:'Meadow'},
   forest:{ground:'#76b862',path:'#c9a86a',tall:'#2f8f46',shade:'#1d5c2e',tree:'pine',leaf:'#1f7a3d',arena:'woods',name:'Forest'},
   lake:{ground:'#a6dd86',path:'#ecd59a',tall:'#58b96a',shade:'#2f8f5a',tree:'round',leaf:'#2b9a66',arena:'lake',name:'Lakeside'},
@@ -3197,7 +3197,7 @@ const areaOf=(g,i)=>i===0?'meadow':Object.keys(BIOMES)[1+(i-1+g)%7];
 function buildMap(g){
   const rows=[],info=[];const add=(list,area,part,n)=>list.forEach(r=>{rows.push([...r]);info.push({area,part,n})});
   add(HALL,areaOf(g,7),'hall',8);
-  for(let i=7;i>=0;i--){add(CITY.map(r=>r.replace('N',i+1)),areaOf(g,i),'city',i);add(ROUTES[(i+g)%ROUTES.length].map((r,y)=>(g+i)%2?r[0]+[...r.slice(1,8)].reverse().join('')+r.slice(8):r),areaOf(g,i),'route',i)}
+  for(let i=7;i>=0;i--){add(CITY.map(r=>r.replace('N',i+1)),areaOf(g,i),'city',i);add(ROUTES[(i+g)%ROUTES.length].map(r=>r[0]+((g+i)%2?[...r.slice(1,8)].reverse().join(''):r.slice(1,8))+'T.T'),areaOf(g,i),'route',i)}
   add(HOME,'meadow','home',0);
   return {rows,info};
 }
