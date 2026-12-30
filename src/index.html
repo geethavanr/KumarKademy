@@ -1711,7 +1711,7 @@ const BEASTS=Object.fromEntries(Object.entries(KINFO).map(([id,[name,type,boss]]
 const beast=(id,stage=0)=>BEASTS[id].art(stage);
 /* A Kmon is drawn once and remembered. Small pictures hold still, and are only drawn as they scroll into view, so long lists stay quick */
 const drawn=new Map(),still=(id,stage)=>{const k=id+':'+stage;if(!drawn.has(k))drawn.set(k,beast(id,stage).replace(/<animate[^>]*?(\/>|>[\s\S]*?<\/animate\w*>)/g,''));return drawn.get(k)};
-const frameOf=(id,stage)=>BEASTS[id].boss?'-215 -315 430 335':stage||BEASTS[id].kind==='solo'||BEASTS[id].kind==='egg'?'-168 -262 336 276':'-118 -232 236 244';
+const frameOf=(id,stage)=>BEASTS[id].boss?'-215 -330 430 352':stage||BEASTS[id].kind==='solo'||BEASTS[id].kind==='egg'?'-205 -335 410 360':'-118 -232 236 244';
 const showing=new IntersectionObserver(list=>list.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;showing.unobserve(e);const [id,stage]=e.dataset.k_.split(':');e.innerHTML=still(id,+stage)}),{rootMargin:'300px'});
 new MutationObserver(()=>document.querySelectorAll('svg.beast[data-k_]:not([data-w])').forEach(e=>{e.dataset.w=1;showing.observe(e)})).observe(document.body,{childList:true,subtree:true});
 const beastIcon=(id,cls='',stage=0,live=false)=>`<svg class="beast ${cls}" viewBox="${frameOf(id,stage)}" aria-hidden="true"${live?`>${beast(id,stage)}`:` data-k_="${id}:${stage}">`}</svg>`;
