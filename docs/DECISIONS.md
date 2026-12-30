@@ -50,3 +50,10 @@
 - Every Kmon needs its own look; each evolution clearly different. The wildest designs belong to legendaries. Nothing floats round a Kmon. He likes the names.
 - Kmons are shown on Team and in the Kdex, not sprinkled elsewhere. Hatched eggs leave the egg list. Duplicates can be caught.
 - The map is a journey: home, route, city with its gym, and so on to the champion, with a lane back home. Routes look different from each other. Bike and map buttons sit in the corner; messages sit at the bottom.
+
+## 30 Dec, voice call
+- A wild Kmon arrives with an animation: rustling grass, "!", flashes, shutters.
+- Kmons should look more expensive: soft gradients, finer tinted lines, a ground shadow.
+- No walking on water unless a water Kmon on the team carries you.
+- Houses can be entered, with a door transition. Some are locked: "Nobody's home."
+- Nicer trees. Trainers need real walking animation. He likes the player's walk, so leave it.
