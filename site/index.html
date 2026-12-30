@@ -158,7 +158,13 @@ header nav{align-items:center;margin-left:auto}
 .wtools{position:absolute;right:8px;top:8px;display:grid;gap:8px}.wtools button{width:60px;height:60px;padding:2px;display:grid;place-items:center;background:#fff;color:#1b1233;border:3px solid #1b1233;border-radius:14px}.wtools button[aria-pressed=true]{background:#ffe066}.wtools .art{width:28px;height:28px}.wtools small{font-size:11px;font-weight:800}
 .wbox{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;color:#1b1233;border:4px solid #1b1233;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700}.wbox p{margin:0}
 .wmap{position:absolute;inset:0;overflow:auto;background:#eaf6d8;color:#1b1233;border:4px solid #1b1233;border-radius:16px;padding:10px;z-index:3;text-align:center}.wmap svg{width:100%;max-width:360px}.wmap h2{margin:0 0 6px}.wclose{position:sticky;top:0;float:right;min-width:48px}
-.wbox[hidden],.wmap[hidden]{display:none}.dpad{touch-action:none;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}.dpad button{height:56px;font-size:22px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.dpad button:nth-child(3){grid-column:3}.dpad button:nth-child(4){grid-column:2}.beast.mini{width:56px;height:56px}.code b{font-size:16px;word-break:break-all}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.wbox[hidden],.wmap[hidden]{display:none}
+.wfx{position:absolute;inset:0;overflow:hidden;border-radius:16px;z-index:4}.wat{position:absolute;width:0;height:0}.wat b{position:absolute;left:-19px;top:-62px;width:38px;height:44px;border-radius:12px;background:#fff;border:4px solid #1b1233;color:#e03131;font:900 30px/36px var(--head);text-align:center;animation:wpop .3s ease-out}.rustle{position:absolute;left:-34px;top:-10px;width:68px;height:44px;transform-origin:50% 100%;animation:wrustle .16s linear 6}
+.wflash{position:absolute;inset:0;background:#fff;opacity:0;animation:wflash .24s ease-in-out .35s 3}.wbars i{position:absolute;left:0;width:100%;height:12.6%;background:#1b1233;transform:translateX(-101%);animation:wbar .45s ease-in 1.05s forwards}.wbars i:nth-child(even){transform:translateX(101%)}
+.wbars i:nth-child(1){top:0}.wbars i:nth-child(2){top:12.5%}.wbars i:nth-child(3){top:25%}.wbars i:nth-child(4){top:37.5%}.wbars i:nth-child(5){top:50%}.wbars i:nth-child(6){top:62.5%}.wbars i:nth-child(7){top:75%}.wbars i:nth-child(8){top:87.5%}
+.wfx p{position:absolute;left:8px;right:8px;bottom:8px;margin:0;background:#fff;color:#1b1233;border:4px solid #1b1233;border-radius:14px;padding:12px;font-weight:800;text-align:center;z-index:1}.wfx p.hi{bottom:auto;top:52px}
+@keyframes wpop{from{transform:scale(0)}}@keyframes wrustle{25%{transform:rotate(-14deg) scaleY(1.15)}75%{transform:rotate(14deg)}}@keyframes wflash{50%{opacity:.9}}@keyframes wbar{to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.wat *,.wflash,.wbars{animation:none!important}.wbars{display:none}}.dpad{touch-action:none;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}.dpad button{height:56px;font-size:22px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.dpad button:nth-child(3){grid-column:3}.dpad button:nth-child(4){grid-column:2}.beast.mini{width:56px;height:56px}.code b{font-size:16px;word-break:break-all}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -2808,6 +2814,14 @@ function kmonIdle(shape,s,v,art){
     /* wisps drift in a slow ring and shimmer */
     wisp:()=>g(g(art,m('translate','0 -6;9 -12;0 -20;-9 -12;0 -6',t(3.4),b)),m('scale','1 1;1.04 .97;.97 1.04;1 1',t(2.6),b))}[shape]();
 }
+/* the finish: every flat colour becomes a soft light-to-shade gradient, and the black line becomes a finer one tinted to the coat */
+const inked=new Set();
+function gradient(c){const id='kg'+c.slice(1);if(!inked.has(id)){inked.add(id);let defs=document.getElementById('kgdefs');
+    if(!defs){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='kgdefs';s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.append(s);defs=s}
+    defs.insertAdjacentHTML('beforeend',`<linearGradient id="${id}" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${kmix(c,'#ffffff',.42)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${kmix(c,'#1d0b45',.3)}"/></linearGradient>`)}
+  return `url(#${id})`}
+const finish=(art,line)=>art.replace(/fill="(#[0-9a-f]{6})"(?![^>]*opacity)/gi,(m,c)=>c===OUT||c==='#ffffff'?m:`fill="${gradient(c)}"`)
+  .replace(new RegExp(`stroke="${OUT}" stroke-width="([\\d.]+)"`,'g'),(m,w)=>`stroke="${line}" stroke-width="${+(w*.8).toFixed(1)}"`);
 function mon(name,type,shape,stage,boss){
   const h=[...name.slice(0,3)].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7),R=(n,m)=>Math.floor(h/[1,7,11,13,17,19,23][n])%m;
   const v=nthOf(name,shape),si=Object.keys(SHAPE_OF).map(k=>SHAPE_OF[k]).indexOf(shape),s=boss?2:stage,pal=PALS[type][(v+si)%6].split(' '),
@@ -3003,7 +3017,8 @@ function mon(name,type,shape,stage,boss){
     art=behind+art+armour;
   }
   const aura=boss?`<ellipse cx="0" cy="-118" rx="150" ry="140" fill="url(#fx-${type})" opacity=".5"/>`:'';
-  return `<g transform="scale(${boss?1.02:s===0?.9:s>1?.86:1})">${aura}${kmonIdle(shape,s,nthOf(name,shape),art)}</g>`;
+  const wide=s===0?62:s===1?96:128;
+  return `<g transform="scale(${boss?1.02:s===0?.9:s>1?.86:1})">${aura}<ellipse cx="4" cy="0" rx="${wide}" ry="${wide*.15}" fill="#1d0b45" opacity=".18"/>${kmonIdle(shape,s,nthOf(name,shape),finish(art,kmix(dark,'#12081f',.55)))}</g>`;
 }
 /* three eggs per region: each hatches one special Kmon, after its task */
 const EGGS={1:'Lw Clovette;Fb Emberyolk;Tu Dreamoth',2:'Ss Zigzagon;Wf Pearlfin;Lg Mossgolem',3:'Tb Halfmoon;Fq Crumbhound;Wh Barrelback',4:'Fg Sunstone;Sq Dotfox;Tw Miragelle',5:'Su Coilbug;Wb Stormgull;Pg Dynamo',6:'Wf Tidecaller;Fs Reefdrake;Th Compasshell',7:'Fb Magmawing;Pw Unknoxx;Lq Cinderstag',8:'Tq Sleuthound;Ps Cipherwyrm;Sb Verdictor'};
@@ -3298,11 +3313,16 @@ function worldPage(){
   const place=(x,y)=>{who.setAttribute('transform',`translate(${x*W} ${y*W-4})`);view=[Math.max(0,Math.min(H-VW,x-(VW-1)/2)),Math.max(0,Math.min(N-VH,y-VH/2))];paint(Math.floor(view[1]));svg.setAttribute('viewBox',`${view[0]*W} ${view[1]*W} ${VW*W} ${VH*W}`)};
   const showPlace=()=>{where.textContent=placeName(g,at[1],M.info)};
   place(...at);pose_();showPlace();
+  /* the moment a wild one finds you: the grass shakes, the screen flashes, and shutters close on the battle */
+  const encounter=(words,to,grass)=>{talking=true;box.hidden=true;const fx=document.createElement('div');fx.className='wfx';
+    const cx=(at[0]+.5-view[0])/VW*100,cy=(at[1]+.5-view[1])/VH*100;
+    fx.innerHTML=`<div class="wat" style="left:${cx}%;top:${cy}%">${grass?'<svg class="rustle" viewBox="0 0 64 40"><path d="M4 40q2-22 8-30q3 12 6 16q2-20 8-26q5 12 5 26q4-22 11-26q2 14 2 24q5-14 14-18q-4 16-2 34Z" fill="#3f9e45" stroke="#1d5c2e" stroke-width="3" stroke-linejoin="round"/></svg>':''}<b>!</b></div><div class="wflash"></div><div class="wbars">${'<i></i>'.repeat(8)}</div><p class="${cy>55?'hi':''}">${words}</p>`;
+    stage.append(fx);sfx('jingle');setTimeout(()=>{if(mine===run)location.hash=to},calm.matches?500:1700)};
   const door=c=>/[1-8CXYZ]/.test(c),beside=c=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>(grid[at[1]+dy]||[])[at[0]+dx]===c);
   const stop=()=>{queue=[];walkHeld=null};
   const arrive=()=>{const c=grid[at[1]][at[0]],info=M.info[at[1]];worldAt[g]=at;battler.pos[g]=at;keepBattle();showPlace();
     if(/[1-8C]/.test(c)){const n=c==='C'?CHAMP:+c-1;stop();if(n<=beat||admin){say(n===CHAMP?'The champion awaits!':'Entering gym '+(n+1)+'…');location.hash=`battle-${g}-${n}`}else say(`That door is locked. Win gym ${beat+1} first.`);return true}
-    if('XYZ'.includes(c)){stop();sfx('jingle');meet(shrine[c]);battler.area='sky';location.hash=`wild-${g}-${shrine[c]}`;return true}
+    if('XYZ'.includes(c)){stop();sfx('jingle');meet(shrine[c]);battler.area='sky';encounter('Something powerful is here…',`wild-${g}-${shrine[c]}`);return true}
     const seen_=folk.find(t=>!beaten(t)&&(t.at[0]===at[0]&&Math.abs(t.at[1]-at[1])<=3||t.at[1]===at[1]&&Math.abs(t.at[0]-at[0])<=3));
     if(seen_){stop();talking=true;sfx('jingle');
       /* they spot you, walk up, and speak */
@@ -3312,7 +3332,7 @@ function worldPage(){
     if(c==='P'){say('Welcome to the Kmon Centre! Your team is rested and ready.');sfx('jingle')}
     else if(c==='H'){say('Home sweet home.');sfx('jingle')}
     else if(beside('S'))say(SIGNS[(g+info.n)%SIGNS.length]);
-    if((c==='g'&&Math.random()<(wheeler()?.09:.14))||(c==='w'&&Math.random()<.12)){stop();const pool=routePool(g,info.n),water=pool.filter(i=>BEASTS[i].type==='water'),id=c==='w'&&water.length?pick(water):pick(pool);say('A wild Kmon appeared!');sfx('jingle');meet(id);battler.area=BIOMES[info.area].arena;keepBattle();location.hash=`wild-${g}-${id}`;return true}
+    if((c==='g'&&Math.random()<(wheeler()?.09:.14))||(c==='w'&&Math.random()<.12)){stop();const pool=routePool(g,info.n),water=pool.filter(i=>BEASTS[i].type==='water'),id=c==='w'&&water.length?pick(water):pick(pool);say('A wild Kmon appeared!');sfx('jingle');meet(id);battler.area=BIOMES[info.area].arena;keepBattle();encounter('A wild Kmon appeared!',`wild-${g}-${id}`,c==='g');return true}
     return false};
   const walk=()=>{if(moving||talking||mine!==run)return;if(!queue.length&&walkHeld)queue=[walkHeld];if(!queue.length){phase=0;pose_();return}
     const [dx,dy]=queue.shift(),to=[at[0]+dx,at[1]+dy];dir=[dx,dy];
@@ -3630,6 +3650,7 @@ function fight(g,n,extra){
         await play(1100,k=>{actor.foe.style.opacity=k;pose('foe',0,-(1-k)*260);look(1.45-k*.35,-(1-k)*60)});
         await play(700,k=>{magic.innerHTML=attackFx('ring',foe.type,[AT.foe[0],AT.foe[1]-130],[AT.foe[0]-200,AT.foe[1]],k,23);pose('foe',0,0,1+Math.sin(k*Math.PI)*.18,1+Math.sin(k*Math.PI)*.18);look(1.1-k*.1,Math.sin(k*60)*8)});magic.innerHTML='';await say(foe.name.toUpperCase()+'!','#ffd43b',1100)}
       else await play(600,k=>{actor.foe.style.opacity=k;pose('foe',-(1-k)*240,-Math.sin(k*Math.PI)*40)});
+      if(wild)await say('A wild '+foe.name+' appeared!','#fff',1000);
       actor.foe.style.opacity=1;await play(500,k=>pose('me',-(1-k)*260,-Math.sin(k*Math.PI)*70));pose('me');pose('foe');look(1)}
     if(me===run)choose()})();
 }

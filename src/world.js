@@ -261,11 +261,16 @@ function worldPage(){
   const place=(x,y)=>{who.setAttribute('transform',`translate(${x*W} ${y*W-4})`);view=[Math.max(0,Math.min(H-VW,x-(VW-1)/2)),Math.max(0,Math.min(N-VH,y-VH/2))];paint(Math.floor(view[1]));svg.setAttribute('viewBox',`${view[0]*W} ${view[1]*W} ${VW*W} ${VH*W}`)};
   const showPlace=()=>{where.textContent=placeName(g,at[1],M.info)};
   place(...at);pose_();showPlace();
+  /* the moment a wild one finds you: the grass shakes, the screen flashes, and shutters close on the battle */
+  const encounter=(words,to,grass)=>{talking=true;box.hidden=true;const fx=document.createElement('div');fx.className='wfx';
+    const cx=(at[0]+.5-view[0])/VW*100,cy=(at[1]+.5-view[1])/VH*100;
+    fx.innerHTML=`<div class="wat" style="left:${cx}%;top:${cy}%">${grass?'<svg class="rustle" viewBox="0 0 64 40"><path d="M4 40q2-22 8-30q3 12 6 16q2-20 8-26q5 12 5 26q4-22 11-26q2 14 2 24q5-14 14-18q-4 16-2 34Z" fill="#3f9e45" stroke="#1d5c2e" stroke-width="3" stroke-linejoin="round"/></svg>':''}<b>!</b></div><div class="wflash"></div><div class="wbars">${'<i></i>'.repeat(8)}</div><p class="${cy>55?'hi':''}">${words}</p>`;
+    stage.append(fx);sfx('jingle');setTimeout(()=>{if(mine===run)location.hash=to},calm.matches?500:1700)};
   const door=c=>/[1-8CXYZ]/.test(c),beside=c=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>(grid[at[1]+dy]||[])[at[0]+dx]===c);
   const stop=()=>{queue=[];walkHeld=null};
   const arrive=()=>{const c=grid[at[1]][at[0]],info=M.info[at[1]];worldAt[g]=at;battler.pos[g]=at;keepBattle();showPlace();
     if(/[1-8C]/.test(c)){const n=c==='C'?CHAMP:+c-1;stop();if(n<=beat||admin){say(n===CHAMP?'The champion awaits!':'Entering gym '+(n+1)+'…');location.hash=`battle-${g}-${n}`}else say(`That door is locked. Win gym ${beat+1} first.`);return true}
-    if('XYZ'.includes(c)){stop();sfx('jingle');meet(shrine[c]);battler.area='sky';location.hash=`wild-${g}-${shrine[c]}`;return true}
+    if('XYZ'.includes(c)){stop();sfx('jingle');meet(shrine[c]);battler.area='sky';encounter('Something powerful is here…',`wild-${g}-${shrine[c]}`);return true}
     const seen_=folk.find(t=>!beaten(t)&&(t.at[0]===at[0]&&Math.abs(t.at[1]-at[1])<=3||t.at[1]===at[1]&&Math.abs(t.at[0]-at[0])<=3));
     if(seen_){stop();talking=true;sfx('jingle');
       /* they spot you, walk up, and speak */
@@ -275,7 +280,7 @@ function worldPage(){
     if(c==='P'){say('Welcome to the Kmon Centre! Your team is rested and ready.');sfx('jingle')}
     else if(c==='H'){say('Home sweet home.');sfx('jingle')}
     else if(beside('S'))say(SIGNS[(g+info.n)%SIGNS.length]);
-    if((c==='g'&&Math.random()<(wheeler()?.09:.14))||(c==='w'&&Math.random()<.12)){stop();const pool=routePool(g,info.n),water=pool.filter(i=>BEASTS[i].type==='water'),id=c==='w'&&water.length?pick(water):pick(pool);say('A wild Kmon appeared!');sfx('jingle');meet(id);battler.area=BIOMES[info.area].arena;keepBattle();location.hash=`wild-${g}-${id}`;return true}
+    if((c==='g'&&Math.random()<(wheeler()?.09:.14))||(c==='w'&&Math.random()<.12)){stop();const pool=routePool(g,info.n),water=pool.filter(i=>BEASTS[i].type==='water'),id=c==='w'&&water.length?pick(water):pick(pool);say('A wild Kmon appeared!');sfx('jingle');meet(id);battler.area=BIOMES[info.area].arena;keepBattle();encounter('A wild Kmon appeared!',`wild-${g}-${id}`,c==='g');return true}
     return false};
   const walk=()=>{if(moving||talking||mine!==run)return;if(!queue.length&&walkHeld)queue=[walkHeld];if(!queue.length){phase=0;pose_();return}
     const [dx,dy]=queue.shift(),to=[at[0]+dx,at[1]+dy];dir=[dx,dy];

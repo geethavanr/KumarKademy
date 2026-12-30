@@ -56,6 +56,14 @@ function kmonIdle(shape,s,v,art){
     /* wisps drift in a slow ring and shimmer */
     wisp:()=>g(g(art,m('translate','0 -6;9 -12;0 -20;-9 -12;0 -6',t(3.4),b)),m('scale','1 1;1.04 .97;.97 1.04;1 1',t(2.6),b))}[shape]();
 }
+/* the finish: every flat colour becomes a soft light-to-shade gradient, and the black line becomes a finer one tinted to the coat */
+const inked=new Set();
+function gradient(c){const id='kg'+c.slice(1);if(!inked.has(id)){inked.add(id);let defs=document.getElementById('kgdefs');
+    if(!defs){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='kgdefs';s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.append(s);defs=s}
+    defs.insertAdjacentHTML('beforeend',`<linearGradient id="${id}" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${kmix(c,'#ffffff',.42)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${kmix(c,'#1d0b45',.3)}"/></linearGradient>`)}
+  return `url(#${id})`}
+const finish=(art,line)=>art.replace(/fill="(#[0-9a-f]{6})"(?![^>]*opacity)/gi,(m,c)=>c===OUT||c==='#ffffff'?m:`fill="${gradient(c)}"`)
+  .replace(new RegExp(`stroke="${OUT}" stroke-width="([\\d.]+)"`,'g'),(m,w)=>`stroke="${line}" stroke-width="${+(w*.8).toFixed(1)}"`);
 function mon(name,type,shape,stage,boss){
   const h=[...name.slice(0,3)].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7),R=(n,m)=>Math.floor(h/[1,7,11,13,17,19,23][n])%m;
   const v=nthOf(name,shape),si=Object.keys(SHAPE_OF).map(k=>SHAPE_OF[k]).indexOf(shape),s=boss?2:stage,pal=PALS[type][(v+si)%6].split(' '),
@@ -251,7 +259,8 @@ function mon(name,type,shape,stage,boss){
     art=behind+art+armour;
   }
   const aura=boss?`<ellipse cx="0" cy="-118" rx="150" ry="140" fill="url(#fx-${type})" opacity=".5"/>`:'';
-  return `<g transform="scale(${boss?1.02:s===0?.9:s>1?.86:1})">${aura}${kmonIdle(shape,s,nthOf(name,shape),art)}</g>`;
+  const wide=s===0?62:s===1?96:128;
+  return `<g transform="scale(${boss?1.02:s===0?.9:s>1?.86:1})">${aura}<ellipse cx="4" cy="0" rx="${wide}" ry="${wide*.15}" fill="#1d0b45" opacity=".18"/>${kmonIdle(shape,s,nthOf(name,shape),finish(art,kmix(dark,'#12081f',.55)))}</g>`;
 }
 /* three eggs per region: each hatches one special Kmon, after its task */
 const EGGS={1:'Lw Clovette;Fb Emberyolk;Tu Dreamoth',2:'Ss Zigzagon;Wf Pearlfin;Lg Mossgolem',3:'Tb Halfmoon;Fq Crumbhound;Wh Barrelback',4:'Fg Sunstone;Sq Dotfox;Tw Miragelle',5:'Su Coilbug;Wb Stormgull;Pg Dynamo',6:'Wf Tidecaller;Fs Reefdrake;Th Compasshell',7:'Fb Magmawing;Pw Unknoxx;Lq Cinderstag',8:'Tq Sleuthound;Ps Cipherwyrm;Sb Verdictor'};
