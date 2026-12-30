@@ -38,7 +38,7 @@ const knows=(id,stage)=>isAdmin()||!!(battler.forms||{})[id+':'+stage]||(metList
 /* up to six; the one out front is always first */
 function squad(){const have=team(),p=(battler.party||have).filter(id=>have.includes(id)&&id!==battler.partner);return [battler.partner,...p].slice(0,6)}
 const movesOf=id=>id===battler.partner?battler.moves:(battler.sets||{})[id]||(id==='solaris'?['ember','flare','roar','inferno']:id==='aurorion'?['twinkle','roar','geyser','comet']:['tackle',FIRST_MOVES[BEASTS[id].type]]);
-const HOWTO=['Walk the map. Tall grass hides wild Kmons.','In battle, pick a move and answer its question. Right answers hit.','To catch a wild Kmon, tire it out, then throw a Kmon orb.','Win the 8 gyms in order, then beat the champion.','Lessons, games and treats in the shop all make your Kmons stronger.'];
+const HOWTO=['Walk the map. Tall grass hides wild Kmons.','In battle, pick a move and answer its question. Right answers hit.','To make friends with a wild Kmon, share treats. A tired one warms up faster.','Win the 8 gyms in order, then beat the champion.','Lessons, games and treats in the shop all make your Kmons stronger.'];
 function kmonNav(here){el(`<nav class="kmon-nav" aria-label="Quest">${[['world','map','Map'],['battle','gyms','Gyms'],['kteam','team','Team'],['kdex','kdex','Kdex'],['versus','friends','Friends']].map(([h,e,n])=>`<a href="#${h}" ${h===here?'aria-current="page"':''}>${art(e)}${n}</a>`).join('')}</nav>`);
   el(`<details class="info howto"><summary>How to play</summary><ol>${HOWTO.map(t=>`<li>${t}</li>`).join('')}</ol>${typeChart()}</details>`);if(!battler.helped){battler.helped=1;keepBattle()}}
 let restGrade=0,teamPick='';
@@ -57,7 +57,7 @@ function kteamPage(){
   const others=have.filter(id=>!now.includes(id)),regions=[...new Set(others.map(id=>BEASTS[id].grade||1))].sort();
   const from=regions.includes(restGrade)?restGrade:regions.includes(gradeNow())?gradeNow():regions[0],rest=others.length>24?others.filter(id=>(BEASTS[id].grade||1)===from):others;
   el('<h2>Resting</h2>');if(others.length>24){const tabs=el(`<div class="row chips" role="group" aria-label="Region">${regions.map(n=>`<button type="button" data-rg="${n}" aria-pressed="${n===from}">Grade ${n}</button>`).join('')}</div>`);tabs.querySelectorAll('button').forEach(x=>x.onclick=()=>{restGrade=+x.dataset.rg;render()})}
-  const b=el(rest.length?`<div class="kgrid small-grid">${rest.map(card).join('')}</div>`:'<p class="sub">Win gyms and catch wild Kmons to fill this up.</p>');
+  const b=el(rest.length?`<div class="kgrid small-grid">${rest.map(card).join('')}</div>`:'<p class="sub">Win gyms and befriend wild Kmons to fill this up.</p>');
   eggShelf(gradeNow());
   const save=p=>{battler.party=p;keepBattle();sfx('tap');render()};
   const show=id=>{teamPick=id;const st=myStage(id),lv=bLevel(id),s=statsOf(id,lv,st,genesOf(id)),genes=genesOf(id),inside=now.includes(id),lead=id===battler.partner,B=BEASTS[id];
@@ -168,7 +168,7 @@ function buildMap(g){
   add(HOME,'meadow','home',0);
   return {rows,info};
 }
-const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A tired Kmon is easier to catch.','Every badge brings new Kmons into the grass.','Win a gym and the lane on the right takes you back home.'];
+const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A tired Kmon makes friends faster.','Every badge brings new Kmons into the grass.','Win a gym and the lane on the right takes you back home.'];
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
@@ -196,7 +196,7 @@ function walker(dir,phase,bike){
   return `<g transform="translate(0 ${bob})">`+line(`M26 40V${56-a}`,7,'#3b4a63')+line(`M38 40V${56-b}`,7,'#3b4a63')+line(`M22 27L17 ${41-b+a*.3}`,4.5,skin)+line(`M42 27L47 ${41-a+b*.3}`,4.5,skin)+`<path d="M21 24Q32 20 43 24L42 43H22Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+(dir[1]<0?'<rect x="24" y="26" width="16" height="15" rx="5" fill="#f59f00" stroke="#1b1233" stroke-width="2.5"/>':'')+head(32,13)+'</g>';
 }
 const chevron=a=>`<svg viewBox="-12 -12 24 24" width="30" height="30" aria-hidden="true"><path d="M-8 4L0-5L8 4" transform="rotate(${a})" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-let worldAt={},walkHeld=null;
+let worldAt={},walkHeld=null,fromMap=false;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
   const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=9,VH=9,admin=isAdmin();
@@ -215,7 +215,12 @@ function worldPage(){
   battler.pos=battler.pos||{};let at=battler.pos[g]||start;if(!grid[at[1]]||'TBwG'.includes(grid[at[1]][at[0]]))at=start;
   /* trainers: two on every route, standing on open ground beside the road */
   const NAMES=['Sam','Ana','Beep','Luca','Zoe','Nico','Maya','Omar','Lily','Raj','Tess','Hugo','Ivy','Kofi','Mina','Theo'],LINES=['My Kmon has been training all week!','You walked past my favourite spot. Battle!','I never lose on this route. Well, rarely.','Show me what your team can do!'];
-  const folk=[];for(let i=0;i<8;i++){const spots=[];grid.forEach((r,y)=>{if(M.info[y].part==='route'&&M.info[y].n===i)r.forEach((c,x)=>{if(c===','&&x<8)spots.push([x,y])})});[0,1].forEach(k=>{if(!spots.length)return;const t=i*2+k;folk.push({i:t,name:NAMES[t],line:LINES[(g+t)%4],at:spots[(g*7+t*11)%spots.length],shirt:['#4263eb','#f76707','#0ca678','#ae3ec9'][t%4],hair:['#2b1d16','#a9541a','#e8b84a','#141414'][(t+g)%4]})})}
+  /* can you still get from the bottom of a route to the top with these people standing on it? */
+  const through=(n,people)=>{const rows=grid.map((r,y)=>y).filter(y=>M.info[y].part==='route'&&M.info[y].n===n),lo=rows[0],hi=rows[rows.length-1],ok=(x,y)=>y>=lo&&y<=hi&&x<8&&!'TBwS'.includes(grid[y][x]||'T')&&!people.some(p=>p[0]===x&&p[1]===y);
+    const q=grid[hi].map((c,x)=>[x,hi]).filter(([x,y])=>ok(x,y)),seen=new Set(q.map(String));while(q.length){const [x,y]=q.shift();if(y===lo)return true;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const p=[x+dx,y+dy];if(ok(...p)&&!seen.has(String(p))){seen.add(String(p));q.push(p)}})}return false};
+  const folk=[];for(let i=0;i<8;i++){const spots=[];grid.forEach((r,y)=>{if(M.info[y].part==='route'&&M.info[y].n===i)r.forEach((c,x)=>{if(c===','&&x<8)spots.push([x,y])})});[0,1].forEach(k=>{if(!spots.length)return;const t=i*2+k;
+    /* a person is solid, so nobody stands where they would shut the road */
+    const at_=spots.map((_,j)=>spots[(g*7+t*11+j)%spots.length]).find(p=>through(i,[...folk.map(f=>f.at),p]));if(!at_)return;folk.push({i:t,name:NAMES[t],line:LINES[(g+t)%4],at:at_,shirt:['#4263eb','#f76707','#0ca678','#ae3ec9'][t%4],hair:['#2b1d16','#a9541a','#e8b84a','#141414'][(t+g)%4]})})}
   const beaten=t=>(battler.beaten||[]).includes(g+'-'+t.i);
   /* ---- scenery ---- */
   const tree=(k,X,Y,leaf,v=0)=>{const cx=X+32,lit=kmix(leaf,'#f4ffb0',.34),mid=kmix(leaf,'#ffffff',.08),dark=kmix(leaf,'#0b2540',.34),
@@ -251,7 +256,7 @@ function worldPage(){
   const wheeler=()=>(beat>=1||admin)&&!battler.walk;
   const swim=squad().find(id=>BEASTS[id].type==='water');
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
-  function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBS':'TBwS').includes(c)&&!folk.some(t=>!beaten(t)&&t.at[0]===x&&t.at[1]===y)}
+  function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBS':'TBwS').includes(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
   const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
   const folkArt=(t,d=[0,1],ph=.25)=>looks({skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
   const person=t=>`<g transform="translate(${t.at[0]*W} ${t.at[1]*W})" data-folk="${t.i}"><ellipse cx="32" cy="58" rx="17" ry="5" fill="#0003"/><g class="who">${folkArt(t)}</g>${beaten(t)?'':'<g transform="translate(52 6)"><circle r="11" fill="#fff" stroke="#1b1233" stroke-width="3"/><path d="M0-6v7M0 5v1" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/></g>'}</g>`;
@@ -262,14 +267,14 @@ function worldPage(){
   if(champion(g)||admin)el(`<div class="row"><a class="btn solid" href="#tower">${art('tower')}Battle Tower · floor ${battler.floor||1}</a></div>`);
   el(`<section class="card story"><p>${storyNow(g,beat)}</p></section>`);
   const svg=stage.querySelector('svg'),who=svg.querySelector('.hero-on'),body=svg.querySelector('.step'),tiles=svg.querySelector('.tiles'),folkG=svg.querySelector('.folk'),box=stage.querySelector('.wbox'),where=stage.querySelector('.wplace'),mine=run;
-  let queue=[],moving=false,dir=[0,1],phase=0,drawnAt=-99,view=[0,0],talking=false;
+  let queue=[],moving=false,dir=[0,1],phase=0,drawnAt=-99,view=[0,0],talking=false,challenger=null;fromMap=false;
   const say=(text,label,go)=>{box.hidden=!text;box.innerHTML=text?`<p>${text}</p>${label?`<button type="button" class="solid">${label}</button>`:''}`:'';const b=box.querySelector('button');if(b)b.onclick=go;else if(text){clearTimeout(box.t);box.t=setTimeout(()=>{box.hidden=true},3200)}};
   const paint=y0=>{if(y0===drawnAt)return;drawnAt=y0;let s='';for(let y=Math.max(0,y0-1);y<Math.min(N,y0+VH+2);y++)for(let x=0;x<H;x++)s+=tile(x,y);tiles.innerHTML=s;folkG.innerHTML=folk.filter(t=>t.at[1]>=y0-2&&t.at[1]<=y0+VH+2).map(person).join('')};
   const pose_=()=>{const afloat=grid[at[1]][at[0]]==='w'||moving&&(grid[at[1]+dir[1]]||[])[at[0]+dir[0]]==='w';
     body.innerHTML=afloat?`<ellipse cx="32" cy="54" rx="34" ry="11" fill="#d0ecff" opacity=".8"/><g transform="translate(0 -14)">${walker(dir,.25,false)}</g><g transform="translate(32 58) scale(${dir[0]<0?-.27:.27} .27)">${beast(swim,stageFor(swim,bLevel(swim)))}</g><path d="M2 55q8-6 15 0t15 0t15 0t15 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`:walker(dir,phase,wheeler())};
   const place=(x,y)=>{who.setAttribute('transform',`translate(${x*W} ${y*W-4})`);view=[Math.max(0,Math.min(H-VW,x-(VW-1)/2)),Math.max(0,Math.min(N-VH,y-VH/2))];paint(Math.floor(view[1]));svg.setAttribute('viewBox',`${view[0]*W} ${view[1]*W} ${VW*W} ${VH*W}`)};
   const showPlace=()=>{where.textContent=placeName(g,at[1],M.info)};
-  place(...at);pose_();showPlace();
+  place(...at);pose_();showPlace();window.kkMap={rows:grid,open:open_,at}; /* for the tests */
   /* the moment a wild one finds you: the grass shakes, the screen flashes, and shutters close on the battle */
   const encounter=(words,to,grass)=>{talking=true;box.hidden=true;const fx=document.createElement('div');fx.className='wfx';
     const cx=(at[0]+.5-view[0])/VW*100,cy=(at[1]+.5-view[1])/VH*100;
@@ -280,7 +285,7 @@ function worldPage(){
     folk.forEach(t=>{const man=!beaten(t)&&folkG.querySelector(`[data-folk="${t.i}"] .who`);if(!man)return;const turn=Math.floor((beat_+t.i*3)/8)%4,d=[[0,1],[-1,0],[0,1],[1,0]][turn],stepping=(beat_+t.i*3)%8<3;man.innerHTML=folkArt(t,d,stepping?(beat_%4)/4:.25)})},220);
   /* ---- going indoors: the door swings open, the screen darkens, and you are inside ---- */
   let inside=false;
-  const FOLKS=[['Pia','Water Kmons can carry you across ponds and rivers.','#e64980','#2b1d16'],['Gus','A tired Kmon is much easier to catch.','#1098ad','#e8b84a'],['Nan','Have a biscuit. Winning a gym opens the lane home.','#7048e8','#c9c9d1'],['Bo','Eggs hatch when you earn stars in lessons.','#f08c00','#141414'],['Kit','Fire beats Leaf, Leaf beats Water, Water beats Fire.','#2f9e44','#a9541a']];
+  const FOLKS=[['Pia','Water Kmons can carry you across ponds and rivers.','#e64980','#2b1d16'],['Gus','A tired Kmon makes friends much faster.','#1098ad','#e8b84a'],['Nan','Have a biscuit. Winning a gym opens the lane home.','#7048e8','#c9c9d1'],['Bo','Eggs hatch when you earn stars in lessons.','#f08c00','#141414'],['Kit','Fire beats Leaf, Leaf beats Water, Water beats Fire.','#2f9e44','#a9541a']];
   const doorArt=shut=>`<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M30 214V66a70 56 0 0 1 140 0V214Z" fill="#c98b4a" stroke="#1b1233" stroke-width="6"/><path d="M48 212V74a52 42 0 0 1 104 0V212Z" fill="#ffe8a3" stroke="#1b1233" stroke-width="4"/><g class="${shut?'rattle':'swing'}"><path d="M48 212V74a52 42 0 0 1 104 0V212Z" fill="#7a4a24" stroke="#1b1233" stroke-width="4"/><path d="M66 90h68v44H66ZM66 148h68v48H66Z" fill="none" stroke="#5c3717" stroke-width="5" stroke-linejoin="round"/><circle cx="132" cy="142" r="7" fill="#ffd43b" stroke="#1b1233" stroke-width="3"/></g><path d="M16 214h168" stroke="#1b1233" stroke-width="8" stroke-linecap="round"/></svg>`;
   const room=(kind,host)=>{const centre=kind==='centre',home_=kind==='home',wall=centre?'#ffe3e3':home_?'#ffe8cc':'#d0ebff',rug=centre?'#fa5252':home_?'#f76707':'#4263eb';
     return `<svg viewBox="0 0 320 300" role="img" aria-label="Inside"><rect width="320" height="300" fill="#d9a066"/><path d="M0 170H320M0 204H320M0 240H320M0 276H320M60 170v34M180 204v36M100 240v36M250 170v34M270 240v36" stroke="#b07a45" stroke-width="3"/><rect width="320" height="150" fill="${wall}"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>
@@ -299,14 +304,17 @@ function worldPage(){
   const door=c=>/[1-8CXYZ]/.test(c),beside=c=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>(grid[at[1]+dy]||[])[at[0]+dx]===c);
   const stop=()=>{queue=[];walkHeld=null};
   const arrive=()=>{const c=grid[at[1]][at[0]],info=M.info[at[1]];worldAt[g]=at;battler.pos[g]=at;keepBattle();showPlace();
-    if(/[1-8C]/.test(c)){const n=c==='C'?CHAMP:+c-1;stop();if(n<=beat||admin){say(n===CHAMP?'The champion awaits!':'Entering gym '+(n+1)+'…');location.hash=`battle-${g}-${n}`}else say(`That door is locked. Win gym ${beat+1} first.`);return true}
+    if(/[1-8C]/.test(c)){const n=c==='C'?CHAMP:+c-1;stop();if(n<=beat||admin){say(n===CHAMP?'The champion awaits!':'Entering gym '+(n+1)+'…');fromMap=true;location.hash=`battle-${g}-${n}`}else say(`That door is locked. Win gym ${beat+1} first.`);return true}
     if('XYZ'.includes(c)){stop();sfx('jingle');meet(shrine[c]);battler.area='sky';encounter('Something powerful is here…',`wild-${g}-${shrine[c]}`);return true}
-    const seen_=folk.find(t=>!beaten(t)&&(t.at[0]===at[0]&&Math.abs(t.at[1]-at[1])<=3||t.at[1]===at[1]&&Math.abs(t.at[0]-at[0])<=3));
+    /* someone who sees you down a clear straight line walks up. One you turned away from waits until you have left their sight */
+    const sees=t=>{const dx=at[0]-t.at[0],dy=at[1]-t.at[1],far=Math.abs(dx)+Math.abs(dy);return (!dx||!dy)&&far>0&&far<=4&&[...Array(far-1)].every((_,i)=>open_(t.at[0]+Math.sign(dx)*(i+1),t.at[1]+Math.sign(dy)*(i+1)))};
+    folk.forEach(t=>{if(!sees(t))fled.delete(g+'-'+t.i)});
+    const seen_=folk.find(t=>!beaten(t)&&!fled.has(g+'-'+t.i)&&sees(t));
     if(seen_){stop();talking=true;sfx('jingle');
       /* they spot you, walk up, and speak */
       const d=[Math.sign(at[0]-seen_.at[0]),Math.sign(at[1]-seen_.at[1])],to=[at[0]-d[0],at[1]-d[1]],node=folkG.querySelector(`[data-folk="${seen_.i}"]`),man=node&&node.querySelector('.who'),from=seen_.at,far=Math.abs(to[0]-from[0])+Math.abs(to[1]-from[1]),t0=performance.now(),ms=calm.matches?0:far*300;
-      const talk=()=>say(`<b>${seen_.name}:</b> “${seen_.line}”`,'Battle '+seen_.name,()=>{battler.area=BIOMES[info.area].arena;keepBattle();location.hash=`trainer-${g}-${seen_.i}`});
-      const come=now=>{if(mine!==run)return;const k=ms?Math.min(1,Math.max(0,now-t0-250)/ms):1;node&&node.setAttribute('transform',`translate(${(from[0]+(to[0]-from[0])*k)*W} ${(from[1]+(to[1]-from[1])*k)*W})`);if(man)man.innerHTML=folkArt(seen_,d,k<1&&far?(k*far*.5)%1:.25);if(k<1)return requestAnimationFrame(come);talk()};requestAnimationFrame(come);return true}
+      const talk=()=>say(`<b>${seen_.name}:</b> “${seen_.line}”`,'Battle '+seen_.name,()=>{fled.add(g+'-'+seen_.i);fromMap=true;battler.area=BIOMES[info.area].arena;keepBattle();location.hash=`trainer-${g}-${seen_.i}`});
+      const come=now=>{if(mine!==run)return;const k=ms?Math.min(1,Math.max(0,now-t0-250)/ms):1;node&&node.setAttribute('transform',`translate(${(from[0]+(to[0]-from[0])*k)*W} ${(from[1]+(to[1]-from[1])*k)*W})`);if(man)man.innerHTML=folkArt(seen_,d,k<1&&far?(k*far*.5)%1:.25);if(k<1)return requestAnimationFrame(come);seen_.now=to;challenger=seen_;talk()};requestAnimationFrame(come);return true}
     if(c==='P'){goIn('centre',info.n);return true}
     if(c==='H'){goIn('home',0);return true}
     if(beside('S'))say(SIGNS[(g+info.n)%SIGNS.length]);
@@ -317,15 +325,16 @@ function worldPage(){
     if(!open_(...to)){const c=(grid[to[1]]||[])[to[0]];stop();phase=0;pose_();if(c==='G')say(`A guard: “Win gym ${M.info[to[1]].n+1} and I will open the way.”`);else if(c==='B')goIn('house',to[0]+M.info[to[1]].n);else if(c==='w')say('Deep water! You need a water Kmon on your team to cross.');return}
     moving=true;box.hidden=true;const from=at,t0=performance.now(),bike=wheeler(),ms=calm.matches?0:bike?150:270,p0=phase;sfx('tap');
     const frame=now=>{if(mine!==run)return;const k=ms?Math.min(1,(now-t0)/ms):1;place(from[0]+dx*k,from[1]+dy*k);phase=(p0+k*(bike?1:.5))%1;pose_();if(k<1)return requestAnimationFrame(frame);at=to;moving=false;if(!arrive())walk()};requestAnimationFrame(frame)};
-  const step=(dx,dy)=>{if(inside)return;talking=false;queue=[[dx,dy]];walk()};
+  const away=()=>{if(!challenger)return;const t=challenger;challenger=null;fled.add(g+'-'+t.i);delete t.now;box.hidden=true;drawnAt=-99;paint(Math.floor(view[1]))};
+  const step=(dx,dy)=>{if(inside)return;away();talking=false;queue=[[dx,dy]];walk()};
   pad.querySelectorAll('button').forEach(b=>{const d=b.dataset.d.split(',').map(Number);
-    b.onpointerdown=e=>{e.preventDefault();if(inside)return;walkHeld=d;talking=false;queue=[d];walk()};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{walkHeld=null};
+    b.onpointerdown=e=>{e.preventDefault();if(inside)return;away();walkHeld=d;talking=false;queue=[d];walk()};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{walkHeld=null};
     b.onclick=e=>{if(!e.detail)step(...d)}});
   svg.onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();step(...d)}};
   /* tap a square: walk there by the shortest way */
   svg.onclick=e=>{if(inside)return;const r=svg.getBoundingClientRect();let goal=[Math.floor(view[0]+(e.clientX-r.left)/r.width*VW),Math.floor(view[1]+(e.clientY-r.top)/r.height*VH)],knock=null;
     if((grid[goal[1]]||[])[goal[0]]==='B'){const side=[[0,1],[-1,0],[1,0],[0,-1]].find(([dx,dy])=>open_(goal[0]+dx,goal[1]+dy));if(!side)return;knock=[-side[0],-side[1]];goal=[goal[0]+side[0],goal[1]+side[1]]}
-    if(!open_(...goal))return;talking=false;
+    if(!open_(...goal))return;away();talking=false;
     const key=p=>p.join(),from={[key(at)]:null},q=[at];while(q.length){const p=q.shift();if(key(p)===key(goal))break;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const n=[p[0]+dx,p[1]+dy];if(open_(...n)&&!(key(n) in from)&&(!door(grid[n[1]][n[0]])||key(n)===key(goal))){from[key(n)]=[p,[dx,dy]];q.push(n)}})}
     const path=[];let k=key(goal);while(from[k]){path.unshift(from[k][1]);k=key(from[k][0])}if(knock&&(path.length||key(goal)===key(at)))path.push(knock);queue=path;walk()};
   const bike=stage.querySelector('[data-bike]');if(bike)bike.onclick=()=>{battler.walk=!battler.walk;keepBattle();bike.setAttribute('aria-pressed',!battler.walk);bike.setAttribute('aria-label','Bike '+(battler.walk?'off':'on'));bike.querySelector('small').textContent=battler.walk?'Off':'On';sfx('tap');pose_()};

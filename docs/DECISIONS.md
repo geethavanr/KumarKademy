@@ -57,3 +57,7 @@
 - No walking on water unless a water Kmon on the team carries you.
 - Houses can be entered, with a door transition. Some are locked: "Nobody's home."
 - Nicer trees. Trainers need real walking animation. He likes the player's walk, so leave it.
+- Kmons looked like a child drew them. Draw each by hand, with more complex designs and more kinds of animals (Infernyx line: monkeys). First twelve done in `art/starter-samples/draw.py`; the rest still use the old generator until he likes these.
+- No Kmon orb: it copies Pokemon. A wild Kmon is befriended by answering questions and sharing treats.
+- People are solid. A trainer who sees you in a straight line walks up. Running away returns you to the map.
+- Wants gameplay about as deep as the first Pokemon games, with more complex things on top.

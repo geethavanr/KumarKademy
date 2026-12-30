@@ -64,7 +64,13 @@ function gradient(c){const id='kg'+c.slice(1);if(!inked.has(id)){inked.add(id);l
   return `url(#${id})`}
 const finish=(art,line)=>art.replace(/fill="(#[0-9a-f]{6})"(?![^>]*opacity)/gi,(m,c)=>c===OUT||c==='#ffffff'?m:`fill="${gradient(c)}"`)
   .replace(new RegExp(`stroke="${OUT}" stroke-width="([\\d.]+)"`,'g'),(m,w)=>`stroke="${line}" stroke-width="${+(w*.8).toFixed(1)}"`);
+/* a hand-drawn one: its gradients go on the page once, then the body is placed with its feet at 0,0 */
+const handed=new Set();
+function handArt(a,s,shape,name){
+  if(!handed.has(a.key)){handed.add(a.key);gradient('#888888');document.getElementById('kgdefs').insertAdjacentHTML('beforeend',a.defs)}
+  return kmonIdle(shape,s,nthOf(name,shape),`<g transform="scale(${[.6,.8,.86][s]}) translate(-212 -385)"><ellipse cx="212" cy="388" rx="128" ry="17" fill="#1d0b45" opacity=".18"/>${a.body}</g>`)}
 function mon(name,type,shape,stage,boss){
+  if(!boss&&HAND[name]&&HAND[name][stage||0])return handArt(HAND[name][stage||0],stage||0,shape,name);
   const h=[...name.slice(0,3)].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7),R=(n,m)=>Math.floor(h/[1,7,11,13,17,19,23][n])%m;
   const v=nthOf(name,shape),si=Object.keys(SHAPE_OF).map(k=>SHAPE_OF[k]).indexOf(shape),s=boss?2:stage,pal=PALS[type][(v+si)%6].split(' '),
     /* a final form changes colour as well as shape: a richer coat, with the old trim as its markings */

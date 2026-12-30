@@ -63,3 +63,10 @@
 - [ ] Bring back missed skills for review on later days
 - [ ] His own videos on each lesson
 - [ ] Try it with a few real kids and fix what confuses them
+
+## Depth, about as much as the first Pokemon games (asked 30 Dec)
+- Status effects (burned, sleepy, stuck) and moves that cause them.
+- A bag: treats, healing snacks, and finding items on the map.
+- Towns to explore: a shop, people with small quests, gym interiors with trainers before the leader.
+- Story scenes with a rival and the villains.
+- Redraw the remaining Kmons by hand, once he approves the first twelve.
