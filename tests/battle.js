@@ -26,12 +26,12 @@ await p.screenshot({path:path.join(out,'battle-won.png'),fullPage:true});
 const st=await p.evaluate(()=>battler);if(st.beat[1]!==9)bad.push('ladder '+JSON.stringify(st.beat));
 // beaten creatures are friends who can battle for you
 await p.goto(u+'#home');await p.goto(u+'#battle');await p.waitForTimeout(200);
-if(await p.locator('[data-team]').count()<10)bad.push('team '+await p.locator('[data-team]').count());
-const before=await p.evaluate(()=>battler.xp);await p.click('[data-team="solaris"]');
+if(await p.evaluate(()=>team().length)<10)bad.push('team');if(await p.locator('[data-team]').count())bad.push('Kmons listed on the arena');
+const before=await p.evaluate(()=>battler.xp);await p.evaluate(()=>choosePartner('solaris'));
 if(await p.evaluate(b=>battler.xps.bubblet!==b,before))bad.push('level not kept');if(await p.evaluate(()=>battler.partner!=='solaris'||battler.moves.length!==4))bad.push('switching friend');
 await p.screenshot({path:path.join(out,'battle-friends.png'),fullPage:true});
 await play('1-0',true);
-await p.goto(u+'#home');await p.goto(u+'#battle');await p.click('[data-team="bubblet"]');
+await p.goto(u+'#home');await p.goto(u+'#battle');await p.evaluate(()=>choosePartner('bubblet'));
 // a new move: learn until four, then one has to be forgotten
 await p.evaluate(()=>{battler.moves=['tackle','splash','wave','roar'];battler.xp=xpFor(bLevel()+1)-1;battler.skipped=[];keepBattle()});
 await play('1-0',true);await p.click('[data-forget="0"]');

@@ -44,3 +44,9 @@
 ## 30 Dec
 - He asked for grades 1 to 8, evolutions, and questions that come from what was learned. Battle perks come later.
 - Admin stays selectable in the role menu for now. Real accounts must restrict it on the server.
+
+## 30 Dec, afternoon: what Geethavan asked after playing it
+- Gym battles play as the old ones did: one Kmon to beat, sized to your level.
+- Every Kmon needs its own look; each evolution clearly different. The wildest designs belong to legendaries. Nothing floats round a Kmon. He likes the names.
+- Kmons are shown on Team and in the Kdex, not sprinkled elsewhere. Hatched eggs leave the egg list. Duplicates can be caught.
+- The map is a journey: home, route, city with its gym, and so on to the champion, with a lane back home. Routes look different from each other. Bike and map buttons sit in the corner; messages sit at the bottom.
