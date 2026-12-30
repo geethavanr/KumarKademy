@@ -153,7 +153,7 @@ header nav{align-items:center;margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.panel{border:4px solid #222;border-radius:8px;overflow:hidden;line-height:0;background:#fff}.panel.on{border-color:var(--accent);outline:3px solid var(--accent)}.panel>svg{width:100%;height:auto;touch-action:none;user-select:none}.panel .item{cursor:move}.panel .item.on{filter:drop-shadow(0 0 5px #fab005)}.panel .blink{animation:none}
 .striptitle,.tools input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}.tools .row{margin-top:12px}.tools .row>b{width:100%}.tools .row button{min-width:0;min-height:44px;font-size:15px}.tools .row button.ink{width:44px;border-radius:50%;border:2px solid #0004}.tools .row button.ink[aria-pressed="true"]{outline:3px solid var(--accent)}
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
-.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}.hud{flex-wrap:wrap}.hearts{flex-wrap:wrap;justify-content:center;max-width:100%}.acct form,.acct .row{margin:8px 0}.acct fieldset{border:2px solid var(--line,#ccd);border-radius:12px;margin:8px 0;padding:8px 12px}.acct fieldset label{display:block;padding:6px 0}.acct details summary{cursor:pointer;font-weight:800;padding:10px 0}.prog{justify-content:center;flex-wrap:wrap}.prog [aria-pressed=true]{background:var(--accent);color:var(--on)}.in-english{font-size:16px;margin:4px 0}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}.hud{flex-wrap:wrap}.hearts{flex-wrap:wrap;justify-content:center;max-width:100%}.acct form,.acct .row{margin:8px 0}.acct fieldset{border:2px solid var(--line,#ccd);border-radius:12px;margin:8px 0;padding:8px 12px}.acct fieldset label{display:block;padding:6px 0}.acct details summary{cursor:pointer;font-weight:800;padding:10px 0}.prog{justify-content:center;flex-wrap:wrap}.prog [aria-pressed=true]{background:var(--accent);color:var(--on)}.in-english{font-size:16px;margin:4px 0}.choices{display:grid;gap:12px;max-width:420px;margin:12px auto}.choices button{font-size:22px;padding:16px}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -662,20 +662,22 @@ function outfit_(o,tone,L){
     overalls:`<path d="M38 100h24l5 22H33Z" fill="#4a6fa5" ${L}/><path d="M39 101l-4-14M61 101l4-14" stroke="#4a6fa5" stroke-width="5"/><circle cx="41" cy="103" r="2.2" fill="#ffd43b"/><circle cx="59" cy="103" r="2.2" fill="#ffd43b"/>`}[o.outfit]||'';
 }
 function personBody(o,pose,design,head,legs,arms){
-  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
+  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
   const tone=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
   const limb=(d,w,c)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const ends=d=>d.match(/-?[\d.]+/g).map(Number);
   const leg=(d,i)=>{const [x1,y1]=ends(d),[x,v]=legs[2+i],y=v-2,m=i?1:-1;
-    return limb(d,girl?9:12,girl?skin:jean)+(girl?limb(`M${x-(x-x1)*.22} ${y-(y-y1)*.22}L${x} ${y}`,9,'#fff'):`<path d="M${x1} ${y1+3}L${x-(x-x1)*.25} ${y-(y-y1)*.25}" stroke="#fff" stroke-width="1.400" stroke-dasharray="3 3" fill="none" opacity=".55"/>`)
+    const sock=limb(`M${x-(x-x1)*.22} ${y-(y-y1)*.22}L${x} ${y}`,9,'#fff');
+    return (wear==='pants'?limb(d,12,jean)+`<path d="M${x1} ${y1+3}L${x-(x-x1)*.25} ${y-(y-y1)*.25}" stroke="#fff" stroke-width="1.400" stroke-dasharray="3 3" fill="none" opacity=".55"/>`
+      :limb(d,9,skin)+sock+(wear==='shorts'?limb(`M${x1} ${y1}L${x1+(x-x1)*.42} ${y1+(y-y1)*.42}`,12,jean):''))
       +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${girl?'#e8485a':'#e8e9ef'}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${girl?'#fff':'#43608f'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
   const arm=(d,cls)=>{const n=ends(d),[x1,y1,x2,y2]=n,[x,y]=n.slice(-2),ang=Math.atan2(y-n[n.length-3],x-n[n.length-4])*180/Math.PI-90;
     const cut=`M${x1} ${y1}L${x1+(x2-x1)*(n.length>4?1:.52)} ${y1+(y2-y1)*(n.length>4?1:.52)}`;
     return `<g class="${cls}">${limb(d,8.500,skin)}${limb(cut,11.500,top)}<g transform="translate(${x} ${y}) rotate(${ang.toFixed(0)})"><path d="M-5.500-2q-1 11 5.500 11t5.500-11q3-1 4 2.500t-2.500 4" fill="${skin}" ${L}/><path d="M-1.800 5v3.500M2 5v3.500" stroke="${INK}" stroke-width="1.200" stroke-linecap="round"/></g></g>`};
-  const body=girl?'M38 85Q50 80 62 85Q71 90 70 100L77 123Q50 133 23 123L30 100Q29 90 38 85Z':'M37 85Q50 80 63 85Q72 90 71 101L69 119Q50 125 31 119L29 101Q28 90 37 85Z';
-  return `${leg(legs[0],0)}${leg(legs[1],1)}${girl?'':`<path d="M33 110h34l1 12q-9 5-17-1h-2q-8 6-17 1Z" fill="${jean}" ${L}/>`}<path d="M43 76h14v11q-7 6-14 0Z" fill="${skin}" ${L}/>
-    <path d="${body}" fill="${top}" ${L}/><path d="M63 87q9 4 7 14l${girl?'6 21q-5 3-10 4':'-2 18q-4 2-8 2'}q4-22 0-41Z" fill="#000" opacity=".14"/><path d="M34 96q0-6 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
-    ${girl?`<path d="M27 111q23 9 46 0l2 6q-25 10-50 0Z" fill="${tone(top,45)}" ${L}/><path d="M37 120l-3 7M50 121v9M63 120l3 7" stroke="#000" stroke-width="1.600" stroke-linecap="round" opacity=".25"/>`:`<path d="M31 113q19 6 38 0v6q-19 6-38 0Z" fill="${tone(top,-30)}" ${L}/><path d="M50 118v7" stroke="${INK}" stroke-width="1.600"/><circle cx="50" cy="119" r="2.300" fill="#ffd43b" ${L}/>`}
+  const body=skirt?'M38 85Q50 80 62 85Q71 90 70 100L77 123Q50 133 23 123L30 100Q29 90 38 85Z':'M37 85Q50 80 63 85Q72 90 71 101L69 119Q50 125 31 119L29 101Q28 90 37 85Z';
+  return `${leg(legs[0],0)}${leg(legs[1],1)}${skirt?'':`<path d="M33 110h34l1 12q-9 5-17-1h-2q-8 6-17 1Z" fill="${jean}" ${L}/>`}<path d="M43 76h14v11q-7 6-14 0Z" fill="${skin}" ${L}/>
+    <path d="${body}" fill="${top}" ${L}/><path d="M63 87q9 4 7 14l${skirt?'6 21q-5 3-10 4':'-2 18q-4 2-8 2'}q4-22 0-41Z" fill="#000" opacity=".14"/><path d="M34 96q0-6 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
+    ${skirt?`<path d="M27 111q23 9 46 0l2 6q-25 10-50 0Z" fill="${tone(top,45)}" ${L}/><path d="M37 120l-3 7M50 121v9M63 120l3 7" stroke="#000" stroke-width="1.600" stroke-linecap="round" opacity=".25"/>`:`<path d="M31 113q19 6 38 0v6q-19 6-38 0Z" fill="${tone(top,-30)}" ${L}/><path d="M50 118v7" stroke="${INK}" stroke-width="1.600"/><circle cx="50" cy="119" r="2.300" fill="#ffd43b" ${L}/>`}
     ${outfit_(o,tone,L)}${design}${!o.outfit||o.outfit==='tee'?`<path d="M40 85q10 12 20 0l-4-2q-6 6-12 0Z" fill="#fff" ${L}/>`:''}
     ${pose==='cover'?head+arm(arms[0],'arm')+arm(arms[1],'arm two'):arm(arms[0],'arm')+arm(arms[1],'arm two')+head}`;
 }
@@ -1562,7 +1564,7 @@ function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;chee
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
 const HELPERS=[['cat','Cat'],['dog','Dog'],['robot','Robot'],['boy','Boy'],['girl','Girl']];
-const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed'];
+const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed'];
 // breeds set several things at once; every one can still be changed afterwards
 const B=(coat,ears,earshape,mark='none',markc='#f4f1ea',more={})=>({coat,ears,earshape,mark,markc,size:'medium',fluff:'no',eyes:'#4a2f1c',...more});
 const BREEDS={
@@ -1579,6 +1581,7 @@ const CHOICES={
   nose:['Nose',[['Button','button'],['Round','round'],['Long','long']]],
   freckles:['Freckles',[['No','no'],['Yes','yes']]],
   extra:['Extras',[['None','none'],['Cap','cap'],['Beanie','beanie'],['Headphones','headphones'],['Headband','band'],['Bow','bow'],['Flower','flower'],['Earrings','earrings']]],
+  bottom:['Bottoms',[['Skirt','skirt'],['Pants','pants'],['Shorts','shorts']]],
   outfit:['Outfit',[['T-shirt','tee'],['Overalls','overalls'],['Hoodie','hoodie'],['Team jersey','jersey'],['Jacket','jacket']]],
   glasses:['Glasses',[['None','none'],['Round','round'],['Square','square'],['Sunglasses','sun']]],
   design:['Design',[['Plain','plain'],['Stripes','stripes'],['Star','star'],['Heart','heart'],['Rainbow','rainbow'],['Gold shirt','gold']]],
@@ -1589,7 +1592,7 @@ const OLDER=['hairstyle-fade','hairstyle-mohawk','hairstyle-curtains','outfit-ho
 const PREMIUM={'glasses-sun':15,'design-star':10,'design-heart':10,'design-rainbow':25,'design-gold':60};
 function tabsFor(k){
   const pet=k==='cat'||k==='dog';
-  return {...(pet?{Breed:['breed'],Colours:['coat','ears','markc','eyes'],Shape:['earshape','fluff','mark','size']}:k==='robot'?{Colours:['colour','eyes'],Shape:['size']}:{Colours:['skin','hair','eyes'],Hair:['hairstyle'],Face:['faceshape','eyestyle','brows','nose','freckles'],Extras:['extra','glasses'],Shape:['size']}),Clothes:k==='boy'||k==='girl'?['outfit','shirt','design']:['shirt','design','glasses'],Poses:['pose','mood']};
+  return {...(pet?{Breed:['breed'],Colours:['coat','ears','markc','eyes'],Shape:['earshape','fluff','mark','size']}:k==='robot'?{Colours:['colour','eyes'],Shape:['size']}:{Colours:['skin','hair','eyes'],Hair:['hairstyle'],Face:['faceshape','eyestyle','brows','nose','freckles'],Extras:['extra','glasses'],Shape:['size']}),Clothes:k==='boy'||k==='girl'?['outfit','bottom','shirt','design']:['shirt','design','glasses'],Poses:['pose','mood']};
 }
 let dressTab='',tryPose='stand',tryMood='happy';
 function setup(after){
@@ -1616,9 +1619,9 @@ function dress(after){
       if(key==='pose'||key==='mood'){line.innerHTML=`<b>${key==='pose'?'Try a pose':'Try a feeling'}</b>`;
         Object.entries(key==='pose'?POSES:MOODS).forEach(([v,n])=>line.append(chip(n,(key==='pose'?tryPose:tryMood)===v,()=>{if(key==='pose'){tryPose=v;tryMood=v==='sleep'?'sleepy':v==='cover'?'crying':'happy'}else tryMood=v;draw()})));return}
       if(CHOICES[key]){const [label,list]=CHOICES[key];line.innerHTML=`<b>${label}</b>`;if((pal.kind==='boy'||pal.kind==='girl')&&['hairstyle','faceshape','eyestyle','brows','nose','extra'].includes(key))line.classList.add('faces');
-        list.filter(([,v])=>gradeNow()>1||unlimited()||!OLDER.includes(key+'-'+v)||o[key]===v).filter(([,v])=>!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
+        list.filter(([,v])=>gradeNow()>1||unlimited()||!OLDER.includes(key+'-'+v)||o[key]===v).filter(([,v])=>!(key==='bottom'&&v==='skirt'&&pal.kind==='boy')&&!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
           const pictured=(pal.kind==='boy'||pal.kind==='girl')&&['hairstyle','faceshape','eyestyle','brows','nose','extra'].includes(key);
-          const c=chip(have?n:`${n} · 🪙 ${cost}`,o[key]===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()},pictured?'breed':'');
+          const c=chip(have?n:`${n} · 🪙 ${cost}`,(o[key]||(key==='bottom'&&(pal.kind==='girl'?'skirt':'pants')))===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()},pictured?'breed':'');
           if(pictured)c.innerHTML=`<svg viewBox="-4 -10 108 118" aria-hidden="true">${headArt({...pal,[key]:v})}</svg><span>${c.textContent}</span>`;c.disabled=!have&&!unlimited()&&purse.coins<cost;line.append(c)});
         if(key==='design'){const m=document.createElement('p');m.className='small';m.textContent=`You have ${unlimited()?'unlimited':purse.coins} coins. Earn more by getting things right.`;line.append(m)}return}
       const [label,list]=key==='mark'?['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze'],['Mask','mask'],['Calico','calico'],['Tuxedo','tuxedo'],['Saddle','saddle']]]:swatches[key];
@@ -2241,6 +2244,19 @@ const art=k=>k==='helper'?`<svg class="art" viewBox="-4 -4 108 108" aria-hidden=
 const PLACES=[['start','home','Home'],['home','learn','Learn'],['games','play','Play'],['battle','quest','Quest'],['cafe','shop','Shop']];
 const tile=(h,k,n,c)=>`<a href="#${h}" style="--tile:${c}">${art(k)}<span>${n}</span></a>`;
 function hear(text){const b=el('<button type="button" class="hear">🔊 Hear it</button>');b.onclick=()=>speak(text);return b}
+/* asked once, the first time: who, which program, which grade, and a helper */
+const newHere=()=>{try{return !['kk-setup','kk-grade','kk-done','kk-pal','kk-role'].some(k=>localStorage.getItem(k))}catch(e){return false}};
+function setupPage(){
+  const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};let forChild=false;
+  const ask=(title,choices,note)=>{view.innerHTML='';window.scrollTo(0,0);el(`<h1>${title}</h1>`);if(note)el(`<p class="sub">${note}</p>`);
+    const box=el('<div class="choices"></div>');choices.forEach(([label,go])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{sfx('tap');go()};box.append(b)})};
+  const who=()=>ask('Who are you?',[['I am a student',()=>program()],['I am a parent',()=>{forChild=true;program()}],['I am a teacher',()=>{set('kk-setup','1');setRole('teacher')}],['Admin',()=>{setRole('admin')}]]);
+  const program=()=>ask('Which program?',[['English program',()=>pickTrack('core')],['French immersion',()=>pickTrack('immersion')]],forChild?'For your child':'');
+  const pickTrack=t=>{set('kk-track',t);set('kk-subject',t==='immersion'?'immersion':'math');grade()};
+  const grade=()=>ask('Which grade?',[...GRADES.map(g=>['Grade '+g,()=>{set('kk-grade',g);set('kk-checked','1');helper()}]),['Not sure. Help me find it',()=>{set('kk-setup','1');location.hash='checkup'}]]);
+  const helper=()=>{set('kk-setup','1');ask('Pick a helper?',[['Choose my helper',()=>{location.hash='helper'}],['Later',()=>{location.hash='home'}]],accountsOn()?'Have a teacher code? Add it under Grown-ups, Log in.':'')};
+  who();
+}
 function startPage(){
   const me=pal;
   el(`<section class="welcome">${figure(me,HATS[purse.on.hat]||'','wave')}<div><h1></h1><p${earned(1)+earned(2)+purse.coins?'':' class="tucked"'}>⭐ ${earned(1)+earned(2)} · 🪙 <span class="coincount">${purse.coins}</span></p></div></section>`).querySelector('h1').textContent=pal.name?`Hi! I am ${pal.name}.`:'Hi there!';
@@ -2249,7 +2265,7 @@ function startPage(){
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
-  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['howto','❓','How accounts work','For parents, students and teachers'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in',accountsOn()?'Parents and teachers':'No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['setup','🔑','Set up again','Program, grade and helper'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['howto','❓','How accounts work','For parents, students and teachers'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in',accountsOn()?'Parents and teachers':'No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
   const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
   const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
@@ -2963,9 +2979,6 @@ function home(){
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
-  {const t=el(`<div class="row prog" role="group" aria-label="Program">${[['core','English program'],['immersion','French immersion']].map(([k,n])=>`<button type="button" data-track="${k}" aria-pressed="${track()===k}">${n}</button>`).join('')}</div>`);
-    t.querySelectorAll('button').forEach(x=>x.onclick=()=>{try{localStorage.setItem('kk-track',x.dataset.track);localStorage.setItem('kk-subject',x.dataset.track==='immersion'?'immersion':'math')}catch(e){}render()})}
-  if(!earned(g)&&!localStorage.getItem('kk-checked'))el('<a class="btn next" href="#checkup">Find my grade</a>');
   // one unit on screen at a time, so a child is not faced with a wall of buttons
   const here=unitAt[subject+g]??Math.max(0,units_.indexOf(nx?nx[0]:units_[0]));
   [units_[here]].forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
@@ -2983,7 +2996,8 @@ const gradeNow=()=>{try{return Math.max(1,Math.min(TOP,+localStorage.getItem('kk
 const graduated=g=>earned(g)===gradeLessons(g).length;
 function portrait(p,extra){const mine=pal;pal=p;const art=tint(p.kind);pal=mine;return `<svg viewBox="0 -12 100 112" aria-hidden="true">${art}${extra||''}</svg>`}
 /* friend shops: a code carries only how the graduated helpers look, never a name */
-const KINDS=['cat','dog','robot','boy','girl'],LOOKS=['skin','hair','colour','coat','ears','mark','markc','eyes'];
+const KINDS=['cat','dog','robot','boy','girl'],LOOKS=['skin','hair','colour','coat','ears','mark','markc','eyes','bottom'];
+swatches.bottom=['Bottoms',[['Skirt','skirt'],['Pants','pants'],['Shorts','shorts']]];
 const starCount=g=>gradeLessons(g).filter(starred).length;
 function friendCode(){
   return ['s'+starCount(1)+'.'+starCount(2),...[1,2].filter(g=>graduated(g)&&crew[g]).map(g=>{const p=crew[g];
@@ -2994,7 +3008,7 @@ function readCode(text){
   if(!n||+n[1]>gradeLessons(1).length||+n[2]>gradeLessons(2).length)return null;
   const out=[];out.stars=[+n[1],+n[2]];
   for(const part of parts){
-    const m=/^([12])\.([0-4])((?:\.[x0-9a]){3,8})$/.exec(part);if(!m||out.some(f=>f[0]===+m[1]))return null;
+    const m=/^([12])\.([0-4])((?:\.[x0-9a]){3,9})$/.exec(part);if(!m||out.some(f=>f[0]===+m[1]))return null;
     const codes=m[3].slice(1).split('.');
     const p={kind:KINDS[+m[2]],skin:'#c98b62',hair:'#2b1d16',colour:'',name:''};
     LOOKS.forEach((k,i)=>{const s=swatches[k][1][parseInt(codes[i],36)];if(s)p[k]=s[1]});
@@ -4064,8 +4078,10 @@ function render(){
     parentView();
   }else if(h==='teacher'){
     teacherView();
+  }else if(h==='setup'){
+    setupPage();
   }else if(h==='start'){
-    startPage();
+    newHere()?setupPage():startPage();
   }else if(h==='worksheets'){
     worksheets();
   }else if(h==='strips'){

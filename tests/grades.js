@@ -22,6 +22,12 @@ for(const [g,t,want,not] of [[2,'core','English','French'],[5,'core','French','E
 await p.evaluate(()=>{localStorage.setItem('kk-subject','immersion');location.hash='home';render()});const first=await p.evaluate(()=>coursesFor(1).find(c=>c[0]==='immersion')[3]);
 await go('lesson-'+(first+3)+'-0');await p.locator('.in-english').first().click();await p.screenshot({path:path.join(out,'immersion.png'),fullPage:true});await wide('immersion');
 await p.evaluate(()=>localStorage.setItem('kk-track','core'));
+// first visit asks everything once; after that the front page is the home page
+{const q=await b.newPage({viewport:{width:390,height:850}});q.on('pageerror',x=>errors.push(x.message));await q.goto(u);
+ for(const label of ['I am a parent','French immersion','Grade 2','Later'])await q.getByRole('button',{name:label,exact:true}).click();
+ const set=await q.evaluate(()=>[localStorage.getItem('kk-track'),localStorage.getItem('kk-grade')].join());if(set!=='immersion,2')bad.push('setup saved '+set);
+ if(await q.locator('[data-track]').count())bad.push('program still asked on home');
+ await q.goto(u);await q.reload();if(await q.locator('text=Who are you?').count())bad.push('setup asked twice');await q.close()}
 // every home page, unit quiz and short unit works in both programs
 for(const t of ['core','immersion'])for(let g=1;g<=8;g++){const list=await p.evaluate(([g,t])=>{localStorage.setItem('kk-grade',g);localStorage.setItem('kk-track',t);return coursesFor(g).map(c=>[c[0],c[3]])},[g,t]);
   for(const [sub,u] of list){await p.evaluate(s=>{localStorage.setItem('kk-subject',s);location.hash='home';render()},sub);await p.waitForTimeout(60);if(!(await p.locator('#view .unit').count()))bad.push('empty '+sub+g);
