@@ -149,7 +149,7 @@ header nav{align-items:center;margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.panel{border:4px solid #222;border-radius:8px;overflow:hidden;line-height:0;background:#fff}.panel.on{border-color:var(--accent);outline:3px solid var(--accent)}.panel>svg{width:100%;height:auto;touch-action:none;user-select:none}.panel .item{cursor:move}.panel .item.on{filter:drop-shadow(0 0 5px #fab005)}.panel .blink{animation:none}
 .striptitle,.tools input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}.tools .row{margin-top:12px}.tools .row>b{width:100%}.tools .row button{min-width:0;min-height:44px;font-size:15px}.tools .row button.ink{width:44px;border-radius:50%;border:2px solid #0004}.tools .row button.ink[aria-pressed="true"]{outline:3px solid var(--accent)}
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
-@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -455,7 +455,7 @@ function question(box,q,id,done,quiz,label){
     if(ok||quiz){over=true;const n=document.createElement('button');n.className='go-next';n.textContent=label||'Next question';box.append(n);n.onclick=done;autoNext(n,ok?1400:3500)}
   }});
   const choices_=[...box.querySelectorAll('.row button')];
-  if(choices_.some(wordy)){
+  if(!q.tip&&choices_.some(wordy)){
     const at=run,aloud=()=>readOut(q.say||q.q,choices_,()=>!over&&at===run);
     let h=[...box.querySelectorAll(':scope>button')].find(x=>x.textContent.includes('Hear it'));
     if(!h){h=document.createElement('button');box.querySelector('h3').after(h)}h.textContent='🔊 Hear it';h.onclick=()=>{clearRead();aloud()};
@@ -707,6 +707,10 @@ let voiceTurn=0,stopWait;
 const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
 /* [subject, name, grade, first unit, number of units] */
 const COURSES=[['math','Math',1,0,7],['math','Math',2,7,7],['english','English',1,14,7],['phonics','Phonics',1,21,2],['science','Science',1,23,2],['social','Social studies',1,25,2],['health','Health',1,27,2],['arts','Arts',1,29,2],['french','French',1,31,2]];
+/* grades 3 to 8 live in src/grades38.js; the build drops them in here */
+__MATH38__
+Object.entries(MATH38).forEach(([g,list])=>{COURSES.push(['math','Math',+g,units.length,list.length]);units.push(...list)});
+const GRADES=[1,2,3,4,5,6,7,8],TOP=8;
 const courseOf=u=>COURSES.find(c=>u>=c[3]&&u<c[3]+c[4]);
 const course=u=>`Grade ${courseOf(u)[2]} ${courseOf(u)[1]==='Math'?'math':courseOf(u)[1]}`,unitNo=u=>u-courseOf(u)[3]+1;
 /* Every spoken line is a recording in voice/NN.js, one clip per sentence. scripts/voice_lines.js lists the sentences. */
@@ -811,12 +815,12 @@ function dress(after){
   draw();
   const f=el(`<form class="row"><input id="pname" maxlength="14" placeholder="Name (you can skip)" aria-label="Helper name"><button class="btn solid done">✔ ${after?'Done':'Open the shop'}</button></form>`);
   f.querySelector('input').value=pal.name;stage.after(f);
-  f.onsubmit=e=>{e.preventDefault();pal.name=f.querySelector('input').value.trim()||'Sam';keep();crew[gradeNow()]=looks(pal);[1,2].forEach(g=>{if(graduated(g)&&!crew[g])crew[g]=looks(pal)});keepCrew();after?after():shop()};
+  f.onsubmit=e=>{e.preventDefault();pal.name=f.querySelector('input').value.trim()||'Sam';keep();crew[gradeNow()]=looks(pal);GRADES.forEach(g=>{if(graduated(g)&&!crew[g])crew[g]=looks(pal)});keepCrew();after?after():shop()};
   const back=el('<button type="button">◀ Pick a different helper</button>');back.onclick=()=>setup(after);
 }
 function shop(){
   const me=++run;view.innerHTML='';playMatch('shop');
-  const level=Math.max(gradeNow()===2?3:1,1+Math.floor(pal.wins/3)),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
+  const level=Math.max(gradeNow()>1?3:1,1+Math.floor(pal.wins/3)),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
   el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name?pal.name+"'s button shop":'Button shop';
   const guest=pick(Object.keys(body).filter(k=>k!==pal.kind));
   const scene=el(`<div class="scene"><div class="guest"><svg viewBox="0 0 100 100" aria-hidden="true">${body[guest]}</svg></div><div class="bubble">I want <b>${want}</b> buttons!</div></div>`),who=scene.firstChild;
@@ -887,6 +891,7 @@ const blocks=(t,o)=>`<div class="blocks" role="img" aria-label="${t} tens and ${
 function column(a,b){const t=Math.floor,o=a%10+b%10,c=o>9?1:0,d=(x,y,v,k)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${k||'currentColor'}">${v}</text>`;
   return `<svg class="column" viewBox="0 0 150 150" role="img" aria-label="${a} plus ${b}, written in columns${c?', with 1 carried to the tens':''}" font-size="34" font-weight="800">${c?`<circle cx="72" cy="16" r="13" fill="#ffd43b"/><text x="72" y="23" font-size="20" text-anchor="middle" fill="#212529">1</text>`:''}${d(72,58,t(a/10))}${d(112,58,a%10)}${d(30,98,'+')}${d(72,98,t(b/10))}${d(112,98,b%10)}<path d="M20 108h112" stroke="currentColor" stroke-width="4"/>${d(112,142,o%10,'var(--ok)')}</svg>`}
 function hint(q){
+  if(q.tip)return ['',q.tip];
   let m;const s=q.q;
   if(q.dots){if(m=s.match(/with (\d+) more/))return [frames(q.dots,+m[1]),'Fill one ten first. Then count the new green dots too.'];
     if(m=s.match(/with (\d+) taken away/))return [frames(q.dots,0,+m[1]),'Do not count the crossed out dots.'];
@@ -1029,16 +1034,17 @@ function quizStory(n,after){
 }
 /* games only a grade 1 should see; everything else suits both grades, getting harder in grade 2 */
 const GRADE1=['balloons','eggs','train','shapes','rhyme','sound','living','helper-job','plate','paint','bonjour'];
-const fits=h=>gradeNow()===1||!GRADE1.includes(h);
+const LITTLE=['game','coins'],BIGGER=['target','spot'];
+const fits=h=>(gradeNow()===1||!GRADE1.includes(h))&&(gradeNow()<4||!LITTLE.includes(h))&&(gradeNow()>2||!BIGGER.includes(h));
 function hub(){
   el('<h1>Play</h1>');el(`<p class="sub">Grade ${gradeNow()} games</p>`);
   const group=(name,list)=>{list=list.filter(x=>fits(x[0]));if(!list.length)return;if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
-  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['memory','memory','Memory match','#5f3dc4'],['shapes','shapes','Shape hunt','#7048e8'],['coins','coins','Piggy bank','#c2255c'],['code','code','Code the path','#1971c2'],['strips','strips','Comics','#364fc7']]);
+  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['memory','memory','Memory match','#5f3dc4'],['shapes','shapes','Shape hunt','#7048e8'],['target','train','Hit the target','#c92a2a'],['spot','shapes','Zap the spot','#0b7285'],['coins','coins','Piggy bank','#c2255c'],['code','code','Code the path','#1971c2'],['strips','strips','Comics','#364fc7']]);
 }
 /* reading and drills for the subject on screen, shown under its lessons */
 const PRACTISE={read:['stories','Stories','#0b7285'],words:['words','My words','#087f5b'],spell:['spell','Word builder','#0b7285'],rhyme:['rhyme','Rhyme time','#5f3dc4'],problems:['problems','Story problems','#c2255c'],facts:['facts','Quick facts','#c92a2a'],watch:['watch','Watch','#1c7ed6'],sound:['sound','Sound it out','#2b8a3e'],living:['living','Living or not','#087f5b'],'helper-job':['job','Who helps?','#c92a2a'],plate:['plate','Healthy plate','#e8590c'],paint:['paint','Colour mixing','#7048e8'],bonjour:['french','French words','#364fc7']};
 function practise(subject,g){
-  const own=SUBJECT_GAMES[subject],list=subject==='math'?['problems','facts','watch',...(g===2?['read','words','spell']:[])]:subject==='english'?['read','words','spell','rhyme']:subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
+  const own=SUBJECT_GAMES[subject],list=subject==='math'?(g>2?['target','spot']:['problems','facts','watch',...(g===2?['read','words','spell']:[])]):subject==='english'?['read','words','spell','rhyme']:subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
   const open=list.filter(fits);if(!open.length)return;
   el('<h2>Practise</h2>');el(`<div class="big-tiles">${open.map(h=>{const [icon,name,colour]=PRACTISE[h];return tile(h,icon,own&&h===own.route?own.name:name,colour)}).join('')}</div>`);
 }
@@ -1116,7 +1122,7 @@ function shapes(){round('Shape hunt','3-0','',()=>{
   const names=Object.keys(shapeSvg).sort(()=>Math.random()-.5).slice(0,3),ans=pick(names);
   return {show:`<span class="car">${pic('🔍')}</span>`,ask:`Tap the ${ans}.`,answer:ans,yes:`Yes! That is the ${ans}.`,options:names.map(n=>[n,shape(n),n])}},shapes)}
 function coins(){
-  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick(gradeNow()===2?[45,50,65,70,85,95]:[15,20,25,30,35,40]));let paid=0;
+  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick(gradeNow()>1?[45,50,65,70,85,95]:[15,20,25,30,35,40]));let paid=0;
   el('<h1>Piggy bank</h1>');playMatch('coins');el('<p class="sub" id="sub" aria-live="polite"></p>');
   const stage=el(`<div class="board"><span class="car">${pic(pick(['🧸','🪀','🎨','🍪']))}</span><b class="price">${price}¢</b><span class="car pig">${pic('🐷')}</span><b class="price total">0¢</b></div>`),pig=stage.querySelector('.pig'),total=stage.querySelector('.total');
   const row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
@@ -1250,7 +1256,7 @@ function words(){
 /* two English games */
 function spell(){
   const me=++run;view.innerHTML='';
-  const [word_,icon]=fresh('spell',()=>pick(gradeNow()===2?[['frog','🐸'],['star','⭐'],['tree','🌳'],['drum','🥁'],['plug','🔌'],['clock','🕐']]:[['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
+  const [word_,icon]=fresh('spell',()=>pick(gradeNow()>1?[['frog','🐸'],['star','⭐'],['tree','🌳'],['drum','🥁'],['plug','🔌'],['clock','🕐']]:[['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
   el('<h1>Word builder</h1>');playMatch('spell');el('<p class="sub" id="sub" aria-live="polite"></p>');
   el(`<div class="board"><span class="car">${pic(icon)}</span></div>`);
   const slots=el(`<div class="board slots">${'<span></span>'.repeat(word_.length)}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
@@ -1272,7 +1278,7 @@ function rhyme(){round('Rhyme time','17-0','',()=>{
 /* a star per finished lesson, a cap and gown moment per finished grade */
 let done={};try{done=JSON.parse(localStorage.getItem('kk-done')||'{}')}catch(e){}
 const NEED=3;
-const gradeUnits=g=>g===1?[0,1,2,3,4,5,6,14,15,16,17,18,19,20]:[7,8,9,10,11,12,13];
+const gradeUnits=g=>COURSES.filter(c=>c[2]===g&&(c[0]==='math'||c[0]==='english')).flatMap(c=>[...Array(c[4])].map((_,i)=>c[3]+i));
 const gradeLessons=g=>gradeUnits(g).flatMap(u=>[0,1,2].map(i=>u+'-'+i));
 const starred=id=>(done[id]||0)>=NEED;
 const earned=g=>gradeLessons(g).filter(starred).length;
@@ -1282,7 +1288,7 @@ function progress(id){
   if(starred(id))return;done[id]=(done[id]||0)+1;try{localStorage.setItem('kk-done',JSON.stringify(done))}catch(e){}
   const line=view.querySelector('.starline');if(line)showStars(line,id);
   const on=view.querySelector('.onward');if(on&&starred(id)){on.classList.add('solid','go-next')}
-  if(starred(id)){party();const u=+id.split('-')[0],g=gradeUnits(1).includes(u)?1:gradeUnits(2).includes(u)?2:0;if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
+  if(starred(id)){party();const u=+id.split('-')[0],g=GRADES.find(n=>gradeUnits(n).includes(u));if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
 }
 const cap='<g class="cap"><path d="M50 -2 92 14 50 30 8 14Z" fill="#1b1f2a"/><path d="M30 24v12q20 10 40 0V24L50 32Z" fill="#1b1f2a"/><path d="M50 14 82 20v18" stroke="#f5c518" stroke-width="2.5" fill="none"/><circle cx="82" cy="40" r="4" fill="#f5c518"/></g>';
 const stage=document.createElement('dialog');stage.id='grad';document.body.append(stage);
@@ -1296,9 +1302,9 @@ function graduate(g,arena){
   const row=stage.querySelector('.row');
   pal=mine;
   const button=(text,solid,fn)=>{const b=document.createElement('button');b.textContent=text;if(solid)b.className='btn solid';b.onclick=()=>{stage.close();fn&&fn()};row.append(b)};
-  if(g===1)button('Start grade 2',true,()=>{try{localStorage.setItem('kk-grade',2)}catch(e){}location.hash=crew[2]||!pal.name?'home':'helper'});
+  if(g<TOP)button('Start grade '+(g+1),true,()=>{try{localStorage.setItem('kk-grade',g+1)}catch(e){}location.hash=crew[g+1]||!pal.name?'home':'helper'});
   if(crew[g]&&graduated(g))button('Visit your restaurant',false,()=>{location.hash='cafe'});
-  button('Close',g!==1);
+  button('Close',g===TOP);
   quiet();stage.showModal();
   anim(stage.querySelector('.walker'),[{transform:'translateX(-260px) rotate(-12deg)'},{transform:'translateX(-120px) rotate(12deg)'},{transform:'translateX(-40px) rotate(-8deg)'},{transform:'none'}],1600);
   anim(stage.querySelector('.cap'),[{transform:'translateY(-120px) rotate(-30deg)',opacity:0},{transform:'translateY(-120px)',opacity:0,offset:.6},{transform:'translateY(6px)',opacity:1,offset:.9},{transform:'none',opacity:1}],2600);
@@ -1423,7 +1429,7 @@ function startPage(){
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
-  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
   const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
   const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
@@ -1638,16 +1644,17 @@ const silhouette=a=>a.replace(/<clipPath[\s\S]*?<\/clipPath>/g,'').replace(/<cir
 /* embers, bubbles, leaves, sparks or stars drifting up round it */
 const MOTES={fire:['#ffb01f','M0-7q7 6 0 13-7-7 0-13Z'],water:['#bfeaff','M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z'],leaf:['#8fd65a','M-9 0q9-10 18 0-9 10-18 0Z'],spark:['#7ff4ff','M2-10L-6 2h5l-3 9 9-13h-5Z'],star:['#ffe066','M0-9l3 6 7 3-7 3-3 6-3-6-7-3 7-3Z'],plain:['#d8cdb8','M-5 0a5 4 0 1 0 10 0a5 4 0 1 0-10 0Z']};
 const motes=(type,big)=>{if(calm.matches)return '';const [c,d]=MOTES[type],w=big?1.8:1;return [[-96,-40,0],[92,-70,.9],[-74,-140,1.7],[80,-170,2.4]].map(([x,y,t])=>`<g transform="translate(${x*w} ${y*w})"><g opacity="0"><path d="${d}" fill="${c}" stroke="${OUT}" stroke-width="1.6"/><animateTransform attributeName="transform" type="translate" values="0 20;${x<0?10:-10} -50" dur="3.2s" begin="${t}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.2s" begin="${t}s" repeatCount="indefinite"/></g></g>`).join('')};
-const kmonArt=id=>{const a=KMON[id](),all=silhouette(a)+a;return breathe(FIT[id]<1?`<g transform="scale(${FIT[id]})">${all}</g>`:all)+motes(KINFO[id][1],!!KINFO[id][2])};
-const BEASTS=Object.fromEntries(Object.entries(KINFO).map(([id,[name,type,boss]])=>[id,{name,type,boss,art:()=>kmonArt(id)}]));
-const beast=id=>BEASTS[id].art();
-const beastIcon=(id,cls='')=>`<svg class="beast ${cls}" viewBox="${BEASTS[id].boss?'-215 -315 430 335':'-118 -232 236 244'}" aria-hidden="true">${beast(id)}</svg>`;
+const kmonArt=(id,stage=0)=>{const a=KMON[id](),all=silhouette(a)+a,sized=FIT[id]<1?`<g transform="scale(${FIT[id]})">${all}</g>`:all;return breathe(evoArt(KINFO[id][1],stage,sized))+motes(KINFO[id][1],!!KINFO[id][2]||stage>1)};
+const BEASTS=Object.fromEntries(Object.entries(KINFO).map(([id,[name,type,boss]])=>[id,{name,type,boss,art:stage=>kmonArt(id,stage)}]));
+const beast=(id,stage=0)=>BEASTS[id].art(stage);
+const beastIcon=(id,cls='',stage=0)=>`<svg class="beast ${cls}" viewBox="${BEASTS[id].boss?'-215 -315 430 335':stage?'-168 -262 336 276':'-118 -232 236 244'}" aria-hidden="true">${beast(id,stage)}</svg>`;
 const STARTERS={emberpup:['tackle','ember'],bubblet:['tackle','splash'],sproutle:['tackle','leaf']};
 const LEARN={fire:['flare','roar','zap','inferno','comet'],spark:['thunder','roar','flare','twinkle','comet'],star:['comet','roar','zap','wave'],plain:['vine','wave','thunder','comet'],water:['wave','roar','twinkle','geyser','comet'],leaf:['vine','roar','zap','bloom','comet']};
 /* each grade: seven gyms, then the champion. [Kmon, energy, hit, arena] */
 const LADDERS={1:[['pebblor',32,4,'meadow'],['flutter',38,5,'woods'],['zappit',44,5,'meadow'],['mossby',50,6,'woods'],['shellby',56,7,'lake'],['inkling',62,7,'lake'],['hootle',68,8,'cave'],['solaris',120,10,'sun']],
   2:[['cindertail',60,9,'cave'],['prisma',68,10,'meadow'],['zappit',76,10,'lake'],['shellby',84,11,'lake'],['mossby',92,12,'woods'],['hootle',100,12,'woods'],['pebblor',108,13,'cave'],['aurorion',170,14,'sky']]};
 const GYMS=7,CHAMP=GYMS;
+__ADVENTURE38__
 let battler={partner:'',moves:[],xp:0,beat:{1:0,2:0}};try{Object.assign(battler,JSON.parse(localStorage.getItem('kk-battle')||'{}'))}catch(e){}
 /* saves made with the old five-step ladder keep their friends and their champion wins */
 if(battler.partner&&battler.v!==2){const old={1:['pebblor','flutter','zappit','inkling','solaris'],2:['cindertail','zappit','flutter','pebblor','aurorion']};
@@ -1656,7 +1663,7 @@ battler.v=2;
 const keepBattle=()=>{try{localStorage.setItem('kk-battle',JSON.stringify(battler))}catch(e){}};
 /* a creature you beat becomes your friend, and any friend can be the one who battles */
 const FIRST_MOVES={fire:'ember',water:'splash',leaf:'leaf',spark:'zap',star:'twinkle',plain:'roar'};
-const team=()=>[...new Set([battler.first||battler.partner,...(battler.friends||[]),...[1,2].flatMap(g=>LADDERS[g].slice(0,battler.beat[g]||0).map(f=>f[0]))])].filter(id=>BEASTS[id]);
+const team=()=>[...new Set([battler.first||battler.partner,...(battler.friends||[]),...GRADES.flatMap(g=>LADDERS[g].slice(0,battler.beat[g]||0).map(f=>f[0]))])].filter(id=>BEASTS[id]);
 function choosePartner(id){
   if(id===battler.partner)return;
   battler.first=battler.first||battler.partner;battler.sets=battler.sets||{};battler.sets[battler.partner]=battler.moves;battler.xps=battler.xps||{};battler.xps[battler.partner]=battler.xp;
@@ -1668,7 +1675,9 @@ function choosePartner(id){
 const bLevel=(id=battler.partner)=>1+Math.floor((id===battler.partner?battler.xp:xpOf(id))/40),maxHp=()=>40+bLevel()*6;
 /* a new friend starts stronger the further up the ladder it was found */
 const xpOf=id=>{const kept=(battler.xps||{})[id];if(kept!==undefined)return kept;if(id===(battler.first||battler.partner))return 0;if(BEASTS[id].boss)return 200;return 40*Math.max(0,...[1,2].map(g=>LADDERS[g].findIndex(f=>f[0]===id)+(g===2?5:1)).filter(n=>n>0).slice(0,1))};
-const ladderOpen=g=>g===1||unlimited()||inPreview()||gradeNow()===2||graduated(1)||champion(1);
+const ladderOpen=g=>g===1||unlimited()||inPreview()||gradeNow()>=g||graduated(g-1)||champion(g-1);
+const myStage=(id=battler.partner)=>stageFor(id,bLevel(id));
+let arenaGrade=0;
 const champion=g=>(battler.beat[g]||0)>CHAMP;
 /* a gym is the test for one unit of each big subject plus a share of the small ones; the champion asks about everything */
 function gymUnits(g,n){
@@ -1679,8 +1688,12 @@ function gymUnits(g,n){
 }
 let subjectTurn=0;
 function battleQuestion(g,n,L){
-  const sets=gymUnits(g,n),u=pick(sets[subjectTurn++%sets.length]),i=r(0,units[u][1].length-1),id=u+'-'+i;
-  return {id,subject:courseOf(u)[1],q:fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||''))};
+  const sets=gymUnits(g,n),u=pick(sets[subjectTurn++%sets.length]);
+  const all=units[u][1].map((_,i)=>i),learned=all.filter(i=>done[u+'-'+i]||stats[u+'-'+i]);
+  const i=learned.length?pick(learned):pick(all),id=u+'-'+i;
+  /* a gym from a higher grade than the child's asks harder; an untouched lesson starts gently */
+  const level=g>gradeNow()?Math.max(1,L):learned.length?L:Math.max(0,L-1);
+  return {id,subject:courseOf(u)[1],q:fresh(id+'.'+level,()=>units[u][1][i][6](level),q=>q.q+q.a+(q.dots||''))};
 }
 const BADGES=['#ff922b','#4dabf7','#ffd43b','#69db7c','#20c997','#b197fc','#ff8787'];
 const badge=(n,got)=>`<svg class="badge" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0-21 18-11V11L0 21-18 11V-11Z" fill="${got?BADGES[n]:'#dee2e6'}" stroke="${got?INK:'#adb5bd'}" stroke-width="3" stroke-linejoin="round"/>${got?'<path d="m0-11 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff"/>':`<text y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#868e96">${n+1}</text>`}</svg>`;
@@ -1796,28 +1809,33 @@ function battle(){
   }
   const me_=BEASTS[battler.partner];
   el('<section><h1>Battle Arena</h1></section>');
-  el(`<section class="card partner">${beastIcon(battler.partner)}<div><h2>${me_.name}</h2><p>Level ${bLevel()} · ${maxHp()} energy</p><p class="small">${battler.moves.map(m=>MOVEDEX[m][0]).join(' · ')}</p></div></section>`);
+  const st=myStage(),nextAt=EVOS[battler.partner]&&st<2?EVO_AT[st+1]:0;
+  el(`<section class="card partner">${beastIcon(battler.partner,'',st)}<div><h2>${kname(battler.partner,st)}</h2><p>Level ${bLevel()} · ${maxHp()} energy</p><progress max="40" value="${battler.xp%40}" aria-label="${40-battler.xp%40} points to the next level"></progress><p class="small">${40-battler.xp%40} XP to level ${bLevel()+1}${nextAt?` · evolves at level ${nextAt}`:''}</p><p class="small">${battler.moves.map(m=>MOVEDEX[m][0]).join(' · ')}</p></div></section>`);
   if(team().length>1){el('<h2>Your Kmons</h2>');
-    const row=el(`<div class="ladder friends">${team().map(id=>`<button type="button" data-team="${id}" aria-pressed="${id===battler.partner}">${beastIcon(id)}<b>${BEASTS[id].name}</b><span>Lv ${bLevel(id)}${id===battler.partner?' · ✓ Battling':''}</span></button>`).join('')}</div>`);
+    const row=el(`<div class="ladder friends">${team().map(id=>`<button type="button" data-team="${id}" aria-pressed="${id===battler.partner}">${beastIcon(id,'',myStage(id))}<b>${kname(id,myStage(id))}</b><span>Lv ${bLevel(id)}${id===battler.partner?' · ✓ Battling':''}</span></button>`).join('')}</div>`);
     row.querySelectorAll('[data-team]').forEach(x=>x.onclick=()=>{choosePartner(x.dataset.team);sfx('tap');render()})}
   else el('<p class="sub">Win a gym to get a new Kmon.</p>');
-  [1,2].forEach(g=>{const open=ladderOpen(g),beat=battler.beat[g]||0;
+  const shown_=arenaGrade||gradeNow(),chips=el(`<div class="row chips" role="group" aria-label="Arena grade">${GRADES.map(n=>`<button type="button" data-arena="${n}" aria-pressed="${n===shown_}">Grade ${n}${ladderOpen(n)?'':' 🔒'}</button>`).join('')}</div>`);
+  chips.querySelectorAll('button').forEach(x=>x.onclick=()=>{arenaGrade=+x.dataset.arena;render()});
+  [shown_].forEach(g=>{const open=ladderOpen(g),beat=battler.beat[g]||0;
     el(`<h2>Grade ${g}${open?'':' 🔒'}</h2>`);
-    if(!open){el('<p>Finish grade 1 to open these.</p>');return}
+    if(!open){el(`<p>Finish grade ${g-1} to open these.</p>`);return}
+    if(beat<CHAMP){const u=gymUnits(g,beat)[0][0];el(`<p class="card">Next gym asks about <b>${units[u][0]}</b>. <a href="#lesson-${u}-0">Learn it first</a></p>`)}
     el(`<div class="badges" role="img" aria-label="${Math.min(beat,GYMS)} of ${GYMS} badges">${BADGES.map((_,n)=>badge(n,n<beat)).join('')}</div>`);
-    const row=el(`<div class="ladder">${LADDERS[g].map(([id],n)=>{const b=BEASTS[id],champ=n===CHAMP,ok=n<=beat||unlimited(),name=champ?'Champion':'Gym '+(n+1);return `<button type="button" data-fight="${g}-${n}" class="${champ?'boss':''}" ${ok?'':'disabled'} aria-label="${name}${ok?', '+b.name+(n<beat?', won':''):', locked'}">${beastIcon(id,ok?'':'dim')}<b>${name}</b><span>${n<beat?'✓ Won':ok?'Battle!':'🔒'}</span></button>`}).join('')}</div>`);
+    const row=el(`<div class="ladder">${LADDERS[g].map(([id],n)=>{const b=BEASTS[id],champ=n===CHAMP,ok=n<=beat||unlimited(),name=champ?'Champion':'Gym '+(n+1);const st=LADDERS[g][n][4]||0;return `<button type="button" data-fight="${g}-${n}" class="${champ?'boss':''}" ${ok?'':'disabled'} aria-label="${name}${ok?', '+kname(id,st)+(n<beat?', won':''):', locked'}">${beastIcon(id,ok?'':'dim',st)}<b>${name}</b><span>${n<beat?'✓ Won':ok?'Battle!':'🔒'}</span></button>`}).join('')}</div>`);
     row.querySelectorAll('[data-fight]').forEach(x=>x.onclick=()=>{location.hash='battle-'+x.dataset.fight});
     if(champion(g)){const again=el(`<button type="button">🎓 Watch my grade ${g} graduation</button>`);again.onclick=()=>graduate(g,true)}});
 }
 /* ---- one battle ---- */
 function fight(g,n){
   if(!battler.partner||!ladderOpen(g)||(n>(battler.beat[g]||0)&&!unlimited())){location.hash='battle';return}
-  const [foeId,foeHp,foeHit,where_]=LADDERS[g][n],foe=BEASTS[foeId],pal_=BEASTS[battler.partner],me=run;
+  const [foeId,baseHp,baseHit,where_,foeStage=0]=LADDERS[g][n],[foeHp,foeHit]=foeSize(g,n,bLevel())||[baseHp,baseHit],me=run,wasStage=myStage();
+  const foe={...BEASTS[foeId],name:kname(foeId,foeStage),boss:BEASTS[foeId].boss||n===CHAMP},pal_={...BEASTS[battler.partner],name:kname(battler.partner,wasStage)};
   let mine=maxHp(),theirs=foeHp,busy=false;
   const wait=ms=>new Promise(ok=>setTimeout(ok,calm.matches?30:ms));
   el(`<section><h1 class="tucked">${n===CHAMP?'Champion battle: '+foe.name:'Gym '+(n+1)+': '+foe.name}</h1></section>`);
   const AT={me:[230,372],foe:[665,268]},size={me:pal_.boss?.72:1,foe:foe.boss?.9:.82};
-  const stage=el(`<div class="duel arena3d"><svg viewBox="0 0 900 420" role="img" aria-label="${pal_.name} battles ${foe.name}"><g class="cam">${arenaArt(where_)}${platform(665,268,150,where_==='sky'?'#c5d0ff':'#ffe8a1')}${platform(230,372,190,where_==='sky'?'#c5d0ff':'#ffd8a8')}<rect class="dusk" x="-200" y="-200" width="1300" height="820" fill="#120828" opacity="0"/><g transform="translate(${AT.foe}) scale(${-size.foe} ${size.foe})"><g class="actor foe"><g class="tintme">${beast(foeId)}</g></g></g><g transform="translate(${AT.me}) scale(${size.me})"><g class="actor me"><g class="tintme">${beast(battler.partner)}</g></g></g><g class="magic"></g></g><g class="meters"></g><g class="banner"></g></svg></div>`);
+  const stage=el(`<div class="duel arena3d"><svg viewBox="0 0 900 420" role="img" aria-label="${pal_.name} battles ${foe.name}"><g class="cam">${arenaArt(where_)}${platform(665,268,150,where_==='sky'?'#c5d0ff':'#ffe8a1')}${platform(230,372,190,where_==='sky'?'#c5d0ff':'#ffd8a8')}<rect class="dusk" x="-200" y="-200" width="1300" height="820" fill="#120828" opacity="0"/><g transform="translate(${AT.foe}) scale(${-size.foe} ${size.foe})"><g class="actor foe"><g class="tintme">${beast(foeId,foeStage)}</g></g></g><g transform="translate(${AT.me}) scale(${size.me})"><g class="actor me"><g class="tintme">${beast(battler.partner)}</g></g></g><g class="magic"></g></g><g class="meters"></g><g class="banner"></g></svg></div>`);
   const svg=stage.firstChild,cam=svg.querySelector('.cam'),magic=svg.querySelector('.magic'),banner=svg.querySelector('.banner'),actor={me:svg.querySelector('.actor.me'),foe:svg.querySelector('.actor.foe')};
   const meter=(x,y,now,max,name,type,sub)=>{const k=Math.max(0,now/max);return `<g transform="translate(${x} ${y})">${rc(0,0,300,sub?84:66,'#fffdf7',18,4)}${ov(28,24,13,13,TYPES[type][1],2.600)}<text x="50" y="32" font-size="24" font-weight="900" fill="#212529">${name}</text><text x="284" y="31" font-size="18" font-weight="800" text-anchor="end" fill="#495057">${sub||''}</text>${rc(16,44,268,15,'#dee2e6',7,2.600)}<rect x="18" y="46" width="${264*k}" height="11" rx="5.500" fill="${k>.5?'#40c057':k>.22?'#fab005':'#fa5252'}"/>${sub?`<text x="284" y="78" font-size="17" font-weight="800" text-anchor="end" fill="#212529">${now} / ${max}</text>`:''}</g>`};
   let shown={me:mine,foe:theirs};
@@ -1882,10 +1900,13 @@ function fight(g,n){
   function end(won){
     if(me!==run)return;
     const before=bLevel(),first=won&&n===(battler.beat[g]||0);
-    if(won){battler.xp+=foe.boss?120:40;if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
+    if(won){battler.xp+=foe.boss?120:40+n*4;if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
     keepBattle();
-    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
+    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="evolve"></div><div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
     box.querySelector('.again').onclick=()=>render();
+    if(myStage()>wasStage){const now=myStage(),id=battler.partner,spot_=box.querySelector('.evolve');
+      spot_.innerHTML=`<p><b>What is this? ${pal_.name} is evolving!</b></p><div class="evolving">${beastIcon(id,'',wasStage)}</div>`;sfx('jingle');
+      setTimeout(()=>{if(me!==run)return;spot_.innerHTML=`<div class="evolving done">${beastIcon(id,'',now)}</div><h3>${pal_.name} evolved into ${kname(id,now)}!</h3>`;party('jingle')},calm.matches?0:2400)}
     if(bLevel()>before)teach(box.querySelector('.learn'));
     if(pal.sound)speak(won?'You won! Great job.':'Good try. Battle again.');
   }
@@ -1912,25 +1933,25 @@ function fight(g,n){
 const unitAt={};
 let pickOpen=false;
 function home(){
-  let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
-  const g=k===2?2:1,subject=g===2?'math':k===3?'english':COURSES.some(c=>c[0]===sub)?sub:'math';
+  const g=gradeNow(),subject=COURSES.some(c=>c[0]===sub&&c[2]===g)?sub:'math';
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
   el(`<section class="tucked"><h1>${course(mine[3])}</h1></section>`);
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const grades=el(`<div class="row chips" role="group" aria-label="Grade">${[1,2].map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
+  const grades=el(`<div class="row chips" role="group" aria-label="Grade">${GRADES.map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
   grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
-  if(g===1){const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===1).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
-    subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);set('kk-grade',1);render()})}
+  {const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===g).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
+    subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);render()})}
   const what=el(`<button type="button" class="pickwhat" aria-expanded="${pickOpen}">${mine[1]} · Grade ${g} ▾</button>`);
   what.onclick=()=>{pickOpen=!pickOpen;render()};
   view.querySelectorAll('.chips').forEach(c=>{c.hidden=!pickOpen;what.after(c)});
   const rows=[...view.querySelectorAll('.chips')];if(rows.length>1&&rows[0].getAttribute('aria-label')!=='Grade')rows[0].before(rows[1]);
-  if(pal.name&&g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
+  if(pal.name&&g>1&&!crew[g]&&graduated(g-1))el(`<a class="btn solid next" href="#helper">✨ Pick your new grade ${g} helper</a>`);
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
+  if(!earned(g)&&!localStorage.getItem('kk-checked'))el('<a class="btn next" href="#checkup">Find my grade</a>');
   // one unit on screen at a time, so a child is not faced with a wall of buttons
   const here=unitAt[subject+g]??Math.max(0,units_.indexOf(nx?nx[0]:units_[0]));
   [units_[here]].forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
@@ -1944,7 +1965,7 @@ function home(){
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
 const looks=p=>Object.fromEntries(['kind','skin','hair','name',...LOOK_KEYS].map(k=>[k,p[k]]));
 const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
-const gradeNow=()=>{try{return Math.min(2,+localStorage.getItem('kk-grade')||1)}catch(e){return 1}};
+const gradeNow=()=>{try{return Math.max(1,Math.min(TOP,+localStorage.getItem('kk-grade')||1))}catch(e){return 1}};
 const graduated=g=>earned(g)===gradeLessons(g).length;
 function portrait(p,extra){const mine=pal;pal=p;const art=tint(p.kind);pal=mine;return `<svg viewBox="0 -12 100 112" aria-hidden="true">${art}${extra||''}</svg>`}
 /* friend shops: a code carries only how the graduated helpers look, never a name */
@@ -2238,7 +2259,7 @@ function breakThings(){
 }
 /* repairs are questions from lessons already finished, or the one being worked on now */
 function repairLesson(){
-  const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=[...gradeLessons(1),...gradeLessons(2)].filter(starred);
+  const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=GRADES.flatMap(gradeLessons).filter(starred);
   return pick(current?[...known,current,current]:known);
 }
 let where='dining',spot=[430,430];
@@ -2510,7 +2531,7 @@ const keepStrip=()=>{try{localStorage.setItem('kk-strip',JSON.stringify(strip))}
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function cast(){
   const list=[];if(pal.name)list.push([pal.name,looks(pal)]);
-  [1,2].forEach(g=>{const c=crew[g];if(c&&!list.some(([n])=>n===c.name))list.push([c.name||'Friend',c])});
+  GRADES.forEach(g=>{const c=crew[g];if(c&&!list.some(([n])=>n===c.name))list.push([c.name||'Friend',c])});
   return [...list,['Dog',{kind:'dog'}],['Cat',{kind:'cat'}],['Girl',{kind:'girl'}],['Boy',{kind:'boy'}],['Robot',{kind:'robot'}]];
 }
 function wrap(t){const out=[''];t.split(' ').forEach(w=>{if((out.at(-1)+' '+w).trim().length>18)out.push(w.slice(0,18));else out[out.length-1]=(out.at(-1)+' '+w).trim()});return out.slice(0,4)}
@@ -2600,7 +2621,7 @@ function worksheets(){
 }
 function parentView(){
   el('<h1>For parents</h1>');el('<p>See how your child is doing, and try any problem yourself. You do not need to set anything up.</p>');
-  [1,2].forEach(g=>el(`<section class="card"><h2>Grade ${g}</h2><p>⭐ ${earned(g)} of ${gradeLessons(g).length} lesson stars</p><progress max="${gradeLessons(g).length}" value="${earned(g)}" aria-label="Grade ${g} stars"></progress></section>`));
+  GRADES.filter(g=>g<=Math.max(2,gradeNow())||earned(g)).forEach(g=>el(`<section class="card"><h2>Grade ${g}</h2><p>⭐ ${earned(g)} of ${gradeLessons(g).length} lesson stars</p><progress max="${gradeLessons(g).length}" value="${earned(g)}" aria-label="Grade ${g} stars"></progress></section>`));
   weakSpots();
   el('<div class="tiles"><a href="#report"><span aria-hidden="true">📊</span>Progress report</a><a href="#worksheets"><span aria-hidden="true">✏️</span>Print worksheets</a><a href="#teacher"><span aria-hidden="true">🔍</span>Problems and how to solve them</a><a href="#lesson-0-0"><span aria-hidden="true">✏️</span>Try a lesson</a><a href="#games"><span aria-hidden="true">🎮</span>Try the games</a></div>');
 }
@@ -2609,7 +2630,7 @@ function progressReport(){
   const tried=[];units.forEach((u,a)=>u[1].forEach((l,b)=>{const s=stats[a+'-'+b];if(s&&s[1])tried.push({name:l[0],where:course(a),href:`#lesson-${a}-${b}`,right:s[0],total:s[1],share:s[0]/s[1]})}));
   const print=el('<div class="row noprint"><button class="solid">Print for the teacher</button></div>');print.firstChild.onclick=()=>window.print();
   el(`<p class="onpaper">KumarKademy progress report · ${new Date().toLocaleDateString([], {year:'numeric',month:'long',day:'numeric'})}<br>Child's name: ______________________</p>`);
-  el(`<section class="card">${[1,2].map(g=>`<p><b>Grade ${g}:</b> ${earned(g)} of ${gradeLessons(g).length} lesson stars</p>`).join('')}</section>`);
+  el(`<section class="card">${GRADES.filter(g=>g===gradeNow()||earned(g)).map(g=>`<p><b>Grade ${g}:</b> ${earned(g)} of ${gradeLessons(g).length} lesson stars</p>`).join('')}</section>`);
   if(!tried.length){el('<p class="card">No answers yet. Try a lesson and your child\'s skills will show up here.</p>');return}
   const list=(title,rows,colour,empty)=>{el(`<h2>${title}</h2>`);const c=el('<section class="card"></section>');
     c.innerHTML=rows.length?rows.map(r=>`<p><a href="${r.href}"><b>${r.name}</b></a> <span class="small">${r.where}</span><br><span style="color:var(--${colour})">${r.right} of ${r.total} right</span></p>`).join(''):`<p>${empty}</p>`};
@@ -2627,7 +2648,7 @@ function teacherView(){
   });
 }
 function cafe(preview){
-  let friends=[1,2].filter(g=>graduated(g)&&crew[g]).map(g=>[g,crew[g]]);
+  let friends=GRADES.filter(g=>graduated(g)&&crew[g]).map(g=>[g,crew[g]]);
   if(preview)friends=[[1,looks(pal)]];
   const away=visiting;visiting=null;
   if(away)friends=away;
@@ -2974,7 +2995,7 @@ function render(){
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
-    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
+    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);if(courseOf(u)[2]<3)read.append(hear(l[2]));
     el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
     lessonRound(box,u,i,l);
   }else if(Q&&units[Q[1]]){
@@ -2987,7 +3008,7 @@ function render(){
     shop();
   }else if(h==='battle'){
     battle();
-  }else if(/^battle-[12]-[0-7]$/.test(h)){
+  }else if(/^battle-[1-8]-[0-7]$/.test(h)){
     fight(+h[7],+h[9]);
   }else if(h==='games'){
     hub();
@@ -3033,6 +3054,12 @@ function render(){
     worksheets();
   }else if(h==='strips'){
     kstrips();
+  }else if(h==='checkup'){
+    checkup();
+  }else if(h==='target'){
+    targetGame();
+  }else if(h==='spot'){
+    spotGame();
   }else if(h==='grown'){
     grownPage();
   }else if(h==='about'){

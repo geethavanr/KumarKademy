@@ -21,6 +21,11 @@
 
 - **People (28 Dec):** the boy and girl are drawn in the same flat, outlined style as the pets.
 
+## Grades 3 to 8 (30 Dec)
+- Math for grades 3 to 8 (126 lessons, `src/grades38.js`), following the Ontario 2020 topics. No coding strand yet. English stops at grade 1.
+- Kmons evolve at levels 5 and 10. Each grade has its own seven gyms and champion. Battle questions come first from lessons the child has tried; a higher grade's gym asks harder ones.
+- Find my grade (`#checkup`), Hit the target (`#target`), Zap the spot (`#spot`).
+
 ## Limits today
 - Progress is saved in the browser on one device. No accounts, no database.
 - Videos are placeholders. Everything spoken uses the recorded story voice (brighter for praise), with chimes for right answers, a soft boop for misses and a jingle for big moments. Sound can be turned off in the Menu.

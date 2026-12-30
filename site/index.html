@@ -153,7 +153,7 @@ header nav{align-items:center;margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.panel{border:4px solid #222;border-radius:8px;overflow:hidden;line-height:0;background:#fff}.panel.on{border-color:var(--accent);outline:3px solid var(--accent)}.panel>svg{width:100%;height:auto;touch-action:none;user-select:none}.panel .item{cursor:move}.panel .item.on{filter:drop-shadow(0 0 5px #fab005)}.panel .blink{animation:none}
 .striptitle,.tools input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}.tools .row{margin-top:12px}.tools .row>b{width:100%}.tools .row button{min-width:0;min-height:44px;font-size:15px}.tools .row button.ink{width:44px;border-radius:50%;border:2px solid #0004}.tools .row button.ink[aria-pressed="true"]{outline:3px solid var(--accent)}
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
-@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -459,7 +459,7 @@ function question(box,q,id,done,quiz,label){
     if(ok||quiz){over=true;const n=document.createElement('button');n.className='go-next';n.textContent=label||'Next question';box.append(n);n.onclick=done;autoNext(n,ok?1400:3500)}
   }});
   const choices_=[...box.querySelectorAll('.row button')];
-  if(choices_.some(wordy)){
+  if(!q.tip&&choices_.some(wordy)){
     const at=run,aloud=()=>readOut(q.say||q.q,choices_,()=>!over&&at===run);
     let h=[...box.querySelectorAll(':scope>button')].find(x=>x.textContent.includes('Hear it'));
     if(!h){h=document.createElement('button');box.querySelector('h3').after(h)}h.textContent='🔊 Hear it';h.onclick=()=>{clearRead();aloud()};
@@ -711,6 +711,297 @@ let voiceTurn=0,stopWait;
 const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
 /* [subject, name, grade, first unit, number of units] */
 const COURSES=[['math','Math',1,0,7],['math','Math',2,7,7],['english','English',1,14,7],['phonics','Phonics',1,21,2],['science','Science',1,23,2],['social','Social studies',1,25,2],['health','Health',1,27,2],['arts','Arts',1,29,2],['french','French',1,31,2]];
+/* grades 3 to 8 live in src/grades38.js; the build drops them in here */
+/* Math for grades 3 to 8. Seven units a grade (one for each gym), three lessons a unit.
+   A lesson is [title, video description, reading, hook, show, try, question maker(level 0,1,2)].
+   Every question carries its own tip, shown when a child misses it. */
+const MATH38=(()=>{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+const lv=L=>L===undefined?R(0,2):L,S=(L,a,b,c)=>[a,b,c][lv(L)],T=(L,...f)=>f[Math.min(f.length-1,Math.floor((lv(L)+.5)*f.length/3))]();
+const N=n=>n.toLocaleString('en-CA'),I=n=>n<0?'−'+(-n):String(n),D=(x,p=3)=>String(+x.toFixed(p)),money=x=>'$'+x.toFixed(2);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const F=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return d===1?I(n):I(n)+'/'+d};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* right answer, likely mistakes, and how to work it out */
+const Q=(q,a,wrong,tip)=>{a=String(a);const set=[...new Set(wrong.map(String))].filter(w=>w!==a&&!w.startsWith('-')&&!/NaN|undefined|Infinity/.test(w));
+  const c=mix(set).slice(0,2),m=/^([^\d−-]*)([−-]?[\d,]*\.?\d+)([^\d]*)$/.exec(a);
+  for(let k=1;c.length<2&&k<40;k++){if(!m){break}const text=m[2].replace(/,/g,'').replace('−','-'),dp=(text.split('.')[1]||'').length,step=dp?10**-dp:1,v=+text+(k%2?1:-1)*Math.ceil(k/2)*step;
+    if(v<0&&+text>=0)continue;let out=dp?v.toFixed(dp):m[2].includes(',')?N(v):String(v);out=m[1]+out.replace('-','−')+m[3];if(out!==a&&!c.includes(out))c.push(out)}
+  return {q,a,c:mix([a,...c]),tip}};
+const NAMES=['Maya','Sam','Ali','Zoe','Leo','Ana','Priya','Omar','Mei','Noah'];
+const place=(n,p)=>Math.floor(n/p)%10;
+const rounding=(n,p)=>Math.round(n/p)*p;
+/* ---------- shared makers ---------- */
+const readPlace=(digits)=>L=>{const n=R(10**(digits-1),10**digits-1),i=R(1,digits-1),p=10**i,d=place(n,p),names=['ones','tens','hundreds','thousands','ten thousands','hundred thousands','millions','ten millions','hundred millions'];
+  return T(L,()=>Q(`What digit is in the ${names[i]} place of ${N(n)}?`,d,[place(n,p*10),place(n,p/10),(d+1)%10],`Count places from the right: ${names.slice(0,i+1).join(', ')}.`),
+    ()=>Q(`In ${N(n)}, what is the value of the digit in the ${names[i]} place?`,N(d*p),[N(d),N(d*p*10),N(d*p/10),N((d+1)*p)],`That digit is ${d}, and it sits in the ${names[i]} place, so it is worth ${d} × ${N(p)}.`),
+    ()=>Q(`Which number is ${N(p)} more than ${N(n)}?`,N(n+p),[N(n+p*10),N(n+p/10),N(n-p)],`Only the ${names[i]} place goes up by one (watch for a carry).`))};
+const rounder=(digits,places)=>L=>{const p=places[Math.min(places.length-1,lv(L))],n=R(10**(digits-1),10**digits-1),a=rounding(n,p);
+  return Q(`Round ${N(n)} to the nearest ${N(p)}.`,N(a),[N(a+p),N(a-p),N(rounding(n,p*10)),N(rounding(n,p/10||1))],`Look at the digit just right of the ${N(p)}s place. 5 or more rounds up, 4 or less stays.`)};
+const addSub=(lo,hi)=>L=>{const a=R(lo,hi),b=R(lo,a);
+  return T(L,()=>Q(`${N(a)} + ${N(b)} = ?`,N(a+b),[N(a+b+10),N(a+b-10),N(a+b+100),N(a+b-1)],'Line the numbers up by place. Add from the ones and carry when you pass 9.'),
+    ()=>Q(`${N(a+b)} − ${N(b)} = ?`,N(a),[N(a+10),N(a-10),N(a+100),N(a+1)],'Subtract from the ones. Regroup from the next place when the top digit is smaller.'),
+    ()=>{const who=P(NAMES),c=R(lo,hi);return Q(`${who} had ${N(a+b)} points, spent ${N(b)}, then earned ${N(c)}. How many points now?`,N(a+c),[N(a+b+c),N(a-c),N(a+c+10),N(a+b-c)],`Do it in order: ${N(a+b)} − ${N(b)} = ${N(a)}, then add ${N(c)}.`)})};
+const perim=(unit,hi)=>L=>{const w=R(3,hi),h=R(2,hi);
+  return T(L,()=>Q(`A rectangle is ${w} ${unit} by ${h} ${unit}. What is its perimeter?`,`${2*(w+h)} ${unit}`,[`${w+h} ${unit}`,`${w*h} ${unit}`,`${2*w+h} ${unit}`],`Perimeter goes all the way around: ${w} + ${h} + ${w} + ${h}.`),
+    ()=>Q(`A rectangle is ${w} ${unit} by ${h} ${unit}. What is its area?`,`${w*h} ${unit}²`,[`${2*(w+h)} ${unit}²`,`${w+h} ${unit}²`,`${w*(h+1)} ${unit}²`],`Area counts the squares inside: ${w} × ${h}.`),
+    ()=>Q(`A rectangle has an area of ${w*h} ${unit}² and one side of ${w} ${unit}. What is its perimeter?`,`${2*(w+h)} ${unit}`,[`${w+h} ${unit}`,`${h} ${unit}`,`${w*h-w} ${unit}`],`First find the other side: ${w*h} ÷ ${w} = ${h}. Then add all four sides.`))};
+const lineRule=(maxM,neg)=>L=>{const m=R(2,maxM),b=neg?R(-9,9):R(1,9),t=n=>m*n+b,rule=`${m}n ${b<0?'− '+(-b):'+ '+b}`;
+  return T(L,()=>Q(`A pattern goes ${[1,2,3,4].map(n=>I(t(n))).join(', ')}, ... What comes next?`,I(t(5)),[I(t(5)+m),I(t(5)-1),I(t(4)+1)],`Each step goes up by ${m}.`),
+    ()=>{const k=R(10,30);return Q(`A pattern rule is ${rule}. What is term number ${k}?`,I(t(k)),[I(m+k+b),I(m*k),I(m*(k+b))],`Put ${k} in for n: ${m} × ${k}, then ${b<0?'take away '+(-b):'add '+b}.`)},
+    ()=>Q(`Which rule makes ${[1,2,3].map(n=>I(t(n))).join(', ')}, ...?`,rule,[`${m+1}n ${b<0?'− '+(-b):'+ '+b}`,`${m}n + ${b+m}`,`n + ${m}`],`It grows by ${m}, so it starts with ${m}n. Check term 1.`))};
+const solve=(hi,neg)=>L=>{const x=neg?R(-hi,hi)||3:R(2,hi),a=R(2,9),b=R(1,20);
+  return T(L,()=>Q(`Solve: x + ${b} = ${I(x+b)}`,`x = ${I(x)}`,[`x = ${I(x+2*b)}`,`x = ${I(x+1)}`,`x = ${I(x-1)}`],`Undo the + ${b} by taking ${b} from both sides.`),
+    ()=>Q(`Solve: ${a}x = ${I(a*x)}`,`x = ${I(x)}`,[`x = ${I(a*x-a)}`,`x = ${I(x+a)}`,`x = ${I(x+1)}`],`Undo × ${a} by dividing both sides by ${a}.`),
+    ()=>Q(`Solve: ${a}x + ${b} = ${I(a*x+b)}`,`x = ${I(x)}`,[`x = ${I(x+b)}`,`x = ${I(Math.round((a*x+2*b)/a))}`,`x = ${I(x+1)}`],`First take away ${b}, then divide by ${a}.`))};
+const stats3=(n,hi)=>L=>{const k=n,mean=R(8,hi),list=[];let sum=0;for(let i=0;i<k-1;i++){const v=mean+R(-6,6);list.push(v);sum+=v}let last=mean*k-sum;if(last<1){return stats3(n,hi)(L)}list.push(last);
+  const sorted=[...list].sort((a,b)=>a-b),mode=P(list);const withMode=mix([...list.slice(0,k-1),list[0]]);
+  const count=v=>withMode.filter(x=>x===v).length,top=Math.max(...withMode.map(count)),modes=[...new Set(withMode.filter(v=>count(v)===top))];
+  return T(L,()=>modes.length===1?Q(`What is the mode of ${withMode.join(', ')}?`,modes[0],[sorted[0],sorted[k-1],modes[0]+1],'The mode is the value that shows up most often.'):Q(`What is the range of ${list.join(', ')}?`,sorted[k-1]-sorted[0],[sorted[k-1],sorted[0],sorted[k-1]-sorted[0]+2],'Range is biggest minus smallest.'),
+    ()=>Q(`What is the median of ${list.join(', ')}?`,sorted[(k-1)/2],[list[(k-1)/2],mean+2,sorted[0],sorted[k-1]],`Put them in order first: ${sorted.join(', ')}. The median is in the middle.`),
+    ()=>Q(`What is the mean of ${list.join(', ')}?`,mean,[sorted[(k-1)/2]+1,mean+2,mean-2,sorted[k-1]-sorted[0]],`Add them all (${mean*k}) and divide by how many there are (${k}).`))};
+const chance=L=>{const red=R(1,6),blue=R(2,7),green=R(1,5),tot=red+blue+green;
+  return T(L,()=>Q(`A bag has ${red} red and ${blue} blue marbles. What is the chance of picking red?`,F(red,red+blue),[F(red,blue),F(blue,red+blue),F(1,2),F(1,red+blue)],`Chance = how many red ÷ how many in all (${red+blue}).`),
+    ()=>Q(`A bag has ${red} red, ${blue} blue and ${green} green. What is the chance of NOT picking green?`,F(red+blue,tot),[F(green,tot),F(red,tot),F(red+blue,green),F(1,2)],`Count the marbles that are not green: ${red+blue} out of ${tot}.`),
+    ()=>{const t=tot*R(5,12);return Q(`A bag has ${red} red marbles out of ${tot}. You pick, put it back, and repeat ${t} times. About how many reds do you expect?`,red*t/tot,[t/tot,t-red*t/tot,red*t/tot+red],`${F(red,tot)} of ${t} picks.`)})};
+const change=(hi,cents)=>L=>{const price=cents?R(105,hi*100-5)/100:R(2,hi-1),p=Math.round(price*20)/20,pay=[5,10,20,50,100].find(v=>v>p+.5)||100;
+  return T(L,()=>Q(`A book costs ${money(p)}. You pay ${money(pay)}. How much change?`,money(pay-p),[money(pay-p+1),money(pay-p-1),money(pay-p+.1)],`Count up from ${money(p)} to ${money(pay)}.`),
+    ()=>{const k=R(2,5);return Q(`Stickers cost ${money(p)} each. What do ${k} cost?`,money(p*k),[money(p+k),money(p*(k-1)),money(p*k+1)],`${k} groups of ${money(p)}.`)},
+    ()=>{const k=R(3,8),one=R(3,20)*5/100+1,deal=Math.round((one*k-R(1,3)*.5)*100)/100;return Q(`One juice is ${money(one)}. A pack of ${k} is ${money(deal)}. How much do you save with the pack?`,money(one*k-deal),[money(deal-one),money(one*k-deal+.5),money(one)],`${k} singles cost ${money(one*k)}. Take away the pack price.`)})};
+const fracOf=L=>{const d=P(S(L,[2,3,4],[3,4,5,6],[5,6,8,10])),n=R(1,d-1),each=R(2,S(L,5,9,12)),all=d*each;
+  return Q(`What is ${n}/${d} of ${all}?`,n*each,[each,all-n*each,all-n,n*each+each],`Split ${all} into ${d} equal groups (${each} each), then take ${n} of them.`)};
+const sameFrac=L=>{const d=P([2,3,4,5,6]),n=R(1,d-1),k=R(2,S(L,3,4,6));
+  return T(L,()=>Q(`Which fraction equals ${n}/${d}?`,`${n*k}/${d*k}`,[`${n+k}/${d+k}`,`${n*k}/${d+k}`,`${n}/${d*k}`],`Multiply top and bottom by the same number (${k}).`),
+    ()=>Q(`${n}/${d} = ?/${d*k}`,n*k,[n,n+k,k,d*k-n],`The bottom was multiplied by ${k}, so the top is too.`),
+    ()=>Q(`Write ${n*k}/${d*k} in simplest form.`,F(n,d),[`${n*k-1}/${d*k-1}`,F(n+1,d+1),F(n,d+1),F(n*k,d)],'Divide top and bottom by the biggest number that goes into both.'))};
+const compareFrac=L=>{let a,b,c,d;do{b=P([2,3,4,5,6,8]);d=S(L,b,P([2,3,4,5,6,8]),P([3,4,5,6,8,10,12]));a=R(1,b-1);c=R(1,d-1)}while(a*d===c*b);
+  const big=a*d>c*b?`${a}/${b}`:`${c}/${d}`,small=a*d>c*b?`${c}/${d}`:`${a}/${b}`;
+  return Q(`Which is bigger: ${a}/${b} or ${c}/${d}?`,big,[small,'They are equal'],b===d?'Same size pieces, so more pieces is bigger.':`Change both to the same bottom number (${b*d/gcd(b,d)}), then compare tops.`)};
+const addFrac=(unlike,takeAway=true)=>L=>{let b=P([4,5,6,8,10]),d=unlike?P([2,3,4,5,6,8]):b,a=R(1,b-1),c=R(1,d-1);if(unlike&&b===d)d=b===6?4:6,c=R(1,d-1);
+  const plus=!takeAway||lv(L)<2||a*d===c*b;if(!plus&&a*d<c*b){[a,c]=[c,a];[b,d]=[d,b]}const l=b*d/gcd(b,d),x=a*l/b,y=c*l/d,ans=plus?x+y:x-y;
+  return Q(`${a}/${b} ${plus?'+':'−'} ${c}/${d} = ?`,F(ans,l),[F(plus?a+c:Math.abs(a-c)||1,plus?b+d:b),F(ans+1,l),F(plus?x+y:x+y,l*2),F(Math.max(1,ans-1),l)],unlike?`Make the bottoms match (${l}): ${x}/${l} and ${y}/${l}. Then ${plus?'add':'subtract'} the tops.`:`The pieces are the same size, so only the tops change. The bottom stays ${b}.`)};
+const unitsConv=list=>L=>{const [big,small,k]=P(list),v=R(2,S(L,9,20,40));
+  return T(L,()=>Q(`${v} ${big} = how many ${small}?`,N(v*k),[N(v*k*10),N(v*k/10),N(v+k)],`1 ${big} is ${N(k)} ${small}, so multiply by ${N(k)}.`),
+    ()=>Q(`${N(v*k)} ${small} = how many ${big}?`,v,[v*10,v*k-k,v+1],`Divide by ${N(k)}.`),
+    ()=>{const e=R(1,k-1);return Q(`${v} ${big} and ${N(e)} ${small} = how many ${small}?`,N(v*k+e),[N(v+e),N(v*k*10+e),N(v*k-e)],`Change the ${big} first (${N(v*k)}), then add ${N(e)}.`)})};
+const angles=L=>{const a=R(3,S(L,14,16,12))*5;
+  return T(L,()=>Q(`Two angles make a straight line. One is ${a}°. What is the other?`,`${180-a}°`,[`${90-a>0?90-a:a+10}°`,`${360-a}°`,`${180+a}°`],'A straight line is 180°.'),
+    ()=>{const b=R(4,16)*5;return Q(`A triangle has angles of ${a}° and ${b}°. What is the third?`,`${180-a-b}°`,[`${360-a-b}°`,`${a+b}°`,`${180-a}°`],'The three angles of a triangle add to 180°.')},
+    ()=>{const b=R(10,20)*5,c=R(10,20)*5;return Q(`A four-sided shape has angles of ${a+40}°, ${b}° and ${c}°. What is the fourth?`,`${320-a-b-c}°`,[`${180-a}°`,`${a+b}°`,`${360-a}°`],'The four angles of a quadrilateral add to 360°.')})};
+const coords=(neg)=>L=>{const nz=()=>neg?(R(0,1)?-1:1)*R(1,9):R(1,9),x=nz(),y=nz(),pt=(a,b)=>`(${I(a)}, ${I(b)})`,a=R(1,6),b=R(1,6);
+  return T(L,()=>Q(`Start at (0, 0). Go ${Math.abs(x)} ${x<0?'left':'right'} and ${Math.abs(y)} ${y<0?'down':'up'}. Where are you?`,pt(x,y),[pt(y,x),pt(-x,y),pt(x,-y),pt(x+1,y)],'Across comes first (x), then up or down (y).'),
+    ()=>Q(`Point ${pt(x,y)} moves ${a} right and ${b} up. Where is it now?`,pt(x+a,y+b),[pt(x+b,y+a),pt(x-a,y-b),pt(x+a,y-b)],`Add ${a} to x and ${b} to y.`),
+    ()=>neg?Q(`Reflect ${pt(x||2,y||3)} in the x-axis. Where does it land?`,pt(x||2,-(y||3)),[pt(-(x||2),y||3),pt(-(x||2),-(y||3)),pt(y||3,x||2)],'Flipping over the x-axis changes only the sign of y.'):Q(`How far is it from ${pt(x,y)} to ${pt(x+a,y)}?`,a,[a+1,x+a,a+y],'Only x changed, so subtract the x values.'))};
+const ops=(neg)=>L=>{const a=R(2,9),b=R(2,9),c=R(2,9);
+  return T(L,()=>Q(`${a} + ${b} × ${c} = ?`,a+b*c,[(a+b)*c,a*b+c,a+b+c],'Multiply before you add.'),
+    ()=>Q(`(${a} + ${b}) × ${c} − ${a} = ?`,I((a+b)*c-a),[I(a+b*c-a),I((a+b)*(c-a)),I((a+b)*c)],'Brackets first, then multiply, then subtract.'),
+    ()=>{const d=R(2,5),e=d*R(2,6);return Q(`${e} ÷ ${d} + ${a}² − ${b} = ?`,I(e/d+a*a-b),[I(e/d+2*a-b),I(Math.round(e/(d+a*a))-b),I(e/d+a*a+b)],`Powers first (${a}² = ${a*a}), then divide, then add and subtract.`)})};
+const decAdd=(dp)=>L=>{const k=10**dp,a=R(k,S(L,10,50,200)*k)/k,b=R(1,S(L,9,30,99)*k)/k,x=Math.max(a,b),y=Math.min(a,b);
+  return T(L,()=>Q(`${x.toFixed(dp)} + ${y.toFixed(dp)} = ?`,D(x+y),[D(x+y+1/k*10),D(x+y-1),D(x+y/10)],'Line up the decimal points, then add.'),
+    ()=>Q(`${x.toFixed(dp)} − ${y.toFixed(dp)} = ?`,D(x-y),[D(x-y+1),D(x+y),D(x-y+1/k*10)],'Line up the decimal points. Fill gaps with zeros, then subtract.'),
+    ()=>Q(`Which is the greatest: ${D(x/100+.5)}, ${D(x/100+.45,3)}, or ${D(x/100+.405,3)}?`,D(x/100+.5),[D(x/100+.45,3),D(x/100+.405,3)],'Compare tenths first, then hundredths. More digits does not mean bigger.'))};
+const percent=L=>{const p=P(S(L,[50,10,25],[20,75,5,30],[15,35,60,80])),n=R(2,12)*S(L,20,40,60);
+  return T(L,()=>Q(`What is ${p}% of ${n}?`,D(n*p/100),[D(n/p,1),D(n-p),D(n*p/10)],`${p}% means ${p} out of every 100: ${n} × ${D(p/100)}.`),
+    ()=>Q(`A $${n} jacket is ${p}% off. What is the sale price?`,money(n-n*p/100),[money(n*p/100),money(n-p),money(n+n*p/100)],`Take off ${p}% of $${n}, which is ${money(n*p/100)}.`),
+    ()=>Q(`${D(n*p/100)} is what percent of ${n}?`,`${p}%`,[`${100-p}%`,`${D(n*p/100)}%`,`${p+10}%`],`Divide the part by the whole, then × 100.`))};
+const ratio=L=>{const a=R(2,7);let b=R(2,9);if(a===b)b++;const k=R(2,S(L,4,8,12));
+  return T(L,()=>Q(`There are ${a*k} cats and ${b*k} dogs. What is the ratio of cats to dogs in simplest form?`,`${a/gcd(a,b)} : ${b/gcd(a,b)}`,[`${b/gcd(a,b)} : ${a/gcd(a,b)}`,`${a*k} : ${(a+b)*k}`,`${a+1} : ${b+1}`],'Divide both numbers by their biggest common factor. Keep the order.'),
+    ()=>Q(`A recipe uses ${a} cups of flour for ${b} cups of milk. How much flour goes with ${b*k} cups of milk?`,a*k,[a+b*k-b,b*k,a*k+a],`The milk was multiplied by ${k}, so multiply the flour by ${k}.`),
+    ()=>{const km=R(4,12)*5,h=R(2,6);return Q(`A bike goes ${km*h} km in ${h} hours. At that speed, how far in ${h+k} hours?`,`${km*(h+k)} km`,[`${km*h+k} km`,`${km*k} km`,`${km*(h+k)+km} km`],`Find one hour first: ${km*h} ÷ ${h} = ${km} km.`)})};
+const integers=L=>{const a=R(2,S(L,9,15,20)),b=R(2,S(L,9,15,20)),m=R(2,9),n=R(2,9);
+  return T(L,()=>Q(`${I(-a)} + ${b} = ?`,I(b-a),[I(a+b),I(-a-b),I(a-b)],`Start at ${I(-a)} on a number line and move ${b} to the right.`),
+    ()=>Q(`${I(a)} − (${I(-b)}) = ?`,I(a+b),[I(a-b),I(b-a),I(-a-b)],'Taking away a negative is the same as adding.'),
+    ()=>{const s=P([-1,1]);return Q(`${I(-m)} × ${I(s*n)} = ?`,I(-m*s*n),[I(m*s*n),I(-m+s*n),I(-m*s*n+m)],'Same signs give a positive. Different signs give a negative.')})};
+const prism=L=>{const a=R(2,S(L,6,9,12)),b=R(2,8),c=R(2,8);
+  return T(L,()=>Q(`A box is ${a} cm by ${b} cm by ${c} cm. What is its volume?`,`${a*b*c} cm³`,[`${a+b+c} cm³`,`${a*b} cm³`,`${2*(a*b+a*c+b*c)} cm³`],'Volume = length × width × height.'),
+    ()=>Q(`What is the surface area of a box ${a} cm by ${b} cm by ${c} cm?`,`${2*(a*b+a*c+b*c)} cm²`,[`${a*b+a*c+b*c} cm²`,`${a*b*c} cm²`,`${6*a*b} cm²`],`Three different faces, two of each: 2 × (${a*b} + ${a*c} + ${b*c}).`),
+    ()=>Q(`A box holds ${a*b*c} cm³. Its base is ${a} cm by ${b} cm. How tall is it?`,`${c} cm`,[`${a*b*c-a*b} cm`,`${c*a} cm`,`${c+1} cm`],`Divide the volume by the base area (${a*b}).`))};
+const interest=L=>{const p=R(2,20)*100,rate=R(2,8),t=R(2,5);
+  return T(L,()=>Q(`You save $${N(p)} at ${rate}% simple interest a year. How much interest after 1 year?`,money(p*rate/100),[money(p*rate),money(p*rate/1000),money(p+rate)],`${rate}% of $${N(p)}.`),
+    ()=>Q(`You borrow $${N(p)} at ${rate}% simple interest a year. How much do you pay back after ${t} years?`,money(p+p*rate*t/100),[money(p*rate*t/100),money(p+p*rate/100),money(p*(1+rate*t))],`Interest = ${money(p*rate/100)} a year × ${t}. Add it to what you borrowed.`),
+    ()=>{const fee=R(2,9)*5,low=p*rate/100,other=p*(rate-1)/100+fee;return Q(`Borrow $${N(p)} for a year. Loan A: ${rate}% interest. Loan B: ${rate-1}% interest plus a $${fee} fee. Which costs less?`,low<other?'Loan A':low>other?'Loan B':'Same cost',['Loan A','Loan B','Same cost'],`A costs ${money(low)}. B costs ${money(other)}.`)})};
+/* ---------- the six grades ---------- */
+const u=(name,...lessons)=>[name,lessons];
+const l=(title,video,read,hook,show,tryIt,gen)=>[title,video,read,hook,show,tryIt,gen];
+const grade3=[
+u('Numbers to 1,000',
+ l('Hundreds, tens, ones','Building three-digit numbers with blocks.','In 352, the 3 means 300, the 5 means 50 and the 2 means 2.','A vault needs a three-digit code.','Build the number with flats, rods and cubes.','What is the 7 worth in 476?',readPlace(3)),
+ l('Rounding','Finding the closest ten or hundred.','Round to the closest ten or hundred. Halfway goes up.','About how many people are at the game?','Jump to the nearer end of a number line.','Round 364 to the nearest ten.',rounder(3,[10,10,100])),
+ l('Order and compare','Lining up numbers from smallest to biggest.','Compare hundreds first, then tens, then ones.','Who scored the most?','Stack the digits and compare from the left.','Which is greater, 409 or 490?',L=>{const d=S(L,50,20,9),a=R(120,880),list=mix([a,a+R(1,d),a-R(1,d)]),big=P([true,false]),v=big?Math.max(...list):Math.min(...list);return Q(`Which is the ${big?'greatest':'smallest'}: ${list.join(', ')}?`,v,list.filter(x=>x!==v),'Compare hundreds, then tens, then ones.')})),
+u('Add and subtract',
+ l('Adding big numbers','Carrying through tens and hundreds.','Add the ones, then tens, then hundreds. Carry ten of a kind to the next place.','Two schools are collecting cans.','Add column by column with blocks.','248 + 175',addSub(100,450)),
+ l('Mental math','Making friendly numbers.','To add 199, add 200 and take away 1.','Can you beat a calculator?','Jump by a round number, then adjust.','356 + 99',L=>{const a=R(120,600),k=S(L,P([10,100]),P([99,101]),P([199,198,205])),up=P([true,true,false]);return Q(`${a+(up?0:k)} ${up?'+':'−'} ${k} = ?`,up?a+k:a,[up?a+k+2:a+2,up?a+k-10:a-10,up?a+k+100:a+100],'Use a round number that is close, then fix the little bit left over.')}),
+ l('Money and change','Counting change at a shop.','Change is what you paid minus the price.','You buy a kite with a ten dollar bill.','Count up from the price.','$10.00 − $6.75',change(10,true))),
+u('Multiply',
+ l('Equal groups','Arrays of cupcakes.','3 × 4 means 3 groups of 4.','A tray has 3 rows of 4 cupcakes.','Draw the rows and count by fours.','5 × 6',L=>{const a=R(2,S(L,4,6,9)),b=R(2,S(L,5,8,10));return T(L,()=>Q(`${a} groups of ${b} is?`,a*b,[a+b,a*b+b,a*b-a],`Add ${b}, ${a} times.`),()=>Q(`${a} × ${b} = ?`,a*b,[a+b,a*(b+1),a*(b-1)],`${a} rows of ${b}.`),()=>Q(`${a} × ? = ${a*b}`,b,[a*b-a,b+1,b-1],`Count by ${a}s until you reach ${a*b}.`))}),
+ l('Facts to 10 × 10','Tricks for the times tables.','Use facts you know: 6 × 7 is 5 × 7 and one more 7.','Which fact is the trickiest?','Break an array in two.','8 × 7',L=>{const a=R(S(L,2,4,6),S(L,5,8,10)),b=R(S(L,2,4,6),10);return Q(`${a} × ${b} = ?`,a*b,[a*b+a,a*b-b,a*b+10,(a+1)*(b-1)],`Break it up: ${a} × 5 = ${a*5}, then add ${a} × ${b-5<0?0:b-5}${b<5?' (or count by '+a+')':''}.`)}),
+ l('Multiply stories','Picking the right operation.','Equal groups mean multiply.','Every car has 4 wheels.','Draw the groups.','6 bags with 3 apples each',L=>{const a=R(3,9),b=R(2,S(L,5,8,9)),c=R(2,9),who=P(NAMES);return T(L,()=>Q(`${who} has ${a} bags with ${b} marbles each. How many marbles?`,a*b,[a+b,a*b+a,a*b-b],`${a} groups of ${b}.`),()=>Q(`${a} spiders have how many legs?`,a*8,[a*6,a+8,a*8-8],'Each spider has 8 legs.'),()=>Q(`${who} buys ${a} packs of ${b} cards and gives away ${c}. How many are left?`,I(a*b-c),[a*b+c,a*b,a+b-c],`First ${a} × ${b} = ${a*b}. Then take away ${c}.`))})),
+u('Divide',
+ l('Sharing equally','Sharing pizza slices.','12 ÷ 3 means share 12 into 3 equal groups.','Three friends and twelve slices.','Deal them out one at a time.','20 ÷ 4',L=>{const d=R(2,S(L,4,6,9)),q=R(2,S(L,5,8,10));return T(L,()=>Q(`Share ${d*q} stickers among ${d} friends. How many each?`,q,[d*q-d,q+1,d],`Deal them out: ${d} × ${q} = ${d*q}.`),()=>Q(`${d*q} ÷ ${d} = ?`,q,[q+1,q-1,d*q-d],`What times ${d} makes ${d*q}?`),()=>Q(`${d*q} apples go in bags of ${d}. How many bags?`,q,[d*q-d,q+d,q-1],`Count by ${d}s up to ${d*q}.`))}),
+ l('Fact families','Multiplication and division are partners.','If 4 × 5 = 20 then 20 ÷ 5 = 4.','One picture, four facts.','Flip the array.','7 × ? = 42',L=>{const a=R(2,9),b=R(S(L,2,3,5),10);return T(L,()=>Q(`${a} × ${b} = ${a*b}, so ${a*b} ÷ ${a} = ?`,b,[a,a*b,b+1],'Division undoes multiplication.'),()=>Q(`? ÷ ${a} = ${b}`,a*b,[a+b,a*b+a,b],`Multiply ${b} × ${a}.`),()=>Q(`${a*b} ÷ ? = ${b}`,a,[b===a?a+1:b,a+2,a*b-b],`What times ${b} makes ${a*b}?`))}),
+ l('Remainders','When sharing does not come out even.','Some are left over. That is the remainder.','17 socks, 5 drawers.','Share, then count what is left.','17 ÷ 5',L=>{const d=R(2,S(L,4,5,8)),q=R(2,S(L,4,7,9)),r=R(1,d-1),n=d*q+r;return T(L,()=>Q(`${n} ÷ ${d} leaves what remainder?`,r,[r+1,r-1,d-r===r?d:d-r],`${d} × ${q} = ${d*q}, and ${n} − ${d*q} is left.`),()=>Q(`${n} ÷ ${d} = ?`,`${q} R${r}`,[`${q+1} R${r}`,`${q} R${r+1}`,`${q-1} R${r}`],`${d} × ${q} = ${d*q} with ${r} left.`),()=>Q(`${n} kids ride in vans that hold ${d}. How many vans are needed?`,q+1,[q,r,q+2],`${q} full vans still leaves ${r} kids, so one more van.`))})),
+u('Fractions',
+ l('Parts of a whole','Cutting a pizza fairly.','The bottom number is how many equal parts. The top is how many you have.','Who got the bigger slice?','Fold paper into equal parts.','Name 3 of 8 slices',L=>{const d=P(S(L,[2,3,4],[5,6,8],[8,10,12])),n=R(1,d-1);return T(L,()=>Q(`A pizza has ${d} equal slices. You eat ${n}. What fraction did you eat?`,`${n}/${d}`,[`${d}/${n}`,`${n}/${d-n||d+1}`,`${d-n}/${d}`],'Eaten slices go on top, all slices on the bottom.'),()=>Q(`A pizza has ${d} equal slices. You eat ${n}. What fraction is left?`,`${d-n}/${d}`,[`${n}/${d}`,`${d}/${d-n}`,`${d-n}/${n}`],`${d} − ${n} slices are left, out of ${d}.`),()=>Q(`How many ${d===2?'halves':d===3?'thirds':d===4?'quarters':d+'ths'} make 2 wholes?`,2*d,[d,d+2,2*d-1],`One whole takes ${d}.`))}),
+ l('Fraction of a group','Finding a quarter of the team.','To find 1/4 of 12, split 12 into 4 equal groups.','Half the class likes soccer.','Circle equal groups.','1/3 of 15',fracOf),
+ l('Compare fractions','Which piece is bigger?','With the same bottom number, the bigger top wins.','Would you rather have 1/3 or 1/8?','Lay fraction strips side by side.','2/5 or 4/5',L=>{const d=R(3,10);let a=R(1,d-1),b=R(1,d-1);if(a===b)b=a%(d-1)+1;return T(L,()=>Q(`Which is bigger: ${a}/${d} or ${b}/${d}?`,`${Math.max(a,b)}/${d}`,[`${Math.min(a,b)}/${d}`,'They are equal'],'Same size pieces, so more pieces wins.'),()=>{const x=R(2,5),y=x+R(1,5);return Q(`Which is bigger: 1/${x} or 1/${y}?`,`1/${x}`,[`1/${y}`,'They are equal'],'More pieces means each piece is smaller.')},()=>Q('Which equals one whole?',`${d}/${d}`,[`1/${d}`,`${d-1}/${d}`,`${d}/1`],'All the pieces make the whole.'))})),
+u('Shapes and measuring',
+ l('Perimeter','Walking around a garden.','Perimeter is the distance all the way around.','How much fence does the garden need?','Trace and add each side.','A 5 m by 3 m garden',perim('m',12)),
+ l('Length and units','Centimetres and metres.','100 cm make 1 m.','How tall are you?','Line up a metre stick.','3 m in cm',unitsConv([['m','cm',100]])),
+ l('Telling time','Reading clocks and elapsed time.','An hour has 60 minutes.','The movie starts at 2:15.','Jump forward on a clock face.','3:40 plus 25 minutes',L=>{const h=R(1,10),m=R(0,S(L,6,9,11))*5,add=S(L,P([10,15,30]),P([25,40,45]),P([50,65,80])),t=x=>{const hh=Math.floor(x/60);return ((hh-1)%12+1)+':'+String(x%60).padStart(2,'0')},s=h*60+m;return Q(`It is ${t(s)}. What time will it be in ${add} minutes?`,t(s+add),[t(s+add+60),t(s+add-10),t(s+add+10)],'Jump to the next hour first, then add what is left.')})),
+u('Data and patterns',
+ l('Growing patterns','What changes each step?','Find how much it grows by.','A tower gets taller every day.','Draw each step.','4, 7, 10, ...',L=>{const s=R(1,9),d=S(L,P([2,5,10]),R(3,8),R(6,12)),v=i=>s+i*d;return T(L,()=>Q(`What comes next: ${v(0)}, ${v(1)}, ${v(2)}, ...?`,v(3),[v(3)+1,v(3)-1,v(4)],`It grows by ${d}.`),()=>Q(`What is missing: ${v(0)}, ${v(1)}, ?, ${v(3)}`,v(2),[v(2)+1,v(2)-1,v(3)-1],`It grows by ${d}.`),()=>Q(`A pattern starts at ${s} and adds ${d} each time. What is the 6th number?`,v(5),[v(6),v(4),s*6],`Add ${d} five times to ${s}.`))}),
+ l('Find the number','Balancing a scale.','Both sides of = must be worth the same.','A mystery box sits on the scale.','Take the same from both sides.','? + 35 = 90',L=>{const x=R(5,S(L,20,40,60)),b=R(5,39);return T(L,()=>Q(`? + ${b} = ${x+b}`,x,[x+2*b,x+10,x-1],`${x+b} − ${b}.`),()=>Q(`${x+b} − ? = ${b}`,x,[x+b+b,x+1,x-10],`What must leave so ${b} stays?`),()=>{const y=R(2,x);return Q(`${x} + ${b} = ? + ${y}`,x+b-y,[x+b,x+b+y,b],`The left side is ${x+b}. The right side must match.`)})}),
+ l('Reading graphs','Picture graphs where one picture means many.','Check what one picture is worth before you count.','The library counted books all week.','Count pictures, then multiply.','4 pictures, each worth 5',L=>{const k=P([2,5,10]),a=R(3,9),b=R(1,a-1);return T(L,()=>Q(`On a graph, each star means ${k} books. Monday has ${a} stars. How many books?`,a*k,[a,a+k,(a+1)*k],`${a} × ${k}.`),()=>Q(`Each star means ${k}. Monday has ${a} stars and Friday has ${b}. How many more on Monday?`,(a-b)*k,[a-b,(a+b)*k,a*k],`Find the difference in stars, then × ${k}.`),()=>Q(`Each star means ${k}. A day had ${a*k} books. How many stars should it get?`,a,[a*k,a+1,a*k-k],`${a*k} ÷ ${k}.`))}))];
+const grade4=[
+u('Numbers to 10,000',
+ l('Place value','Thousands join the team.','In 4,208 the 4 means 4,000.','A game score hits the thousands.','Use a place value chart.','Value of 6 in 6,315',readPlace(4)),
+ l('Rounding big numbers','Nearest ten, hundred or thousand.','Look one place to the right to decide.','About how far is the trip?','Zoom in on a number line.','Round 7,482 to the nearest hundred',rounder(4,[10,100,1000])),
+ l('Add and subtract to 10,000','Regrouping with thousands.','Line up places and work from the right.','Two towns join their food drives.','Trade ten hundreds for a thousand.','4,625 + 2,897',addSub(1000,4500))),
+u('Multiply and divide',
+ l('Two digits times one','Split, multiply, join.','34 × 6 = 30 × 6 + 4 × 6.','6 boxes with 34 crayons each.','Draw an area model.','47 × 5',L=>{const a=R(12,S(L,25,59,99)),b=R(3,9),t=a-a%10;return Q(`${a} × ${b} = ?`,N(a*b),[N(t*b+a%10),N(a*b+b),N(a*b-10),N(a*b+10)],`${t} × ${b} = ${t*b} and ${a%10} × ${b} = ${a%10*b}. Add them.`)}),
+ l('Long sharing','Dividing bigger numbers.','Share the tens first, then the ones.','96 cards among 4 players.','Trade tens into ones.','84 ÷ 6',L=>{const d=R(3,9),q=R(S(L,11,14,25),S(L,19,40,99));return T(L,()=>Q(`${d*q} ÷ ${d} = ?`,q,[q+10,q-1,q+1],`Take ${d} × 10 = ${d*10} first, then share the rest.`),()=>Q(`${d*q+2} ÷ ${d} = ?`,`${q} R2`,[`${q} R1`,`${q+1} R2`,`${q-1} R2`],`${d} × ${q} = ${d*q}, 2 left.`),()=>Q(`A farm packs ${N(d*q)} eggs into cartons of ${d}. How many cartons?`,q,[q+d,q-1,q+10],`${d*q} ÷ ${d}.`))}),
+ l('Two-step problems','Plan before you solve.','Ask: what do I need to find first?','The class is planning a trip.','Solve one step, then the next.','4 packs of 12, give 9',L=>{const a=R(3,9),b=R(6,S(L,12,20,36)),c=R(2,a*b-1),who=P(NAMES);return T(L,()=>Q(`${a} packs of ${b} pencils. ${c} are used. How many are left?`,a*b-c,[a*b+c,a*b,Math.abs(a+b-c)],`${a} × ${b} = ${a*b}, then − ${c}.`),()=>Q(`${who} has $${c} and earns $${b} a week for ${a} weeks. How much now?`,`$${c+a*b}`,[`$${a*b}`,`$${c+b+a}`,`$${(c+b)*a}`],`Earnings: ${a} × ${b}. Add the ${c} at the start.`),()=>Q(`${a} teams of ${b} kids split into groups of ${a}. How many groups?`,b,[a,a*b,a+b],`${a*b} kids ÷ ${a}.`))})),
+u('Fractions',
+ l('Equivalent fractions','Same amount, different names.','1/2 and 2/4 cover the same space.','Two pizzas, cut differently.','Fold strips again.','2/3 = ?/12',sameFrac),
+ l('Comparing fractions','Using halves as a landmark.','Make the bottoms match, or compare with 1/2.','Who ran farther?','Put both on one number line.','3/4 or 5/8',compareFrac),
+ l('Adding like fractions','Putting same-size pieces together.','Add the tops. The bottom stays.','Two friends share one chocolate bar.','Shade the pieces.','2/8 + 3/8',addFrac(false))),
+u('Decimals',
+ l('Tenths and hundredths','Money shows us decimals.','0.7 is seven tenths. 0.07 is seven hundredths.','Which is more, 7 dimes or 7 pennies?','Shade a hundred grid.','Write 3/10',L=>{const n=R(1,S(L,9,99,999)),d=S(L,10,100,1000),x=n/d,pl=String(d).length-1;return Q(`Write ${n}/${d} as a decimal.`,x.toFixed(pl),[(x*10).toFixed(pl),(x/10).toFixed(pl+1),String(n)],`${d===10?'Tenths':d===100?'Hundredths':'Thousandths'} need ${pl} place${pl>1?'s':''} after the point.`)}),
+ l('Add and subtract decimals','Line up the points.','The decimal points must sit in one column.','Two ribbons get taped together.','Add on a place value chart.','2.45 + 1.7',decAdd(2)),
+ l('Money decisions','Saving for a goal.','A budget compares money in with money out.','You want a skateboard.','Make an in and out list.','Save $6 a week for $48',L=>{const w=R(3,15),n=R(4,S(L,8,12,20)),spend=R(1,w-1);return T(L,()=>Q(`You save $${w} a week. How many weeks to save $${w*n}?`,n,[n+1,w*n-w,w],`${w*n} ÷ ${w}.`),()=>Q(`You earn $${w} a week and spend $${spend}. How much do you save in ${n} weeks?`,`$${(w-spend)*n}`,[`$${w*n}`,`$${spend*n}`,`$${w-spend+n}`],`You keep $${w-spend} each week.`),()=>Q(`You earn $${w} and spend $${spend} a week. How many weeks to save $${(w-spend)*n}?`,n,[Math.ceil((w-spend)*n/w),n+2,n-1],`Only the $${w-spend} you keep counts.`))})),
+u('Measurement',
+ l('Area and perimeter','Inside versus around.','Area counts squares inside. Perimeter is the edge.','Carpet or fence?','Tile a rectangle.','6 cm by 4 cm',perim('cm',12)),
+ l('Metric units','Grams, litres and more.','1 kg is 1,000 g. 1 L is 1,000 mL.','How heavy is a puppy?','Weigh and pour.','4 kg in g',unitsConv([['kg','g',1000],['L','mL',1000],['m','cm',100],['km','m',1000]])),
+ l('Angles','Turning and corners.','A right angle is 90°. Less is acute, more is obtuse.','Open a door a little, then a lot.','Compare with a paper corner.','Is 120° obtuse?',L=>T(L,()=>{const a=P([30,45,60,90,110,135,150]);return Q(`What kind of angle is ${a}°?`,a<90?'acute':a===90?'right':'obtuse',['acute','right','obtuse'],'Under 90 is acute, exactly 90 is right, over 90 is obtuse.')},()=>{const a=R(1,8)*10;return Q(`A right angle is split in two. One part is ${a}°. What is the other?`,`${90-a}°`,[`${180-a}°`,`${a}°`,`${100-a}°`],'A right angle is 90°.')},()=>Q('How many right angles make a full turn?','4',['2','3','8'],'A full turn is 360°, and 360 ÷ 90 = 4.')))),
+u('Patterns and equations',
+ l('Pattern rules','Start here, do this.','A rule tells the start and what happens each step.','A secret code in numbers.','Make a term table.','Start 3, add 4',L=>{const s=R(2,20),d=R(3,12),m=R(2,3);return T(L,()=>Q(`${s}, ${s+d}, ${s+2*d}, ... what comes next?`,s+3*d,[s+3*d+1,s+4*d,s+3*d-2],`Add ${d} each time.`),()=>Q(`Start at ${s+8*d} and subtract ${d} each time. What is the 4th number?`,s+5*d,[s+4*d,s+6*d,s+5*d+1],`Take ${d} away three times.`),()=>Q(`${s}, ${s*m}, ${s*m*m}, ... what comes next?`,s*m**3,[s*m*m+s,s*m**3-s,s*m*m*2+m],`Multiply by ${m} each time.`))}),
+ l('Equations','Finding the mystery number.','An equation is a balance.','What is in the box?','Do the opposite to undo.','n × 6 = 54',L=>{const x=R(3,12),a=R(2,9),b=R(3,30);return T(L,()=>Q(`n + ${b} = ${x+b}. What is n?`,x,[x+2*b,x+1,x-1],`${x+b} − ${b}.`),()=>Q(`${a} × n = ${a*x}. What is n?`,x,[a*x-a,x+1,x+a],`${a*x} ÷ ${a}.`),()=>Q(`${a} × n + ${b} = ${a*x+b}. What is n?`,x,[x+b,x+1,a*x],`Take away ${b}, then divide by ${a}.`))}),
+ l('Brackets and order','What to do first.','Brackets first, then × and ÷, then + and −.','Two answers, only one is right.','Underline the first step.','3 + 4 × 2',ops())),
+u('Data and chance',
+ l('Mean and mode','Typical values.','Mode is most common. Mean shares the total evenly.','What is a normal score?','Level out stacks of blocks.','Mean of 4, 6, 8',stats3(5,20)),
+ l('Likelihood','From impossible to certain.','Chance can be a fraction from 0 to 1.','Which spinner would you pick?','Count the outcomes.','2 red of 5',chance),
+ l('Elapsed time','Planning a day.','Count hours first, then minutes.','When should we leave?','Jump along a timeline.','From 1:20 to 3:05',L=>{const s=R(1,8)*60+R(0,11)*5,len=R(S(L,3,9,15),S(L,8,20,36))*5,t=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0'),h=m=>m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`;return Q(`How long is it from ${t(s)} to ${t(s+len)}?`,h(len),[h(len+60),h(len+10),h(Math.max(5,len-5))],'Jump to the next hour, then on to the end.')}))];
+const grade5=[
+u('Numbers to 100,000',
+ l('Place value','Ten thousands.','Each place is ten times the one to its right.','A stadium holds how many?','Read it in two chunks.','Value of 7 in 72,410',readPlace(5)),
+ l('Estimating','Close enough, fast.','Round first, then calculate.','Do we have enough money?','Round and compare.','4,980 + 3,020',L=>{const p=S(L,100,1000,1000),a=R(2,40)*p+R(-4,4)*p/10,b=R(2,40)*p+R(-4,4)*p/10,op=lv(L)<2?'+':'×';if(op==='+')return Q(`Estimate ${N(a)} + ${N(b)} by rounding each to the nearest ${N(p)}.`,N(rounding(a,p)+rounding(b,p)),[N(rounding(a,p)+rounding(b,p)+p),N(rounding(a,p)+rounding(b,p)-p),N(a+b)],'Round each number first, then add.');const x=R(19,61),y=R(11,89);return Q(`Estimate ${x} × ${y} by rounding each to the nearest 10.`,N(rounding(x,10)*rounding(y,10)),[N(x*y),N(rounding(x,10)*rounding(y,10)*10),N(rounding(x,10)+rounding(y,10))],`${rounding(x,10)} × ${rounding(y,10)}.`)}),
+ l('Integers','Below zero.','Negative numbers are less than zero.','It is colder than zero outside.','Climb a thermometer.','−3 or −8, which is warmer?',L=>{const a=R(1,12),b=R(1,12)+12;return T(L,()=>Q(`Which is warmer: ${I(-a)}° or ${I(-b)}°?`,I(-a)+'°',[I(-b)+'°','Same'],'On a number line, farther right is greater.'),()=>Q(`It is ${a}°. It drops ${b}°. What is the temperature?`,I(a-b)+'°',[I(b-a)+'°',I(a+b)+'°',I(-b)+'°'],`Count down ${b} from ${a}, passing zero.`),()=>Q(`It is ${I(-a)}° and rises ${b}°. What is it now?`,I(b-a)+'°',[I(-a-b)+'°',I(a-b)+'°',I(a+b)+'°'],`Count up ${b} from ${I(-a)}.`))})),
+u('Multiply and divide',
+ l('Two digits by two','Area models with four parts.','Break both numbers into tens and ones.','A theatre has 24 rows of 36 seats.','Draw four boxes and add.','23 × 45',L=>{const a=R(11,S(L,25,59,99)),b=R(11,S(L,29,49,99));return Q(`${a} × ${b} = ?`,N(a*b),[N(rounding(a-a%10,10)*(b-b%10)+(a%10)*(b%10)),N(a*b+a),N(a*b-10*(a%10||1)),N(a*b+100)],`${a} × ${b-b%10} = ${a*(b-b%10)}, plus ${a} × ${b%10} = ${a*(b%10)}.`)}),
+ l('Divide by two digits','Estimating how many groups.','Try tens of groups first.','288 players, teams of 12.','Take away big chunks.','360 ÷ 15',L=>{const d=R(11,S(L,15,25,49)),q=R(S(L,4,11,21),S(L,12,30,60));return Q(`${N(d*q)} ÷ ${d} = ?`,q,[q+10,q+1,q-1],`About how many ${d}s fit? Check: ${d} × ${q} = ${d*q}.`)}),
+ l('Order of operations','Brackets first.','Brackets, then × ÷, then + −.','Two calculators disagree.','Work one step per line.','(4 + 2) × 7 − 3',ops())),
+u('Fractions',
+ l('Equivalent and simplest','Shrinking fractions.','Divide top and bottom by the same number.','Is 6/8 the same as 3/4?','Group the pieces.','Simplify 12/18',sameFrac),
+ l('Mixed numbers','More than one whole.','7/4 is 1 and 3/4.','Seven quarter pizzas.','Fill whole circles first.','Write 11/3',L=>{const d=R(2,S(L,4,6,9)),w=R(1,S(L,3,5,8)),n=R(1,d-1),imp=w*d+n;return T(L,()=>Q(`Write ${imp}/${d} as a mixed number.`,`${w} ${n}/${d}`,[`${w+1} ${n}/${d}`,`${n} ${w}/${d}`,`${w} ${d-n===n?n+1:d-n}/${d}`],`${d} goes into ${imp} ${w} times with ${n} left.`),()=>Q(`Write ${w} ${n}/${d} as a single fraction.`,`${imp}/${d}`,[`${w+n}/${d}`,`${w*n}/${d}`,`${imp+d}/${d}`],`${w} wholes are ${w*d}/${d}. Add ${n}/${d}.`),()=>Q(`Which whole number is ${imp}/${d} closest to?`,Math.round(imp/d+(2*n===d?.01:0)),[w+3,w-1<0?w+2:w-1,imp],`It is ${w} and ${n}/${d}.`))}),
+ l('Add and subtract fractions','Making the pieces match.','You can only add pieces of the same size.','Half a tank plus a third.','Cut both into smaller pieces.','1/2 + 1/3',addFrac(true))),
+u('Decimals and money',
+ l('Decimal operations','Thousandths.','Line up the points, fill with zeros.','Race times to the thousandth.','Use a chart.','3.4 − 1.275',decAdd(3)),
+ l('Multiply decimals by whole numbers','Repeated adding.','Multiply as whole numbers, then place the point.','4 lunches at $6.25.','Think in cents.','2.5 × 6',L=>{const a=R(11,S(L,99,499,999))/S(L,10,100,100),k=R(2,9);return Q(`${D(a)} × ${k} = ?`,D(a*k),[D(a*k*10),D(a*k/10),D(a*k+1)],`Do ${D(a*S(L,10,100,100),0)} × ${k}, then put the point back.`)}),
+ l('Exchange and payment','Money in other countries.','An exchange rate says how much one dollar buys.','A trip to another country.','Multiply by the rate.','$20 at 3 to 1',L=>{const rate=P([2,3,4,5]),n=R(4,S(L,20,60,150));return T(L,()=>Q(`1 dollar buys ${rate} tokens. How many tokens for $${n}?`,n*rate,[n+rate,n,n*rate+rate],`${n} × ${rate}.`),()=>Q(`1 dollar buys ${rate} tokens. What does ${n*rate} tokens cost?`,`$${n}`,[`$${n*rate*rate}`,`$${n+rate}`,`$${n*rate-rate}`],`Divide by ${rate}.`),()=>{const fee=R(2,6);return Q(`Changing money costs a $${fee} fee, then 1 dollar buys ${rate} tokens. How many tokens do you get for $${n+fee}?`,n*rate,[(n+fee)*rate,n*rate-fee,(n+fee)*rate+fee],`Take the $${fee} fee off first.`)})})),
+u('Shapes and measurement',
+ l('Triangles and angles','Three angles, always 180.','The angles in a triangle add to 180°.','Tear the corners off a triangle.','Put the corners together.','50° and 60°, third?',angles),
+ l('Area of triangles','Half of a rectangle.','Triangle area is base × height ÷ 2.','A sail is a triangle.','Cut a parallelogram in two.','Base 8, height 5',L=>{const b=R(2,S(L,6,10,15))*2,h=R(3,12);return T(L,()=>Q(`A parallelogram has base ${b} cm and height ${h} cm. What is its area?`,`${b*h} cm²`,[`${b*h/2} cm²`,`${2*(b+h)} cm²`,`${b+h} cm²`],'Base × height.'),()=>Q(`A triangle has base ${b} cm and height ${h} cm. What is its area?`,`${b*h/2} cm²`,[`${b*h} cm²`,`${b+h} cm²`,`${b*h/2+h} cm²`],'Half of base × height.'),()=>Q(`A triangle has area ${b*h/2} cm² and base ${b} cm. What is its height?`,`${h} cm`,[`${h/2} cm`,`${h*2} cm`,`${h+2} cm`],`Double the area, then divide by ${b}.`))}),
+ l('Converting units','Metric jumps by tens.','Bigger unit to smaller means multiply.','A recipe in litres.','Move along the unit ladder.','4.5 km in m',unitsConv([['km','m',1000],['m','mm',1000],['L','mL',1000],['kg','g',1000],['cm','mm',10]]))),
+u('Algebra',
+ l('Pattern rules','Term value from term number.','Find what multiplies n, then what is added.','Chairs around joined tables.','Make a table of n and value.','3n + 2',lineRule(9)),
+ l('Solving equations','Undo to find x.','Do the opposite operation to both sides.','A number machine hides its input.','Work backwards.','4x + 3 = 27',solve(12)),
+ l('Expressions','Writing math from words.','n + 5 means five more than a number.','Say it in symbols.','Match words to symbols.','Twice a number',L=>{const k=R(3,9),m=R(2,6);return T(L,()=>Q(`Which means "${k} more than n"?`,`n + ${k}`,[`${k}n`,`n − ${k}`,`${k} − n`],'More than means add.'),()=>Q(`Which means "${k} less than ${m} times n"?`,`${m}n − ${k}`,[`${k} − ${m}n`,`${m}n + ${k}`,`${m}(n − ${k})`],`First ${m} times n, then take ${k} away.`),()=>Q(`If n = ${k}, what is ${m}n + ${k}?`,m*k+k,[m+k+k,m*(k+k),m*k],`${m} × ${k}, then add ${k}.`))})),
+u('Data and chance',
+ l('Mean, median, mode','Three ways to be typical.','Order the list before finding the median.','Which average is fairest?','Sort cards by value.','3, 9, 4, 4, 5',stats3(5,30)),
+ l('Probability','Counting outcomes.','Favourable outcomes over all outcomes.','Is the game fair?','List every outcome.','Roll an even number',chance),
+ l('Shopping smart','Best buy.','Find the price of one to compare.','Which pack is the better deal?','Divide price by count.','6 for $9 or 4 for $7',change(30,true)))];
+const grade6=[
+u('Big numbers and integers',
+ l('Numbers to a million','Six places.','Commas split numbers into groups of three.','A city population.','Say each group, then thousand.','Value of 4 in 450,000',readPlace(6)),
+ l('Comparing integers','The number line both ways.','Farther right is always greater.','Deeper or higher?','Plot them.','Order −4, 2, −7',L=>{const a=R(-S(L,9,20,50),S(L,9,20,50)),list=mix([a,a-R(1,8),a+R(1,8)]),big=P([true,false]),v=big?Math.max(...list):Math.min(...list);return Q(`Which is ${big?'greatest':'least'}: ${list.map(I).join(', ')}?`,I(v),list.filter(x=>x!==v).map(I),'Farther left on the number line is smaller.')}),
+ l('Factors and multiples','Building blocks of numbers.','A factor divides evenly. A multiple is in the times table.','When do two lights blink together?','List them.','LCM of 4 and 6',L=>{const a=R(2,S(L,6,10,12)),b=R(2,S(L,6,10,12))+1,g=gcd(a,b),m=a*b/g,k=R(2,6);return T(L,()=>Q(`Which is a factor of ${a*k}?`,a,[a*k+1,a*k*2,(a*k)%(a+1)?a+1:a*k-1],`${a} × ${k} = ${a*k}.`),()=>Q(`What is the greatest common factor of ${a*k} and ${b*k}?`,k*g,[k*g*2,1,a*b*k,k+g+1],'List the factors of both and take the biggest shared one.'),()=>Q(`What is the least common multiple of ${a} and ${b}?`,m,[a*b===m?m*2:a*b,m+a,a+b],`Count by ${Math.max(a,b)}s until ${Math.min(a,b)} goes in too.`))})),
+u('Fractions and decimals',
+ l('Add and subtract','Unlike denominators.','Find a common denominator first.','Mixing paint.','Use fraction strips.','3/4 − 2/5',addFrac(true)),
+ l('Multiply fractions by whole numbers','Groups of fractions.','3 × 2/5 is 6/5.','Five friends each drink 2/3 of a cup.','Add the same pieces.','4 × 3/8',L=>{const d=P([3,4,5,6,8]),n=R(1,d-1),k=R(2,S(L,4,8,12));return Q(`${k} × ${n}/${d} = ?`,F(k*n,d),[F(n,d*k),F(k+n,d),F(k*n,d*k),F(k*n+1,d)],`${k} groups of ${n} pieces: ${k*n}/${d}.`)}),
+ l('Fractions, decimals, percents','Three names, one value.','1/4 = 0.25 = 25%.','Which sale is better?','Shade a hundred grid.','3/5 as a percent',L=>{const [n,d]=P(S(L,[[1,2],[1,4],[3,4],[1,10]],[[1,5],[3,5],[7,10],[9,20]],[[3,8],[5,8],[7,25],[13,20]])),x=n/d;return T(0+R(0,2)*0+L,()=>Q(`Write ${n}/${d} as a decimal.`,D(x),[D(x*10),D(x/10),`${n}.${d}`],`Divide ${n} by ${d}.`),()=>Q(`Write ${n}/${d} as a percent.`,`${D(x*100)}%`,[`${D(x*10)}%`,`${n}%`,`${d}%`],`Make it out of 100.`),()=>Q(`Which is the same as ${D(x*100)}%?`,F(n,d),[F(n,d+1),F(n+1,d),F(d-n,d)],`${D(x*100)} out of 100, in simplest form.`))})),
+u('Ratios and rates',
+ l('Ratios','Comparing two amounts.','3 : 2 means 3 of one for every 2 of the other.','Mixing juice.','Draw repeated groups.','Simplify 12 : 8',ratio),
+ l('Percent of a number','Tax, tips and sales.','10% is one tenth. Build from there.','A 30% off sign.','Use a double number line.','25% of 80',percent),
+ l('Unit rates','Price per one.','Divide to find the cost of one.','Which box of cereal wins?','Price ÷ amount.','$12 for 4',L=>{const one=R(2,S(L,9,15,25)),n=R(3,8),m=R(9,15);return T(L,()=>Q(`${n} tickets cost $${one*n}. What does one cost?`,`$${one}`,[`$${one*n-n}`,`$${n}`,`$${one+1}`],`${one*n} ÷ ${n}.`),()=>Q(`${n} tickets cost $${one*n}. What do ${m} cost?`,`$${one*m}`,[`$${one*n+m}`,`$${n*m}`,`$${one*(m-1)}`],`One is $${one}.`),()=>Q(`Which is cheaper per item: ${n} for $${one*n} or ${m} for $${(one+1)*m}?`,`${n} for $${one*n}`,[`${m} for $${(one+1)*m}`,'Same price'],`$${one} each against $${one+1} each.`))})),
+u('Algebra',
+ l('Linear patterns','Rules with a starting value.','Value = rate × n + start.','Saving money each week.','Table, then graph.','Term 20 of 4n + 1',lineRule(9)),
+ l('Evaluating expressions','Plug it in.','Replace the letter with its value.','A formula for a taxi fare.','Substitute, then follow order.','3a + 2b',L=>{const a=R(2,9),b=R(2,9),m=R(2,6),n=R(2,6);return T(L,()=>Q(`If a = ${a}, what is ${m}a?`,m*a,[m+a,+`${m}${a}`,m*a+m],`${m}a means ${m} × a.`),()=>Q(`If a = ${a} and b = ${b}, what is ${m}a + ${n}b?`,m*a+n*b,[m+a+n+b,(m+n)*(a+b),m*a+n+b],`${m*a} + ${n*b}.`),()=>Q(`If x = ${a}, what is x² − ${n}x + ${b}?`,I(a*a-n*a+b),[I(2*a-n*a+b),I(a*a-n-a+b),I(a*a+n*a+b)],`${a}² = ${a*a} and ${n} × ${a} = ${n*a}.`))}),
+ l('Equations','Two steps back.','Undo adding before undoing multiplying.','Crack the number machine.','Balance scale.','5x − 4 = 31',solve(15))),
+u('Geometry',
+ l('Angles','Lines and shapes.','Straight line 180°, full turn 360°.','Angles in a skate ramp.','Measure and add.','Missing angle',angles),
+ l('Circles','Around and across.','The diameter is twice the radius.','How far does a wheel roll?','Roll a circle along a ruler.','r = 5, circumference',L=>{const r=R(2,S(L,6,10,20));return T(L,()=>Q(`A circle has radius ${r} cm. What is its diameter?`,`${2*r} cm`,[`${r} cm`,`${r*r} cm`,`${D(3.14*r)} cm`],'Diameter = 2 × radius.'),()=>Q(`What is the circumference of a circle with radius ${r} cm? Use π = 3.14.`,`${D(6.28*r,2)} cm`,[`${D(3.14*r,2)} cm`,`${D(3.14*r*r,2)} cm`,`${D(2*r+3.14,2)} cm`],'Circumference = 2 × 3.14 × radius.'),()=>Q(`What is the area of a circle with radius ${r} cm? Use π = 3.14.`,`${D(3.14*r*r,2)} cm²`,[`${D(6.28*r,2)} cm²`,`${D(3.14*2*r,1)+1} cm²`,`${D(r*r,2)} cm²`],'Area = 3.14 × radius × radius.'))}),
+ l('Coordinates','Finding treasure on a grid.','(x, y): across first, then up.','Where is the treasure?','Plot points.','Move (2, 3) right 4',coords(false))),
+u('Data and chance',
+ l('Averages and range','Describing a data set.','Range shows how spread out it is.','Which player is steadier?','Plot the scores.','Range of 4, 9, 15',stats3(7,40)),
+ l('Probability','Predicting results.','Expected count = chance × tries.','Spin it 100 times.','Compare guess with result.','1/4 of 80 spins',chance),
+ l('Sampling','Asking a few to learn about many.','A fair sample gives everyone a chance.','What lunch should the school serve?','Survey and scale up.','8 of 20, so of 200?',L=>{const s=P([10,20,25,50]),k=R(1,s-1),mul=R(4,20);return T(L,()=>Q(`${k} of ${s} students walk to school. What percent is that?`,`${D(k*100/s)}%`,[`${k}%`,`${D(100-k*100/s)}%`,`${s}%`],`${k}/${s} out of 100.`),()=>Q(`${k} of ${s} students walk. About how many of ${s*mul} walk?`,k*mul,[k+mul,s*mul-k*mul,k*mul+mul],`The school is ${mul} times the sample.`),()=>Q('Which is the fairest sample for a whole school?','Every 10th name on the school list',['The soccer team','Your own friends'],'Everyone needs the same chance of being picked.'))})),
+u('Money smart',
+ l('Interest','What borrowing costs.','Interest is the price of using money.','A loan for a bike.','Work out one year, then more.','5% of $200',interest),
+ l('Change and best buys','Spending wisely.','Compare the unit price.','Is the big pack really cheaper?','Divide and compare.','Change from $50',change(50,true)),
+ l('Budgets','Planning a month.','Money in minus money out is what is left.','Plan a party.','Make two columns.','Earn $80, spend $55',L=>{const inc=R(5,S(L,15,40,90))*10,a=R(1,inc/20)*5,b=R(1,inc/20)*5,g=R(2,8),left=inc-a-b;return T(L,()=>Q(`You earn $${inc}. You spend $${a} and $${b}. What is left?`,`$${left}`,[`$${inc-a}`,`$${inc+a-b}`,`$${left+10}`],`${inc} − ${a} − ${b}.`),()=>Q(`You keep $${left} each month. How much after ${g} months?`,`$${left*g}`,[`$${inc*g}`,`$${left+g}`,`$${left*(g-1)}`],`${left} × ${g}.`),()=>Q(`You keep $${left} a month. How many months to afford a $${left*g} bike?`,g,[g+1,g-1,Math.ceil(left*g/inc)+2],`${left*g} ÷ ${left}.`))}))];
+const grade7=[
+u('Numbers and powers',
+ l('Powers of ten','Very big numbers, short.','10³ is 10 × 10 × 10.','How many zeros in a billion?','Multiply step by step.','4 × 10⁵',L=>{const sup='⁰¹²³⁴⁵⁶⁷⁸⁹',k=R(2,S(L,4,6,8)),a=R(2,9),b=R(1,9);return T(L,()=>Q(`10${sup[k]} = ?`,N(10**k),[N(10*k),N(10**(k-1)),N(10**(k+1))],`A 1 with ${k} zeros.`),()=>Q(`${a} × 10${sup[k]} = ?`,N(a*10**k),[N(a*10*k),N(a*10**(k-1)),N(a*10**(k+1))],`${a} followed by ${k} zeros.`),()=>Q(`Which is ${N(a*10**k+b*10**(k-1))} in expanded form?`,`${a} × 10${sup[k]} + ${b} × 10${sup[k-1]}`,[`${a} × 10${sup[k-1]} + ${b} × 10${sup[k]}`,`${a} × 10${sup[k+1]} + ${b} × 10${sup[k]}`,`${a+b} × 10${sup[k]}`],'Match each digit to its power of ten.'))}),
+ l('Squares and roots','Areas of squares.','√49 is the side of a square with area 49.','A square garden of 64 m².','Build squares from tiles.','√81',L=>{const n=R(2,S(L,9,12,20));return T(L,()=>Q(`${n}² = ?`,n*n,[2*n,n*n+n,(n+1)**2],`${n} × ${n}.`),()=>Q(`√${n*n} = ?`,n,[n*n/2,n+1,n-1],`Which number times itself is ${n*n}?`),()=>Q(`A square has area ${n*n} m². What is its perimeter?`,`${4*n} m`,[`${n} m`,`${n*n*4} m`,`${2*n} m`],`Side is √${n*n} = ${n}. Four sides.`))}),
+ l('Order of operations','With powers.','Brackets, powers, × ÷, then + −.','A puzzle with exponents.','One step per line.','2 + 3² × 4',ops())),
+u('Integers',
+ l('Adding and subtracting','Moving both ways.','Subtracting a negative adds.','An elevator below ground.','Number line arrows.','−5 − (−9)',L=>{const a=R(2,S(L,9,20,40)),b=R(2,S(L,9,20,40));return T(L,()=>Q(`${I(-a)} + ${I(-b)} = ?`,I(-a-b),[I(a+b),I(a-b),I(b-a)],'Two negatives added move farther left.'),()=>Q(`${a} + ${I(-b)} = ?`,I(a-b),[I(a+b),I(b-a),I(-a-b)],`Start at ${a}, move ${b} left.`),()=>Q(`${I(-a)} − (${I(-b)}) = ?`,I(b-a),[I(-a-b),I(a+b),I(a-b)],`Same as ${I(-a)} + ${b}.`))}),
+ l('Multiplying and dividing','Sign rules.','Same signs positive, different negative.','Patterns reveal the rule.','Continue a table downward.','−6 × −7',integers),
+ l('Integers in life','Temperature and money.','Negative can mean below or owing.','Owing a friend money.','Track changes.','A balance of −$15',L=>{const a=R(5,S(L,20,40,90)),b=R(5,40),d=R(2,6),h=R(2,7);return T(L,()=>Q(`A diver is at ${I(-a)} m and goes down ${b} m more. Where now?`,`${I(-a-b)} m`,[`${I(b-a)} m`,`${a+b} m`,`${I(a-b)} m`],'Down makes it more negative.'),()=>Q(`A balance is ${I(-a)} dollars. You add ${a+b} dollars. What is it now?`,I(b),[I(-2*a-b),I(a+b),I(-b)],`${I(-a)} + ${a+b}.`),()=>Q(`The temperature changes by ${I(-d)}° each hour. What is the change after ${h} hours?`,`${I(-d*h)}°`,[`${d*h}°`,`${I(-d-h)}°`,`${I(-d*(h-1))}°`],`${h} × ${I(-d)}.`))})),
+u('Fractions, percents, ratios',
+ l('Fraction operations','All together.','Common denominators for + and −.','A recipe made bigger.','Draw, then compute.','5/6 − 1/4',addFrac(true)),
+ l('Multiply and divide fractions','Of means multiply.','To divide, multiply by the flip.','How many 2/3 cups in 4 cups?','Area model.','2/3 × 3/5',L=>{const b=R(2,6),a=R(1,b-1),d=R(2,6),c=R(1,d-1),k=R(2,8);return T(L,()=>Q(`${a}/${b} × ${c}/${d} = ?`,F(a*c,b*d),[F(a+c,b+d),F(a*d,b*c),F(a*c+1,b*d)],'Multiply tops, multiply bottoms.'),()=>Q(`${k} ÷ 1/${d} = ?`,k*d,[F(k,d),k+d,k*d+d],`How many ${d===2?'halves':'1/'+d+' pieces'} fit in ${k}?`),()=>Q(`${a}/${b} ÷ ${c}/${d} = ?`,F(a*d,b*c),[F(a*c,b*d),F(b*c,a*d)===F(a*d,b*c)?F(a*d+1,b*c):F(b*c,a*d),F(a+d,b+c)],`Flip ${c}/${d} and multiply.`))}),
+ l('Percent problems','Discounts and tax.','Find the percent, then add or subtract it.','Shopping with tax.','Double number line.','13% tax on $40',percent)),
+u('Algebra',
+ l('Like terms','Collecting what matches.','3x + 2x = 5x, but 3x + 2 stays.','Sorting fruit and letters.','Algebra tiles.','7y − 2y',L=>{const a=R(3,9),b=R(1,a-1),c=R(1,9),d=R(1,9);return T(L,()=>Q(`Simplify: ${a}x + ${b}x`,`${a+b}x`,[`${a+b}x²`,`${a*b}x`,`${a+b}`],'Add the numbers in front. The x stays.'),()=>Q(`Simplify: ${a}x + ${c} − ${b}x`,`${a-b===1?'':a-b}x + ${c}`,[`${a-b+c}x`,`${a+b}x + ${c}`,`${a-b}x − ${c}`],'Only the x terms combine.'),()=>Q(`Simplify: ${a}x + ${c} + ${b}x + ${d}`,`${a+b}x + ${c+d}`,[`${a+b+c+d}x`,`${a+b}x + ${c*d}`,`${a*b}x + ${c+d}`],'x terms together, plain numbers together.'))}),
+ l('Two-step equations','Negatives welcome.','Undo in reverse order.','Find the hidden integer.','Balance both sides.','3x + 11 = −4',solve(12,true)),
+ l('Linear patterns','Including negative starts.','The change each step is the number with n.','Comparing two phone plans.','Table and graph.','5n − 3',lineRule(12,true))),
+u('Geometry',
+ l('Pythagorean relationship','Squares on a right triangle.','a² + b² = c², where c is the longest side.','The shortest path across a field.','Build squares on each side.','3, 4, ?',L=>{const [a,b,c]=P([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=R(1,S(L,2,3,4)),x=a*k,y=b*k,z=c*k;return T(L,()=>Q(`A right triangle has legs ${x} and ${y}. How long is the hypotenuse?`,z,[x+y,z+1,y],`${x}² + ${y}² = ${x*x+y*y}, and √${z*z} = ${z}.`),()=>Q(`A right triangle has hypotenuse ${z} and one leg ${x}. What is the other leg?`,y,[z-x,z+x,y+1],`${z}² − ${x}² = ${y*y}.`),()=>Q(`A ${z} m ladder has its foot ${x} m from a wall. How high up does it reach?`,`${y} m`,[`${z-x} m`,`${z} m`,`${z+x} m`],`The ladder is the hypotenuse: ${z}² − ${x}² = ${y}².`))}),
+ l('Volume and surface area','Prisms and cylinders.','Volume is base area × height.','How much water fills the tank?','Stack layers.','4 × 3 × 5',prism),
+ l('Four quadrants','Negative coordinates.','Left and down are negative.','A map centred on home.','Plot and reflect.','Reflect (3, −2)',coords(true))),
+u('Data',
+ l('Mean, median, mode, range','Choosing the best one.','An outlier pulls the mean most.','One huge score changes things.','Compare before and after.','Median of 7 numbers',stats3(7,60)),
+ l('Circle graphs','Parts of 360°.','A circle graph splits 100% around a circle.','Where does your day go?','Turn percents into angles.','25% as an angle',L=>{const p=P(S(L,[25,50,10],[20,30,75],[15,35,45])),n=R(2,20)*20;return T(L,()=>Q(`A slice is ${p}% of a circle graph. What angle is that?`,`${D(p*3.6)}°`,[`${p}°`,`${D(p*1.8)}°`,`${360-p}°`],`${p}% of 360°.`),()=>Q(`${p}% of ${n} students chose soccer. How many students?`,D(n*p/100),[p,D(n-n*p/100),D(n*p/100+10)],`${n} × ${D(p/100)}.`),()=>Q('A graph starts its axis at 90 instead of 0. What does that do?','Makes small differences look big',['Makes big differences look small','Changes the data'],'A cut-off axis stretches the gaps.'))}),
+ l('Probability','Two events.','For two independent events, multiply the chances.','Two coins, two heads?','Draw a tree.','Two heads in a row',L=>{const a=R(2,6),b=R(2,6);return T(L,()=>chance(0),()=>Q(`A spinner has ${a} equal parts, one red. A second has ${b}, one red. What is the chance both land red?`,F(1,a*b),[F(1,a+b),F(2,a+b),F(1,Math.max(a,b)),F(1,a*b+1),F(2,a*b)],`1/${a} × 1/${b}.`),()=>Q(`You flip a coin and spin a spinner with ${a+b} equal parts. How many different outcomes?`,2*(a+b),[a+b+2,a+b,(a+b)**2],'2 coin results × the spinner parts.'))})),
+u('Money and rates',
+ l('Interest and loans','Choosing a product.','Add fees to interest before comparing.','Two phone payment plans.','Total each option.','Which loan is cheaper?',interest),
+ l('Rates','Speed, price and pay.','A rate compares different units.','Who is faster?','Find per one.','150 km in 2 h',ratio),
+ l('Proportions','Scaling up and down.','Equal ratios make a proportion.','A map scale.','Multiply both parts.','1 cm : 5 km',L=>{const k=R(2,S(L,10,25,50)),n=R(3,12);return T(L,()=>Q(`On a map 1 cm means ${k} km. How far is ${n} cm?`,`${k*n} km`,[`${k+n} km`,`${n} km`,`${k*(n+1)} km`],`${n} × ${k}.`),()=>Q(`On a map 1 cm means ${k} km. A road is ${k*n} km. How long on the map?`,`${n} cm`,[`${k*n} cm`,`${k} cm`,`${n+1} cm`],`${k*n} ÷ ${k}.`),()=>{const h=R(2,6);return Q(`${h} workers paint ${h*n} rooms in a day. How many rooms can ${h+3} workers paint at the same pace?`,(h+3)*n,[h*n+3,3*n,(h+3)*n+h],`Each worker paints ${n}.`)})}))];
+const grade8=[
+u('Very big and small',
+ l('Scientific notation','Numbers like stars and cells.','Write a number from 1 to 10 times a power of ten.','How far away is the sun?','Move the decimal point and count.','45,000 = 4.5 × 10⁴',L=>{const sup='⁰¹²³⁴⁵⁶⁷⁸⁹',a=R(11,99)/10,k=R(3,S(L,5,7,8)),sm=R(2,6),f=(x,e,neg)=>`${x} × 10${neg?'⁻':''}${sup[e]}`;return T(L,()=>Q(`Write ${N(Math.round(a*10**k))} in scientific notation.`,f(a,k),[f(a,k-1),f(a,k+1),f(D(a*10),k-2)],'Put the point after the first digit, then count the places it moved.'),()=>Q(`${f(a,k)} = ?`,N(Math.round(a*10**k)),[N(Math.round(a*10**(k-1))),N(Math.round(a*10**(k+1))),N(Math.round(a*k*10))],`Move the point ${k} places right.`),()=>Q(`Write ${(a/10**sm).toFixed(sm+1)} in scientific notation.`,f(a,sm,true),[f(a,sm),f(a,sm-1,true),f(a,sm+1,true)],'Small numbers get a negative power.'))}),
+ l('Exponent rules','Powers of the same base.','Multiply: add the exponents. Divide: subtract.','A shortcut for long products.','Write out the factors and count.','2³ × 2⁴',L=>{const sup='⁰¹²³⁴⁵⁶⁷⁸⁹',b=R(2,7),m=R(3,5),n=R(1,2),p=x=>`${b}${sup[x]}`;return T(L,()=>Q(`${p(m)} × ${p(n)} = ?`,p(m+n),[p(m*n),p(m-n),`${b*b}${sup[m+n]}`],'Same base: add exponents.'),()=>Q(`${p(m+n)} ÷ ${p(n)} = ?`,p(m),[p(m+n),p(m+2*n),`1${sup[m]}`],'Same base: subtract exponents.'),()=>Q(`(${p(n+1)})² = ?`,p(2*(n+1)),[p(n+3),p((n+1)**2+1),`${b*b}${sup[2*(n+1)]}`],'A power of a power: multiply exponents.'))}),
+ l('Rational and irrational','Numbers that never repeat.','√2 goes on forever without a pattern. It is irrational.','Can every number be a fraction?','Sort numbers into two boxes.','Is √9 irrational?',L=>{const n=P([2,3,5,7,10,11]),s=R(2,12);return T(L,()=>Q('Which is irrational?',`√${n}`,[`√${s*s}`,F(R(1,8),9)],`√${s*s} is exactly ${s}.`),()=>{const lo=R(2,11),x=lo*lo+R(1,2*lo);return Q(`√${x} is between which two whole numbers?`,`${lo} and ${lo+1}`,[`${lo-1} and ${lo}`,`${lo+1} and ${lo+2}`,`${x-1} and ${x}`],`${lo}² = ${lo*lo} and ${lo+1}² = ${(lo+1)**2}.`)},()=>Q('Which is rational?',P([`0.${s}${s}${s} repeating`,`√${s*s}`]),['π',`√${n}`],'Rational numbers can be written as a fraction.'))})),
+u('Operations',
+ l('Integers and order','Powers with negatives.','(−3)² is 9, but −3² is −9.','Brackets change everything.','Expand and check.','(−4)²',L=>{const a=R(2,S(L,6,9,12)),b=R(2,9);return T(L,()=>Q(`(${I(-a)})² = ?`,a*a,[I(-a*a),I(-2*a),2*a],'Negative × negative is positive.'),()=>Q(`${I(-a)} × ${b} + ${a} = ?`,I(a-a*b),[I(a+a*b),I(-a*(b+a)),I(-a*b-a)],`Multiply first: ${I(-a*b)}.`),()=>Q(`(${I(-a)})³ = ?`,I(-(a**3)),[I(a**3),I(-3*a),I(-a*a)],'Three negatives make a negative.'))}),
+ l('Fractions and integers','Negative fractions too.','The same rules work with fractions below zero.','Owing half a dollar twice.','Number line in quarters.','−1/2 + 3/4',L=>{const d=P([4,5,6,8,10]),a=R(1,d-1),b=R(1,d-1);return T(L,()=>Q(`${I(-a)}/${d} + ${b}/${d} = ?`,F(b-a,d),[F(a+b,d),F(-a-b,d),F(a-b,d)===F(b-a,d)?F(1,d):F(a-b,d)],'Add the tops, keeping the signs.'),()=>Q(`${I(-a)}/${d} − ${b}/${d} = ?`,F(-a-b,d),[F(b-a,d),F(a+b,d),F(a-b,d)],'Taking away a positive moves farther left.'),()=>Q(`${I(-a)}/${d} × ${b}/${d} = ?`,F(-a*b,d*d),[F(a*b,d*d),F(-a*b,d),F(-a-b,d)],'Tops times tops, bottoms times bottoms. One negative gives negative.'))}),
+ l('Percent increase and decrease','How much did it change?','Change ÷ original × 100.','A price goes up, then down.','Bar diagrams.','From 40 to 50',L=>{const base=R(2,S(L,10,20,40))*20,p=P([5,10,15,20,25,50]),up=base*(100+p)/100,dn=base*(100-p)/100;return T(L,()=>Q(`A price rises from $${base} to $${D(up)}. What percent increase?`,`${p}%`,[`${D(up-base)}%`,`${100+p}%`,`${p+5}%`],`The change is ${D(up-base)}. Divide by ${base}.`),()=>Q(`$${base} goes down by ${p}%. What is the new price?`,money(dn),[money(base-p),money(up),money(base*p/100)],`Keep ${100-p}%.`),()=>Q(`$${base} goes up ${p}% and then down ${p}%. What is the price now?`,money(up*(100-p)/100),[money(base),money(dn),money(up)],'The second percent is of the bigger price.'))})),
+u('Algebra',
+ l('Equations with x on both sides','Gather the x terms.','Move x terms to one side and numbers to the other.','Two plans, when are they equal?','Balance, removing equal things.','5x + 2 = 3x + 10',L=>{const x=R(-S(L,0,6,12),12)||4,c=R(1,6),a=c+R(1,6),b=R(1,15),d=a*x+b-c*x;return Q(`Solve: ${a}x + ${b} = ${c}x ${d<0?'− '+(-d):'+ '+d}`,`x = ${I(x)}`,[`x = ${I(x+1)}`,`x = ${I(-x)}`,`x = ${I(x-2)}`],`Take ${c}x from both sides, then solve ${a-c}x + ${b} = ${I(d)}.`)}),
+ l('Linear relationships','Slope and start.','In y = mx + b, m is the rate and b is the start.','A candle burning down.','Graph two points.','y = 2x + 3',L=>{const m=R(-S(L,0,3,6),6)||2,b=R(-9,9),x=R(2,9),eq=`y = ${I(m)}x ${b<0?'− '+(-b):'+ '+b}`;return T(L,()=>Q(`${eq}. What is y when x = ${x}?`,I(m*x+b),[I(m+x+b),I(m*x-b),I(m*(x+b))],`${I(m)} × ${x}, then ${b<0?'subtract '+(-b):'add '+b}.`),()=>Q(`In ${eq}, what is the rate of change?`,I(m),[I(b),I(m+b),I(-m)],'The rate is the number with x.'),()=>Q(`A line goes through (0, ${I(b)}) and (1, ${I(m+b)}). What is its equation?`,eq,[`y = ${I(b)}x ${m<0?'− '+(-m):'+ '+m}`,`y = ${I(m+b)}x ${b<0?'− '+(-b):'+ '+b}`,`y = ${I(-m)}x ${b<0?'− '+(-b):'+ '+b}`],`Start ${I(b)}, and y changes by ${I(m)} for each 1 across.`))}),
+ l('Simplifying expressions','Distributing.','a(b + c) = ab + ac.','Packing identical kits.','Area model.','3(x + 4)',L=>{const a=R(2,9),b=R(2,9),c=R(2,6),d=R(1,a*b-1);return T(L,()=>Q(`Expand: ${a}(x + ${b})`,`${a}x + ${a*b}`,[`${a}x + ${b}`,`${a+b}x`,`${a}x + ${a+b}`],`Multiply both parts by ${a}.`),()=>Q(`Expand: ${a}(${c}x − ${b})`,`${a*c}x − ${a*b}`,[`${a*c}x − ${b}`,`${a+c}x − ${a*b}`,`${a*c}x + ${a*b}`],`${a} × ${c}x and ${a} × ${b}.`),()=>Q(`Simplify: ${a}(x + ${b}) − ${d}`,`${a}x + ${a*b-d}`,[`${a}x + ${b-d}`,`${a}x − ${d}`,`${a}x + ${a*b+d}`],'Expand first, then combine the numbers.'))})),
+u('Geometry',
+ l('Transformations','Slide, flip, turn, resize.','A dilation multiplies both coordinates.','Zooming a photo.','Move each corner.','Dilate (2, 3) by 2',L=>{const x=R(-6,6)||2,y=R(-6,6)||3,k=R(2,4),pt=(a,b)=>`(${I(a)}, ${I(b)})`;return T(L,()=>Q(`Translate ${pt(x,y)} by ${k} left and ${k+1} up.`,pt(x-k,y+k+1),[pt(x+k,y+k+1),pt(x-k,y-k-1),pt(x-k-1,y+k)],'Left subtracts from x. Up adds to y.'),()=>Q(`Dilate ${pt(x,y)} by a scale factor of ${k}.`,pt(x*k,y*k),[pt(x+k,y+k),pt(x*k,y),pt(y*k,x*k),pt(x*k+k,y*k),pt(x,y*k)],`Multiply both numbers by ${k}.`),()=>Q(`Rotate ${pt(x,y)} 180° about (0, 0).`,pt(-x,-y),[pt(y,x),pt(-x,y),pt(x,-y)],'A half turn changes both signs.'))}),
+ l('Pythagorean relationship','Using it in space.','Find squares, add or subtract, then root.','A screen measured corner to corner.','Draw the right triangle.','6, 8, ?',L=>{const [a,b,c]=P([[3,4,5],[5,12,13],[8,15,17],[20,21,29]]),k=R(2,S(L,3,4,5));return T(L,()=>Q(`A rectangle is ${a*k} by ${b*k}. How long is its diagonal?`,c*k,[(a+b)*k,c*k+k,b*k],`${a*k}² + ${b*k}² = ${(c*k)**2}.`),()=>Q(`From home, walk ${a*k} m north then ${b*k} m east. How far is the straight path back?`,`${c*k} m`,[`${(a+b)*k} m`,`${(b-a)*k} m`,`${c*k+2} m`],'The two walks are the legs.'),()=>Q(`A right triangle has legs ${a*k} and ${b*k}. What is its area?`,a*b*k*k/2,[a*b*k*k,(a+b)*k,c*k*a*k/2],'Half of leg × leg.'))}),
+ l('Volume','Cylinders and cones.','Cylinder volume is π r² h. A cone is one third of it.','Which cup holds more?','Fill a cylinder with three cones.','r = 3, h = 4',L=>{const r=R(2,S(L,4,6,10)),h=3*R(1,S(L,3,5,8)),v=3.14*r*r*h;return T(L,()=>Q(`A cylinder has radius ${r} cm and height ${h} cm. Volume? Use π = 3.14.`,`${D(v,2)} cm³`,[`${D(6.28*r*h,2)} cm³`,`${D(3.14*r*h,2)} cm³`,`${D(v/3,2)} cm³`],'3.14 × r × r × h.'),()=>Q(`A cone has radius ${r} cm and height ${h} cm. Volume? Use π = 3.14.`,`${D(v/3,2)} cm³`,[`${D(v,2)} cm³`,`${D(v/2,2)} cm³`,`${D(3.14*r*h,1)+1} cm³`],'One third of the cylinder.'),()=>prism(2))})),
+u('Data',
+ l('Scatter plots','Do two things move together?','Points rising together show a positive relationship.','Study time and scores.','Plot dots and look for a trend.','More hours, higher score',L=>{const s=P([['hours of practice','free throws made','Positive'],['age of a car','its price','Negative'],['shoe size','favourite number','No relationship'],['temperature outside','hot chocolate sold','Negative'],['temperature outside','ice cream sold','Positive'],['distance driven','fuel left in the tank','Negative']]),x=R(2,9),m=R(3,9),b=R(20,40);return T(L,()=>Q(`What relationship would you expect between ${s[0]} and ${s[1]}?`,s[2],['Positive','Negative','No relationship'],'Ask what happens to the second as the first goes up.'),()=>Q(`A trend line is y = ${m}x + ${b}. Predict y when x = ${x}.`,m*x+b,[m+x+b,m*x,m*(x+b)],`${m} × ${x} + ${b}.`),()=>Q('One point sits far from all the others. What is it called?','An outlier',['The median','The trend line'],'An outlier does not fit the pattern.'))}),
+ l('Averages with outliers','Which measure is fair?','The median resists outliers.','One giant salary.','Compare with and without.','Mean of five values',stats3(5,80)),
+ l('Probability','Theory and experiment.','More trials usually come closer to the theory.','Why did 10 flips give 7 heads?','Flip, tally, compare.','Expected heads in 200',chance)),
+u('Money',
+ l('Credit and interest','The cost of paying later.','Credit cards charge interest on what you do not pay.','A phone bought on credit.','Month by month.','2% of $500',L=>{const p=R(2,20)*100,m=P([1,2]),pay=R(1,5)*20;return T(L,()=>Q(`A card charges ${m}% a month. You owe $${p}. What is one month of interest?`,money(p*m/100),[money(p*m),money(m),money(p*m/1000)],`${m}% of $${p}.`),()=>Q(`You owe $${p}, pay $${pay}, then ${m}% interest is added. What do you owe now?`,money((p-pay)*(100+m)/100),[money(p*(100+m)/100-pay+1),money(p-pay),money(p+pay*m/100)],`(${p} − ${pay}) plus ${m}% of that.`),()=>Q(`A card charges ${m}% a month. About what simple yearly rate is that?`,`${12*m}%`,[`${m}%`,`${10*m}%`,`${m+12}%`],'12 months in a year.'))}),
+ l('Contracts and fees','Read the whole price.','Add every fee before you compare.','A gym or phone contract.','Total the full term.','$30 a month plus $50',L=>{const m=R(3,9)*5,fee=R(2,12)*5,n=P([6,12,24]),m2=m+Math.max(1,Math.round(fee/n))+R(1,4);return T(L,()=>Q(`A plan is $${m} a month plus a $${fee} start fee. What is the cost for ${n} months?`,`$${m*n+fee}`,[`$${m*n}`,`$${(m+fee)*n}`,`$${m+n+fee}`],`${m} × ${n}, then add ${fee} once.`),()=>Q(`A $${m}-a-month plan lasts ${n} months and leaving early costs $${fee}. You leave after ${n/2} months. What did you pay in total?`,`$${m*n/2+fee}`,[`$${m*n/2}`,`$${m*n}`,`$${m*n+fee}`],`${n/2} months plus the fee.`),()=>Q(`Over ${n} months, which is cheaper: A at $${m} a month plus $${fee}, or B at $${m2} a month?`,m*n+fee<m2*n?'A':m*n+fee>m2*n?'B':'Same',['A','B','Same'],`A is $${m*n+fee}. B is $${m2*n}.`))}),
+ l('Saving and goals','Interest works for you.','Regular saving plus interest grows.','Saving for something big.','Track year by year.','$100 at 5%',interest))];
+grade8.splice(4,0,u('Rates and measurement',
+ l('Speed, distance, time','How fast and how far.','Distance = speed × time.','Two trains leave a station.','Make a distance table.','90 km/h for 3 h',L=>{const v=R(4,S(L,12,20,24))*5,t=R(2,6);return T(L,()=>Q(`A car drives ${v} km/h for ${t} hours. How far does it go?`,`${v*t} km`,[`${v+t} km`,`${v*(t-1)} km`,`${v*t+10} km`],'Distance = speed × time.'),()=>Q(`A car goes ${v*t} km in ${t} hours. What is its speed?`,`${v} km/h`,[`${v*t-t} km/h`,`${v+t} km/h`,`${v+10} km/h`],'Speed = distance ÷ time.'),()=>Q(`At ${v} km/h, how long does ${v*t+v/2} km take?`,`${t}.5 hours`,[`${t} hours`,`${t+1} hours`,`${t}.2 hours`],'Time = distance ÷ speed.'))}),
+ l('Scale drawings','Big things on small paper.','A scale of 1 : 50 means real life is 50 times bigger.','Draw your bedroom.','Measure, then multiply.','4 cm at 1 : 50',L=>{const k=P(S(L,[10,20],[50,100],[200,250])),d=R(2,12);return T(L,()=>Q(`A drawing has a scale of 1 : ${k}. A wall is ${d} cm on paper. How long is it really, in cm?`,N(d*k),[N(d+k),N(d*k*10),N(k)],`${d} × ${k}.`),()=>Q(`Scale 1 : ${k}. A real length is ${N(d*k)} cm. How long on paper?`,`${d} cm`,[`${d*10} cm`,`${d+1} cm`,`${k} cm`],`Divide by ${k}.`),()=>Q(`A shape is enlarged by a scale factor of ${d}. How many times bigger is its area?`,d*d,[d,2*d,d*d*d],'Both length and width grow, so multiply the factor by itself.'))}),
+ l('Converting rates','Changing the units of a speed.','Change one unit at a time.','Is 10 m/s faster than 30 km/h?','Turn both into the same unit.','10 m/s in km/h',L=>{const m=R(1,S(L,4,8,12))*5;return T(L,()=>Q(`${m} m every second is how many metres in a minute?`,N(m*60),[N(m*100),N(m+60),N(m*6)],'1 minute is 60 seconds.'),()=>Q(`${m} m/s = how many km/h?`,D(m*3.6),[D(m*60),D(m/3.6,1),D(m*36)],'Multiply by 3,600 seconds, then divide by 1,000.'),()=>Q(`${D(m*3.6)} km/h = how many m/s?`,m,[D(m*3.6*3.6),m+5,m*2],'Divide by 3.6.'))})));
+return {3:grade3,4:grade4,5:grade5,6:grade6,7:grade7,8:grade8};
+})();
+
+Object.entries(MATH38).forEach(([g,list])=>{COURSES.push(['math','Math',+g,units.length,list.length]);units.push(...list)});
+const GRADES=[1,2,3,4,5,6,7,8],TOP=8;
 const courseOf=u=>COURSES.find(c=>u>=c[3]&&u<c[3]+c[4]);
 const course=u=>`Grade ${courseOf(u)[2]} ${courseOf(u)[1]==='Math'?'math':courseOf(u)[1]}`,unitNo=u=>u-courseOf(u)[3]+1;
 /* Every spoken line is a recording in voice/NN.js, one clip per sentence. scripts/voice_lines.js lists the sentences. */
@@ -815,12 +1106,12 @@ function dress(after){
   draw();
   const f=el(`<form class="row"><input id="pname" maxlength="14" placeholder="Name (you can skip)" aria-label="Helper name"><button class="btn solid done">✔ ${after?'Done':'Open the shop'}</button></form>`);
   f.querySelector('input').value=pal.name;stage.after(f);
-  f.onsubmit=e=>{e.preventDefault();pal.name=f.querySelector('input').value.trim()||'Sam';keep();crew[gradeNow()]=looks(pal);[1,2].forEach(g=>{if(graduated(g)&&!crew[g])crew[g]=looks(pal)});keepCrew();after?after():shop()};
+  f.onsubmit=e=>{e.preventDefault();pal.name=f.querySelector('input').value.trim()||'Sam';keep();crew[gradeNow()]=looks(pal);GRADES.forEach(g=>{if(graduated(g)&&!crew[g])crew[g]=looks(pal)});keepCrew();after?after():shop()};
   const back=el('<button type="button">◀ Pick a different helper</button>');back.onclick=()=>setup(after);
 }
 function shop(){
   const me=++run;view.innerHTML='';playMatch('shop');
-  const level=Math.max(gradeNow()===2?3:1,1+Math.floor(pal.wins/3)),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
+  const level=Math.max(gradeNow()>1?3:1,1+Math.floor(pal.wins/3)),want=fresh('shop',()=>r(level<2?3:5,level<2?8:level<3?12:20));
   el(`<section class="card who">${face(pal.kind)}<div><h2></h2><p>Level ${level} · ${'★'.repeat(pal.wins%3)}${'☆'.repeat(3-pal.wins%3)}</p></div></section>`).querySelector('h2').textContent=pal.name?pal.name+"'s button shop":'Button shop';
   const guest=pick(Object.keys(body).filter(k=>k!==pal.kind));
   const scene=el(`<div class="scene"><div class="guest"><svg viewBox="0 0 100 100" aria-hidden="true">${body[guest]}</svg></div><div class="bubble">I want <b>${want}</b> buttons!</div></div>`),who=scene.firstChild;
@@ -891,6 +1182,7 @@ const blocks=(t,o)=>`<div class="blocks" role="img" aria-label="${t} tens and ${
 function column(a,b){const t=Math.floor,o=a%10+b%10,c=o>9?1:0,d=(x,y,v,k)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${k||'currentColor'}">${v}</text>`;
   return `<svg class="column" viewBox="0 0 150 150" role="img" aria-label="${a} plus ${b}, written in columns${c?', with 1 carried to the tens':''}" font-size="34" font-weight="800">${c?`<circle cx="72" cy="16" r="13" fill="#ffd43b"/><text x="72" y="23" font-size="20" text-anchor="middle" fill="#212529">1</text>`:''}${d(72,58,t(a/10))}${d(112,58,a%10)}${d(30,98,'+')}${d(72,98,t(b/10))}${d(112,98,b%10)}<path d="M20 108h112" stroke="currentColor" stroke-width="4"/>${d(112,142,o%10,'var(--ok)')}</svg>`}
 function hint(q){
+  if(q.tip)return ['',q.tip];
   let m;const s=q.q;
   if(q.dots){if(m=s.match(/with (\d+) more/))return [frames(q.dots,+m[1]),'Fill one ten first. Then count the new green dots too.'];
     if(m=s.match(/with (\d+) taken away/))return [frames(q.dots,0,+m[1]),'Do not count the crossed out dots.'];
@@ -1033,16 +1325,17 @@ function quizStory(n,after){
 }
 /* games only a grade 1 should see; everything else suits both grades, getting harder in grade 2 */
 const GRADE1=['balloons','eggs','train','shapes','rhyme','sound','living','helper-job','plate','paint','bonjour'];
-const fits=h=>gradeNow()===1||!GRADE1.includes(h);
+const LITTLE=['game','coins'],BIGGER=['target','spot'];
+const fits=h=>(gradeNow()===1||!GRADE1.includes(h))&&(gradeNow()<4||!LITTLE.includes(h))&&(gradeNow()>2||!BIGGER.includes(h));
 function hub(){
   el('<h1>Play</h1>');el(`<p class="sub">Grade ${gradeNow()} games</p>`);
   const group=(name,list)=>{list=list.filter(x=>fits(x[0]));if(!list.length)return;if(name)el(`<h2>${name}</h2>`);el(`<div class="big-tiles">${list.map(x=>tile(...x)).join('')}</div>`)};
-  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['memory','memory','Memory match','#5f3dc4'],['shapes','shapes','Shape hunt','#7048e8'],['coins','coins','Piggy bank','#c2255c'],['code','code','Code the path','#1971c2'],['strips','strips','Comics','#364fc7']]);
+  group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['memory','memory','Memory match','#5f3dc4'],['shapes','shapes','Shape hunt','#7048e8'],['target','train','Hit the target','#c92a2a'],['spot','shapes','Zap the spot','#0b7285'],['coins','coins','Piggy bank','#c2255c'],['code','code','Code the path','#1971c2'],['strips','strips','Comics','#364fc7']]);
 }
 /* reading and drills for the subject on screen, shown under its lessons */
 const PRACTISE={read:['stories','Stories','#0b7285'],words:['words','My words','#087f5b'],spell:['spell','Word builder','#0b7285'],rhyme:['rhyme','Rhyme time','#5f3dc4'],problems:['problems','Story problems','#c2255c'],facts:['facts','Quick facts','#c92a2a'],watch:['watch','Watch','#1c7ed6'],sound:['sound','Sound it out','#2b8a3e'],living:['living','Living or not','#087f5b'],'helper-job':['job','Who helps?','#c92a2a'],plate:['plate','Healthy plate','#e8590c'],paint:['paint','Colour mixing','#7048e8'],bonjour:['french','French words','#364fc7']};
 function practise(subject,g){
-  const own=SUBJECT_GAMES[subject],list=subject==='math'?['problems','facts','watch',...(g===2?['read','words','spell']:[])]:subject==='english'?['read','words','spell','rhyme']:subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
+  const own=SUBJECT_GAMES[subject],list=subject==='math'?(g>2?['target','spot']:['problems','facts','watch',...(g===2?['read','words','spell']:[])]):subject==='english'?['read','words','spell','rhyme']:subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
   const open=list.filter(fits);if(!open.length)return;
   el('<h2>Practise</h2>');el(`<div class="big-tiles">${open.map(h=>{const [icon,name,colour]=PRACTISE[h];return tile(h,icon,own&&h===own.route?own.name:name,colour)}).join('')}</div>`);
 }
@@ -1120,7 +1413,7 @@ function shapes(){round('Shape hunt','3-0','',()=>{
   const names=Object.keys(shapeSvg).sort(()=>Math.random()-.5).slice(0,3),ans=pick(names);
   return {show:`<span class="car">${pic('🔍')}</span>`,ask:`Tap the ${ans}.`,answer:ans,yes:`Yes! That is the ${ans}.`,options:names.map(n=>[n,shape(n),n])}},shapes)}
 function coins(){
-  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick(gradeNow()===2?[45,50,65,70,85,95]:[15,20,25,30,35,40]));let paid=0;
+  const me=++run;view.innerHTML='';const price=fresh('coins',()=>pick(gradeNow()>1?[45,50,65,70,85,95]:[15,20,25,30,35,40]));let paid=0;
   el('<h1>Piggy bank</h1>');playMatch('coins');el('<p class="sub" id="sub" aria-live="polite"></p>');
   const stage=el(`<div class="board"><span class="car">${pic(pick(['🧸','🪀','🎨','🍪']))}</span><b class="price">${price}¢</b><span class="car pig">${pic('🐷')}</span><b class="price total">0¢</b></div>`),pig=stage.querySelector('.pig'),total=stage.querySelector('.total');
   const row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
@@ -1254,7 +1547,7 @@ function words(){
 /* two English games */
 function spell(){
   const me=++run;view.innerHTML='';
-  const [word_,icon]=fresh('spell',()=>pick(gradeNow()===2?[['frog','🐸'],['star','⭐'],['tree','🌳'],['drum','🥁'],['plug','🔌'],['clock','🕐']]:[['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
+  const [word_,icon]=fresh('spell',()=>pick(gradeNow()>1?[['frog','🐸'],['star','⭐'],['tree','🌳'],['drum','🥁'],['plug','🔌'],['clock','🕐']]:[['cat','🐱'],['dog','🐶'],['sun','🌞'],['pig','🐷'],['hat','🎩'],['bus','🚌'],['bed','🛏️'],['fox','🦊'],['cup','🥤'],['bee','🐝'],['box','📦'],['bat','🦇']]),x=>x[0]);
   el('<h1>Word builder</h1>');playMatch('spell');el('<p class="sub" id="sub" aria-live="polite"></p>');
   el(`<div class="board"><span class="car">${pic(icon)}</span></div>`);
   const slots=el(`<div class="board slots">${'<span></span>'.repeat(word_.length)}</div>`),row=el('<div class="row picks" style="justify-content:center"></div>'),next=el('<div class="row" style="justify-content:center"></div>');
@@ -1276,7 +1569,7 @@ function rhyme(){round('Rhyme time','17-0','',()=>{
 /* a star per finished lesson, a cap and gown moment per finished grade */
 let done={};try{done=JSON.parse(localStorage.getItem('kk-done')||'{}')}catch(e){}
 const NEED=3;
-const gradeUnits=g=>g===1?[0,1,2,3,4,5,6,14,15,16,17,18,19,20]:[7,8,9,10,11,12,13];
+const gradeUnits=g=>COURSES.filter(c=>c[2]===g&&(c[0]==='math'||c[0]==='english')).flatMap(c=>[...Array(c[4])].map((_,i)=>c[3]+i));
 const gradeLessons=g=>gradeUnits(g).flatMap(u=>[0,1,2].map(i=>u+'-'+i));
 const starred=id=>(done[id]||0)>=NEED;
 const earned=g=>gradeLessons(g).filter(starred).length;
@@ -1286,7 +1579,7 @@ function progress(id){
   if(starred(id))return;done[id]=(done[id]||0)+1;try{localStorage.setItem('kk-done',JSON.stringify(done))}catch(e){}
   const line=view.querySelector('.starline');if(line)showStars(line,id);
   const on=view.querySelector('.onward');if(on&&starred(id)){on.classList.add('solid','go-next')}
-  if(starred(id)){party();const u=+id.split('-')[0],g=gradeUnits(1).includes(u)?1:gradeUnits(2).includes(u)?2:0;if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
+  if(starred(id)){party();const u=+id.split('-')[0],g=GRADES.find(n=>gradeUnits(n).includes(u));if(g&&earned(g)===gradeLessons(g).length)setTimeout(()=>graduate(g),900)}
 }
 const cap='<g class="cap"><path d="M50 -2 92 14 50 30 8 14Z" fill="#1b1f2a"/><path d="M30 24v12q20 10 40 0V24L50 32Z" fill="#1b1f2a"/><path d="M50 14 82 20v18" stroke="#f5c518" stroke-width="2.5" fill="none"/><circle cx="82" cy="40" r="4" fill="#f5c518"/></g>';
 const stage=document.createElement('dialog');stage.id='grad';document.body.append(stage);
@@ -1300,9 +1593,9 @@ function graduate(g,arena){
   const row=stage.querySelector('.row');
   pal=mine;
   const button=(text,solid,fn)=>{const b=document.createElement('button');b.textContent=text;if(solid)b.className='btn solid';b.onclick=()=>{stage.close();fn&&fn()};row.append(b)};
-  if(g===1)button('Start grade 2',true,()=>{try{localStorage.setItem('kk-grade',2)}catch(e){}location.hash=crew[2]||!pal.name?'home':'helper'});
+  if(g<TOP)button('Start grade '+(g+1),true,()=>{try{localStorage.setItem('kk-grade',g+1)}catch(e){}location.hash=crew[g+1]||!pal.name?'home':'helper'});
   if(crew[g]&&graduated(g))button('Visit your restaurant',false,()=>{location.hash='cafe'});
-  button('Close',g!==1);
+  button('Close',g===TOP);
   quiet();stage.showModal();
   anim(stage.querySelector('.walker'),[{transform:'translateX(-260px) rotate(-12deg)'},{transform:'translateX(-120px) rotate(12deg)'},{transform:'translateX(-40px) rotate(-8deg)'},{transform:'none'}],1600);
   anim(stage.querySelector('.cap'),[{transform:'translateY(-120px) rotate(-30deg)',opacity:0},{transform:'translateY(-120px)',opacity:0,offset:.6},{transform:'translateY(6px)',opacity:1,offset:.9},{transform:'none',opacity:1}],2600);
@@ -1427,7 +1720,7 @@ function startPage(){
 }
 function grownPage(){
   el('<h1>For grown-ups</h1>');
-  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
+  el(`<div class="list">${[['report','📊','Progress','How your child is doing'],['checkup','🔑','Find my grade','A short check-up'],['worksheets','✏️','Worksheets','Print practice pages'],['about','❓','About','Who runs KumarKademy'],['login','🔑','Log in','No accounts yet']].map(([h,e,n,d])=>`<a class="btn" href="#${h}"><span>${e} ${n}</span><span class="small">${d}</span></a>`).join('')}</div>`);
   const card=el('<section class="card"><label class="who-am-i">I am a <select id="role"><option value="student">Student</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label><button id="mode" type="button"></button></section>');
   const sel=card.querySelector('select');sel.value=roleNow();sel.onchange=()=>{const r_=sel.value;sel.value=roleNow();setRole(r_)};
   const mode=card.querySelector('#mode'),label=()=>{mode.textContent=isDark()?'☀️ Light':'🌙 Dark';drawIcons(mode)};label();
@@ -1642,16 +1935,113 @@ const silhouette=a=>a.replace(/<clipPath[\s\S]*?<\/clipPath>/g,'').replace(/<cir
 /* embers, bubbles, leaves, sparks or stars drifting up round it */
 const MOTES={fire:['#ffb01f','M0-7q7 6 0 13-7-7 0-13Z'],water:['#bfeaff','M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z'],leaf:['#8fd65a','M-9 0q9-10 18 0-9 10-18 0Z'],spark:['#7ff4ff','M2-10L-6 2h5l-3 9 9-13h-5Z'],star:['#ffe066','M0-9l3 6 7 3-7 3-3 6-3-6-7-3 7-3Z'],plain:['#d8cdb8','M-5 0a5 4 0 1 0 10 0a5 4 0 1 0-10 0Z']};
 const motes=(type,big)=>{if(calm.matches)return '';const [c,d]=MOTES[type],w=big?1.8:1;return [[-96,-40,0],[92,-70,.9],[-74,-140,1.7],[80,-170,2.4]].map(([x,y,t])=>`<g transform="translate(${x*w} ${y*w})"><g opacity="0"><path d="${d}" fill="${c}" stroke="${OUT}" stroke-width="1.6"/><animateTransform attributeName="transform" type="translate" values="0 20;${x<0?10:-10} -50" dur="3.2s" begin="${t}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.2s" begin="${t}s" repeatCount="indefinite"/></g></g>`).join('')};
-const kmonArt=id=>{const a=KMON[id](),all=silhouette(a)+a;return breathe(FIT[id]<1?`<g transform="scale(${FIT[id]})">${all}</g>`:all)+motes(KINFO[id][1],!!KINFO[id][2])};
-const BEASTS=Object.fromEntries(Object.entries(KINFO).map(([id,[name,type,boss]])=>[id,{name,type,boss,art:()=>kmonArt(id)}]));
-const beast=id=>BEASTS[id].art();
-const beastIcon=(id,cls='')=>`<svg class="beast ${cls}" viewBox="${BEASTS[id].boss?'-215 -315 430 335':'-118 -232 236 244'}" aria-hidden="true">${beast(id)}</svg>`;
+const kmonArt=(id,stage=0)=>{const a=KMON[id](),all=silhouette(a)+a,sized=FIT[id]<1?`<g transform="scale(${FIT[id]})">${all}</g>`:all;return breathe(evoArt(KINFO[id][1],stage,sized))+motes(KINFO[id][1],!!KINFO[id][2]||stage>1)};
+const BEASTS=Object.fromEntries(Object.entries(KINFO).map(([id,[name,type,boss]])=>[id,{name,type,boss,art:stage=>kmonArt(id,stage)}]));
+const beast=(id,stage=0)=>BEASTS[id].art(stage);
+const beastIcon=(id,cls='',stage=0)=>`<svg class="beast ${cls}" viewBox="${BEASTS[id].boss?'-215 -315 430 335':stage?'-168 -262 336 276':'-118 -232 236 244'}" aria-hidden="true">${beast(id,stage)}</svg>`;
 const STARTERS={emberpup:['tackle','ember'],bubblet:['tackle','splash'],sproutle:['tackle','leaf']};
 const LEARN={fire:['flare','roar','zap','inferno','comet'],spark:['thunder','roar','flare','twinkle','comet'],star:['comet','roar','zap','wave'],plain:['vine','wave','thunder','comet'],water:['wave','roar','twinkle','geyser','comet'],leaf:['vine','roar','zap','bloom','comet']};
 /* each grade: seven gyms, then the champion. [Kmon, energy, hit, arena] */
 const LADDERS={1:[['pebblor',32,4,'meadow'],['flutter',38,5,'woods'],['zappit',44,5,'meadow'],['mossby',50,6,'woods'],['shellby',56,7,'lake'],['inkling',62,7,'lake'],['hootle',68,8,'cave'],['solaris',120,10,'sun']],
   2:[['cindertail',60,9,'cave'],['prisma',68,10,'meadow'],['zappit',76,10,'lake'],['shellby',84,11,'lake'],['mossby',92,12,'woods'],['hootle',100,12,'woods'],['pebblor',108,13,'cave'],['aurorion',170,14,'sky']]};
 const GYMS=7,CHAMP=GYMS;
+/* ---- evolution: a Kmon grows at level 5 and again at level 10 ---- */
+const EVOS={emberpup:['Blazehound','Infernowolf'],bubblet:['Bubbleback','Tidalord'],sproutle:['Bloomtail','Grovekeeper'],pebblor:['Bouldor','Mountorr'],flutter:['Glimmerwing','Auroraflit'],
+  zappit:['Voltzip','Thunderoo'],inkling:['Inkstream','Abyssquill'],cindertail:['Flaretail','Pyrelynx'],shellby:['Reefshell','Oceanguard'],hootle:['Hootsage','Elderhoot'],mossby:['Fernby','Forestor'],prisma:['Prismara','Spectrion']};
+const EVO_AT=[1,5,10];
+const stageFor=(id,level)=>EVOS[id]?level>=EVO_AT[2]?2:level>=EVO_AT[1]?1:0:0;
+const kname=(id,stage=0)=>stage&&EVOS[id]?EVOS[id][stage-1]:BEASTS[id].name;
+/* what a grown Kmon gains: wings in its own colours, then a second pair, a ring of light and a crown gem */
+function evoArt(type,stage,art){
+  if(!stage)return art;
+  const [,mid,light,core]=FX[type],wing=(dir,k,y,c)=>`<g transform="translate(${dir*34} ${y}) scale(${dir*k} ${k})"><g><path d="M0 0C30-74 96-88 132-66C112-58 106-48 112-38C92-42 82-30 86-18C66-26 54-14 56 0C36-6 18 2 0 16Z" fill="${c}" stroke="${OUT}" stroke-width="5" stroke-linejoin="round"/><path d="M8 0C36-46 78-60 108-58M10 6C34-22 62-30 84-30" fill="none" stroke="${core}" stroke-width="4" stroke-linecap="round" opacity=".8"/>${calm.matches?'':`<animateTransform attributeName="transform" type="rotate" values="-7;9;-7" dur="1.8s" repeatCount="indefinite"/>`}</g></g>`;
+  let back=wing(-1,.82,-104,light)+wing(1,.82,-104,light),front='';
+  if(stage>1){back=`<ellipse cx="0" cy="-112" rx="108" ry="108" fill="url(#fx-${type})" opacity=".55"/>`+wing(-1,1,-132,mid)+wing(1,1,-132,mid)+back;
+    front=`<g transform="translate(0 -222)"><path d="M-30 6L-34-18-14-6 0-30 14-6 34-18 30 6Z" fill="#ffd43b" stroke="${OUT}" stroke-width="4" stroke-linejoin="round"/><circle cy="-5" r="6" fill="${mid}" stroke="${OUT}" stroke-width="2.5"/></g>`}
+  return `<g transform="scale(${stage>1?.9:.95})">${back}${art}${front}</g>`;
+}
+/* ---- ladders for grades 3 to 8. Foes are sized to the Kmon that meets them, so a new player can always win ---- */
+(()=>{const ids=Object.keys(EVOS),arenas=['meadow','woods','lake','cave','meadow','lake','woods'];
+  for(let g=3;g<=8;g++){const stage=g>=6?2:1;
+    LADDERS[g]=[...arenas.map((where,i)=>[ids[(g*5+i)%ids.length],0,0,where,stage]),g===8?['aurorion',0,0,'sky',0]:g===7?['solaris',0,0,'sun',0]:[ids[(g*7)%ids.length],0,0,g%2?'sun':'sky',2]]}})();
+const foeSize=(g,n,level)=>g<3?null:n===7?[52+level*8,Math.round(7+level*.6)]:[30+n*5+(level-1)*6,Math.round(4+n*.5+level*.5)];
+/* ---- find my grade: three questions a grade, going up while they go well ---- */
+function checkup(){
+  let g=Math.min(3,Math.max(1,gradeNow())),n=0,right=0,passed=0,failed=9,asked=0;
+  el('<h1>Find my grade</h1>');const note=el('<p class="sub">A few questions. It is fine not to know one.</p>'),box=el('<section class="card"></section>');
+  const finish=()=>{const at=Math.max(1,Math.min(TOP,passed+1));
+    box.innerHTML=`<h2>Start at grade ${at}</h2><p>You answered ${asked} questions.</p><div class="row" style="justify-content:center"><button type="button" class="btn solid go-next">Start grade ${at}</button><button type="button">Try again</button></div>`;
+    note.textContent='';const [go,again]=box.querySelectorAll('button');go.onclick=()=>{try{localStorage.setItem('kk-grade',at);localStorage.setItem('kk-checked','1')}catch(e){}location.hash='home'};again.onclick=()=>render();party('jingle')};
+  const next=()=>{
+    if(n===3){if(right>=2){passed=Math.max(passed,g);if(g===TOP||g+1>=failed)return finish();g++}else{failed=Math.min(failed,g);if(g===1||g-1<=passed)return finish();g--}n=right=0}
+    const units_=COURSES.filter(c=>c[0]==='math'&&c[2]===g).flatMap(c=>[...Array(c[4])].map((_,i)=>c[3]+i));
+    const u=units_[[0,2,4][n]%units_.length],l=units[u][1][n%3],q=fresh('check'+u,()=>l[6](1),x=>x.q+x.a);n++;asked++;
+    question(box,q,'check',next,true,'Next');
+    box.querySelectorAll('.row button').forEach(b=>{const old=b.onclick;b.onclick=()=>{const first=!b.parentNode.querySelector('.correct,.out');old();if(first&&b.textContent===String(q.a))right++}})};
+  next();
+}
+/* ---- games for grades 3 to 8 ---- */
+/* Target: join number tiles with + − × ÷ until one tile equals the target. Built backwards, so it can always be done. */
+function makeTarget(g){
+  const ops=g<4?['+','−']:g<6?['+','−','×']:['+','−','×','÷'],count=g<5?3:4;
+  for(let tries=0;tries<500;tries++){
+    const start=[...Array(count)].map(()=>r(2,g<4?20:12));let pool=[...start],steps=[],ok=true;
+    while(pool.length>1&&ok){const i=r(0,pool.length-1);let a=pool.splice(i,1)[0];const j=r(0,pool.length-1);let b=pool.splice(j,1)[0];const op=pick(ops);
+      if(op==='−'&&a<b&&g<6)[a,b]=[b,a];
+      const v=op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b;
+      if(!Number.isInteger(v)||Math.abs(v)>(g<4?60:400)||v===0){ok=false;break}steps.push(`${a} ${op} ${b} = ${v}`);pool.push(v)}
+    if(ok&&!start.includes(pool[0])&&Math.abs(pool[0])>1)return {start,target:pool[0],ops,steps}}
+  return {start:[5,7,3],target:15,ops:['+','−'],steps:['5 + 7 = 12','12 + 3 = 15']};
+}
+function targetGame(){
+  const g=Math.max(3,gradeNow());let round=0,score=0;
+  el('<h1>Hit the target</h1>');el('<p class="sub">Tap a number, a sign, then another number.</p>');const box=el('<section class="card vault"></section>');
+  const next=()=>{
+    if(round===5){box.innerHTML=`<div class="bigstars">${'★'.repeat(score>3?3:score>1?2:1)}</div><h2>${score} of 5 targets</h2><div class="row" style="justify-content:center"><button type="button" class="solid">Play again</button><a class="btn" href="#games">More games</a></div>`;box.querySelector('button').onclick=()=>render();if(score>2){earn(10);party('jingle')}return}
+    const p=makeTarget(g);let tiles=p.start.map(v=>v),first=null,op=null,over=false;round++;
+    const draw_=msg=>{box.innerHTML=`<p class="small">Target ${round} of 5</p><div class="target">${p.target}</div><div class="row tiles-n">${tiles.map((v,i)=>`<button type="button" data-n="${i}" aria-pressed="${first===i}">${v}</button>`).join('')}</div><div class="row ops">${p.ops.map(o=>`<button type="button" data-op="${o}" aria-pressed="${op===o}" aria-label="${{'+':'plus','−':'minus','×':'times','÷':'divided by'}[o]}">${o}</button>`).join('')}</div><p aria-live="polite">${msg||''}</p><div class="row" style="justify-content:center"><button type="button" data-reset>Start over</button><button type="button" data-show>Show me</button></div>`;
+      box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(over)return;const i=+b.dataset.n;sfx('tap');
+        if(first===null||op===null||first===i){first=first===i?null:i;return draw_()}
+        const a=tiles[first],c=tiles[i],v=op==='+'?a+c:op==='−'?a-c:op==='×'?a*c:a/c;
+        if(!Number.isInteger(v))return draw_('That does not divide evenly. Try another.');
+        tiles=tiles.filter((_,k)=>k!==i&&k!==first);tiles.push(v);first=op=null;
+        if(v===p.target){over=true;score++;sfx('yay');draw_('You hit it!');const n=document.createElement('button');n.className='go-next solid';n.textContent='Next target';n.onclick=next;box.append(n);return}
+        draw_(tiles.length===1?'Not the target yet. Start over and try another way.':'')});
+      box.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{if(over)return;op=b.dataset.op;sfx('tap');draw_()});
+      box.querySelector('[data-reset]').onclick=()=>{if(over)return;tiles=p.start.map(v=>v);first=op=null;draw_()};
+      box.querySelector('[data-show]').onclick=()=>{if(over)return;over=true;draw_('One way: '+p.steps.join(', then '));const n=document.createElement('button');n.className='go-next';n.textContent='Next target';n.onclick=next;box.append(n)}};
+    draw_()};
+  next();
+}
+/* Zap the spot: tap where a number lives on the line. Closer is better. */
+function spotQuestion(g){
+  const I=n=>n<0?'−'+(-n):String(n);
+  if(g<=3){const v=r(20,980);return {label:String(v),v,min:0,max:1000,ticks:10}}
+  if(g===4){if(r(0,1)){const d=pick([2,4,5,10]),n=r(1,d-1);return {label:n+'/'+d,v:n/d,min:0,max:1,ticks:1}}const v=r(2,98)/10;return {label:v.toFixed(1),v,min:0,max:10,ticks:10}}
+  if(g===5){const d=pick([3,4,5,6,8]),n=r(d+1,3*d-1);return {label:n+'/'+d,v:n/d,min:0,max:3,ticks:3}}
+  if(g===6){const v=r(-19,19)/2;return {label:I(v),v,min:-10,max:10,ticks:4}}
+  if(g===7){if(r(0,1)){const n=pick([2,3,5,7,10,13,17,20,30,40,55,70,90]);return {label:'√'+n,v:Math.sqrt(n),min:0,max:10,ticks:10}}const v=r(-95,95)/10;return {label:I(v),v,min:-10,max:10,ticks:4}}
+  const pickOne=r(0,2);if(pickOne===0){const n=r(11,99);return {label:'√'+n,v:Math.sqrt(n),min:0,max:10,ticks:10}}if(pickOne===1){const k=r(2,24)/10;return {label:`${k} × 10³`,v:k*1000,min:0,max:2500,ticks:5}}const d=pick([3,7,9]),n=r(1,2*d);return {label:`−${n}/${d}`,v:-n/d,min:-3,max:1,ticks:4}
+}
+function spotGame(){
+  const g=Math.max(3,gradeNow());let round=0,total=0;
+  el('<h1>Zap the spot</h1>');el('<p class="sub">Tap the line where the number belongs.</p>');const box=el('<section class="card vault"></section>');
+  const next=()=>{
+    if(round===5){box.innerHTML=`<div class="bigstars">${'★'.repeat(total>=12?3:total>=7?2:1)}</div><h2>${total} of 15 points</h2><div class="row" style="justify-content:center"><button type="button" class="solid">Play again</button><a class="btn" href="#games">More games</a></div>`;box.querySelector('button').onclick=()=>render();if(total>=9){earn(10);party('jingle')}return}
+    const q=spotQuestion(g),X=v=>30+(v-q.min)/(q.max-q.min)*540;let over=false;round++;
+    const tick=i=>{const v=q.min+(q.max-q.min)*i/q.ticks,x=X(v);return `<path d="M${x} 82v26" stroke="currentColor" stroke-width="4"/><text x="${x}" y="134" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${v<0?'−'+(-v):v}</text>`};
+    box.innerHTML=`<p class="small">Number ${round} of 5 · ${total} points</p><div class="target">${q.label}</div><svg class="spotline" viewBox="0 0 600 150" role="slider" tabindex="0" aria-label="Number line from ${q.min} to ${q.max}. Use arrow keys, then Enter." aria-valuemin="${q.min}" aria-valuemax="${q.max}" aria-valuenow="${(q.min+q.max)/2}"><path d="M30 95h540" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>${[...Array(q.ticks+1)].map((_,i)=>tick(i)).join('')}<g class="aim"></g></svg><p aria-live="polite"></p>`;
+    const svg=box.querySelector('svg'),aim=svg.querySelector('.aim'),msg=box.querySelector('p[aria-live]');let cur=(q.min+q.max)/2;
+    const mark=(v,colour,y)=>`<path d="M${X(v)} ${y}l-13-24h26Z" fill="${colour}" stroke="#212529" stroke-width="3" stroke-linejoin="round"/>`;
+    const shoot=v=>{if(over)return;over=true;const off=Math.abs(v-q.v)/(q.max-q.min),pts=off<.03?3:off<.07?2:off<.14?1:0;total+=pts;sfx(pts?'yay':'oops');
+      aim.innerHTML=mark(v,pts?'#ffd43b':'#ff8787',82)+mark(q.v,'#51cf66',60)+`<path d="M${X(v)} 95H${X(q.v)}" stroke="${pts?'#f59f00':'#e03131'}" stroke-width="7"/>`;
+      msg.textContent=(pts===3?'Right on it!':pts?'Close!':'The green arrow shows the spot.')+` +${pts}`;
+      const n=document.createElement('button');n.className='go-next solid';n.textContent='Next number';n.onclick=next;box.append(n)};
+    svg.onclick=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*600;shoot(Math.max(q.min,Math.min(q.max,q.min+(x-30)/540*(q.max-q.min))))};
+    svg.onkeydown=e=>{const step=(q.max-q.min)/40;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cur=Math.max(q.min,Math.min(q.max,cur+(e.key==='ArrowLeft'?-step:step)));if(!over){aim.innerHTML=mark(cur,'#74c0fc',82);svg.setAttribute('aria-valuenow',cur.toFixed(2))}}if(e.key==='Enter')shoot(cur)}};
+  next();
+}
+
 let battler={partner:'',moves:[],xp:0,beat:{1:0,2:0}};try{Object.assign(battler,JSON.parse(localStorage.getItem('kk-battle')||'{}'))}catch(e){}
 /* saves made with the old five-step ladder keep their friends and their champion wins */
 if(battler.partner&&battler.v!==2){const old={1:['pebblor','flutter','zappit','inkling','solaris'],2:['cindertail','zappit','flutter','pebblor','aurorion']};
@@ -1660,7 +2050,7 @@ battler.v=2;
 const keepBattle=()=>{try{localStorage.setItem('kk-battle',JSON.stringify(battler))}catch(e){}};
 /* a creature you beat becomes your friend, and any friend can be the one who battles */
 const FIRST_MOVES={fire:'ember',water:'splash',leaf:'leaf',spark:'zap',star:'twinkle',plain:'roar'};
-const team=()=>[...new Set([battler.first||battler.partner,...(battler.friends||[]),...[1,2].flatMap(g=>LADDERS[g].slice(0,battler.beat[g]||0).map(f=>f[0]))])].filter(id=>BEASTS[id]);
+const team=()=>[...new Set([battler.first||battler.partner,...(battler.friends||[]),...GRADES.flatMap(g=>LADDERS[g].slice(0,battler.beat[g]||0).map(f=>f[0]))])].filter(id=>BEASTS[id]);
 function choosePartner(id){
   if(id===battler.partner)return;
   battler.first=battler.first||battler.partner;battler.sets=battler.sets||{};battler.sets[battler.partner]=battler.moves;battler.xps=battler.xps||{};battler.xps[battler.partner]=battler.xp;
@@ -1672,7 +2062,9 @@ function choosePartner(id){
 const bLevel=(id=battler.partner)=>1+Math.floor((id===battler.partner?battler.xp:xpOf(id))/40),maxHp=()=>40+bLevel()*6;
 /* a new friend starts stronger the further up the ladder it was found */
 const xpOf=id=>{const kept=(battler.xps||{})[id];if(kept!==undefined)return kept;if(id===(battler.first||battler.partner))return 0;if(BEASTS[id].boss)return 200;return 40*Math.max(0,...[1,2].map(g=>LADDERS[g].findIndex(f=>f[0]===id)+(g===2?5:1)).filter(n=>n>0).slice(0,1))};
-const ladderOpen=g=>g===1||unlimited()||inPreview()||gradeNow()===2||graduated(1)||champion(1);
+const ladderOpen=g=>g===1||unlimited()||inPreview()||gradeNow()>=g||graduated(g-1)||champion(g-1);
+const myStage=(id=battler.partner)=>stageFor(id,bLevel(id));
+let arenaGrade=0;
 const champion=g=>(battler.beat[g]||0)>CHAMP;
 /* a gym is the test for one unit of each big subject plus a share of the small ones; the champion asks about everything */
 function gymUnits(g,n){
@@ -1683,8 +2075,12 @@ function gymUnits(g,n){
 }
 let subjectTurn=0;
 function battleQuestion(g,n,L){
-  const sets=gymUnits(g,n),u=pick(sets[subjectTurn++%sets.length]),i=r(0,units[u][1].length-1),id=u+'-'+i;
-  return {id,subject:courseOf(u)[1],q:fresh(id+'.'+L,()=>units[u][1][i][6](L),q=>q.q+q.a+(q.dots||''))};
+  const sets=gymUnits(g,n),u=pick(sets[subjectTurn++%sets.length]);
+  const all=units[u][1].map((_,i)=>i),learned=all.filter(i=>done[u+'-'+i]||stats[u+'-'+i]);
+  const i=learned.length?pick(learned):pick(all),id=u+'-'+i;
+  /* a gym from a higher grade than the child's asks harder; an untouched lesson starts gently */
+  const level=g>gradeNow()?Math.max(1,L):learned.length?L:Math.max(0,L-1);
+  return {id,subject:courseOf(u)[1],q:fresh(id+'.'+level,()=>units[u][1][i][6](level),q=>q.q+q.a+(q.dots||''))};
 }
 const BADGES=['#ff922b','#4dabf7','#ffd43b','#69db7c','#20c997','#b197fc','#ff8787'];
 const badge=(n,got)=>`<svg class="badge" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0-21 18-11V11L0 21-18 11V-11Z" fill="${got?BADGES[n]:'#dee2e6'}" stroke="${got?INK:'#adb5bd'}" stroke-width="3" stroke-linejoin="round"/>${got?'<path d="m0-11 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff"/>':`<text y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#868e96">${n+1}</text>`}</svg>`;
@@ -1800,28 +2196,33 @@ function battle(){
   }
   const me_=BEASTS[battler.partner];
   el('<section><h1>Battle Arena</h1></section>');
-  el(`<section class="card partner">${beastIcon(battler.partner)}<div><h2>${me_.name}</h2><p>Level ${bLevel()} · ${maxHp()} energy</p><p class="small">${battler.moves.map(m=>MOVEDEX[m][0]).join(' · ')}</p></div></section>`);
+  const st=myStage(),nextAt=EVOS[battler.partner]&&st<2?EVO_AT[st+1]:0;
+  el(`<section class="card partner">${beastIcon(battler.partner,'',st)}<div><h2>${kname(battler.partner,st)}</h2><p>Level ${bLevel()} · ${maxHp()} energy</p><progress max="40" value="${battler.xp%40}" aria-label="${40-battler.xp%40} points to the next level"></progress><p class="small">${40-battler.xp%40} XP to level ${bLevel()+1}${nextAt?` · evolves at level ${nextAt}`:''}</p><p class="small">${battler.moves.map(m=>MOVEDEX[m][0]).join(' · ')}</p></div></section>`);
   if(team().length>1){el('<h2>Your Kmons</h2>');
-    const row=el(`<div class="ladder friends">${team().map(id=>`<button type="button" data-team="${id}" aria-pressed="${id===battler.partner}">${beastIcon(id)}<b>${BEASTS[id].name}</b><span>Lv ${bLevel(id)}${id===battler.partner?' · ✓ Battling':''}</span></button>`).join('')}</div>`);
+    const row=el(`<div class="ladder friends">${team().map(id=>`<button type="button" data-team="${id}" aria-pressed="${id===battler.partner}">${beastIcon(id,'',myStage(id))}<b>${kname(id,myStage(id))}</b><span>Lv ${bLevel(id)}${id===battler.partner?' · ✓ Battling':''}</span></button>`).join('')}</div>`);
     row.querySelectorAll('[data-team]').forEach(x=>x.onclick=()=>{choosePartner(x.dataset.team);sfx('tap');render()})}
   else el('<p class="sub">Win a gym to get a new Kmon.</p>');
-  [1,2].forEach(g=>{const open=ladderOpen(g),beat=battler.beat[g]||0;
+  const shown_=arenaGrade||gradeNow(),chips=el(`<div class="row chips" role="group" aria-label="Arena grade">${GRADES.map(n=>`<button type="button" data-arena="${n}" aria-pressed="${n===shown_}">Grade ${n}${ladderOpen(n)?'':' 🔒'}</button>`).join('')}</div>`);
+  chips.querySelectorAll('button').forEach(x=>x.onclick=()=>{arenaGrade=+x.dataset.arena;render()});
+  [shown_].forEach(g=>{const open=ladderOpen(g),beat=battler.beat[g]||0;
     el(`<h2>Grade ${g}${open?'':' 🔒'}</h2>`);
-    if(!open){el('<p>Finish grade 1 to open these.</p>');return}
+    if(!open){el(`<p>Finish grade ${g-1} to open these.</p>`);return}
+    if(beat<CHAMP){const u=gymUnits(g,beat)[0][0];el(`<p class="card">Next gym asks about <b>${units[u][0]}</b>. <a href="#lesson-${u}-0">Learn it first</a></p>`)}
     el(`<div class="badges" role="img" aria-label="${Math.min(beat,GYMS)} of ${GYMS} badges">${BADGES.map((_,n)=>badge(n,n<beat)).join('')}</div>`);
-    const row=el(`<div class="ladder">${LADDERS[g].map(([id],n)=>{const b=BEASTS[id],champ=n===CHAMP,ok=n<=beat||unlimited(),name=champ?'Champion':'Gym '+(n+1);return `<button type="button" data-fight="${g}-${n}" class="${champ?'boss':''}" ${ok?'':'disabled'} aria-label="${name}${ok?', '+b.name+(n<beat?', won':''):', locked'}">${beastIcon(id,ok?'':'dim')}<b>${name}</b><span>${n<beat?'✓ Won':ok?'Battle!':'🔒'}</span></button>`}).join('')}</div>`);
+    const row=el(`<div class="ladder">${LADDERS[g].map(([id],n)=>{const b=BEASTS[id],champ=n===CHAMP,ok=n<=beat||unlimited(),name=champ?'Champion':'Gym '+(n+1);const st=LADDERS[g][n][4]||0;return `<button type="button" data-fight="${g}-${n}" class="${champ?'boss':''}" ${ok?'':'disabled'} aria-label="${name}${ok?', '+kname(id,st)+(n<beat?', won':''):', locked'}">${beastIcon(id,ok?'':'dim',st)}<b>${name}</b><span>${n<beat?'✓ Won':ok?'Battle!':'🔒'}</span></button>`}).join('')}</div>`);
     row.querySelectorAll('[data-fight]').forEach(x=>x.onclick=()=>{location.hash='battle-'+x.dataset.fight});
     if(champion(g)){const again=el(`<button type="button">🎓 Watch my grade ${g} graduation</button>`);again.onclick=()=>graduate(g,true)}});
 }
 /* ---- one battle ---- */
 function fight(g,n){
   if(!battler.partner||!ladderOpen(g)||(n>(battler.beat[g]||0)&&!unlimited())){location.hash='battle';return}
-  const [foeId,foeHp,foeHit,where_]=LADDERS[g][n],foe=BEASTS[foeId],pal_=BEASTS[battler.partner],me=run;
+  const [foeId,baseHp,baseHit,where_,foeStage=0]=LADDERS[g][n],[foeHp,foeHit]=foeSize(g,n,bLevel())||[baseHp,baseHit],me=run,wasStage=myStage();
+  const foe={...BEASTS[foeId],name:kname(foeId,foeStage),boss:BEASTS[foeId].boss||n===CHAMP},pal_={...BEASTS[battler.partner],name:kname(battler.partner,wasStage)};
   let mine=maxHp(),theirs=foeHp,busy=false;
   const wait=ms=>new Promise(ok=>setTimeout(ok,calm.matches?30:ms));
   el(`<section><h1 class="tucked">${n===CHAMP?'Champion battle: '+foe.name:'Gym '+(n+1)+': '+foe.name}</h1></section>`);
   const AT={me:[230,372],foe:[665,268]},size={me:pal_.boss?.72:1,foe:foe.boss?.9:.82};
-  const stage=el(`<div class="duel arena3d"><svg viewBox="0 0 900 420" role="img" aria-label="${pal_.name} battles ${foe.name}"><g class="cam">${arenaArt(where_)}${platform(665,268,150,where_==='sky'?'#c5d0ff':'#ffe8a1')}${platform(230,372,190,where_==='sky'?'#c5d0ff':'#ffd8a8')}<rect class="dusk" x="-200" y="-200" width="1300" height="820" fill="#120828" opacity="0"/><g transform="translate(${AT.foe}) scale(${-size.foe} ${size.foe})"><g class="actor foe"><g class="tintme">${beast(foeId)}</g></g></g><g transform="translate(${AT.me}) scale(${size.me})"><g class="actor me"><g class="tintme">${beast(battler.partner)}</g></g></g><g class="magic"></g></g><g class="meters"></g><g class="banner"></g></svg></div>`);
+  const stage=el(`<div class="duel arena3d"><svg viewBox="0 0 900 420" role="img" aria-label="${pal_.name} battles ${foe.name}"><g class="cam">${arenaArt(where_)}${platform(665,268,150,where_==='sky'?'#c5d0ff':'#ffe8a1')}${platform(230,372,190,where_==='sky'?'#c5d0ff':'#ffd8a8')}<rect class="dusk" x="-200" y="-200" width="1300" height="820" fill="#120828" opacity="0"/><g transform="translate(${AT.foe}) scale(${-size.foe} ${size.foe})"><g class="actor foe"><g class="tintme">${beast(foeId,foeStage)}</g></g></g><g transform="translate(${AT.me}) scale(${size.me})"><g class="actor me"><g class="tintme">${beast(battler.partner)}</g></g></g><g class="magic"></g></g><g class="meters"></g><g class="banner"></g></svg></div>`);
   const svg=stage.firstChild,cam=svg.querySelector('.cam'),magic=svg.querySelector('.magic'),banner=svg.querySelector('.banner'),actor={me:svg.querySelector('.actor.me'),foe:svg.querySelector('.actor.foe')};
   const meter=(x,y,now,max,name,type,sub)=>{const k=Math.max(0,now/max);return `<g transform="translate(${x} ${y})">${rc(0,0,300,sub?84:66,'#fffdf7',18,4)}${ov(28,24,13,13,TYPES[type][1],2.600)}<text x="50" y="32" font-size="24" font-weight="900" fill="#212529">${name}</text><text x="284" y="31" font-size="18" font-weight="800" text-anchor="end" fill="#495057">${sub||''}</text>${rc(16,44,268,15,'#dee2e6',7,2.600)}<rect x="18" y="46" width="${264*k}" height="11" rx="5.500" fill="${k>.5?'#40c057':k>.22?'#fab005':'#fa5252'}"/>${sub?`<text x="284" y="78" font-size="17" font-weight="800" text-anchor="end" fill="#212529">${now} / ${max}</text>`:''}</g>`};
   let shown={me:mine,foe:theirs};
@@ -1886,10 +2287,13 @@ function fight(g,n){
   function end(won){
     if(me!==run)return;
     const before=bLevel(),first=won&&n===(battler.beat[g]||0);
-    if(won){battler.xp+=foe.boss?120:40;if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
+    if(won){battler.xp+=foe.boss?120:40+n*4;if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
     keepBattle();
-    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
+    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="evolve"></div><div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#battle">Back to the arena</a><button type="button" class="again">Battle again</button>`;
     box.querySelector('.again').onclick=()=>render();
+    if(myStage()>wasStage){const now=myStage(),id=battler.partner,spot_=box.querySelector('.evolve');
+      spot_.innerHTML=`<p><b>What is this? ${pal_.name} is evolving!</b></p><div class="evolving">${beastIcon(id,'',wasStage)}</div>`;sfx('jingle');
+      setTimeout(()=>{if(me!==run)return;spot_.innerHTML=`<div class="evolving done">${beastIcon(id,'',now)}</div><h3>${pal_.name} evolved into ${kname(id,now)}!</h3>`;party('jingle')},calm.matches?0:2400)}
     if(bLevel()>before)teach(box.querySelector('.learn'));
     if(pal.sound)speak(won?'You won! Great job.':'Good try. Battle again.');
   }
@@ -1916,25 +2320,25 @@ function fight(g,n){
 const unitAt={};
 let pickOpen=false;
 function home(){
-  let k=1;try{k=+localStorage.getItem('kk-grade')||1}catch(e){}
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
-  const g=k===2?2:1,subject=g===2?'math':k===3?'english':COURSES.some(c=>c[0]===sub)?sub:'math';
+  const g=gradeNow(),subject=COURSES.some(c=>c[0]===sub&&c[2]===g)?sub:'math';
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
   el(`<section class="tucked"><h1>${course(mine[3])}</h1></section>`);
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const grades=el(`<div class="row chips" role="group" aria-label="Grade">${[1,2].map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
+  const grades=el(`<div class="row chips" role="group" aria-label="Grade">${GRADES.map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
   grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
-  if(g===1){const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===1).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
-    subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);set('kk-grade',1);render()})}
+  {const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===g).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
+    subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);render()})}
   const what=el(`<button type="button" class="pickwhat" aria-expanded="${pickOpen}">${mine[1]} · Grade ${g} ▾</button>`);
   what.onclick=()=>{pickOpen=!pickOpen;render()};
   view.querySelectorAll('.chips').forEach(c=>{c.hidden=!pickOpen;what.after(c)});
   const rows=[...view.querySelectorAll('.chips')];if(rows.length>1&&rows[0].getAttribute('aria-label')!=='Grade')rows[0].before(rows[1]);
-  if(pal.name&&g===2&&!crew[2]&&graduated(1))el('<a class="btn solid next" href="#helper">✨ Pick your new grade 2 helper</a>');
+  if(pal.name&&g>1&&!crew[g]&&graduated(g-1))el(`<a class="btn solid next" href="#helper">✨ Pick your new grade ${g} helper</a>`);
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
+  if(!earned(g)&&!localStorage.getItem('kk-checked'))el('<a class="btn next" href="#checkup">Find my grade</a>');
   // one unit on screen at a time, so a child is not faced with a wall of buttons
   const here=unitAt[subject+g]??Math.max(0,units_.indexOf(nx?nx[0]:units_[0]));
   [units_[here]].forEach(u=>{const got=units[u][1].filter((l,b)=>starred(u+'-'+b)).length;el(`<section class="card unit"><h2>${units[u][0]} <span>⭐ ${got}/${units[u][1].length}</span></h2><div class="path">${units[u][1].map((l,b)=>`<a href="#lesson-${u}-${b}" class="${starred(u+'-'+b)?'won':nx&&nx[0]===u&&nx[1]===b?'now':''}"><i>${starred(u+'-'+b)?'★':b+1}</i><span>${l[0]}</span></a>`).join('')}<a href="#quiz-${u}"><i>${art('trophy')}</i><span>Quiz</span></a></div></section>`)});
@@ -1948,7 +2352,7 @@ function home(){
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
 const looks=p=>Object.fromEntries(['kind','skin','hair','name',...LOOK_KEYS].map(k=>[k,p[k]]));
 const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
-const gradeNow=()=>{try{return Math.min(2,+localStorage.getItem('kk-grade')||1)}catch(e){return 1}};
+const gradeNow=()=>{try{return Math.max(1,Math.min(TOP,+localStorage.getItem('kk-grade')||1))}catch(e){return 1}};
 const graduated=g=>earned(g)===gradeLessons(g).length;
 function portrait(p,extra){const mine=pal;pal=p;const art=tint(p.kind);pal=mine;return `<svg viewBox="0 -12 100 112" aria-hidden="true">${art}${extra||''}</svg>`}
 /* friend shops: a code carries only how the graduated helpers look, never a name */
@@ -2242,7 +2646,7 @@ function breakThings(){
 }
 /* repairs are questions from lessons already finished, or the one being worked on now */
 function repairLesson(){
-  const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=[...gradeLessons(1),...gradeLessons(2)].filter(starred);
+  const g=gradeNow(),list=gradeLessons(g),current=list.find(id=>!starred(id)),known=GRADES.flatMap(gradeLessons).filter(starred);
   return pick(current?[...known,current,current]:known);
 }
 let where='dining',spot=[430,430];
@@ -2514,7 +2918,7 @@ const keepStrip=()=>{try{localStorage.setItem('kk-strip',JSON.stringify(strip))}
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function cast(){
   const list=[];if(pal.name)list.push([pal.name,looks(pal)]);
-  [1,2].forEach(g=>{const c=crew[g];if(c&&!list.some(([n])=>n===c.name))list.push([c.name||'Friend',c])});
+  GRADES.forEach(g=>{const c=crew[g];if(c&&!list.some(([n])=>n===c.name))list.push([c.name||'Friend',c])});
   return [...list,['Dog',{kind:'dog'}],['Cat',{kind:'cat'}],['Girl',{kind:'girl'}],['Boy',{kind:'boy'}],['Robot',{kind:'robot'}]];
 }
 function wrap(t){const out=[''];t.split(' ').forEach(w=>{if((out.at(-1)+' '+w).trim().length>18)out.push(w.slice(0,18));else out[out.length-1]=(out.at(-1)+' '+w).trim()});return out.slice(0,4)}
@@ -2604,7 +3008,7 @@ function worksheets(){
 }
 function parentView(){
   el('<h1>For parents</h1>');el('<p>See how your child is doing, and try any problem yourself. You do not need to set anything up.</p>');
-  [1,2].forEach(g=>el(`<section class="card"><h2>Grade ${g}</h2><p>⭐ ${earned(g)} of ${gradeLessons(g).length} lesson stars</p><progress max="${gradeLessons(g).length}" value="${earned(g)}" aria-label="Grade ${g} stars"></progress></section>`));
+  GRADES.filter(g=>g<=Math.max(2,gradeNow())||earned(g)).forEach(g=>el(`<section class="card"><h2>Grade ${g}</h2><p>⭐ ${earned(g)} of ${gradeLessons(g).length} lesson stars</p><progress max="${gradeLessons(g).length}" value="${earned(g)}" aria-label="Grade ${g} stars"></progress></section>`));
   weakSpots();
   el('<div class="tiles"><a href="#report"><span aria-hidden="true">📊</span>Progress report</a><a href="#worksheets"><span aria-hidden="true">✏️</span>Print worksheets</a><a href="#teacher"><span aria-hidden="true">🔍</span>Problems and how to solve them</a><a href="#lesson-0-0"><span aria-hidden="true">✏️</span>Try a lesson</a><a href="#games"><span aria-hidden="true">🎮</span>Try the games</a></div>');
 }
@@ -2613,7 +3017,7 @@ function progressReport(){
   const tried=[];units.forEach((u,a)=>u[1].forEach((l,b)=>{const s=stats[a+'-'+b];if(s&&s[1])tried.push({name:l[0],where:course(a),href:`#lesson-${a}-${b}`,right:s[0],total:s[1],share:s[0]/s[1]})}));
   const print=el('<div class="row noprint"><button class="solid">Print for the teacher</button></div>');print.firstChild.onclick=()=>window.print();
   el(`<p class="onpaper">KumarKademy progress report · ${new Date().toLocaleDateString([], {year:'numeric',month:'long',day:'numeric'})}<br>Child's name: ______________________</p>`);
-  el(`<section class="card">${[1,2].map(g=>`<p><b>Grade ${g}:</b> ${earned(g)} of ${gradeLessons(g).length} lesson stars</p>`).join('')}</section>`);
+  el(`<section class="card">${GRADES.filter(g=>g===gradeNow()||earned(g)).map(g=>`<p><b>Grade ${g}:</b> ${earned(g)} of ${gradeLessons(g).length} lesson stars</p>`).join('')}</section>`);
   if(!tried.length){el('<p class="card">No answers yet. Try a lesson and your child\'s skills will show up here.</p>');return}
   const list=(title,rows,colour,empty)=>{el(`<h2>${title}</h2>`);const c=el('<section class="card"></section>');
     c.innerHTML=rows.length?rows.map(r=>`<p><a href="${r.href}"><b>${r.name}</b></a> <span class="small">${r.where}</span><br><span style="color:var(--${colour})">${r.right} of ${r.total} right</span></p>`).join(''):`<p>${empty}</p>`};
@@ -2631,7 +3035,7 @@ function teacherView(){
   });
 }
 function cafe(preview){
-  let friends=[1,2].filter(g=>graduated(g)&&crew[g]).map(g=>[g,crew[g]]);
+  let friends=GRADES.filter(g=>graduated(g)&&crew[g]).map(g=>[g,crew[g]]);
   if(preview)friends=[[1,looks(pal)]];
   const away=visiting;visiting=null;
   if(away)friends=away;
@@ -2978,7 +3382,7 @@ function render(){
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
-    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);read.append(hear(l[2]));
+    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);if(courseOf(u)[2]<3)read.append(hear(l[2]));
     el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
     lessonRound(box,u,i,l);
   }else if(Q&&units[Q[1]]){
@@ -2991,7 +3395,7 @@ function render(){
     shop();
   }else if(h==='battle'){
     battle();
-  }else if(/^battle-[12]-[0-7]$/.test(h)){
+  }else if(/^battle-[1-8]-[0-7]$/.test(h)){
     fight(+h[7],+h[9]);
   }else if(h==='games'){
     hub();
@@ -3037,6 +3441,12 @@ function render(){
     worksheets();
   }else if(h==='strips'){
     kstrips();
+  }else if(h==='checkup'){
+    checkup();
+  }else if(h==='target'){
+    targetGame();
+  }else if(h==='spot'){
+    spotGame();
   }else if(h==='grown'){
     grownPage();
   }else if(h==='about'){

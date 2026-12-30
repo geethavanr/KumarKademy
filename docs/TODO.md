@@ -1,5 +1,10 @@
 # To do
 
+## Next (30 Dec)
+- Logins: Google sign-in and a CAPTCHA, parent and teacher accounts, admin limited to named people on the server. Open source first. Needs keys from Geethavan.
+- English for grades 2 to 8. Rework K Strips and friend interactions. Friend codes still cover grades 1 and 2 only.
+- Grades 3 to 8 have no recorded voice.
+
 ## Yours
 - [ ] Record the voice lines in content/voice-lines-to-record.txt
 - [ ] Film the first video, "How many buttons?"

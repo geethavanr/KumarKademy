@@ -4,13 +4,15 @@ const path=require('path');const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://'+path.join(__dirname,'..','site','index.html'));
 const list=await p.evaluate(()=>{
+  // recordings cover the young grades; from grade 3 up the pages are read, not narrated
+  const young=units.filter((u,i)=>courseOf(i)[2]<3);
   const out=new Map(),add=t=>sentences(String(t)).forEach(s=>out.set(s.toLowerCase(),s));
   const range=(a,z,f)=>{for(let i=a;i<=z;i++)f(i)};
   // lessons: question read aloud, hints and answers
-  units.forEach(u=>u[1].forEach(l=>range(1,3000,()=>{const q=l[6]();if(q.say)add(q.say);const [pic,words]=hint(q);add(words);add(`The answer is ${q.a}. ${pic?words:'Tap it, and say it out loud.'}`)})));
+  young.forEach(u=>u[1].forEach(l=>range(1,3000,()=>{const q=l[6]();if(q.say)add(q.say);const [pic,words]=hint(q);add(words);add(`The answer is ${q.a}. ${pic?words:'Tap it, and say it out loud.'}`)})));
   // word answers are read out after the question
   const wordy=t=>/[a-z]{2,}/i.test(t);
-  units.forEach(u=>u[1].forEach(l=>range(1,600,()=>{const q=l[6]();if(q.c.some(c=>wordy(String(c)))){add(q.say||q.q);q.c.forEach(c=>add(c))}})));
+  young.forEach(u=>u[1].forEach(l=>range(1,600,()=>{const q=l[6]();if(q.c.some(c=>wordy(String(c)))){add(q.say||q.q);q.c.forEach(c=>add(c))}})));
   ASK_.forEach(s=>s.forEach(q=>q.slice(1).forEach(c=>add(c))));
   ['cat','hat','dog','log','bee','tree','star','car','fox','box','moon','spoon','cake','snake',...Object.keys(shapeSvg)].forEach(add);
   Object.values(SUBJECT_GAMES).forEach(c=>c.items.forEach(([,thing,...answers])=>{add(`${thing}. ${c.ask}`);answers.forEach(add)}));
@@ -55,7 +57,7 @@ const list=await p.evaluate(()=>{
   range(1,8,g=>{add(`I loved grade ${g} with you. Congratulations for graduating grade ${g}!`);if(g<3)add(`I still remember all ${gradeLessons(g).length} stars.`)});
   add('Adventure complete! Great job today.');
   add('Finish grade 2 to open Sparkle Quest.');add('You win! Great job.');add('Good try. Battle again.');
-  add('Tap a picture to start.');units.forEach(u=>u[1].forEach(l=>add(l[2])));
+  add('Tap a picture to start.');young.forEach(u=>u[1].forEach(l=>add(l[2])));
   add('You made a new friend! Great job.');add('Great job.');
   Object.values(SUBJECT_GAMES).forEach(c=>c.items.forEach(([,thing,answer])=>add(`${thing}. ${c.ask} Yes! ${answer}.`)));
   Object.values(BREAKS).forEach(b=>add(`Let's fix the ${b.name}.`));add('All fixed! Great job.');

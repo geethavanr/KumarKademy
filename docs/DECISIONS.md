@@ -35,3 +35,7 @@
 - 28 Dec: the boy and girl helpers have a picture-based maker (hair, face, extras, outfits), drawn by us; some looks open from grade 2.
 - 29 Dec: aim to be clearly better than Prodigy. Free for families, never nag a child to upgrade, learning is the fun. Schools pay for extras later.
 - 29 Dec: friend actions in the shop play as close-up scenes using the shop's own food.
+
+## 30 Dec
+- He asked for grades 1 to 8, evolutions, and questions that come from what was learned. Battle perks come later.
+- Admin stays selectable in the role menu for now. Real accounts must restrict it on the server.
