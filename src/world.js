@@ -208,7 +208,7 @@ function buildMap(g){
   add(HOME,'meadow','home',0);
   return {rows,info};
 }
-const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A tired Kmon makes friends faster.','Every badge brings new Kmons into the grass.','Win a gym and the lane on the right takes you back home.'];
+const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A tired Kmon makes friends faster.','Every badge brings new Kmons into the grass.','Each badge opens the road north to the next city.'];
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
@@ -241,7 +241,7 @@ const berries=()=>bag().berry||(bag().berry=0);
 let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
-  const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=9,VH=9,admin=isAdmin();
+  const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=7,VH=7,admin=isAdmin();
   const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');
   /* a new region brings new starters */
   if(!admin&&!R.starters.some(id=>team().includes(id))){
@@ -312,6 +312,7 @@ function worldPage(){
     return s};
   const wheeler=()=>(beat>=1||admin)&&!battler.walk;
   const swim=squad().find(id=>BEASTS[id].type==='water');
+  if(!admin)grid.forEach((r,y)=>{if(M.info[y].part!=='hall'&&r[9]!=='T'&&r[8]==='T')r[9]='T'}); /* the side lane is admin's alone */
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
   function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBSKDPH':'TBwSKDPH').includes(c)&&!/[1-8]/.test(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
   const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
@@ -368,7 +369,7 @@ function worldPage(){
     pane.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const {k,j}=b.dataset,cost=DECOR[k][1][+j][2];if(cost&&!battler.home.own[k+j]&&!unlimited()){if(purse.coins<cost)return;purse.coins-=cost;keepPurse();battler.home.own[k+j]=1}
       battler.home.on[k]=+j;keepBattle();sfx('tap');const old=fx.querySelector(':scope>svg'),mum=old.outerHTML;old.outerHTML=room('home','');decorate(fx)})};
   /* mum and dad are drawn like you: a robot's parents are robots */
-  const parent=(mum)=>looks({kind:pal.kind==='robot'?'robot':mum?'girl':'boy',skin:pal.skin,hair:pal.hair,shirt:mum?'#d6336c':'#1971c2'},[0,1],.25)+(mum?'<path d="M36 0l12-6v14ZM36 0l-10-5v12Z" fill="#ff6b81" stroke="#1b1233" stroke-width="2"/>':'');
+  const parent=(mum)=>looks({kind:pal.kind==='robot'?'robot':mum?'girl':'boy',skin:full({...pal}).skin,hair:full({...pal}).hair,colour:pal.colour,shirt:mum?'#d6336c':'#1971c2'},[0,1],.25)+(mum?'<path d="M36 0l12-6v14ZM36 0l-10-5v12Z" fill="#ff6b81" stroke="#1b1233" stroke-width="2"/>':'');
   const room=(kind,host)=>{const centre=kind==='centre',home_=kind==='home',wall=centre?'#ffe3e3':home_?home_look('wall'):'#d0ebff',rug=centre?'#fa5252':home_?home_look('rug'):'#4263eb',floor=home_?home_look('floor'):'#d9a066';
     return `<svg viewBox="0 0 320 300" role="img" aria-label="Inside"><rect width="320" height="300" fill="${floor}"/><path opacity=".35" d="M0 170H320M0 204H320M0 240H320M0 276H320M60 170v34M180 204v36M100 240v36M250 170v34M270 240v36" stroke="#b07a45" stroke-width="3"/><rect width="320" height="150" fill="${wall}"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>
     <g stroke="#1b1233" stroke-width="4" stroke-linejoin="round"><rect x="28" y="28" width="70" height="62" rx="6" fill="#a5d8ff"/><path d="M63 28v62M28 59h70"/>${centre?'<path d="M132 36h48v30a18 18 0 0 1-18 18h-12a18 18 0 0 1-18-18Z" fill="#fff"/><path d="M180 44h6a10 10 0 0 1 0 20h-6M146 28q-6-8 0-14M162 28q-6-8 0-14" fill="none"/>':'<rect x="136" y="30" width="48" height="40" rx="4" fill="#ffd43b"/><path d="M142 64l12-18l10 12l6-8l10 14Z" fill="#40c057"/>'}

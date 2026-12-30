@@ -3279,7 +3279,7 @@ function buildMap(g){
   add(HOME,'meadow','home',0);
   return {rows,info};
 }
-const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A tired Kmon makes friends faster.','Every badge brings new Kmons into the grass.','Win a gym and the lane on the right takes you back home.'];
+const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A tired Kmon makes friends faster.','Every badge brings new Kmons into the grass.','Each badge opens the road north to the next city.'];
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
@@ -3312,7 +3312,7 @@ const berries=()=>bag().berry||(bag().berry=0);
 let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
-  const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=9,VH=9,admin=isAdmin();
+  const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=7,VH=7,admin=isAdmin();
   const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');
   /* a new region brings new starters */
   if(!admin&&!R.starters.some(id=>team().includes(id))){
@@ -3383,6 +3383,7 @@ function worldPage(){
     return s};
   const wheeler=()=>(beat>=1||admin)&&!battler.walk;
   const swim=squad().find(id=>BEASTS[id].type==='water');
+  if(!admin)grid.forEach((r,y)=>{if(M.info[y].part!=='hall'&&r[9]!=='T'&&r[8]==='T')r[9]='T'}); /* the side lane is admin's alone */
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
   function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBSKDPH':'TBwSKDPH').includes(c)&&!/[1-8]/.test(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
   const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
@@ -3439,7 +3440,7 @@ function worldPage(){
     pane.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const {k,j}=b.dataset,cost=DECOR[k][1][+j][2];if(cost&&!battler.home.own[k+j]&&!unlimited()){if(purse.coins<cost)return;purse.coins-=cost;keepPurse();battler.home.own[k+j]=1}
       battler.home.on[k]=+j;keepBattle();sfx('tap');const old=fx.querySelector(':scope>svg'),mum=old.outerHTML;old.outerHTML=room('home','');decorate(fx)})};
   /* mum and dad are drawn like you: a robot's parents are robots */
-  const parent=(mum)=>looks({kind:pal.kind==='robot'?'robot':mum?'girl':'boy',skin:pal.skin,hair:pal.hair,shirt:mum?'#d6336c':'#1971c2'},[0,1],.25)+(mum?'<path d="M36 0l12-6v14ZM36 0l-10-5v12Z" fill="#ff6b81" stroke="#1b1233" stroke-width="2"/>':'');
+  const parent=(mum)=>looks({kind:pal.kind==='robot'?'robot':mum?'girl':'boy',skin:full({...pal}).skin,hair:full({...pal}).hair,colour:pal.colour,shirt:mum?'#d6336c':'#1971c2'},[0,1],.25)+(mum?'<path d="M36 0l12-6v14ZM36 0l-10-5v12Z" fill="#ff6b81" stroke="#1b1233" stroke-width="2"/>':'');
   const room=(kind,host)=>{const centre=kind==='centre',home_=kind==='home',wall=centre?'#ffe3e3':home_?home_look('wall'):'#d0ebff',rug=centre?'#fa5252':home_?home_look('rug'):'#4263eb',floor=home_?home_look('floor'):'#d9a066';
     return `<svg viewBox="0 0 320 300" role="img" aria-label="Inside"><rect width="320" height="300" fill="${floor}"/><path opacity=".35" d="M0 170H320M0 204H320M0 240H320M0 276H320M60 170v34M180 204v36M100 240v36M250 170v34M270 240v36" stroke="#b07a45" stroke-width="3"/><rect width="320" height="150" fill="${wall}"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>
     <g stroke="#1b1233" stroke-width="4" stroke-linejoin="round"><rect x="28" y="28" width="70" height="62" rx="6" fill="#a5d8ff"/><path d="M63 28v62M28 59h70"/>${centre?'<path d="M132 36h48v30a18 18 0 0 1-18 18h-12a18 18 0 0 1-18-18Z" fill="#fff"/><path d="M180 44h6a10 10 0 0 1 0 20h-6M146 28q-6-8 0-14M162 28q-6-8 0-14" fill="none"/>':'<rect x="136" y="30" width="48" height="40" rx="4" fill="#ffd43b"/><path d="M142 64l12-18l10 12l6-8l10 14Z" fill="#40c057"/>'}
@@ -3786,8 +3787,8 @@ function fight(g,n,extra){
     magic.innerHTML=`<text x="${x+40}" y="${Math.max(60,y)}" font-size="44" font-weight="900" fill="#fff" stroke="${INK}" stroke-width="8" paint-order="stroke">z z Z</text>`};
   const foeMove=()=>{const pool={fire:['ember','flare','tackle'],water:['splash','wave','tackle'],leaf:['leaf','vine','tackle'],spark:['zap','tackle'],star:['twinkle','stars','tackle'],plain:['tackle','roar']}[foe.type].filter(m=>MOVEDEX[m]);
     const big=foe.boss?pick(foe.type==='fire'?['inferno','flare','roar']:['comet','twinkle','geyser']):pick(pool),m=MOVEDEX[big];return [m[0],m[1],foeHit,m[3],m[4]]};
-  const choose=()=>{busy=false;box.innerHTML=`<h2>What should ${pal_.name} do?</h2><div class="moves">${movesOf(fighter).map((m,i)=>{const [name,type,power,L]=MOVEDEX[m];return `<button type="button" data-m="${i}" style="--move:${TYPES[type][1]}"><b>${name}</b><span>${TYPES[type][0]} · ${power} power</span><span>${['Easy','Medium','Hard'][g<=2?0:L]} question</span></button>`}).join('')}</div><a class="btn" data-run href="#${trainer&&trainer.startsWith('tower')?'tower':friend&&!trainer?'versus':extra||fromMap?'world':'battle'}">Run away</a>`;
-    box.querySelector('[data-run]').onclick=async e=>{e.preventDefault();if(busy)return;busy=true;const to=e.currentTarget.getAttribute('href');sfx('tap');stage.scrollIntoView({block:'nearest'});await say('You got away!','#fff',300);await play(600,k=>{pose('me',-k*520,-Math.abs(Math.sin(k*Math.PI*4))*26,1,1);actor.me.style.opacity=1-k*k});if(me===run)location.hash=to};
+  const choose=()=>{busy=false;box.innerHTML=`<h2>What should ${pal_.name} do?</h2><div class="moves">${movesOf(fighter).map((m,i)=>{const [name,type,power,L]=MOVEDEX[m];return `<button type="button" data-m="${i}" style="--move:${TYPES[type][1]}"><b>${name}</b><span>${TYPES[type][0]} · ${power} power</span><span>${['Easy','Medium','Hard'][g<=2?0:L]} question</span></button>`}).join('')}</div><a class="btn" data-run href="#${trainer&&trainer.startsWith('tower')?'tower':friend&&!trainer?'versus':extra||fromMap?'world':'battle'}">${wild||(friend&&!trainer)?'Run away':unlimited()?'Give up':'Give up · lose '+Math.min(10,purse.coins)+' coins'}</a>`;
+    box.querySelector('[data-run]').onclick=async e=>{e.preventDefault();if(busy)return;busy=true;const to=e.currentTarget.getAttribute('href');sfx('tap');stage.scrollIntoView({block:'nearest'});const forfeit=!wild&&!(friend&&!trainer),paid=forfeit?lossFee():0;await say(forfeit?'You gave up'+(paid?' and paid '+paid+' coins':'')+'.':'You got away!','#fff',forfeit?1200:300);await play(600,k=>{pose('me',-k*520,-Math.abs(Math.sin(k*Math.PI*4))*26,1,1);actor.me.style.opacity=1-k*k});if(me===run)location.hash=to};
     if(wild){const hand=document.createElement('button');hand.type='button';hand.className='with-art';hand.innerHTML=art('treat')+'Make friends · '+(unlimited()?'∞':bag().treat)+' treats';box.querySelector('.moves').after(hand);hand.onclick=befriend}
     if(bag().berry&&mine<hpOf(fighter)){const eat=document.createElement('button');eat.type='button';eat.dataset.berry=1;eat.textContent='Eat a berry · '+bag().berry+' left';box.querySelector('.moves').after(eat);
       eat.onclick=async()=>{if(busy)return;busy=true;bag().berry--;keepBattle();sfx('jingle');mine=Math.min(hpOf(fighter),mine+Math.round(hpOf(fighter)*.5));meters();await say('Yum! '+pal_.name+' feels better.','#8ce99a',900);if(me!==run)return;await attack('foe',foeMove());if(me!==run)return;if(mine<=0){await faint('me');if(bench.length){await nextMine();return choose()}return end(false)}choose()}}
@@ -3828,16 +3829,18 @@ function fight(g,n,extra){
     const a=actor.me.querySelector('.tintme');a.innerHTML=beast(fighter,stageOf(fighter));actor.me.classList.remove('is-ko','is-hurt');pose('me');meters();magic.innerHTML='';await say('Go, '+pal_.name+'!','#ffd43b',900)}
   async function nextFoe(){const f=queue.shift();setFoe(f.id,stageFor(f.id,f.level),f.level);theirs=foeHp;shown.foe=theirs;
     const a=actor.foe.querySelector('.tintme');a.innerHTML=beast(foeId,foeStage);actor.foe.classList.remove('is-ko','is-hurt');pose('foe');meters();magic.innerHTML='';await say(foe.name+' steps in!','#fff',900)}
+  function lossFee(){const c=unlimited()?0:Math.min(10,purse.coins);purse.coins-=c;keepPurse();return c}
   function end(won,orbed){
     if(me!==run)return;
+    const lost=won||(friend&&!trainer)?0:lossFee(),costs=lost?` You lost ${lost} coins.`:'';
     const before=bLevel(),first=won&&!extra&&n===(battler.beat[g]||0);
     if(won)shareXp(12+foeLv*3);
     if(extra){const gain=won?(friend?30+foeLv*5:12+foeLv*3):8;if(won&&trainer)battler.beaten=[...(battler.beaten||[]),trainer];const tower=trainer&&trainer.startsWith('tower');if(tower){battler.floor=won?(battler.floor||1)+1:1;battler.best=Math.max(battler.best||0,battler.floor-1);if(won)earn(3+Math.min(20,battler.floor))}battler.xp+=gain;const caught=won&&wild&&(orbed||!team().includes(wild));if(caught){const key=newKey(wild);battler.friends=[...(battler.friends||[]),key];battler.got={...battler.got,[key]:foeLv};battler.genes={...battler.genes,[key]:foeGenes}}if(won){earn(5);party('jingle')}keepBattle();
-      box.innerHTML=`<h2>${won?(trainer?'You beat the trainer!':friend?'You beat your friend’s team!':caught?foe.name+' joined your Kmons!':'You won!'):'Good try!'}</h2><p>+${gain} XP${won?' · +5 coins':''}</p>${bLevel()>before?`<p><b>${kname(battler.partner,myStage())} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="learn"></div><a class="btn solid go-next" href="#${tower?'tower':friend&&!trainer?'versus':'world'}" ${tower?'data-again':''}>${tower?(won?'Next floor ▶':'Start the tower again'):friend&&!trainer?'Back to friends':'Keep exploring'}</a>`;
+      box.innerHTML=`<h2>${won?(trainer?'You beat the trainer!':friend?'You beat your friend’s team!':caught?foe.name+' joined your Kmons!':'You won!'):'Good try!'}</h2><p>+${gain} XP${won?' · +5 coins':''}${costs}</p>${bLevel()>before?`<p><b>${kname(battler.partner,myStage())} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="learn"></div><a class="btn solid go-next" href="#${tower?'tower':friend&&!trainer?'versus':'world'}" ${tower?'data-again':''}>${tower?(won?'Next floor ▶':'Start the tower again'):friend&&!trainer?'Back to friends':'Keep exploring'}</a>`;
       if(bLevel()>before)teach(box.querySelector('.learn'));const more=box.querySelector('[data-again]');if(more)more.onclick=e=>{e.preventDefault();render()};return}
     if(won){battler.xp+=n===CHAMP?600:80+GYM_LEVEL[n]*8;if(first)battler.got={...battler.got,[LADDERS[g][n][0]]:GYM_LEVEL[n]};if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
     keepBattle();
-    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="evolve"></div><div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#${fromMap?'world':'battle'}">Back to the ${fromMap?'map':'arena'}</a><button type="button" class="again">Battle again</button>`;
+    box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'+costs}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="evolve"></div><div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#${fromMap?'world':'battle'}">Back to the ${fromMap?'map':'arena'}</a><button type="button" class="again">Battle again</button>`;
     box.querySelector('.again').onclick=()=>render();
     if(myStage()>wasStage){const now=myStage(),id=battler.partner,spot_=box.querySelector('.evolve');
       spot_.innerHTML=`<p><b>What is this? ${pal_.name} is evolving!</b></p><div class="evolving">${beastIcon(id,'',wasStage)}</div>`;sfx('jingle');

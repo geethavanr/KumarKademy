@@ -70,3 +70,10 @@
 - Towns to explore: a shop, people with small quests, gym interiors with trainers before the leader.
 - Story scenes with a rival and the villains.
 - Redraw the remaining Kmons by hand, once he approves the first twelve.
+
+## Asked on the 30 Dec call, still to do
+- Art redo for every Kmon, a set style and folklore theme per grade pair; legendaries first-class. Grade 1 concept sheets: art/storybook (awaiting his view).
+- Walk into houses and around inside them (solid furniture); everything in the hometown enterable; areas as separate places, ready for fly.
+- Gym puzzle and trainers; a subject per gym / elite four with a story round for English; champion after.
+- Per-grade events (e.g. ice cream quiz that levels a Kmon).
+- Music: research free/open sources first; route, home, hometown, house and victory loops.
