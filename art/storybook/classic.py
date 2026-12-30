@@ -4,9 +4,9 @@ import math, random
 def install(g):
     globals().update({k:g[k] for k in ('Art','smooth','mix','INK','F1','F2','F3','SOCK','RUST','CREAM')})
 
-SH,SHD,MOSS,AQ,BEL,DEEPW='#9a8764','#655640','#7da449','#57b3ba','#f4e9c6','#1f6e77'
-FAWN,BARK='#c08a55','#6f4a30'
-L1,L2,L3='#4f8140','#79a544','#aec65a'
+SH,SHD,MOSS,AQ,BEL,DEEPW='#9d8b6b','#685a44','#86a455','#73adaa','#f3e9ca','#3f747a'
+FAWN,BARK='#bd8e62','#735241'
+L1,L2,L3='#5c8452','#83a455','#b2c46e'
 def lantern(a,x,y):
     a.glow(x,y,26,'#ffd86b',.8);a.shape([(x-13,y-6),(x,y-14),(x+13,y-6),(x+9,y+14),(x-9,y+14)],'#ffd86b',line=True,lift=.5,drop=.05)
     a.shape([(x-18,y-8,1),(x,y-24,1),(x+18,y-8,1),(x,y-13)],'#7a4a2c')
@@ -80,7 +80,7 @@ def grovekeeper(a):
     for pts,inn in (([(132,110),(104,78),(68,76,1),(86,108),(122,128)],[(122,112),(104,90),(82,86),(94,104),(118,118)]),):
         a.shape(pts,FAWN);a.shape(inn,'#f0c7ae',line=False)
     a.shape([(58,180),(70,174),(80,182),(72,192),(62,192)],BARK);a.stroke([(70,197),(92,194),(106,186)],2.6)
-    a.eye(124,138,11,'#4e7a28',calm=True,tilt=12);a.stroke([(108,126),(126,120),(146,128)],4.5,'#5a3d2c')
+    a.eye(124,138,11,'#4e7a28',calm=True,tilt=12);None
     a.leaf(146,104,38,-112,L3,.6);a.leaf(148,104,30,-160,L2,.6);a.leaf(146,104,30,-64,L2,.6);a.dot(145,112,5,7,'#ffe27a')
     for x,y,r in ((40,240,4),(392,120,5),(100,330,3),(286,96,3)): a.glow(x,y,r*3,'#f4ff9a',.9);a.dot(x,y,r*.7,r*.7,'#fffbd0')
 

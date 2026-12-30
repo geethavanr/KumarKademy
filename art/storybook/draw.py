@@ -28,28 +28,26 @@ def walk(P,steps=14):
 
 class Art:
     def __init__(s,key): s.o=[];s.d=[];s.k=key;s.n=0
-    def cel(s,pts,c,shade=(),light=(),marks=(),line=2.4,lc=None,sc=None):
+    def cel(s,pts,c,shade=(),light=(),marks=(),line=1.7,lc=None,sc=None):
         d=smooth(pts);s.n+=1;i=f'{s.k}{s.n}';s.d.append(f'<clipPath id="{i}"><path d="{d}"/></clipPath>')
         g=f'<path d="{d}" fill="{c}"/><g clip-path="url(#{i})">'
         g+=''.join(f'<path d="{smooth(q)}" fill="{col}"/>' for q,col in marks)
-        g+=''.join(f'<path d="{smooth(q)}" fill="{sc or "#4b2a63"}" opacity=".27"/>' for q in shade)
+        g+=''.join(f'<path d="{smooth(q)}" fill="{sc or "#4a4a86"}" opacity=".24"/>' for q in shade)
         g+=''.join(f'<path d="{smooth(q)}" fill="#fff6d6" opacity=".38"/>' for q in light)
         g+='</g>'
-        if line: g+=f'<path d="{d}" fill="none" stroke="{lc or mix(c,INK,.75)}" stroke-width="{line}" stroke-linejoin="round"/>'
+        if line: g+=f'<path d="{d}" fill="none" stroke="{lc or mix(c,INK,.58)}" stroke-width="{line}" stroke-linejoin="round"/>'
         s.o.append(g)
     def line(s,pts,w=2,c=INK,op=1): s.o.append(f'<path d="{smooth(pts,False)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}"/>')
     def dot(s,x,y,rx,ry,c,op=1,rot=0): s.o.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx}" ry="{ry}" fill="{c}" opacity="{op}" transform="rotate({rot} {x:.1f} {y:.1f})"/>')
     def eye(s,x,y,r,iris,look=-.15,lid=0,flip=1,calm=False,tilt=0):
-        """a small clear eye with a strong upper lid; lid tilts it from sweet (0) to noble"""
-        if calm: lid,flip,r=.55,(1 if tilt>=0 else -1),r*.95
-        s.o.append(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*(1.12-.34*abs(lid))}" fill="#fffdf4" stroke="{INK}" stroke-width="1.8"/>')
-        s.dot(x+r*look,y+r*.06,r*.72,r*(.86-.3*abs(lid)),iris);s.dot(x+r*look,y+r*.08,r*.4,r*(.52-.16*abs(lid)),'#24130f')
-        s.dot(x+r*look-r*.24,y-r*.3,r*.22,r*.22,'#fff')
-        if not lid:  # a baby's eye: big, round, a soft lash and no frown
-            s.line([(x-r-2,y-r*.55),(x,y-r*1.16),(x+r+2,y-r*.55)],2.6);s.dot(x-r*.3*-1,y+r*.42,r*.14,r*.14,'#fff');return
-        t=r*.5*lid*flip
-        s.line([(x-r-3,y-r*.45-t),(x,y-r*(1.2-.42*abs(lid))),(x+r+3,y-r*.45+t)],max(3,r*.34))
-    def shape(s,pts,c,shade=(),light=(),marks=(),line=True,lift=.22,drop=.2): s.cel(pts,c,shade=shade,light=light,marks=marks,line=2.4 if line else 0)
+        if calm: lid,flip=.45,(1 if tilt>=0 else -1)
+        ry=r*(1.16-.4*abs(lid));ic=mix(iris,'#2b1a14',.45)
+        s.o.append(f'<ellipse cx="{x}" cy="{y}" rx="{r*.98}" ry="{ry}" fill="#fbf6e9" stroke="#4a332c" stroke-width="1.1"/>')
+        s.dot(x+r*look,y+ry*.08,r*.7,ry*.82,ic);s.dot(x+r*look,y+ry*.1,r*.42,ry*.52,'#1f120e')
+        s.dot(x+r*look-r*.26,y-ry*.3,r*.24,r*.24,'#fff');s.dot(x+r*look+r*.24,y+ry*.42,r*.1,r*.1,'#fff',.8)
+        tl=r*.3*lid*flip
+        s.line([(x-r-1.5,y-ry*.35-tl),(x,y-ry-1),(x+r+1.5,y-ry*.35+tl)],max(2.2,r*.2),'#3a2620')
+    def shape(s,pts,c,shade=(),light=(),marks=(),line=True,lift=.22,drop=.2): s.cel(pts,c,shade=shade,light=light,marks=marks,line=1.7 if line else 0)
     def stroke(s,pts,w=3,c=INK,op=1): s.line(pts,w,c,op)
     def blossom(s,x,y,r,c='#fbd3dc'): s.flower(x,y,r,c)
     def glow(s,x,y,r,c,op=.8): s.dot(x,y,r*.7,r*.7,c,op*.3)
@@ -102,10 +100,12 @@ class Art:
         s.dot(x,y,r*.4,r*.4,'#f2b63c')
     def svg(s,w):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -60 500 500" width="{w}" height="{w}"><defs>{"".join(s.d)}</defs>'
-                f'<ellipse cx="212" cy="406" rx="130" ry="15" fill="#2f4030" opacity=".2"/>{"".join(s.o)}</svg>')
+                f'<filter id="{s.k}pt" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .84  .3 0 0 0 -.12" result="w"/><feComposite in="w" in2="SourceAlpha" operator="in" result="wi"/>'
+                f'<feOffset in="SourceAlpha" dx="4" dy="5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="r"/><feFlood flood-color="#fff3cf" flood-opacity=".55"/><feComposite in2="r" operator="in" result="rim"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge></filter>'
+                f'<ellipse cx="212" cy="406" rx="130" ry="15" fill="#2f4030" opacity=".24"/><g filter="url(#{s.k}pt)">{"".join(s.o)}</g></svg>')
 
 # ============ FIRE: a fox cub who becomes a mountain wolf ============
-RUST,CREAM,SOCK,F1,F2,F3='#d9622f','#f6e6c6','#4d2c28','#e4512c','#f49a2c','#ffdd7a'
+RUST,CREAM,SOCK,F1,F2,F3='#cf7440','#f4e8cc','#57393a','#d96a44','#eea850','#fbe39a'
 def flame(a,pts,mid,core):
     a.cel(pts,F1,line=2.4,lc='#9c2f1f');a.cel(mid,F2,line=0);a.cel(core,F3,line=0)
 
@@ -117,7 +117,7 @@ def tail(a,spine,w,tip=True):
         nx,ny,h=N[j];return (P[j][0]+nx*h*k,P[j][1]+ny*h*k)
     i=int(n*.66);e=P[-1];dx,dy=e[0]-P[-6][0],e[1]-P[-6][1];m=math.hypot(dx,dy) or 1;dx,dy=dx/m,dy/m
     end=(e[0]+dx*w*.55,e[1]+dy*w*.55,1)
-    a.cel([lick(i,1.04)+(1,),lick(int(n*.84),1.15),end,lick(int(n*.88),-1.1),lick(i,-1.04)+(1,),lick(int(n*.76),-.2),lick(int(n*.7),.1)],F2,line=2,lc='#a8391f')
+    a.cel([lick(i,1.04)+(1,),lick(int(n*.84),1.15),end,lick(int(n*.88),-1.1),lick(i,-1.04)+(1,),lick(int(n*.76),-.2),lick(int(n*.7),.1)],F2,line=1.5,lc='#a8391f')
     a.cel([lick(int(n*.8),.5)+(1,),lick(int(n*.92),.4),(e[0]+dx*w*.3,e[1]+dy*w*.3,1),lick(int(n*.9),-.5),lick(int(n*.8),-.35)+(1,)],F3,line=0)
 
 def fox_head(a,x,y,k,iris,lid,crest):
@@ -133,7 +133,6 @@ def fox_head(a,x,y,k,iris,lid,crest):
     a.cel(q([(-90,19),(-82,13),(-73,17),(-77,27),(-86,27)]),'#2c1a19',line=1)
     a.line(q([(-80,31),(-62,37),(-40,36),(-28,28)]),2.4)
     a.eye(*p(-22,0),11*k,iris,look=-.25,lid=lid,flip=1)
-    a.line(q([(-40,-14),(-22,-18),(0,-8)]),3.4*k,'#6a2618')
     a.line(q([(-6,6),(10,2),(26,-8)]),3.6*k,F1)
     if crest:
         a.cel(q([(-20,-44),(-14,-72),(8,-86,1),(0,-66),(20,-64,1),(0,-50),(-6,-36)]),F2,line=1.8,lc='#9c2f1f');a.cel(q([(-14,-48),(-8,-62),(-2,-52),(-8,-42)]),F3,line=0)
@@ -191,26 +190,41 @@ import classic
 classic.install(globals())
 from classic import tidalord,bubbleback,bubblet,grovekeeper,bloomtail,sproutle
 
-LINES=[('fire','Fire line · one tail, three, nine',[('Emberpup',emberpup),('Blazehound',blazehound),('Infernowolf',infernowolf)],('#f9e2b8','#eeb489','#9aa862','#6f8446')),
-       ('water','Water line · shell dragon',[('Bubblet',bubblet),('Bubbleback',bubbleback),('Tidalord',tidalord)],('#bfe0ec','#e9f4e6','#8fc0b4','#5b978f')),
-       ('leaf','Leaf line · forest deer',[('Sproutle',sproutle),('Bloomtail',bloomtail),('Grovekeeper',grovekeeper)],('#cfe6c4','#f3efc4','#86ab63','#557c48'))]
+LINES=[('fire','Fire line · one tail, three, nine',[('Emberpup',emberpup),('Blazehound',blazehound),('Infernowolf',infernowolf)],('#6ea8d8','#f6dcb0','#8fae6a','#5f8a48')),
+       ('water','Water line · shell dragon',[('Bubblet',bubblet),('Bubbleback',bubbleback),('Tidalord',tidalord)],('#5fa3d6','#dcf0ee','#7fb39a','#4f8a66')),
+       ('leaf','Leaf line · forest deer',[('Sproutle',sproutle),('Bloomtail',bloomtail),('Grovekeeper',grovekeeper)],('#77b2d6','#eef2cc','#85ac62','#4f7d44'))]
 def creature(name,fn,w):
     a=Art(name.lower());fn(a);return a.svg(w)
 def backdrop(i,c):
-    top,low,far,near=c;R=random.Random(i+4)
-    o=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" style="position:absolute;inset:0"><defs><linearGradient id="s{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset=".75" stop-color="{low}"/></linearGradient>'
-    o+=f'<filter id="w{i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="{i+2}"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter></defs><rect width="1200" height="640" fill="url(#s{i})"/><g filter="url(#w{i})">'
-    # banks of painted summer cloud
-    for cx,cy,k in ((120,190,1.1),(560,120,.8),(1040,170,1.3)):
-        for _ in range(14): o+=f'<circle cx="{cx+R.uniform(-110,110)*k:.0f}" cy="{cy+R.uniform(-34,26)*k:.0f}" r="{R.uniform(24,56)*k:.0f}" fill="#fffdf4" opacity=".72"/>'
-    o+=f'<path d="M-40 440Q200 340 440 420T900 400T1240 370V700H-40Z" fill="{mix(far,"#ffffff",.3)}"/>'
-    for _ in range(46):
-        x=R.uniform(0,1200);o+=f'<circle cx="{x:.0f}" cy="{438+R.uniform(-18,30):.0f}" r="{R.uniform(14,34):.0f}" fill="{mix(far,R.choice(["#ffffff","#2f4a30"]),R.uniform(.05,.28))}"/>'
-    o+=f'<path d="M-40 520Q300 470 620 512T1240 500V700H-40Z" fill="{near}"/><path d="M-40 580Q320 548 700 578T1240 566V700H-40Z" fill="{mix(near,"#1f3522",.18)}"/></g>'
-    for _ in range(150):
-        x,y=R.uniform(0,1200),R.uniform(540,636);o+=f'<path d="M{x:.0f} {y:.0f}q2 -12 {R.uniform(-5,7):.0f} -17" stroke="{mix(near,R.choice(["#ffffff","#16301a"]),.3)}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-    for _ in range(26):
-        x,y=R.uniform(0,1200),R.uniform(560,630);o+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3.4" fill="{R.choice(["#fff6e0","#fbd3dc","#ffe27a"])}"/>'
+    top,low,far,near=c;R=random.Random(i+11)
+    o=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" style="position:absolute;inset:0"><defs><linearGradient id="s{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset=".72" stop-color="{low}"/></linearGradient>'
+    o+=f'<filter id="w{i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="{i+2}"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter><filter id="h{i}"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect width="1200" height="640" fill="url(#s{i})"/>'
+    # tall summer clouds: a shaded underside, then lit heads
+    o+=f'<g filter="url(#w{i})">'
+    for cx,cy,k in ((150,330,1.35),(620,360,.9),(1060,300,1.6)):
+        lobes=[(cx+R.uniform(-150,150)*k,cy-R.uniform(0,150)*k*(1-abs(n-9)/14),R.uniform(34,66)*k) for n in range(18)]
+        for x,y,r in lobes: o+=f'<circle cx="{x:.0f}" cy="{y+14:.0f}" r="{r:.0f}" fill="{mix("#ffffff",top,.3)}"/>'
+        for x,y,r in lobes: o+=f'<circle cx="{x-6:.0f}" cy="{y-4:.0f}" r="{r*.82:.0f}" fill="#fffaf0"/>'
+    o+='</g>'
+    def clump(x,y,r,base,n):
+        out=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r*.8:.0f}" fill="{mix(base,"#1c3a2a",.25)}"/>'
+        for _ in range(n):
+            a_=R.uniform(0,6.28);d=R.random()**.5*r;px,py=x+math.cos(a_)*d,y+math.sin(a_)*d*.8
+            tone=max(-1,min(1,(x-px+y-py)/(r*1.4)))
+            col=mix(base,'#f4f2a0',tone*.45) if tone>0 else mix(base,'#173526',-tone*.4)
+            out+=f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{R.uniform(5,9):.1f}" ry="{R.uniform(3,6):.1f}" fill="{col}" transform="rotate({R.uniform(-50,50):.0f} {px:.0f} {py:.0f})"/>'
+        return out
+    o+=f'<path d="M-40 446Q220 366 470 432T930 404T1240 390V700H-40Z" fill="{mix(far,"#cfe6ee",.45)}" filter="url(#w{i})"/>'
+    o+=''.join(clump(R.uniform(0,1200),R.uniform(446,478),R.uniform(24,50),mix(far,'#bcd9d0',.25),70) for _ in range(30))
+    o+=clump(-10,400,95,near,520)+clump(64,452,62,near,260)+clump(1216,430,84,near,420)
+    o+=f'<g filter="url(#w{i})"><path d="M-40 516Q300 474 620 510T1240 502V700H-40Z" fill="{mix(near,"#e8ec8c",.22)}"/><path d="M-40 576Q320 546 700 574T1240 564V700H-40Z" fill="{near}"/></g>'
+    for _ in range(900):
+        x,y=R.uniform(0,1200),R.uniform(512,646);h=R.uniform(7,20)*(y-440)/150
+        o+=f'<path d="M{x:.0f} {y:.0f}q{R.uniform(-2,3):.1f} {-h*.6:.0f} {R.uniform(-7,9):.0f} {-h:.0f}" stroke="{mix(near,R.choice(["#f6f3a8","#f6f3a8","#14301c"]),R.uniform(.15,.5))}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    for _ in range(44):
+        x,y=R.uniform(0,1200),R.uniform(536,634);col=R.choice(['#fffaf0','#fffaf0','#f7c9d4','#ffe27a'])
+        for k in range(5): o+=f'<circle cx="{x+math.cos(k*1.26)*3.4:.1f}" cy="{y+math.sin(k*1.26)*2.6:.1f}" r="2.6" fill="{col}"/>'
+        o+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="1.8" fill="#e8a23a"/>'
     return o+'</svg>'
 def scene(i,title,mons,colours):
     cells=''.join(f'<figure style="margin:0;text-align:center">{creature(n,f,w)}<figcaption style="font:800 24px Nunito,Verdana,sans-serif;color:#fffdf2;text-shadow:0 2px 4px #0008">{n}</figcaption></figure>' for (n,f),w in zip(mons,(285,355,500)))
