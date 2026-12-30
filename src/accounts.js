@@ -9,7 +9,7 @@ async function connect(){
   return cloud;
 }
 /* what travels with a child: their learning, never the grown-up's settings */
-const SAVED=['kk','kk-done','kk-crew','kk-purse','kk-log','kk-seen','kk-grade','kk-pal','kk-battle','kk-strip'];
+const SAVED=['kk','kk-done','kk-crew','kk-purse','kk-log','kk-seen','kk-grade','kk-pal','kk-battle','kk-strip','kk-track'];
 const snapshot=()=>Object.fromEntries(SAVED.map(k=>[k,localStorage.getItem(k)]).filter(e=>e[1]!==null));
 const childNow=()=>{try{return localStorage.getItem('kk-child')}catch(e){return null}};
 let saveTimer=0;

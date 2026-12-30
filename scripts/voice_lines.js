@@ -5,7 +5,7 @@ const path=require('path');const {chromium}=require('playwright');
 await p.goto('file://'+path.join(__dirname,'..','site','index.html'));
 const list=await p.evaluate(()=>{
   // recordings cover the young grades; from grade 3 up the pages are read, not narrated
-  const young=units.filter((u,i)=>courseOf(i)[2]<3);
+  const young=units.slice(0,RECORDED);
   const out=new Map(),add=t=>sentences(String(t)).forEach(s=>out.set(s.toLowerCase(),s));
   const range=(a,z,f)=>{for(let i=a;i<=z;i++)f(i)};
   // lessons: question read aloud, hints and answers

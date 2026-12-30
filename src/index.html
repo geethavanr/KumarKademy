@@ -149,7 +149,7 @@ header nav{align-items:center;margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.panel{border:4px solid #222;border-radius:8px;overflow:hidden;line-height:0;background:#fff}.panel.on{border-color:var(--accent);outline:3px solid var(--accent)}.panel>svg{width:100%;height:auto;touch-action:none;user-select:none}.panel .item{cursor:move}.panel .item.on{filter:drop-shadow(0 0 5px #fab005)}.panel .blink{animation:none}
 .striptitle,.tools input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}.tools .row{margin-top:12px}.tools .row>b{width:100%}.tools .row button{min-width:0;min-height:44px;font-size:15px}.tools .row button.ink{width:44px;border-radius:50%;border:2px solid #0004}.tools .row button.ink[aria-pressed="true"]{outline:3px solid var(--accent)}
 .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.sheet li{margin:0 0 14px;break-inside:avoid}.sheet .choices span{display:inline-block;margin:0 12px;padding:2px 8px}.sheet .frames{justify-content:flex-start}.sheet .frame i.on{background:#555}.skill{font:inherit;padding:8px;border-radius:10px;max-width:100%}
-.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}.hud{flex-wrap:wrap}.hearts{flex-wrap:wrap;justify-content:center;max-width:100%}.acct form,.acct .row{margin:8px 0}.acct fieldset{border:2px solid var(--line,#ccd);border-radius:12px;margin:8px 0;padding:8px 12px}.acct fieldset label{display:block;padding:6px 0}.acct details summary{cursor:pointer;font-weight:800;padding:10px 0}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.target{font:900 52px/1.1 var(--head);text-align:center;margin:6px 0 12px}.vault{text-align:center}.vault .row{justify-content:center}.tiles-n button{min-width:84px;font-size:32px}.ops button{min-width:64px}.vault [aria-pressed=true]{background:var(--accent);color:var(--on)}.spotline{width:100%;max-width:640px;touch-action:manipulation;cursor:crosshair}.evolving svg{width:200px;height:170px;animation:evo .5s ease-in-out infinite}.evolving{display:flex;justify-content:center}.evolving.done svg{animation:grow .9s ease-out 1}@keyframes evo{50%{filter:brightness(4) saturate(0);transform:scale(1.12)}}@keyframes grow{from{transform:scale(.4);filter:brightness(4)}}@media(prefers-reduced-motion:reduce){.evolving svg{animation:none!important}}.hud{flex-wrap:wrap}.hearts{flex-wrap:wrap;justify-content:center;max-width:100%}.acct form,.acct .row{margin:8px 0}.acct fieldset{border:2px solid var(--line,#ccd);border-radius:12px;margin:8px 0;padding:8px 12px}.acct fieldset label{display:block;padding:6px 0}.acct details summary{cursor:pointer;font-weight:800;padding:10px 0}.prog{justify-content:center;flex-wrap:wrap}.prog [aria-pressed=true]{background:var(--accent);color:var(--on)}.in-english{font-size:16px;margin:4px 0}@media screen{.onpaper{display:none}}@media print{#dock,header,.noprint,.buddy,footer,#confetti{display:none!important}body{background:#fff}.sheet{border:0;padding:0}.sheet+.sheet{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .logo{display:flex;align-items:center;gap:8px}.logo svg{width:36px;height:36px}.logo b{font-weight:700}.logo span{color:#c2570c}.logo span b{color:var(--accent)}
 @media(max-width:520px){header .wide{display:none}header nav{gap:6px;flex-wrap:nowrap}.logo span{display:none}.logo{font-size:20px}.logo svg{width:30px;height:30px}#backbtn,#helpbtn{min-width:44px;justify-content:center}}
 
@@ -442,6 +442,7 @@ async function readOut(text,btns,live){
 function question(box,q,id,done,quiz,label){
   box.innerHTML=`<h3>${q.q}</h3>${q.dots?`<div class="dots" role="img" aria-label="${q.dots} dots">${'<i></i>'.repeat(q.dots)}</div>`:''}<div class="row"></div><p aria-live="polite"></p>`;
   const msg=box.querySelector('p');let first=true,over=false,misses=0;
+  if(q.en)box.querySelector('h3').after(inEnglish(q.en));
   if(q.say){const h=document.createElement('button');h.textContent='🔊 Hear it';h.onclick=()=>speak(q.say);box.querySelector('h3').after(h);const at=run;setTimeout(()=>{if(pal.sound&&at===run&&h.isConnected&&!over&&![...box.querySelectorAll('.row button')].some(wordy))speak(q.say)},600)}
   const clearRead=()=>box.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));
   q.c.forEach(c=>{const b=document.createElement('button');b.textContent=c;box.querySelector('.row').append(b);b.onclick=()=>{
@@ -711,6 +712,16 @@ const COURSES=[['math','Math',1,0,7],['math','Math',2,7,7],['english','English',
 __MATH38__
 Object.entries(MATH38).forEach(([g,list])=>{COURSES.push(['math','Math',+g,units.length,list.length]);units.push(...list)});
 const GRADES=[1,2,3,4,5,6,7,8],TOP=8;
+__WORDS__
+const RECORDED=33; /* the first units have voice recordings */
+[['english','English'],['french','French'],['immersion','En français']].forEach(([key,name])=>Object.entries(WORDS[key]).forEach(([g,list])=>{COURSES.push([key,name,+g,units.length,list.length]);units.push(...list)}));
+const track=()=>{try{return localStorage.getItem('kk-track')==='immersion'?'immersion':'core'}catch(e){return 'core'}};
+/* every unit has three lessons: short ones get a mixed review and a challenge */
+units.slice(RECORDED).forEach(([,lessons])=>{const own=[...lessons];['Mix it up','Challenge'].slice(Math.max(0,own.length-1)).forEach((title,k)=>{if(lessons.length>=3)return;const from=own[0];
+  lessons.push([title,'A mix from this unit.','Use what you just learned.',title,from[4],from[5],L=>own[Math.floor(Math.random()*own.length)][6](title==='Challenge'?2:L)])})});
+/* French starts in grade 4 in the regular program; the immersion track has French from grade 1 */
+const inTrack=c=>c[0]!=='immersion'||track()==='immersion';
+const coursesFor=g=>COURSES.filter(c=>c[2]===g&&inTrack(c));
 const courseOf=u=>COURSES.find(c=>u>=c[3]&&u<c[3]+c[4]);
 const course=u=>`Grade ${courseOf(u)[2]} ${courseOf(u)[1]==='Math'?'math':courseOf(u)[1]}`,unitNo=u=>u-courseOf(u)[3]+1;
 /* Every spoken line is a recording in voice/NN.js, one clip per sentence. scripts/voice_lines.js lists the sentences. */
@@ -1044,9 +1055,9 @@ function hub(){
   group('',[['game','buttons','Button shop','#d9480f'],['balloons','balloons','Balloon pop','#1c7ed6'],['eggs','eggs','Fill the ten','#e8590c'],['train','train','Pattern train','#2b8a3e'],['memory','memory','Memory match','#5f3dc4'],['shapes','shapes','Shape hunt','#7048e8'],['target','train','Hit the target','#c92a2a'],['spot','shapes','Zap the spot','#0b7285'],['coins','coins','Piggy bank','#c2255c'],['code','code','Code the path','#1971c2'],['strips','strips','Comics','#364fc7']]);
 }
 /* reading and drills for the subject on screen, shown under its lessons */
-const PRACTISE={read:['stories','Stories','#0b7285'],words:['words','My words','#087f5b'],spell:['spell','Word builder','#0b7285'],rhyme:['rhyme','Rhyme time','#5f3dc4'],problems:['problems','Story problems','#c2255c'],facts:['facts','Quick facts','#c92a2a'],watch:['watch','Watch','#1c7ed6'],sound:['sound','Sound it out','#2b8a3e'],living:['living','Living or not','#087f5b'],'helper-job':['job','Who helps?','#c92a2a'],plate:['plate','Healthy plate','#e8590c'],paint:['paint','Colour mixing','#7048e8'],bonjour:['french','French words','#364fc7']};
+const PRACTISE={target:['train','Hit the target','#c92a2a'],spot:['shapes','Zap the spot','#0b7285'],read:['stories','Stories','#0b7285'],words:['words','My words','#087f5b'],spell:['spell','Word builder','#0b7285'],rhyme:['rhyme','Rhyme time','#5f3dc4'],problems:['problems','Story problems','#c2255c'],facts:['facts','Quick facts','#c92a2a'],watch:['watch','Watch','#1c7ed6'],sound:['sound','Sound it out','#2b8a3e'],living:['living','Living or not','#087f5b'],'helper-job':['job','Who helps?','#c92a2a'],plate:['plate','Healthy plate','#e8590c'],paint:['paint','Colour mixing','#7048e8'],bonjour:['french','French words','#364fc7']};
 function practise(subject,g){
-  const own=SUBJECT_GAMES[subject],list=subject==='math'?(g>2?['target','spot']:['problems','facts','watch',...(g===2?['read','words','spell']:[])]):subject==='english'?['read','words','spell','rhyme']:subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
+  const own=SUBJECT_GAMES[subject],list=subject==='math'?(g>2?['target','spot']:['problems','facts','watch',...(g===2?['read','words','spell']:[])]):subject==='english'?(g>2?[]:['read','words','spell','rhyme']):subject==='phonics'?['sound','spell','rhyme']:own?[own.route]:[];
   const open=list.filter(fits);if(!open.length)return;
   el('<h2>Practise</h2>');el(`<div class="big-tiles">${open.map(h=>{const [icon,name,colour]=PRACTISE[h];return tile(h,icon,own&&h===own.route?own.name:name,colour)}).join('')}</div>`);
 }
@@ -1325,7 +1336,11 @@ let today=null;try{today=JSON.parse(localStorage.getItem('kk-today')||'null')}ca
 if(today&&today.day!==new Date().toDateString())today=null;
 const keepToday=()=>{try{localStorage.setItem('kk-today',JSON.stringify(today))}catch(e){}};
 const gameFor=u=>(h=>{const spare=['coins','spell','memory'];return fits(h)?h:[spare[u%3],...spare,...GAMES.map(g=>g[0])].find(fits)||'games'})(gameFor0(u));
-const gameFor0=u=>u>=21?SUBJECT_GAMES[courseOf(u)[0]].route:u>=14?['spell','rhyme'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
+const gameFor0=u=>{const [key,,g]=courseOf(u);
+  if(key==='french'||key==='immersion')return SUBJECT_GAMES.french.route;
+  if(key==='math')return g>2?['target','spot'][u%2]:['train','balloons','train','shapes','eggs','balloons','coins'][u%7];
+  if(key==='english')return g>2?'strips':['spell','rhyme'][u%2];
+  return SUBJECT_GAMES[key].route};
 const stepHash=()=>today.step===0?`lesson-${today.u}-${today.i}`:today.step===1?gameFor(today.u):today.step===2?'today-quiz':'today-done';
 const go_=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
 // next lesson in order, with a refresher when an old one has not been practised for a while
@@ -1657,6 +1672,7 @@ const LADDERS={1:[['pebblor',32,4,'meadow'],['flutter',38,5,'woods'],['zappit',4
   2:[['cindertail',60,9,'cave'],['prisma',68,10,'meadow'],['zappit',76,10,'lake'],['shellby',84,11,'lake'],['mossby',92,12,'woods'],['hootle',100,12,'woods'],['pebblor',108,13,'cave'],['aurorion',170,14,'sky']]};
 const GYMS=7,CHAMP=GYMS;
 __ADVENTURE38__
+function inEnglish(text){const b=document.createElement('button');b.type='button';b.className='in-english';b.textContent='In English';b.onclick=()=>{const p=document.createElement('p');p.lang='en';p.textContent=text;b.replaceWith(p)};return b}
 __ACCOUNTS__
 let battler={partner:'',moves:[],xp:0,beat:{1:0,2:0}};try{Object.assign(battler,JSON.parse(localStorage.getItem('kk-battle')||'{}'))}catch(e){}
 /* saves made with the old five-step ladder keep their friends and their champion wins */
@@ -1684,7 +1700,7 @@ let arenaGrade=0;
 const champion=g=>(battler.beat[g]||0)>CHAMP;
 /* a gym is the test for one unit of each big subject plus a share of the small ones; the champion asks about everything */
 function gymUnits(g,n){
-  const courses=COURSES.filter(c=>c[2]===g),span=c=>[...Array(c[4])].map((_,i)=>c[3]+i);
+  const courses=coursesFor(g),span=c=>[...Array(c[4])].map((_,i)=>c[3]+i);
   if(n>=CHAMP)return courses.map(span);
   const big=courses.filter(c=>c[4]===GYMS).map(c=>c[3]+n),small=courses.filter(c=>c[4]!==GYMS).flatMap(span).filter((u,i)=>i%GYMS===n);
   return [...big,...small].map(u=>[u]);
@@ -1937,14 +1953,14 @@ const unitAt={};
 let pickOpen=false;
 function home(){
   let sub='math';try{sub=localStorage.getItem('kk-subject')||'math'}catch(e){}
-  const g=gradeNow(),subject=COURSES.some(c=>c[0]===sub&&c[2]===g)?sub:'math';
+  const g=gradeNow(),subject=coursesFor(g).some(c=>c[0]===sub)?sub:'math';
   if(crew[g])Object.assign(pal,crew[g]);
   const mine=COURSES.find(c=>c[0]===subject&&c[2]===g);
   el(`<section class="tucked"><h1>${course(mine[3])}</h1></section>`);
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const grades=el(`<div class="row chips" role="group" aria-label="Grade">${GRADES.map(n=>`<button type="button" data-grade="${n}" aria-pressed="${n===g}">Grade ${n}</button>`).join('')}</div>`);
   grades.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-grade',x.dataset.grade);render()});
-  {const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${COURSES.filter(c=>c[2]===g).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
+  {const subs=el(`<div class="row chips" role="group" aria-label="Subject" data-scroll>${coursesFor(g).map(c=>`<button type="button" data-subject="${c[0]}" aria-pressed="${c[0]===subject}">${c[1]}</button>`).join('')}</div>`);
     subs.querySelectorAll('button').forEach(x=>x.onclick=()=>{set('kk-subject',x.dataset.subject);render()})}
   const what=el(`<button type="button" class="pickwhat" aria-expanded="${pickOpen}">${mine[1]} · Grade ${g} ▾</button>`);
   what.onclick=()=>{pickOpen=!pickOpen;render()};
@@ -1954,6 +1970,8 @@ function home(){
   const units_=[...Array(mine[4])].map((_,i)=>mine[3]+i);
   const flat=units_.flatMap(u=>units[u][1].map((l,b)=>[u,b,l[0]])),nx=flat.find(([u,b])=>!starred(u+'-'+b));
   adventureButton(flat);
+  {const t=el(`<div class="row prog" role="group" aria-label="Program">${[['core','English program'],['immersion','French immersion']].map(([k,n])=>`<button type="button" data-track="${k}" aria-pressed="${track()===k}">${n}</button>`).join('')}</div>`);
+    t.querySelectorAll('button').forEach(x=>x.onclick=()=>{try{localStorage.setItem('kk-track',x.dataset.track);localStorage.setItem('kk-subject',x.dataset.track==='immersion'?'immersion':'math')}catch(e){}render()})}
   if(!earned(g)&&!localStorage.getItem('kk-checked'))el('<a class="btn next" href="#checkup">Find my grade</a>');
   // one unit on screen at a time, so a child is not faced with a wall of buttons
   const here=unitAt[subject+g]??Math.max(0,units_.indexOf(nx?nx[0]:units_[0]));
@@ -2999,7 +3017,8 @@ function render(){
   if(L&&units[L[1]]&&units[L[1]][1][L[2]]){
     const u=+L[1],i=+L[2],l=units[u][1][i];
     el(`<section><span class="small tucked">${course(u)} · Unit ${unitNo(u)}: ${units[u][0]} · Lesson ${i+1} of 3</span><h1>${l[0]}</h1></section>`);
-    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);if(courseOf(u)[2]<3)read.append(hear(l[2]));
+    steps_(u,i);const read=el(`<section class="card"><p class="problem">${l[2]}</p></section>`);if(u<RECORDED)read.append(hear(l[2]));
+  if(l[7])read.append(inEnglish(l[7]));
     el(`<h2 class="tucked">Practice</h2>`);showStars(el('<p class="starline" role="img"></p>'),u+'-'+i);const box=el('<section class="card"></section>');
     lessonRound(box,u,i,l);
   }else if(Q&&units[Q[1]]){

@@ -21,6 +21,10 @@
 
 - **People (28 Dec):** the boy and girl are drawn in the same flat, outlined style as the pets.
 
+## Accounts and programs (30 Dec)
+- Parent, student, teacher and admin accounts (off until keys are added). Parents add children or link a student's account; a teacher code can be changed; teachers can limit games. `#howto` explains each in plain words.
+- English for grades 2 to 8, French for grades 4 to 8, and a French immersion starter track for grades 1 to 8.
+
 ## Grades 3 to 8 (30 Dec)
 - Math for grades 3 to 8 (126 lessons, `src/grades38.js`), following the Ontario 2020 topics. No coding strand yet. English stops at grade 1.
 - Kmons evolve at levels 5 and 10. Each grade has its own seven gyms and champion. Battle questions come first from lessons the child has tried; a higher grade's gym asks harder ones.

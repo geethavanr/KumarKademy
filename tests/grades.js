@@ -15,6 +15,18 @@ for(let i=0;i<40&&!(await p.locator('text=Start at grade').count());i++){await p
   const ok=await p.evaluate(()=>{const bs=[...document.querySelectorAll('.card .row button')];const hit=bs.find(x=>{x.dataset.t=1;return false});return bs.length});
   await p.locator('.card .row button').first().click();await p.locator('.card>button').last().click()}
 if(!(await p.locator('text=Start at grade').count()))bad.push('check-up never ends');
+// every unit leads to a game page that opens, and each program shows the right subjects
+const broken=await p.evaluate(()=>{const out=[];for(let u=0;u<units.length;u++){try{localStorage.setItem('kk-grade',courseOf(u)[2]);if(!gameFor(u))out.push(u)}catch(e){out.push(u+' '+e.message)}}return out.slice(0,5)});if(broken.length)bad.push('games '+broken);
+const subs=async(g,t)=>{await p.evaluate(([g,t])=>{localStorage.setItem('kk-grade',g);localStorage.setItem('kk-track',t);localStorage.setItem('kk-subject','math');location.hash='home';render()},[g,t]);await p.waitForTimeout(100);return p.evaluate(()=>[...document.querySelectorAll('[data-subject]')].map(x=>x.textContent).join())};
+for(const [g,t,want,not] of [[2,'core','English','French'],[5,'core','French','En français'],[1,'immersion','En français','zzz']]){const s=await subs(g,t);if(!s.includes(want)||s.includes(not))bad.push(`subjects ${g} ${t}: ${s}`)}
+await p.evaluate(()=>{localStorage.setItem('kk-subject','immersion');location.hash='home';render()});const first=await p.evaluate(()=>coursesFor(1).find(c=>c[0]==='immersion')[3]);
+await go('lesson-'+(first+3)+'-0');await p.locator('.in-english').first().click();await p.screenshot({path:path.join(out,'immersion.png'),fullPage:true});await wide('immersion');
+await p.evaluate(()=>localStorage.setItem('kk-track','core'));
+// every home page, unit quiz and short unit works in both programs
+for(const t of ['core','immersion'])for(let g=1;g<=8;g++){const list=await p.evaluate(([g,t])=>{localStorage.setItem('kk-grade',g);localStorage.setItem('kk-track',t);return coursesFor(g).map(c=>[c[0],c[3]])},[g,t]);
+  for(const [sub,u] of list){await p.evaluate(s=>{localStorage.setItem('kk-subject',s);location.hash='home';render()},sub);await p.waitForTimeout(60);if(!(await p.locator('#view .unit').count()))bad.push('empty '+sub+g);
+    await go('quiz-'+u);if(!(await p.locator('.card .row button').count()))bad.push('no quiz '+sub+g)}}
+await p.evaluate(()=>localStorage.setItem('kk-track','core'));
 // both older games finish
 await p.evaluate(()=>localStorage.setItem('kk-grade',6));
 await go('target');for(let i=0;i<5;i++){await p.click('[data-show]');await p.click('.go-next')}if(!(await p.locator('text=of 5 targets').count()))bad.push('target game');await wide('target');
