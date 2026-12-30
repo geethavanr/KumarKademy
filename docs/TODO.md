@@ -76,4 +76,4 @@
 - Walk into houses and around inside them (solid furniture); everything in the hometown enterable; areas as separate places, ready for fly.
 - Gym puzzle and trainers; a subject per gym / elite four with a story round for English; champion after.
 - Per-grade events (e.g. ice cream quiz that levels a Kmon).
-- Music: research free/open sources first; route, home, hometown, house and victory loops.
+- Music: research free/open sources first; route, home, hometown and house loops. (Our own victory loop is in.)

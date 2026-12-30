@@ -897,6 +897,13 @@ function shop(){
 }
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const anim=(e,frames,ms,opts)=>calm.matches?null:e.animate(frames,Object.assign({duration:ms,easing:'cubic-bezier(.3,.7,.4,1)'},opts));
+/* our own victory tune: it loops while the win screen is up */
+const VICTORY=[523,523,523,659,784,659,784,1047,0,880,784,880,1047,988,784,0];
+function victory(mark){
+  let n=0;const beat=()=>{if(!mark.isConnected){clearInterval(timer);return}const f=VICTORY[n%VICTORY.length],low=[131,175,196,131][(n>>2)%4];n++;if(!pal.sound||document.hidden)return;window.kkBeats=(window.kkBeats||0)+1; /* counted for the tests */
+    try{const c=audio(),t=c.currentTime;[[f,'square',.05],[n%2?low:0,'triangle',.09]].forEach(([hz,type,vol])=>{if(!hz)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
+  const timer=setInterval(beat,170);
+}
 function party(tune='yay'){sfx(tune);earn(1);
   if(calm.matches)return;const c=['#f5a623','#5b9bd5','#4caf6d','#ec7fb0','#9775e8'];
   for(let i=0;i<60;i++){const p=document.createElement('i');p.className='confetti';p.style.left=r(0,100)+'vw';p.style.background=c[i%5];document.body.append(p);
@@ -2048,9 +2055,10 @@ function fight(g,n,extra){
     if(won)shareXp(12+foeLv*3);
     if(extra){const gain=won?(friend?30+foeLv*5:12+foeLv*3):8;if(won&&trainer)battler.beaten=[...(battler.beaten||[]),trainer];const tower=trainer&&trainer.startsWith('tower');if(tower){battler.floor=won?(battler.floor||1)+1:1;battler.best=Math.max(battler.best||0,battler.floor-1);if(won)earn(3+Math.min(20,battler.floor))}battler.xp+=gain;const caught=won&&wild&&(orbed||!team().includes(wild));if(caught){const key=newKey(wild);battler.friends=[...(battler.friends||[]),key];battler.got={...battler.got,[key]:foeLv};battler.genes={...battler.genes,[key]:foeGenes}}if(won){earn(5);party('jingle')}keepBattle();
       box.innerHTML=`<h2>${won?(trainer?'You beat the trainer!':friend?'You beat your friend’s team!':caught?foe.name+' joined your Kmons!':'You won!'):'Good try!'}</h2><p>+${gain} XP${won?' · +5 coins':''}${costs}</p>${bLevel()>before?`<p><b>${kname(battler.partner,myStage())} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="learn"></div><a class="btn solid go-next" href="#${tower?'tower':friend&&!trainer?'versus':'world'}" ${tower?'data-again':''}>${tower?(won?'Next floor ▶':'Start the tower again'):friend&&!trainer?'Back to friends':'Keep exploring'}</a>`;
-      if(bLevel()>before)teach(box.querySelector('.learn'));const more=box.querySelector('[data-again]');if(more)more.onclick=e=>{e.preventDefault();render()};return}
+      if(won)victory(box.querySelector('h2'));if(bLevel()>before)teach(box.querySelector('.learn'));const more=box.querySelector('[data-again]');if(more)more.onclick=e=>{e.preventDefault();render()};return}
     if(won){battler.xp+=n===CHAMP?600:80+GYM_LEVEL[n]*8;if(first)battler.got={...battler.got,[LADDERS[g][n][0]]:GYM_LEVEL[n]};if(first)battler.beat[g]=n+1;if(n===CHAMP)setTimeout(()=>{if(me===run)graduate(g,true)},2200);earn(foe.boss?30:8);party('jingle')}else battler.xp+=8;
     keepBattle();
+    setTimeout(()=>{const h=box.querySelector('h2');if(won&&h)victory(h)});
     box.innerHTML=`<h2>${won?(n===CHAMP?'🏆 You are the grade '+g+' champion!':'You won gym '+(n+1)+'!'):'Good try!'}</h2>${won&&n<CHAMP?badge(n,true):''}<p>${won?(first?foe.name+' joins your Kmons! ':'')+(foe.boss?30:8)+' coins!':foe.name+' won this time. Your Kmon got a little stronger.'+costs}</p>${bLevel()>before?`<p><b>${pal_.name} grew to level ${bLevel()}!</b></p>`:''}${review()}<div class="evolve"></div><div class="learn"></div>${won&&n<CHAMP?`<a class="btn solid go-next" href="#battle-${g}-${n+1}">Next gym ▶</a>`:''}<a class="btn" href="#${fromMap?'world':'battle'}">Back to the ${fromMap?'map':'arena'}</a><button type="button" class="again">Battle again</button>`;
     box.querySelector('.again').onclick=()=>render();
     if(myStage()>wasStage){const now=myStage(),id=battler.partner,spot_=box.querySelector('.evolve');
