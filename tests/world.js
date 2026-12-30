@@ -25,7 +25,7 @@ await p.setViewportSize({width:1040,height:540});await p.screenshot({path:path.j
 await p.evaluate(()=>{const ids=['voltail','cinderow','infernyx','guppet','kiln','spectree'];document.getElementById('sheet').innerHTML=ids.map(id=>[0,1,2].map(s=>beastIcon(id,'',s)).join('')).join('');document.querySelectorAll('#sheet svg').forEach(s=>s.style.cssText='width:170px;height:170px')});await p.screenshot({path:path.join(out,'w-evo.png')});
 // the shop: a treat raises a stat, and the champion can climb the tower
 await p.evaluate(()=>document.getElementById('sheet').remove());await p.setViewportSize({width:390,height:844});
-await p.evaluate(()=>{purse.coins=40;keepPurse()});await go('cafe');await wide('cafe');const g0=await p.evaluate(()=>genesOf(battler.partner).slice());await p.screenshot({path:path.join(out,'w-care.png')});
+await p.evaluate(()=>{purse.coins=40;keepPurse();battler.genes={...battler.genes,[battler.partner]:[20,20,20,20,20]};keepBattle()});await go('cafe');await p.click('.shop-tabs [data-t="1"]');await wide('cafe');const g0=await p.evaluate(()=>genesOf(battler.partner).slice());await p.screenshot({path:path.join(out,'w-care.png')});
 await p.click('[data-care="shake"]');await p.waitForTimeout(600);const g1=await p.evaluate(()=>[genesOf(battler.partner),purse.coins]);if(!(g1[0][0]>g0[0]||g0[0]===31)||g1[1]!==25)bad.push('treat '+JSON.stringify([g0,g1]));
 await p.evaluate(()=>{battler.beat[3]=9;keepBattle()});await go('home');await wide('home');await p.screenshot({path:path.join(out,'w-home.png')});await go('tower');await p.waitForTimeout(400);if(!await p.locator('.duel').count())bad.push('no tower');
 // admin sees everything

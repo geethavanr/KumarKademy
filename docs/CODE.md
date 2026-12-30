@@ -15,6 +15,11 @@
 | `function memory` | Memory match |
 | `function story`, `playClip` | Read-along |
 
+## Quest files (30 Dec)
+- `src/dex.js`: names per region (`DEX`, `EGGS`, `LEGENDS`), the art (`mon`), and `REGION`/`LADDERS`.
+- `src/world.js`: stats, team, Kdex, map, eggs, shop care, friend battles, tower.
+- `tests/world.js` (quest features), `tests/play.js` (whole regions start to finish, `G=1,8`), `tests/buttons.js` (every button, several roles; `W=1280` for desktop). The last two are slow.
+
 ## Saved in the browser (localStorage)
 `kk-pal` helper, `kk-crew` helper per grade, `kk-done` stars, `kk` skill scores, `kk-log` latest answers,
 `kk-seen` recent problems, `kk-words` vocabulary, `kk-grade`, `kk-subject`, `kk-theme`,

@@ -21,6 +21,13 @@
 
 - **People (28 Dec):** the boy and girl are drawn in the same flat, outlined style as the pets.
 
+## Quest rework (30 Dec, later)
+- Each grade: 48 Kmons of its own (three starters, loners that never evolve, three egg Kmons, two legendaries, a mythical, a champion), eight gyms with leaders, then the champion, tower and rematches.
+- New art: first forms small and cute, final forms long-limbed and grand. Potential stars per Kmon, with a floor.
+- Bike after gym 1; a water Kmon carries you over water after gym 3. Treats and play in the shop (My Kmon tab). Lessons and games give XP.
+- Admin: every Kmon at level 100 with full potential, every door open.
+- Lists draw Kmons only when scrolled to, and hold still, so they stay quick.
+
 ## Kmon world (30 Dec)
 - `#world` walkable land per grade with tall grass, trainers, gyms and a champion's tower. Weaken a wild Kmon and throw a Kmon orb to catch it.
 - 64 gym Kmons and champions, each different, with three forms (`src/dex.js`). Stats and a type chart; `#kdex`, `#kteam` (six), `#versus` friend battles by code, added by a grown-up.

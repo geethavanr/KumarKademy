@@ -39,15 +39,18 @@ const knows=(id,stage)=>isAdmin()||!!(battler.forms||{})[id+':'+stage]||(metList
 function squad(){const have=team(),p=(battler.party||have).filter(id=>have.includes(id)&&id!==battler.partner);return [battler.partner,...p].slice(0,6)}
 const movesOf=id=>id===battler.partner?battler.moves:(battler.sets||{})[id]||(id==='solaris'?['ember','flare','roar','inferno']:id==='aurorion'?['twinkle','roar','geyser','comet']:['tackle',FIRST_MOVES[BEASTS[id].type]]);
 const HOWTO=['Walk the map. Tall grass hides wild Kmons.','In battle, pick a move and answer its question. Right answers hit.','To catch a wild Kmon, tire it out, then throw a Kmon orb.','Win the 8 gyms in order, then beat the champion.','Lessons, games and treats in the shop all make your Kmons stronger.'];
-function kmonNav(here){el(`<nav class="kmon-nav" aria-label="Quest">${[['world','🗺️','Map'],['battle','🏟️','Gyms'],['kteam','🎒','Team'],['kdex','📖','Kdex'],['versus','🤝','Friends']].map(([h,e,n])=>`<a href="#${h}" ${h===here?'aria-current="page"':''}><b>${e}</b>${n}</a>`).join('')}</nav>`);
+function kmonNav(here){el(`<nav class="kmon-nav" aria-label="Quest">${[['world','map','Map'],['battle','gyms','Gyms'],['kteam','team','Team'],['kdex','kdex','Kdex'],['versus','friends','Friends']].map(([h,e,n])=>`<a href="#${h}" ${h===here?'aria-current="page"':''}>${art(e)}${n}</a>`).join('')}</nav>`);
   el(`<details class="info howto" ${battler.helped?'':'open'}><summary>How to play</summary><ol>${HOWTO.map(t=>`<li>${t}</li>`).join('')}</ol>${typeChart()}</details>`);if(!battler.helped){battler.helped=1;keepBattle()}}
+let restGrade=0;
 function kteamPage(){
   if(!battler.partner){location.hash='battle';return}
   el('<h1>My team</h1>');kmonNav('kteam');el('<p class="sub">Up to six come into battle. The first goes out first; the next one steps in if it gets tired.</p>');
   const have=team(),now=squad();
   const card=(id,inside)=>{const lv=bLevel(id),s=statsOf(id,lv,myStage(id),genesOf(id)),lead=id===battler.partner;return `<div class="card kcard">${beastIcon(id,'',myStage(id))}<b>${kname(id,myStage(id))}</b><span>${TYPES[BEASTS[id].type][0]} · Lv ${lv}</span><span class="small">${potential(genesOf(id))}</span><span class="small">HP ${s.hp} · Atk ${s.atk} · Def ${s.def} · Sp.Atk ${s.spa} · Sp.Def ${s.spd}</span><div class="row">${inside?(lead?'<span>✓ Goes first</span>':`<button type="button" data-lead="${id}">Go first</button><button type="button" data-out="${id}">Rest</button>`):now.length<6?`<button type="button" data-in="${id}">Add to team</button>`:'<span class="small">Team is full</span>'}</div></div>`};
   el(`<h2>Team (${now.length} of 6)</h2>`);const a=el(`<div class="kgrid">${now.map(id=>card(id,true)).join('')}</div>`);
-  const rest=have.filter(id=>!now.includes(id));el('<h2>Resting</h2>');const b=el(rest.length?`<div class="kgrid">${rest.map(id=>card(id,false)).join('')}</div>`:'<p class="sub">Win gyms and catch wild Kmons to fill this up.</p>');
+  const others=have.filter(id=>!now.includes(id)),regions=[...new Set(others.map(id=>BEASTS[id].grade||1))].sort();
+  const from=regions.includes(restGrade)?restGrade:regions.includes(gradeNow())?gradeNow():regions[0],rest=others.length>24?others.filter(id=>(BEASTS[id].grade||1)===from):others;
+  el('<h2>Resting</h2>');if(others.length>24){const tabs=el(`<div class="row chips" role="group" aria-label="Region">${regions.map(n=>`<button type="button" data-rg="${n}" aria-pressed="${n===from}">Grade ${n}</button>`).join('')}</div>`);tabs.querySelectorAll('button').forEach(x=>x.onclick=()=>{restGrade=+x.dataset.rg;render()})}const b=el(rest.length?`<div class="kgrid">${rest.map(id=>card(id,false)).join('')}</div>`:'<p class="sub">Win gyms and catch wild Kmons to fill this up.</p>');
   eggShelf(gradeNow());
   const save=p=>{battler.party=p;keepBattle();sfx('tap');render()};
   [a,b].forEach(box=>{box.querySelectorAll('[data-lead]').forEach(x=>x.onclick=()=>{battler.party=now;choosePartner(x.dataset.lead);sfx('tap');render()});
@@ -65,7 +68,7 @@ function kdexPage(){
   const box=el('<section class="card kdetail" hidden></section>');
   const grid=el(`<div class="kgrid small-grid">${forms.map(([id,s],i)=>knows(id,s)?`<button type="button" data-k="${id}" data-s="${s}">${beastIcon(id,'',s)}<b>${kname(id,s)}</b><span>No. ${i+1}${have.has(id)&&s<=myStage(id)?' · ✓':''}</span></button>`:`<div class="unknown"><i>?</i><span>No. ${i+1}</span></div>`).join('')}</div>`);
   grid.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const id=x.dataset.k,n=+x.dataset.s,b=BEASTS[id],lv=have.has(id)?bLevel(id):Math.max(5,EVO_AT[n]),st=statsOf(id,lv,n,have.has(id)?genesOf(id):undefined);box.hidden=false;
-    box.innerHTML=`${beastIcon(id,'',n)}<h2>${kname(id,n)}</h2><p>${TYPES[b.type][0]} type${b.boss?' · '+b.boss:''}${EVOS[id]&&n<EVOS[id].length?' · evolves at level '+EVO_AT[n+1]:''}</p><p>Level ${lv}: HP ${st.hp} · Attack ${st.atk} · Defence ${st.def} · Special attack ${st.spa} · Special defence ${st.spd}</p>`;
+    box.innerHTML=`${beastIcon(id,'',n,true)}<h2>${kname(id,n)}</h2><p>${TYPES[b.type][0]} type${b.boss?' · '+b.boss:''}${EVOS[id]&&n<EVOS[id].length?' · evolves at level '+EVO_AT[n+1]:''}</p><p>Level ${lv}: HP ${st.hp} · Attack ${st.atk} · Defence ${st.def} · Special attack ${st.spa} · Special defence ${st.spd}</p>`;
     box.scrollIntoView({block:'nearest'})});
 }
 const LEADERS=['Rosa','Milo','Priya','Dex','Nadia','Theo','Imani','Kenji'],CHAMP_NAMES={1:'Juniper',2:'Orion',3:'Frost',4:'Sierra',5:'Volta',6:'Marina',7:'Cyrus',8:'Aurelia'};
@@ -98,15 +101,16 @@ function questCard(){
   const next=champion(g)?'Battle Tower, rematches and legendaries are open':beat>=GYMS?`Challenge Champion ${CHAMP_NAMES[g]}`:`Next: gym ${beat+1}, Leader ${LEADERS[beat]}`;
   el(`<a class="btn solid quest-card" href="#world">${beastIcon(id,'',myStage(id))}<span><b>Continue your quest</b><span>${kname(id,myStage(id))} · Lv ${bLevel(id)}</span><span>${next}</span></span></a>`);
 }
+let withKmon=false;
 /* time with your Kmon in the shop: treats and play make it stronger */
-const CARE=[['shake','🥤','Milkshake',15,0,'HP'],['cherry','🍒','Cherry sundae',15,1,'attack'],['cookie','🍪','Warm cookie',15,2,'defence'],['soda','🫧','Fizzy soda',15,3,'special attack'],['pie','🥧','Berry pie',15,4,'special defence'],['dance','💃','Dance together',0,-1,'XP'],['five','✋','High five',0,-1,'XP']];
+const CARE=[['shake','shake','Milkshake',15,0,'HP'],['cherry','cherry','Cherry sundae',15,1,'attack'],['cookie','cookie','Warm cookie',15,2,'defence'],['soda','soda','Fizzy soda',15,3,'special attack'],['pie','pie','Berry pie',15,4,'special defence'],['dance','dance','Dance together',0,-1,'XP'],['five','five','High five',0,-1,'XP']];
 function kmonCare(){
   const id=battler.partner;if(!id){el('<a class="btn" href="#battle">Choose a Kmon to bring to the shop</a>');return}
   const day=new Date().toDateString();if(!battler.cared||battler.cared.day!==day)battler.cared={day,done:[]};
-  const genes=genesOf(id),box=el(`<section class="card care"><h2>Time with ${kname(id,myStage(id))}</h2><div class="care-pal">${beastIcon(id,'',myStage(id))}<i aria-hidden="true"></i></div><p>${potential(genes)} · Lv ${bLevel()} · 🪙 <b class="coincount">${unlimited()?'Unlimited':purse.coins}</b></p><p class="small">Treats make one stat stronger for good. Playing gives XP, once a day each.</p><div class="care-list">${CARE.map(([k,icon,name,cost,stat,label])=>{const full=stat>=0&&genes[stat]>=31,used=!cost&&battler.cared.done.includes(k);return `<button type="button" data-care="${k}" ${full||used||(cost&&!unlimited()&&purse.coins<cost)?'disabled':''}><b>${icon}</b><span>${name}</span><span class="small">${full?label+' is full':used?'Done today':cost?`+${label} · 🪙 ${cost}`:'+XP · free'}</span></button>`}).join('')}</div><p class="small" aria-live="polite"></p></section>`);
+  const genes=genesOf(id),box=el(`<section class="card care"><h2>Time with ${kname(id,myStage(id))}</h2><div class="care-pal">${beastIcon(id,'',myStage(id),true)}<i aria-hidden="true"></i></div><p>${potential(genes)} · Lv ${bLevel()} · 🪙 <b class="coincount">${unlimited()?'Unlimited':purse.coins}</b></p><p class="small">Treats make one stat stronger for good. Playing gives XP, once a day each.</p><div class="care-list">${CARE.map(([k,icon,name,cost,stat,label])=>{const full=stat>=0&&genes[stat]>=31,used=!cost&&battler.cared.done.includes(k);return `<button type="button" data-care="${k}" ${full||used||(cost&&!unlimited()&&purse.coins<cost)?'disabled':''}>${art(icon)}<span>${name}</span><span class="small">${full?label+' is full':used?'Done today':cost?`+${label} · 🪙 ${cost}`:'+XP · free'}</span></button>`}).join('')}</div><p class="small" aria-live="polite"></p></section>`);
   box.querySelectorAll('[data-care]').forEach(b=>b.onclick=()=>{const [k,icon,,cost,stat,label]=CARE.find(c=>c[0]===b.dataset.care);
     if(cost){if(!unlimited()){purse.coins-=cost;keepPurse()}battler.genes={...battler.genes,[id]:genes.map((v,i)=>i===stat?Math.min(31,v+3):v)}}else{battler.cared.done.push(k);battler.xp+=40+bLevel()*6}
-    keepBattle();sfx('yay');const fx=box.querySelector('.care-pal');fx.querySelector('i').textContent=icon;fx.classList.add('go',k);
+    keepBattle();sfx('yay');const fx=box.querySelector('.care-pal');fx.querySelector('i').innerHTML=art(icon);fx.classList.add('go',k);
     box.querySelectorAll('[data-care]').forEach(x=>x.disabled=true);box.querySelector('[aria-live]').textContent=cost?`${kname(id,myStage(id))} loved it! Its ${label} went up.`:`That was fun! ${kname(id,myStage(id))} gained XP.`;
     const me=run;setTimeout(()=>{if(me===run){const y=scrollY;render();scrollTo(0,y)}},calm.matches?200:1700)});
 }
@@ -184,7 +188,7 @@ function worldPage(){
   const pad=el('<div class="dpad" role="group" aria-label="Walk"><button type="button" data-d="0,-1" aria-label="Up">▲</button><button type="button" data-d="-1,0" aria-label="Left">◀</button><button type="button" data-d="1,0" aria-label="Right">▶</button><button type="button" data-d="0,1" aria-label="Down">▼</button></div>');
   /* a bike after the first badge, and a water Kmon on the team can carry you over water after the third */
   const rider=beat>=1||isAdmin(),swim=(beat>=3||isAdmin())&&squad().find(id=>BEASTS[id].type==='water');
-  const extras=el(`<div class="row">${rider?`<button type="button" data-bike aria-pressed="${!battler.walk}">🚲 Bike ${battler.walk?'off':'on'}</button>`:'<span class="small">Win gym 1 to get a bike.</span>'}${swim?`<span class="small">🌊 ${kname(swim,myStage(swim))} can carry you over water.</span>`:''}${champion(g)||isAdmin()?`<a class="btn solid" href="#tower">🗼 Battle Tower · floor ${battler.floor||1}</a>`:''}</div>`);
+  const extras=el(`<div class="row">${rider?`<button type="button" data-bike aria-pressed="${!battler.walk}">${art('bike')}Bike ${battler.walk?'off':'on'}</button>`:'<span class="small">Win gym 1 to get a bike.</span>'}${swim?`<span class="small">${kname(swim,myStage(swim))} can carry you over water.</span>`:''}${champion(g)||isAdmin()?`<a class="btn solid" href="#tower">${art('tower')}Battle Tower · floor ${battler.floor||1}</a>`:''}</div>`);
   const bike=extras.querySelector('[data-bike]');if(bike)bike.onclick=()=>{battler.walk=!battler.walk;keepBattle();render()};
   const wheels=rider&&!battler.walk;
   const svg=stage.firstChild,who=svg.querySelector('.hero-on'),legs=svg.querySelector('.step'),mine=run;let queue=[],moving=false,view=cam(at);

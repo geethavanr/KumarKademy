@@ -1,5 +1,11 @@
 # To do
 
+## Still open after the 30 Dec night
+- Kitchen and restaurant rework; better walking and action animations for the helper (not started).
+- More story with him: characters, scenes and towns on the map. Daily challenges.
+- Art pass on his feedback; the first twelve Kmons still use the older art.
+- Balance on a real child; try on a real iPhone or iPad.
+
 ## Asked for, not done (30 Dec, night)
 - Rework the kitchen and the whole shop; better walking and action animations.
 - Kmon art polish, especially the evolutions of the first twelve. Bigger maps with towns, people and story scenes.
