@@ -1,8 +1,8 @@
 /* ---- evolution: a Kmon grows at level 5 and again at level 10 ---- */
 const EVOS={emberpup:['Blazehound','Infernowolf'],bubblet:['Bubbleback','Tidalord'],sproutle:['Bloomtail','Grovekeeper'],pebblor:['Bouldor','Mountorr'],flutter:['Glimmerwing','Auroraflit'],
   zappit:['Voltzip','Thunderoo'],inkling:['Inkstream','Abyssquill'],cindertail:['Flaretail','Pyrelynx'],shellby:['Reefshell','Oceanguard'],hootle:['Hootsage','Elderhoot'],mossby:['Fernby','Forestor'],prisma:['Prismara','Spectrion']};
-const EVO_AT=[1,5,10];
-const stageFor=(id,level)=>EVOS[id]?level>=EVO_AT[2]?2:level>=EVO_AT[1]?1:0:0;
+const EVO_AT=[1,14,30];
+const stageFor=(id,level)=>EVOS[id]?Math.min(EVOS[id].length,level>=EVO_AT[2]?2:level>=EVO_AT[1]?1:0):0;
 const kname=(id,stage=0)=>stage&&EVOS[id]?EVOS[id][stage-1]:BEASTS[id].name;
 /* what a grown Kmon gains: wings in its own colours, then a second pair, a ring of light and a crown gem */
 function evoArt(type,stage,art){

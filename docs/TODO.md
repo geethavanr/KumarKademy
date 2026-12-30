@@ -1,5 +1,9 @@
 # To do
 
+## Asked for, not done (30 Dec, night)
+- Rework the kitchen and the whole shop; better walking and action animations.
+- Kmon art polish, especially the evolutions of the first twelve. Bigger maps with towns, people and story scenes.
+
 ## Still open (30 Dec)
 - See CURRICULUM.md for gaps. Rework K Strips, quests and friend interactions. Visual polish pass.
 - Test on a real iPhone or iPad (only Chromium sizes are tested). Add keys and try a real sign-in.

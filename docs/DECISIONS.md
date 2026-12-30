@@ -36,6 +36,11 @@
 - 29 Dec: aim to be clearly better than Prodigy. Free for families, never nag a child to upgrade, learning is the fun. Schools pay for extras later.
 - 29 Dec: friend actions in the shop play as close-up scenes using the shop's own food.
 
+## Quest story (30 Dec)
+- Number Energy runs the world and the Muddler is scrambling it. The player is a Fixer. Each grade is a region with its own gyms and champion. He liked this; details are still to be written with him.
+- Quests should feel like the Pokemon games he grew up on (Black), with our own art, names and story.
+- Older children's stronger Kmons are fine in friend battles; mixed grades get a level cap.
+
 ## 30 Dec
 - He asked for grades 1 to 8, evolutions, and questions that come from what was learned. Battle perks come later.
 - Admin stays selectable in the role menu for now. Real accounts must restrict it on the server.

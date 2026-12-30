@@ -21,6 +21,10 @@
 
 - **People (28 Dec):** the boy and girl are drawn in the same flat, outlined style as the pets.
 
+## Kmon world (30 Dec)
+- `#world` walkable land per grade with tall grass, trainers, gyms and a champion's tower. Weaken a wild Kmon and throw a Kmon orb to catch it.
+- 64 gym Kmons and champions, each different, with three forms (`src/dex.js`). Stats and a type chart; `#kdex`, `#kteam` (six), `#versus` friend battles by code, added by a grown-up.
+
 ## Accounts and programs (30 Dec)
 - Parent, student, teacher and admin accounts (off until keys are added). Parents add children or link a student's account; a teacher code can be changed; teachers can limit games. `#howto` explains each in plain words.
 - English for grades 2 to 8, French for grades 4 to 8, and a French immersion starter track for grades 1 to 8.
