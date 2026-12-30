@@ -61,3 +61,5 @@
 - No Kmon orb: it copies Pokemon. A wild Kmon is befriended by answering questions and sharing treats.
 - People are solid. A trainer who sees you in a straight line walks up. Running away returns you to the map.
 - Wants gameplay about as deep as the first Pokemon games, with more complex things on top.
+- 30 Dec, later: story per grade with the legend shown sealed at the start and the villain holding the key; routes and cities are separate areas with checkpoints; houses are real buildings with a button to go in and funny "nobody's home" lines; trainers only see the way they face; Save button; Bag with treats and repel bought with winnings; grade 1-2 battle questions short and easy; water Kmons only in water.
+- Still to build: Cozy Cafe with berries (instead of a hospital), boy/girl/robot only with matching parents, home the child upgrades (in place of the shop), a rival in every story, gym interiors, faster Kmon goes first.
