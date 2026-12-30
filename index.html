@@ -4775,7 +4775,7 @@ function render(){
     kdexPage();
   }else if(h==='versus'){
     versusPage();
-  }else if(/^trainer-[1-8]-[0-2]$/.test(h)){
+  }else if(/^trainer-[1-8]-(?:[0-9]|1[0-5])$/.test(h)){
     const [,g,i]=h.split('-');if(battler.partner&&ladderOpen(+g))fight(+g,0,{friend:trainerTeam(+g,+i)});else location.hash='battle';
   }else if(/^wild-[1-8]-[a-z]+$/.test(h)){
     const [,g,id]=h.split('-');if(battler.partner&&Object.hasOwn(BEASTS,id)&&ladderOpen(+g))fight(+g,0,{wild:id});else location.hash='battle';
