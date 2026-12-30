@@ -52,7 +52,7 @@ class Art:
         k=s.k
         defs=(f'<filter id="{k}soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter><filter id="{k}soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>'
               f'<filter id="{k}paint" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="m"/><feComponentTransfer in="m" result="t"><feFuncR type="linear" slope=".55" intercept=".72"/><feFuncG type="linear" slope=".55" intercept=".72"/><feFuncB type="linear" slope=".55" intercept=".72"/><feFuncA type="discrete" tableValues="1"/></feComponentTransfer><feBlend in="SourceGraphic" in2="t" mode="multiply" result="b"/><feComposite in="b" in2="SourceAlpha" operator="in"/></filter>')
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -30 420 470" width="{w}" height="{w*470//420}"><defs>{defs}{"".join(s.d)}</defs>'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -66 460 508" width="{w}" height="{w*508//460}"><defs>{defs}{"".join(s.d)}</defs>'
                 f'<ellipse cx="212" cy="404" rx="140" ry="18" fill="#3c4a22" opacity=".25" filter="url(#{k}soft2)"/><g filter="url(#{k}paint)">{"".join(s.o)}</g></svg>')
 
 # ====================== FIRE: the hearth fox-wolf ======================
@@ -265,6 +265,9 @@ def sproutle(a):
     a.eye(170,254,22,'#4e7a28');a.eye(250,254,22,'#4e7a28')
     a.shape([(201,286),(210,282),(219,286),(213,295),(207,295)],BARK);a.stroke([(210,296),(207,302),(198,301)],2.6);a.stroke([(210,296),(213,302),(222,301)],2.6)
     a.cheek(142,288,17);a.cheek(278,288,17)
+
+import finals
+finals.install(globals())
 
 LINES=[('fire','Fire line',[('Emberpup',emberpup),('Blazehound',blazehound),('Infernowolf',infernowolf)],('#ffe9c2','#f4b98a','#8fae5a')),
        ('water','Water line',[('Bubblet',bubblet),('Bubbleback',bubbleback),('Tidalord',tidalord)],('#d9f3fb','#a9dbe6','#5ea9a0')),

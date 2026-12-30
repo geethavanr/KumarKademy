@@ -77,3 +77,5 @@
 - Gym puzzle and trainers; a subject per gym / elite four with a story round for English; champion after.
 - Per-grade events (e.g. ice cream quiz that levels a Kmon).
 - Music: research free/open sources first; route, home, hometown and house loops. (Our own victory loop is in.)
+- Gyms/Elite Four by subject (30 Dec, 16:05): before the champion, four elites, each after a few trainers: 1 Math (all math units), 2 English (sounds, rhymes, then a whole story to read and answer), 3 Social Studies, 4 Science.
+- Starters: final form designed first, then work back; rich shapes, not circles with eyes; storybook style inspired by Studio Ghibli (original designs only).
