@@ -87,7 +87,7 @@ function kdexPage(){
     box.innerHTML=`${beastIcon(id,'',n,true)}<h2>${kname(id,n)}</h2><p>${TYPES[b.type][0]} type${b.boss?' · '+b.boss:''}${EVOS[id]&&n<EVOS[id].length?' · evolves at level '+EVO_AT[n+1]:''}</p><p>Level ${lv}: HP ${st.hp} · Attack ${st.atk} · Defence ${st.def} · Special attack ${st.spa} · Special defence ${st.spd}</p>`;
     box.scrollIntoView({block:'nearest'})});
 }
-const LEADERS=['Rosa','Milo','Priya','Dex','Nadia','Theo','Imani','Kenji'],CHAMP_NAMES={1:'Juniper',2:'Orion',3:'Frost',4:'Sierra',5:'Volta',6:'Marina',7:'Cyrus',8:'Aurelia'};
+const LEADERS=['Rosa','Milo','Priya','Dex','Nadia','Theo','Imani','Kenji'],CHAMP_NAMES={1:'Juniper',2:'Orion',3:'Frost',4:'Sierra',5:'Volta',6:'Marina',7:'Cyrus',8:'Reina'};
 /* a leader brings one Kmon at first and three by the end, the ace last; the champion brings four. After you win, they come back stronger */
 function gymTeam(g,n){return [{id:LADDERS[g][n][0],level:GYM_LEVEL[n]+(champion(g)?20:0)}]}
 const gymSize=(n,level)=>n===CHAMP?[52+level*8,Math.round(7+level*.6)]:[30+n*5+(level-1)*6,Math.round(4+n*.5+level*.5)];
@@ -136,9 +136,9 @@ const REGIONS={1:['Counting Meadow','the Muddler','The Muddler has mixed up ever
   5:['Voltage Valley','Lady Static','Lady Static is draining the valley’s power and selling it back in smaller parts.'],
   6:['Ratio Reef','the Tide Baron','The Tide Baron rigs every scale in the harbour, so traders lose a little on each deal.'],
   7:['Variable Volcano','the Masked Unknown','Someone signs their pranks with an x. Solve what they leave behind to learn who.'],
-  8:['Summit City','the Ledger Thief','Case file: Number Energy is vanishing from the city’s ledger and every clue points to the Muddler. You are not so sure. Collect evidence, question it, and prove who really did it.']};
+  8:['Summit City','the Ledger Editor','Case file: Number Energy is vanishing from the city’s ledger and every clue points to the Muddler. You are not so sure. Collect evidence, question it, and prove who really did it.']};
 /* grade 8 is a detective case: each badge turns up one clue */
-const CLUES=['The missing amounts are always rounded down.','Every theft is recorded after midnight, when the Muddler was locked up.','A witness saw a silver pen. The Muddler cannot hold a pen.','The totals were changed, but someone forgot to change the averages.','Only two people have keys to the ledger.','One of them was out of the city on three of the nights.','The stolen amounts grow by the same ratio each week. Someone is very careful.','The handwriting matches the city’s trusted bookkeeper, Silas Vane.'];
+const CLUES=['Every change is after midnight, when the Muddler was home and grounded. His mum says so.','The missing amounts are always rounded down. That is careful, not messy.','A player saw a silver pen. Every Ledger Ring clerk carries one.','The totals were changed, but not the averages. The editor understands numbers.','The missing amounts grow by the same ratio every week. That is a plan.','Only two people hold keys to the ledger: Silas Vane and the Champion.','The Champion was out of town on three of the nights.','The handwriting in the changes matches Silas Vane, and only him.'];
 /* each grade's story: who is behind it, how it opens, a hint about the legend after each badge, and how it ends.
    {A} and {B} are the region's two legendary Kmons, {M} its mythical one. Beat the eight gyms, then the champion, then go and find the legends. */
 const STORY={
@@ -243,7 +243,7 @@ let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
   const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=7,VH=7,admin=isAdmin();
-  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');
+  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');if(g===8)el('<a class="btn solid" href="#street">Walk Neon Street (new)</a>');
   /* a new region brings new starters */
   if(!admin&&!R.starters.some(id=>team().includes(id))){
     el(`<section class="card story"><p>${storyNow(g,0)}</p></section>`);el('<h2>Choose your starter for this region</h2>');
