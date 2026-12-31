@@ -857,10 +857,9 @@ function cityWalker(c,dir,phase){
   const view=dir[0]?(dir[0]>0?'right':'left'):dir[1]<0?'up':'down',step=Math.sin(phase*Math.PI*2),frame=Math.abs(step)<.5?0:step>0?1:2;
   return pix(spriteURL(c,view,frame),72,32,61);
 }
-/* a standing person: the 3D model once it is loaded, the sprite until then (or if 3D will not run) */
+/* a standing person: the sprite, drawn large */
 function cityFigure(c,pose,mood,extra){
-  let shot=null;try{shot=window.KK3D&&KK3D.portrait(c)}catch(e){}
-  const lying=pose==='lie'||pose==='sleep',body=shot?`<image href="${shot}" x="-4" y="-14" width="116" height="158" preserveAspectRatio="xMidYMax meet"/>`:pix(spriteURL(c,'down',0),144,54,140);
+  const lying=pose==='lie'||pose==='sleep',body=pix(spriteURL(c,'down',0),144,54,140);
   return `<svg class="figure city" viewBox="${lying?'-27 5 162 120':'-4 -14 116 158'}" aria-hidden="true">${lying?`<g transform="rotate(-90 54 65)">${body}</g>`:body}${extra?`<g transform="translate(37 -16) scale(.34)">${extra}</g>`:''}</svg>`;
 }
 /* ---- grade 8 cutscenes, filmed like an anime drama: a wide shot of the street, two-shots, close-ups that cut to whoever is talking, and subtitles ---- */
@@ -878,43 +877,32 @@ function cityStreet(){
     ${sign(16,70,34,160,'#1864ab','すうがく')}${sign(352,50,34,130,'#c2255c','ゲーム')}${machine(4,'#c92a2a')}${machine(338,'#1c5aa8')}
     <rect y="382" width="400" height="118" fill="#171433"/>${[[20,'#1c7ed6'],[60,'#ff4fa3'],[110,'#fff3d6'],[180,'#fff3d6'],[260,'#fff3d6'],[330,'#3fd0ff'],[368,'#ff4fa3']].map(([x,c],i)=>`<rect x="${x}" y="386" width="${i>1&&i<5?34:14}" height="${70+i*9%40}" fill="${c}" opacity=".17"/>`).join('')}<path d="M10 420h70M150 450h120M300 410h60" stroke="#fff" stroke-width="1.5" opacity=".18"/>`;
 }
-/* the 3D stage is fetched and set up only when grade 8 needs it, from whatever the player chose to look like */
-let stage3d=null;
-function load3d(){
-  if(stage3d)return stage3d;
-  const get=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
-  return stage3d=get('three.min.js').then(()=>get('stage3d.js')).then(()=>true).catch(()=>{stage3d=null;return false});
-}
-const cast3d=()=>{const me=recipeOf(full({...pal}));return {me:{...me,pose:'cross'},rin:{...CAST.rin,pose:'lolly'},kai:{...CAST.kai,pose:'hips'}}};
-const film=()=>{try{return window.KK3D?KK3D(cast3d()):null}catch(e){return null}};
 function cutscene(key,done){
   const shots=SCENES[key];if(!shots){done();return}
   document.querySelectorAll('.cut').forEach(x=>x.remove());
   const box=document.createElement('div');box.className='cut';box.setAttribute('role','dialog');box.setAttribute('aria-label','Story scene');
-  box.innerHTML=`<div class="cutframe"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img alt="" hidden><p aria-live="polite"></p></div><div class="row"><button type="button" class="solid">Next ▶</button><button type="button">Skip</button></div>`;
+  box.innerHTML=`<div class="cutframe"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><p aria-live="polite"></p></div><div class="row"><button type="button" class="solid">Next ▶</button><button type="button">Skip</button></div>`;
   document.body.append(box);
-  const img=box.querySelector('img');let shot=null,closed=false;
   const svg=box.querySelector('svg'),line=box.querySelector('p'),next=box.querySelector('.solid');let i=-1,talk=0;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const person=(k,x,mood,flip)=>{const f=figure(k==='me'?{}:{cast:k},'','stand',mood).replace('<svg ',`<svg x="${x}" y="150" width="220" height="300" overflow="visible" `);return flip?`<g transform="translate(${2*(x+110)} 0) scale(-1 1)">${f}</g>`:f};
-  const end=()=>{closed=true;clearInterval(talk);box.remove();removeEventListener('hashchange',gone)},gone=()=>end();addEventListener('hashchange',gone);
+  const end=()=>{clearInterval(talk);box.remove();removeEventListener('hashchange',gone)},gone=()=>end();addEventListener('hashchange',gone);
   const show=()=>{
     const [cam,who,text]=shots[++i],other=who==='rin'||cam==='rin'?'rin':'kai',close=cam!=='wide'&&cam!=='two';
     const mood=k=>k==='rin'?'angry':'happy';
     /* me on the left, whoever I am talking to on the right */
     const draw=m=>{svg.innerHTML=`<g style="${close?'filter:blur(3.5px)':''}">${cityStreet()}</g>${person('me',-8,who==='me'?m:mood('me'))}${person(other,188,who===other?m:mood(other))}`};
-    const paintShot=open=>{if(shot){img.src=shot(cam==='wide'||cam==='two'?cam:cam==='me'?'me':'them',who,other,open);img.hidden=false;svg.style.display='none'}else draw(open?'excited':who?mood(who):'happy')};
+    const paintShot=open=>draw(open?'excited':who?mood(who):'happy');
     paintShot(false);
-    const x=cam==='me'?102:290;if(!shot)svg.setAttribute('viewBox',close?`${x-66} 146 132 165`:cam==='two'?'24 118 352 440':'0 0 400 500');
-    if(!still&&img.animate)(shot?img:svg).animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:900,easing:'ease-out'});
+    const x=cam==='me'?102:290;svg.setAttribute('viewBox',close?`${x-66} 146 132 165`:cam==='two'?'24 118 352 440':'0 0 400 500');
+    if(!still&&svg.animate)svg.animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:900,easing:'ease-out'});
     line.textContent=(who?WHO[who]()+': ':'')+text;
     clearInterval(talk);let n=0;if(who&&!still)talk=setInterval(()=>{n++;paintShot(!!(n%2));if(n>9){clearInterval(talk);paintShot(false)}},170);
     next.textContent=i===shots.length-1?'Done ✓':'Next ▶';next.focus();
   };
   next.onclick=()=>{if(i<shots.length-1)show();else{end();done()}};
   box.querySelector('button:not(.solid)').onclick=()=>{end();done()};
-  line.textContent='Setting the stage…';next.disabled=true;
-  load3d().then(()=>{if(closed)return;shot=film();try{shot&&shot('wide','','kai',false)}catch(e){shot=null}next.disabled=false;show()});
+  show();
 }
 
 function personBody(o,pose,design,head,legs,arms){
@@ -1873,8 +1861,7 @@ function dress(after){
   const chip=(label,on,fn,cls)=>{const c=document.createElement('button');c.type='button';c.textContent=label;c.className=cls||'word';c.setAttribute('aria-pressed',!!on);c.onclick=fn;return c};
   function draw(){
     const o=full(pal);stage.innerHTML=figure(pal,'',inCity()?'stand':tryPose,tryMood);
-    if(inCity()&&(pal.kind==='boy'||pal.kind==='robot')){const me=recipeOf(o);stage.insertAdjacentHTML('beforeend',`<div class="onmap"><span>On the map</span>${['down','left','right','up'].map(v=>`<svg viewBox="0 0 48 72">${pix(spriteURL(me,v,0),72,24,70)}</svg>`).join('')}</div>`);
-      if(!window.KK3D){const here=run;load3d().then(ok=>{if(ok&&here===run&&stage.isConnected)draw()})}}paints.innerHTML='';bar.innerHTML='';
+    if(inCity()&&(pal.kind==='boy'||pal.kind==='robot')){const me=recipeOf(o);stage.insertAdjacentHTML('beforeend',`<div class="onmap"><span>On the map</span>${['down','left','right','up'].map(v=>`<svg viewBox="0 0 48 72">${pix(spriteURL(me,v,0),72,24,70)}</svg>`).join('')}</div>`);}paints.innerHTML='';bar.innerHTML='';
     Object.keys(tabs).forEach(t=>bar.append(chip(t,t===dressTab,()=>{dressTab=t;draw()},'tab')));
     tabs[dressTab].forEach(key=>{
       if(key==='markc'&&o.mark==='none')return;
@@ -3554,7 +3541,7 @@ let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
   const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=7,VH=7,admin=isAdmin();
-  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');if(g===8)load3d();
+  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');
   /* a new region brings new starters */
   if(!admin&&!R.starters.some(id=>team().includes(id))){
     el(`<section class="card story"><p>${storyNow(g,0)}</p></section>`);el('<h2>Choose your starter for this region</h2>');

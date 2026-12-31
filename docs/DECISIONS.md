@@ -84,3 +84,9 @@
 - He hates how step 1 looks. The plumbing stays (one saved look, no boy/girl gate, migration). No new hairstyles, outfits or accessories until the look is approved.
 - New direction: 32x48 sprites for play; 2D layered bust portraits for dialogue and cutscene close-ups; 3D only for wide shots (no close-up faces, no procedural 3D characters up close), or dropped. Muted Y2K palette, same proportions everywhere.
 - One test character is in `art/grade8-look/` waiting for his approval. The game has not changed.
+
+## 31 Dec: grade 8 goes all 2D (replaces the 3D and pivot entries above)
+- No 3D or pseudo-3D anywhere. `stage3d.js`, three.js and the 3D look test are removed (they are in git history). Cutscenes use the 2D street and sprites until the new dialogue scenes are built.
+- Target: his preview sheet and prompt. Flat top-down tile map with grid movement in four directions (no isometric, no perspective city); DS-era pixel sprites, 3 frames by 4 directions; pixel bust portraits with teen proportions; Gen 5 style animated battles; rainy neon night, kid-safe. Original art only: no Pokémon labels, balls, or other company's assets.
+- Order, one approval at a time: (1) creator with one character, (2) walkable street with Kai and Rin, (3) a dialogue scene, (4) one maths substory stop. He approves the look at step 1 before other options are drawn.
+- Step 1 mock-up is in `art/grade8-2d/` (`make.py`, `creator.html`). The game does not use it yet.

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grade 8 creator mock-up</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f0a22;color:#f3efff;font:700 15px/1.3 "Courier New",ui-monospace,monospace;display:flex;justify-content:center}
+main{width:100%;max-width:390px;padding:12px}
+h1{margin:0 0 8px;font-size:19px;letter-spacing:3px;text-shadow:0 0 8px #ff5fb8}
+.box{background:#1b1538;border:2px solid #cfc8ff;box-shadow:0 0 0 2px #0f0a22,0 0 14px #7a4dff66;border-radius:4px;padding:8px;margin-bottom:10px}
+img{image-rendering:pixelated;display:block}
+.stage{position:relative;height:336px;overflow:hidden;padding:0;background:linear-gradient(#141033,#2a1a52 70%,#3a1f55)}
+.stage i{position:absolute;border:2px solid;border-radius:3px;opacity:.55;box-shadow:0 0 12px currentColor}
+.stage img{position:absolute;bottom:0;left:50%;width:288px;height:336px;margin-left:-144px}
+.walk{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:2px;font-size:11px;text-align:center}
+.walk img{width:64px;height:96px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+button{font:inherit;color:inherit;background:#1b1538;border:2px solid #574a8f;border-radius:4px;min-height:48px;padding:4px;cursor:pointer}
+button[aria-pressed=true]{border-color:#ff5fb8;box-shadow:0 0 10px #ff5fb8}
+button svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go{width:100%;border-color:#62c8ff}
+p{margin:8px 0 0;font-size:12px;color:#b7aee0;text-align:center}
+</style>
+<main>
+<h1>YOUR LOOK</h1>
+<div class="box stage"><i style="left:14px;top:30px;width:34px;height:110px;color:#ff5fb8"></i><i style="right:14px;top:58px;width:34px;height:88px;color:#62c8ff"></i><i style="left:58px;top:12px;width:70px;height:22px;color:#ffc46b"></i><img src="portrait.png" alt="Portrait: deep skin, pink puffs, square glasses, green hoodie"></div>
+<div class="box walk"><div><img src="walk_down.gif" alt="walking down">DOWN</div><div><img src="walk_up.gif" alt="walking up">UP</div><div><img src="walk_left.gif" alt="walking left">LEFT</div><div><img src="walk_right.gif" alt="walking right">RIGHT</div></div>
+<nav aria-label="What to change">
+<button aria-pressed="true" aria-label="Skin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></button>
+<button aria-pressed="false" aria-label="Hair"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><path d="M7 14a5 6 0 0 0 10 0V11H7z"/></svg></button>
+<button aria-pressed="false" aria-label="Head covering"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0zM2 16h20"/></svg></button>
+<button aria-pressed="false" aria-label="Glasses"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="8" height="7" rx="1"/><rect x="14" y="9" width="8" height="7" rx="1"/><path d="M10 11h4"/></svg></button>
+<button aria-pressed="false" aria-label="Hearing aid"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-6 0"/></svg></button>
+<button aria-pressed="false" aria-label="Clothes"><svg viewBox="0 0 24 24"><path d="M8 4l-6 5 3 3 2-1v9h10v-9l2 1 3-3-6-5q-4 3-8 0z"/></svg></button>
+</nav>
+<button class="go">RANDOMIZE</button>
+<p>Mock-up: only this one character is drawn, so the buttons don't change anything yet.</p>
+</main></html>

@@ -243,7 +243,7 @@ let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
   const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=7,VH=7,admin=isAdmin();
-  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');if(g===8)load3d();
+  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');
   /* a new region brings new starters */
   if(!admin&&!R.starters.some(id=>team().includes(id))){
     el(`<section class="card story"><p>${storyNow(g,0)}</p></section>`);el('<h2>Choose your starter for this region</h2>');

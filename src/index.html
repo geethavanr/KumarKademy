@@ -855,8 +855,7 @@ function dress(after){
   const chip=(label,on,fn,cls)=>{const c=document.createElement('button');c.type='button';c.textContent=label;c.className=cls||'word';c.setAttribute('aria-pressed',!!on);c.onclick=fn;return c};
   function draw(){
     const o=full(pal);stage.innerHTML=figure(pal,'',inCity()?'stand':tryPose,tryMood);
-    if(inCity()&&(pal.kind==='boy'||pal.kind==='robot')){const me=recipeOf(o);stage.insertAdjacentHTML('beforeend',`<div class="onmap"><span>On the map</span>${['down','left','right','up'].map(v=>`<svg viewBox="0 0 48 72">${pix(spriteURL(me,v,0),72,24,70)}</svg>`).join('')}</div>`);
-      if(!window.KK3D){const here=run;load3d().then(ok=>{if(ok&&here===run&&stage.isConnected)draw()})}}paints.innerHTML='';bar.innerHTML='';
+    if(inCity()&&(pal.kind==='boy'||pal.kind==='robot')){const me=recipeOf(o);stage.insertAdjacentHTML('beforeend',`<div class="onmap"><span>On the map</span>${['down','left','right','up'].map(v=>`<svg viewBox="0 0 48 72">${pix(spriteURL(me,v,0),72,24,70)}</svg>`).join('')}</div>`);}paints.innerHTML='';bar.innerHTML='';
     Object.keys(tabs).forEach(t=>bar.append(chip(t,t===dressTab,()=>{dressTab=t;draw()},'tab')));
     tabs[dressTab].forEach(key=>{
       if(key==='markc'&&o.mark==='none')return;
