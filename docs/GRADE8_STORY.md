@@ -66,6 +66,27 @@ no crime-as-glamour. The villain makes restitution at the end.
    night a whole street goes dark while he is standing beside you, and a
    hairline crack shows on the shrine seal.
 
+## Act 2 in detail (approved 31 Dec)
+1. **Gym 4, Sora (data):** the totals were changed but the **median** was not.
+   The station board only shows the middle value, so it all looked fine.
+2. **The Ring:** clerks edit local copies (shop pages, station boards). Only a
+   key edits the city ledger itself. That is why their small fixes never
+   matched the big missing amounts.
+3. **Gym 5, Kenta (ratios):** the missing amounts grow by the same ratio every
+   week. It is a plan. The seal will break "within days, not weeks" (never an
+   exact date).
+4. **Kai's confession:** he once changed a number at the ramen shop to hide
+   his mistake. He tells Daigo. Daigo forgives him and has him correct the
+   number properly, in front of you.
+5. **Gym 6, Yui (algebra):** the maths is the clue. The edits follow a pattern
+   with an unknown; solving it shows one person made every edit. Only two
+   people hold keys: Silas and Reina.
+6. **Suspicion:** Reina has been seen at the shrine at night with her keys (she
+   is holding the seal together). Silas, sadly, says he is worried about her.
+   Kai is sure it is her: a relapse, so soon after putting his own right.
+7. **End of act:** Pip says, "You were sure about me too." (Keep this line
+   exactly.) Kai stops and agrees to check before blaming anyone.
+
 ## Main people
 | Who | Part in the story | Look |
 |---|---|---|
@@ -83,9 +104,9 @@ no crime-as-glamour. The villain makes restitution at the end.
 | 1 | Rin | Kumar Mart 24 rooftop | Integers | Energy drops below zero after midnight. Negative numbers show the edits happened every night that week, while Pip was grounded at home | As above |
 | 2 | Daigo | Ramen shop | Fractions and decimals | Missing amounts are always rounded down — someone careful, not someone messy | Big, cheerful chef, headband, apron |
 | 3 | Mika | Arcade | Percent | A player saw a silver pen. But every Ledger Ring clerk carries one — so it was the Ring, not Pip | Teen champion, headphones, bright bomber jacket |
-| 4 | Sora | Train station | Data and averages | Totals were changed, but not the averages — the editor understands numbers deeply | Station master, cap, long navy coat |
+| 4 | Sora | Train station | Data and averages | Totals were changed but the median was not, so the station board looked fine | Station master, cap, long navy coat |
 | 5 | Kenta | Bike workshop | Ratios and rates | The missing amounts grow by the same ratio every week — a plan, not pranks | Mechanic, overalls, goggles |
-| 6 | Yui | City library | Algebra | Only two people hold keys to the ledger: Silas and the Champion | Librarian, hijab, cardigan, reading glasses |
+| 6 | Yui | City library | Algebra | Solving the pattern shows one person made every edit. Only two hold keys: Silas and the Champion | Librarian, hijab, cardigan, reading glasses |
 | 7 | Goro | Old shrine carpentry | Geometry | The Champion was out of town on three edit nights | Older carpenter, work jacket, tool belt |
 | 8 | Nao | Night market | Probability | The handwriting in the edits matches Silas Vane's — and only his | Fortune teller in a wheelchair, star shawl |
 
