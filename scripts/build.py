@@ -8,7 +8,7 @@ HEAD = ('<!doctype html>\n<meta charset="utf-8">\n'
 voice = (root / "src/voice.json").read_text()
 shutil.copytree(root / "src/voice", root / "site/voice", dirs_exist_ok=True) if (root / "src/voice").exists() else None
 for name in ("index.html", "video-room.html"):
-    page = (root / "src" / name).read_text().replace("__VOICE__", voice, 1).replace("__MATH38__", (root / "src/grades38.js").read_text(), 1).replace("__ADVENTURE38__", (root / "src/adventure38.js").read_text(), 1).replace("__ACCOUNTS__", (root / "src/accounts.js").read_text(), 1).replace("__WORDS__", (root / "src/words.js").read_text(), 1).replace("__HANDART__", (root / "src/handart.js").read_text(), 1).replace("__DEX__", (root / "src/dex.js").read_text(), 1).replace("__WORLD__", (root / "src/world.js").read_text(), 1)
+    page = (root / "src" / name).read_text().replace("__VOICE__", voice, 1).replace("__MATH38__", (root / "src/grades38.js").read_text(), 1).replace("__ADVENTURE38__", (root / "src/adventure38.js").read_text(), 1).replace("__ACCOUNTS__", (root / "src/accounts.js").read_text(), 1).replace("__WORDS__", (root / "src/words.js").read_text(), 1).replace("__HANDART__", (root / "src/handart.js").read_text(), 1).replace("__DEX__", (root / "src/dex.js").read_text(), 1).replace("__CITY__", (root / "src/city.js").read_text(), 1).replace("__WORLD__", (root / "src/world.js").read_text(), 1)
     (root / "site" / name).write_text(HEAD + page)
     (root / "site" / ("preview-" + name)).write_text(page)  # same page, for the private preview link
     print("built site/" + name)

@@ -112,7 +112,7 @@ function eggShelf(g){
 function questCard(){
   const g=gradeNow(),beat=battler.beat[g]||0,id=battler.partner;
   if(!id){el('<a class="btn solid quest-card" href="#battle"><span><b>Start your quest</b><span>Choose your first Kmon</span></span></a>');return}
-  const next=champion(g)?'Battle Tower, rematches and legendaries are open':beat>=GYMS?`Challenge Champion ${CHAMP_NAMES[g]}`:`Next: gym ${beat+1}, Leader ${LEADERS[beat]}`;
+  const next=champion(g)?'Battle Tower, rematches and legendaries are open':beat>=GYMS?`Challenge Champion ${CHAMP_NAMES[g]}`:`Next: gym ${beat+1}, Leader ${g===8&&beat===0?'Rin':LEADERS[beat]}`;
   el(`<a class="btn solid quest-card" href="#world">${art('map')}<span><b>Continue your quest</b><span>${kname(id,myStage(id))} · Lv ${bLevel(id)}</span><span>${next}</span></span></a>`);
 }
 let withKmon=false;
@@ -161,7 +161,7 @@ const STORY={
 /* the legend is shown at the start, out of reach: the villain holds the key */
 const opening=g=>[...STORY[g].open.slice(0,-1),`This is ${RIVALS[g]}, your rival. “I picked the Kmon that beats yours,” ${RIVALS[g]} grins. “Find me on the road, if you dare.”`,`By your house stands a sealed shrine. {A} sleeps inside. The Seal Key that opens it is held by ${STORY[g].crew}, at the eighth gym.`,STORY[g].open[STORY[g].open.length-1]];
 /* every region has a rival: same road, the starter that beats yours, and they are not going easy */
-const RIVALS={1:'Jax',2:'Jax',3:'Marina',4:'Dune',5:'Volta',6:'Finn',7:'Ash',8:'Quinn'};
+const RIVALS={1:'Jax',2:'Jax',3:'Marina',4:'Dune',5:'Volta',6:'Finn',7:'Ash',8:'Kai'};
 const rivalStarter=g=>{const mine=REGION[g].starters.find(id=>team().includes(id))||battler.partner,beats={fire:'water',leaf:'fire',water:'leaf'}[BEASTS[mine].type];return REGION[g].starters.find(id=>BEASTS[id].type===beats)||REGION[g].starters[0]};
 const told=(g,text)=>{const R=REGION[g];return text.replace(/\{([ABM])\}/g,(_,k)=>BEASTS[k==='M'?R.myth:R.legends[k==='A'?0:1]].name)};
 /* a story told one card at a time over the whole screen */
@@ -212,8 +212,8 @@ const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
-  const o=full({...pal}),skin=o.kind==='cat'||o.kind==='dog'?o.coat||o.colour||'#e0a878':o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair=o.hair||'#2b1d16',cool=!o.npc&&inCity(),shirt=cool?BOMBER:o.shirt||'#e64980',ink=OUT,side=dir[0]!==0,sleeve=cool?BOMBER:skin;
-  const collar=cool?`<path d="M27 23h10l-2 19h-6Z" fill="#f4f1ea"/><path d="M31 24h2l2 11-3 5-3-5Z" fill="#b02a37"/><path d="M27 23l2 20M37 23l-2 20" stroke="${o.shirt||'#e64980'}" stroke-width="2.5" fill="none"/>`:'';
+  if(!bike&&inCity()&&pal.kind!=='cat'&&pal.kind!=='dog'){const me=full({...pal});return cityWalker(me.cast?CAST[me.cast]:cityMe(me),dir,phase)}
+  const o=full({...pal}),skin=o.kind==='cat'||o.kind==='dog'?o.coat||o.colour||'#e0a878':o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair=o.hair||'#2b1d16',shirt=o.shirt||'#e64980',ink=OUT,side=dir[0]!==0;
   const line=(d,w,c)=>`<path d="${d}" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const dot_=(x,y,r_,c,w=2.5)=>`<circle cx="${x}" cy="${y}" r="${r_}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
   const step=Math.sin(phase*Math.PI*2),bob=bike?0:-Math.abs(Math.cos(phase*Math.PI*2))*2.5;
@@ -227,14 +227,14 @@ function walker(dir,phase,bike){
     if(side){const f=dir[0],a=phase*Math.PI*2,pedal=k=>[32+Math.cos(a+k)*7,50+Math.sin(a+k)*7];
       const wheel=x=>`<circle cx="${x}" cy="50" r="12" fill="#fff" fill-opacity=".6" stroke="${ink}" stroke-width="4"/>`+[0,1,2].map(k=>{const b=a*1.5+k*Math.PI/3;return `<path d="M${x-Math.cos(b)*10} ${50-Math.sin(b)*10}L${x+Math.cos(b)*10} ${50+Math.sin(b)*10}" stroke="#868e96" stroke-width="1.5"/>`}).join('');
       const leg=(k,c)=>{const [px,py]=pedal(k),kx=(32-f*4+px)/2+f*9,ky=(36+py)/2-3;return line(`M${32-f*4} 36L${kx} ${ky}L${px} ${py}`,5,c)+line(`M${px-3} ${py}h6`,3,'#495057')};
-      return `<g transform="scale(${f} 1) ${f<0?'translate(-64 0)':''}"></g>`+leg(Math.PI,'#2b3553')+wheel(32-f*18)+wheel(32+f*18)+line(`M${32-f*18} 50L${32-f*6} 37L${32+f*10} 37L32 50L${32-f*6} 37M32 50L${32-f*18} 50M${32+f*18} 50L${32+f*9} 32h${f*6}`,3.5,'#e03131')+line(`M${32-f*10} 35h${f*9}`,4,'#343a40')+line(`M${32-f*4} 34Q${32} 22 ${32+f*3} 20`,12,shirt)+leg(0,'#3b4a63')+line(`M${32+f*1} 24L${32+f*14} 32`,4.5,sleeve)+head(32+f*5,8+Math.abs(step))}
+      return `<g transform="scale(${f} 1) ${f<0?'translate(-64 0)':''}"></g>`+leg(Math.PI,'#2b3553')+wheel(32-f*18)+wheel(32+f*18)+line(`M${32-f*18} 50L${32-f*6} 37L${32+f*10} 37L32 50L${32-f*6} 37M32 50L${32-f*18} 50M${32+f*18} 50L${32+f*9} 32h${f*6}`,3.5,'#e03131')+line(`M${32-f*10} 35h${f*9}`,4,'#343a40')+line(`M${32-f*4} 34Q${32} 22 ${32+f*3} 20`,12,shirt)+leg(0,'#3b4a63')+line(`M${32+f*1} 24L${32+f*14} 32`,4.5,skin)+head(32+f*5,8+Math.abs(step))}
     const up=dir[1]<0,l=Math.max(0,step)*7,r=Math.max(0,-step)*7,tyre=`<rect x="28" y="38" width="8" height="24" rx="4" fill="#495057" stroke="${ink}" stroke-width="2.5"/>`;
-    return tyre+line(`M25 36L22 ${54-l}`,6,'#3b4a63')+line(`M39 36L42 ${54-r}`,6,'#3b4a63')+line('M32 40V28',5,'#e03131')+`<path d="M22 24h20l2 16H20Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+line('M23 26L15 32',4.5,sleeve)+line('M41 26L49 32',4.5,sleeve)+line('M13 32h38',3,'#343a40')+head(32,13);
+    return tyre+line(`M25 36L22 ${54-l}`,6,'#3b4a63')+line(`M39 36L42 ${54-r}`,6,'#3b4a63')+line('M32 40V28',5,'#e03131')+`<path d="M22 24h20l2 16H20Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+line('M23 26L15 32',4.5,skin)+line('M41 26L49 32',4.5,skin)+line('M13 32h38',3,'#343a40')+head(32,13);
   }
   if(side){const f=dir[0],legs=line(`M32 40L${32-step*11} 56h${f*4}`,7,'#2b3553')+line(`M32 40L${32+step*11} 56h${f*4}`,7,'#3b4a63');
-    return `<g transform="translate(0 ${bob})">`+line(`M32 27L${32+step*10} 41`,4.5,sleeve)+legs+`<path d="M23 24Q32 20 41 24L40 43H24Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${32-f*14-4}" y="25" width="9" height="15" rx="4" fill="#f59f00" stroke="${ink}" stroke-width="2.5"/>`+line(`M32 27L${32-step*10} 41`,4.5,sleeve)+head(32,13)+'</g>'}
+    return `<g transform="translate(0 ${bob})">`+line(`M32 27L${32+step*10} 41`,4.5,skin)+legs+`<path d="M23 24Q32 20 41 24L40 43H24Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${32-f*14-4}" y="25" width="9" height="15" rx="4" fill="#f59f00" stroke="${ink}" stroke-width="2.5"/>`+line(`M32 27L${32-step*10} 41`,4.5,skin)+head(32,13)+'</g>'}
   const a=Math.max(0,step)*7,b=Math.max(0,-step)*7;
-  return `<g transform="translate(0 ${bob})">`+line(`M26 40V${56-a}`,7,'#3b4a63')+line(`M38 40V${56-b}`,7,'#3b4a63')+line(`M22 27L17 ${41-b+a*.3}`,4.5,sleeve)+line(`M42 27L47 ${41-a+b*.3}`,4.5,sleeve)+`<path d="M21 24Q32 20 43 24L42 43H22Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+(dir[1]>0?collar:'')+(dir[1]<0?'<rect x="24" y="26" width="16" height="15" rx="5" fill="#f59f00" stroke="#1b1233" stroke-width="2.5"/>':'')+head(32,13)+'</g>';
+  return `<g transform="translate(0 ${bob})">`+line(`M26 40V${56-a}`,7,'#3b4a63')+line(`M38 40V${56-b}`,7,'#3b4a63')+line(`M22 27L17 ${41-b+a*.3}`,4.5,skin)+line(`M42 27L47 ${41-a+b*.3}`,4.5,skin)+`<path d="M21 24Q32 20 43 24L42 43H22Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+(dir[1]<0?'<rect x="24" y="26" width="16" height="15" rx="5" fill="#f59f00" stroke="#1b1233" stroke-width="2.5"/>':'')+head(32,13)+'</g>';
 }
 const chevron=a=>`<svg viewBox="-12 -12 24 24" width="30" height="30" aria-hidden="true"><path d="M-8 4L0-5L8 4" transform="rotate(${a})" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const bag=()=>battler.bag||(battler.bag={treat:5,repel:0});
@@ -316,20 +316,21 @@ function worldPage(){
   if(!admin)grid.forEach((r,y)=>{if(M.info[y].part!=='hall'&&r[9]!=='T'&&r[8]==='T')r[9]='T'}); /* the side lane is admin's alone */
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
   function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBSKDPH':'TBwSKDPH').includes(c)&&!/[1-8]/.test(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
-  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',npc:1,...o};const a=walker(d,ph,false);pal=keep;return a};
+  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
   const FACES=[[0,1],[-1,0],[0,-1],[1,0]];
-  const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
+  const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({cast:g===8&&(t.i===4||t.i===12)?'kai':'',skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
   const person=t=>`<g transform="translate(${t.at[0]*W} ${t.at[1]*W})" data-folk="${t.i}"><ellipse cx="32" cy="58" rx="17" ry="5" fill="#0003"/><g class="who">${folkArt(t)}</g>${beaten(t)?'':'<g transform="translate(52 6)"><circle r="11" fill="#fff" stroke="#1b1233" stroke-width="3"/><path d="M0-6v7M0 5v1" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/></g>'}</g>`;
-  const stage=el(`<div class="world"><svg viewBox="0 0 ${VW*W} ${VH*W}" role="application" aria-label="Map. Use the arrow keys to walk." tabindex="0"><g class="tiles"></g><g class="folk"></g><g class="hero-on"><ellipse cx="32" cy="58" rx="18" ry="6" fill="#0003"/><g class="step"></g></g></svg>
+  const stage=el(`<div class="world${g===8?' city':''}"><svg viewBox="0 0 ${VW*W} ${VH*W}" role="application" aria-label="Map. Use the arrow keys to walk." tabindex="0"><g class="tiles"></g><g class="folk"></g><g class="hero-on"><ellipse cx="32" cy="58" rx="18" ry="6" fill="#0003"/><g class="step"></g></g></svg>
     <span class="wplace" aria-live="polite"></span><div class="wtools">${beat>=1||admin?`<button type="button" data-bike aria-pressed="${!battler.walk}" aria-label="Bike ${battler.walk?'off':'on'}">${art('bike')}<small>${battler.walk?'Off':'On'}</small></button>`:''}<button type="button" data-bag aria-label="Open your bag">${art('treat')}<small>Bag</small></button><button type="button" data-save aria-label="Save your progress">${art('save')}<small>Save</small></button><button type="button" data-map aria-label="Open the world map">${art('map')}<small>Map</small></button></div>
     <div class="wbox" role="status" hidden></div><div class="wmap" hidden></div></div>`);
   const pad=el(`<div class="dpad" role="group" aria-label="Walk"><button type="button" data-d="0,-1" aria-label="Up">${chevron(0)}</button><button type="button" data-d="-1,0" aria-label="Left">${chevron(-90)}</button><button type="button" data-d="1,0" aria-label="Right">${chevron(90)}</button><button type="button" data-d="0,1" aria-label="Down">${chevron(180)}</button></div>`);
   if(champion(g)||admin)el(`<div class="row"><a class="btn solid" href="#tower">${art('tower')}Battle Tower · floor ${battler.floor||1}</a></div>`);
   const card=el(`<section class="card story"><p>${storyNow(g,beat)}</p><button type="button">Story so far</button></section>`);
   card.querySelector('button').onclick=()=>tell(g,[...opening(g),...STORY[g].hints.slice(0,Math.min(beat,8))],REGIONS[g][0]);
+  if(g===8){const play=document.createElement('button');play.type='button';play.textContent='▶ Watch the cutscene';play.onclick=()=>cutscene('open',()=>{});card.append(play)}
   /* the opening once, for a new journey, and a new clue after each badge */
   battler.story=battler.story||{};
-  if(!admin&&beat===0&&battler.story[g]===undefined){battler.story[g]=0;keepBattle();tell(g,opening(g),REGIONS[g][0],()=>goIn('home',0))} /* a new journey starts at home */
+  if(!admin&&beat===0&&battler.story[g]===undefined){battler.story[g]=0;keepBattle();{const go=()=>tell(g,opening(g),REGIONS[g][0],()=>goIn('home',0));if(g===8)cutscene('open',go);else go()}} /* a new journey starts at home */
   else if(!admin&&battler.story[g]===undefined){battler.story[g]=beat;keepBattle()}
   else if(!admin&&beat>(battler.story[g]||0)){battler.story[g]=beat;keepBattle();if(beat<=8)tell(g,champion(g)?[STORY[g].end]:beat===GYMS?['You beat them and took the Seal Key! The sealed shrines are open. {A} is waiting, and so is the champion.']:[STORY[g].hints[beat-1]],champion(g)?'The end… almost':beat===GYMS?'The Seal Key':'A new clue')}
   const svg=stage.querySelector('svg'),who=svg.querySelector('.hero-on'),body=svg.querySelector('.step'),tiles=svg.querySelector('.tiles'),folkG=svg.querySelector('.folk'),box=stage.querySelector('.wbox'),where=stage.querySelector('.wplace'),mine=run;
@@ -384,11 +385,11 @@ function worldPage(){
     fx.innerHTML=`<svg viewBox="0 0 320 340" role="img" aria-label="Inside gym ${k+1}"><rect width="320" height="340" fill="#3b3355"/><rect width="320" height="150" fill="#5a4f7c"/><path d="M0 150H320" stroke="#1b1233" stroke-width="6"/>${[0,1,2,3,4,5,6,7].map(c=>`<path d="M${c*46-10} 150L${c*56-60} 340" stroke="#4a4168" stroke-width="3"/>`).join('')}
       <path d="M126 150h68l30 190H96Z" fill="${col}" stroke="#1b1233" stroke-width="4"/><path d="M120 14h80v70l-40 24l-40-24Z" fill="${col}" stroke="#1b1233" stroke-width="4"/><text x="160" y="62" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1b1233" stroke-width="5" paint-order="stroke">${k+1}</text>
       ${torch(40)}${torch(280)}<rect x="96" y="140" width="128" height="26" rx="8" fill="#adb5bd" stroke="#1b1233" stroke-width="4"/>
-      <g transform="translate(112 70) scale(1.45)">${looks({kind:k%2?'girl':'boy',skin:['#c98b62','#8d5a3b','#f1c9a5'][(k+g)%3],hair:['#2b1d16','#a9541a','#e8b84a','#c9c9d1'][(k+g)%4],shirt:col},[0,1],.25)}</g>
+      ${g===8&&k===0?figure({cast:'rin'},'','stand','angry').replace('<svg ','<svg x="92" y="14" width="136" height="185" '):`<g transform="translate(112 70) scale(1.45)">${looks({kind:k%2?'girl':'boy',skin:['#c98b62','#8d5a3b','#f1c9a5'][(k+g)%3],hair:['#2b1d16','#a9541a','#e8b84a','#c9c9d1'][(k+g)%4],shirt:col},[0,1],.25)}</g>`}
       <svg x="200" y="66" width="112" height="100" viewBox="-130 -215 260 232" overflow="visible">${beast(id,LADDERS[g][k][4]||0)}</svg>
       <g transform="translate(110 215) scale(1.6)"><g>${calm.matches?'':'<animateTransform attributeName="transform" type="translate" values="0 40;0 0" dur="1.4s" fill="freeze"/>'}${walker([0,-1],.25,false)}</g></g></svg>
       <p><b>Leader of Gym ${k+1}:</b> “${k===GYMS-1?`So you found us. ${STORY[g].crew[0].toUpperCase()+STORY[g].crew.slice(1)} will not give up the Seal Key without a fight!`:'Welcome to my gym. Show me what you and your Kmon have learned!'}”</p><button type="button" class="solid">Battle!</button><button type="button" class="skip">Not yet</button>`;
-    stage.append(fx);fx.querySelector('.solid').onclick=()=>{fromMap=true;battler.area=arena;keepBattle();location.hash=`battle-${g}-${k}`};fx.querySelector('.skip').onclick=()=>{fx.remove();inside=false;talking=false}};
+    stage.append(fx);if(g===8&&k===0)cutscene('gym',()=>{});fx.querySelector('.solid').onclick=()=>{fromMap=true;battler.area=arena;keepBattle();location.hash=`battle-${g}-${k}`};fx.querySelector('.skip').onclick=()=>{fx.remove();inside=false;talking=false}};
   const goIn=(kind,seed)=>{stop();talking=true;inside=true;box.hidden=true;
     const fx=document.createElement('div');fx.className='wfx wdoor';const locked=kind==='house'&&seed%2===1;
     fx.innerHTML=doorArt(locked)+`<p${locked?' role="status"':''}>${locked?EMPTY[((seed>>1)+seed)%EMPTY.length]:kind==='home'?'Going inside…':kind==='centre'?'Entering the Cozy Café…':'Knock knock… “Come in!”'}</p>`;stage.append(fx);sfx(locked?'tap':'jingle');
@@ -412,7 +413,7 @@ function worldPage(){
     if(seen_){const info=M.info[at[1]];stop();talking=true;sfx('jingle');
       /* they spot you, walk up, and speak */
       const d=[Math.sign(at[0]-seen_.at[0]),Math.sign(at[1]-seen_.at[1])],to=[at[0]-d[0],at[1]-d[1]],node=folkG.querySelector(`[data-folk="${seen_.i}"]`),man=node&&node.querySelector('.who'),from=seen_.at,far=Math.abs(to[0]-from[0])+Math.abs(to[1]-from[1]),t0=performance.now(),ms=calm.matches?0:far*300;
-      const talk=()=>say(`<b>${seen_.name}:</b> “${seen_.line}”`,'Battle '+seen_.name,()=>{fled.add(g+'-'+seen_.i);fromMap=true;battler.area=BIOMES[info.area].arena;keepBattle();location.hash=`trainer-${g}-${seen_.i}`});
+      const talk=()=>say(`${g===8&&(seen_.i===4||seen_.i===12)?figure({cast:'kai'},'','stand','happy'):''}<b>${seen_.name}:</b> “${seen_.line}”`,'Battle '+seen_.name,()=>{const go=()=>{fled.add(g+'-'+seen_.i);fromMap=true;battler.area=BIOMES[info.area].arena;keepBattle();location.hash=`trainer-${g}-${seen_.i}`};if(g===8&&(seen_.i===4||seen_.i===12)){say('');cutscene('rival',go)}else go()});
       const come=now=>{if(mine!==run)return;const k=ms?Math.min(1,Math.max(0,now-t0-250)/ms):1;node&&node.setAttribute('transform',`translate(${(from[0]+(to[0]-from[0])*k)*W} ${(from[1]+(to[1]-from[1])*k)*W})`);if(man)man.innerHTML=folkArt(seen_,d,k<1&&far?(k*far*.5)%1:.25);if(k<1)return requestAnimationFrame(come);seen_.now=to;challenger=seen_;talk()};requestAnimationFrame(come);return true}
     return false};
   /* stepping over the edge: the screen fades, the new area appears, and your progress is saved there */

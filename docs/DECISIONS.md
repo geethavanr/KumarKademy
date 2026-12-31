@@ -67,5 +67,6 @@
 
 ## 31 Dec: grade 8 look
 - Grade 8 is the Japan theme: night city, anime crime-drama mood, cel-shaded. Grades 1–7 stay as they are.
-- The grade 8 player wears a dark bomber jacket (trimmed in their chosen colour), school shirt and tie, and stands arms crossed. Tough poses are fine; no weapons or tattoos.
+- (replaced the same day, see below) The grade 8 player wears a dark bomber jacket (trimmed in their chosen colour), school shirt and tie, and stands arms crossed. Tough poses are fine; no weapons or tattoos.
 - He may send finished character art from Gemini later.
+- Grade 8 is a full redesign, not an outfit: its own taller characters (`src/city.js`), rival Kai, gym 1 leader Rin, a night city map, and drama-style cutscenes (wide shot, two-shot, close-ups, subtitles) modelled on the filming of a clip he shared. No models, lines or logos copied: the clip showed no licence. No cigarettes (kids' game).
