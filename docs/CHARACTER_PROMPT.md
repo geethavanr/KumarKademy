@@ -9,17 +9,14 @@ a rainy, neon-lit Japanese city. 2D, Gen 5 DS-era monster-RPG proportions: each
 frame 32x40 pixels, big head, short body, dark outlines, crisp pixels, no blur
 or anti-aliasing. Each character: a sheet of 4 rows (facing down, up, left,
 right) by 3 columns (stand, step, step), same height and feet line in every
-frame, plain flat background, name under each sheet. Stylish Japanese street
+frame, plain flat background, no text or labels anywhere in the picture. In the left row every frame faces left; in the right row every frame faces right. The two step frames use opposite legs. Stylish Japanese street
 fashion with a Yakuza-drama flair: sharp jackets, confident poses. Kid-safe:
 no weapons, tattoos, smoking, alcohol or violence. All designs original; do not
 copy any existing game, anime or film character. Match the attached Kai and Rin
-sheet exactly in style, size and shading.
+sheet exactly in style, size and shading. Kai and Rin are finished: do not
+redraw them; draw only the new characters listed.
 
 ## Group 1: main people
-- **Kai:** mentor and friendly rival, early 20s. Spiky silver hair, purple suit
-  jacket, black shirt. Confident grin, teasing. (Already approved.)
-- **Rin:** mentor and first gym leader, early 20s. Dark messy updo, white top,
-  open dark jacket. Calm and observant. (Already approved.)
 - **Pip:** young kid the city wrongly blames. Small, messy hair, oversized
   scarf. Wary at first, bright when trusted.
 - **Silas Vane:** trusted city bookkeeper, adult. Neat grey suit, round
@@ -30,14 +27,16 @@ sheet exactly in style, size and shading.
   look. Give one sample only, to show the size next to Kai.
 
 ## Group 2: the eight gym leaders
-1. **Rin** (integers): as above.
+1. **Rin** (integers): already drawn, leave her out.
 2. **Daigo** (fractions, decimals): big cheerful ramen chef, headband, apron.
 3. **Mika** (percent): teen arcade champion, headphones, bright bomber jacket.
 4. **Sora** (data): train station master, cap, long navy coat.
 5. **Kenta** (ratios): bike mechanic, overalls, goggles.
 6. **Yui** (algebra): librarian, hijab, cardigan, reading glasses.
 7. **Goro** (geometry): older shrine carpenter, work jacket, tool belt.
-8. **Nao** (probability): fortune teller in a wheelchair, star shawl.
+8. **Nao** (probability): fortune teller in a wheelchair, star shawl. The
+   wheelchair shows in all 4 directions, its wheels turn in the step frames,
+   and the bottom of the chair sits on the same line as everyone's feet.
 
 ## Group 3: Record Tower and Champion
 - **Professor Ito** (maths): tall, waistcoat, chalk on sleeves.
@@ -59,7 +58,8 @@ sheet exactly in style, size and shading.
 
 ## Group 5: creatures (not walking sheets)
 For this group replace the sheet instruction: one front-facing battle sprite
-each, original creature designs, about 96x96 pixels.
+each with 2 idle frames for animation, original creature designs, about 96x96
+pixels per frame.
 - **Theorema:** ancient, gentle keeper of true accounts, asleep in a shrine;
   half-awake version too.
 - **Cosmarch:** Reina's partner, a star-themed guardian.
