@@ -7,9 +7,10 @@ ONE group at a time, so the drawings stay detailed and consistent.
 Original pixel-art overworld walking sprites for a kids' maths adventure set in
 a rainy, neon-lit Japanese city. 2D, Gen 5 DS-era monster-RPG proportions: each
 frame 32x40 pixels, big head, short body, dark outlines, crisp pixels, no blur
-or anti-aliasing. Each character: a sheet of 4 rows (facing down, up, left,
-right) by 3 columns (stand, step, step), same height and feet line in every
-frame, plain flat background, no text or labels anywhere in the picture. In the left row every frame faces left; in the right row every frame faces right. The two step frames use opposite legs. In the stand frame both feet are together, in every direction. Faces are friendly with open eyes. Stylish Japanese street
+or anti-aliasing. Each character: a sheet of 3 rows
+(facing down, up, left) by 3 columns (stand, step, step), same height and feet line in every
+frame, plain flat background, no text or labels anywhere in the picture. In the left row every frame faces left (right-facing frames are
+made later by flipping, so do not draw them). The two step frames use opposite legs. In the stand frame both feet are together, in every direction. Faces are friendly with open eyes. Stylish Japanese street
 fashion with a Yakuza-drama flair: sharp jackets, confident poses. Kid-safe:
 no weapons, tattoos, smoking, alcohol or violence. All designs original; do not
 copy any existing game, anime or film character. Match the attached Kai and Rin
