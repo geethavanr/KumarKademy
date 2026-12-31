@@ -28,10 +28,21 @@ no crime-as-glamour. The villain makes restitution at the end.
 2. **Two keys** (gyms 4–6). Someone careful is editing the ledger. Only two
    people hold keys: Silas and the Champion. Suspicion falls on the Champion.
 3. **The last page** (gyms 7–8, Elite Four, Champion, shrine). The Champion
-   is cleared, but the sealed shrine only opens for a Champion: "Beat me, and
-   it's yours." While you climb the Record Tower, Silas slips into the shrine
-   and begins waking the legendary — the tower run is a race. You beat the
-   Champion, earn the key, and face Silas inside.
+   is cleared. Silas uses the missing Number Energy to force the seal open a
+   crack and slips into the shrine. You climb the Record Tower against the
+   clock, battle Reina for the title so the shrine will recognise you, and go
+   in after him.
+
+## The shrine and the seal
+- Silas feeds the seal **all game**, not just at the end. The crack grows as
+  gyms progress; city lights dimming street by street is his progress bar.
+  This is also why the energy goes missing and the tower floors go dark.
+- Reina cannot open the shrine herself: she is holding the seal together from
+  outside and cannot leave her post, so she needs a Champion to go in. That is
+  why you battle her: the title transfers and the shrine recognises you.
+- The crack is unstable and closing. Silas got in but cannot get the perfect
+  ledger out, and if it seals with him inside, the energy is trapped with him.
+  That is the timer for the tower climb.
 
 ## Main people
 | Who | Part in the story | Look |
@@ -71,8 +82,8 @@ as energy drains. Final-dungeon energy, Yakuza-style.
 his name — the outsider who doesn't belong to the place he's "fixing").
 Keeper of the ledger, partner Kmon **Cosmarch**. Looks like a suspect in
 Act 2; turns out she has been quietly protecting the books. Long white coat,
-gold trim, a ring of old keys. The shrine only opens for a Champion — beating
-her earns the key while Silas is already inside.
+gold trim, a ring of old keys. While Silas is inside, she holds the seal from
+outside (see The shrine and the seal).
 
 ## Legends
 - **Theorema** (mythical): keeper of true accounts, asleep in the shrine by
