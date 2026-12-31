@@ -92,3 +92,4 @@
 - Step 1 mock-up is in `art/grade8-2d/` (`make.py`, `creator.html`). The game does not use it yet.
 - 31 Dec, 5 p.m.: sprites should look like the ones in his preview picture: black hair with textured pink puffs, big black glasses, chunky hoodie, dark thick outline. Redrawn at 48x70 in `art/grade8-2d/sprites.py` (bigger than 32x48, to match the picture).
 - 31 Dec, 5:07 p.m.: overworld sprites are Gen 5 DS type, about 32x40, big head and short body, not tall adults. Kai: spiky silver hair, purple suit jacket. Rin: dark messy updo, white top, open dark jacket. Both now cut from the sheet he sent (`cut.py`). The player sprite still needs to be redone at this size to match.
+- 31 Dec, 5:17 p.m.: story only for now, no building. The revised story is in `GRADE8_STORY.md`. A first try at the neon street is parked on branch `parked-neon-street`, not reviewed and not published.
