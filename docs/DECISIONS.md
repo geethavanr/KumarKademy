@@ -79,3 +79,8 @@
 - Kai and Rin stay early-20s mentors; only their styling gets friendlier. The player always reads as a kid.
 - Hearing aid added. CREDITS.md added.
 - Next, one step at a time: 2D layers and palettes, 3D mapping, polish.
+
+## 31 Dec: grade 8 art direction (pivot after step 1)
+- He hates how step 1 looks. The plumbing stays (one saved look, no boy/girl gate, migration). No new hairstyles, outfits or accessories until the look is approved.
+- New direction: 32x48 sprites for play; 2D layered bust portraits for dialogue and cutscene close-ups; 3D only for wide shots (no close-up faces, no procedural 3D characters up close), or dropped. Muted Y2K palette, same proportions everywhere.
+- One test character is in `art/grade8-look/` waiting for his approval. The game has not changed.

@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="960" height="640"></canvas>
+<script src="../../vendor/three.min.js"></script><script>
+/* wide establishing shot: a flat drawing of the kid (seen from behind) standing in a simple 3D street */
+const T=THREE,r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(960,640,false);r.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene();scene.fog=new T.Fog(new T.Color('#8d80a0').convertSRGBToLinear(),16,62);
+const lin=h=>new T.Color(h).convertSRGBToLinear();
+function tex(w,h,f){const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'),w,h);const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
+scene.background=tex(8,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);[[0,'#514f7a'],[.34,'#8a78a0'],[.5,'#d6a0a0'],[.6,'#edc6a6'],[1,'#8d80a0']].forEach(s=>g.addColorStop(...s));x.fillStyle=g;x.fillRect(0,0,w,h)});
+const flat=(col,o)=>new T.MeshBasicMaterial(Object.assign({color:lin(col)},o));
+function mesh(geo,mat,x,y,z,ry,rx){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.y=ry||0;m.rotation.x=rx||0;scene.add(m);return m}
+const plane=(w,h)=>new T.PlaneGeometry(w,h),box=(w,h,d)=>new T.BoxGeometry(w,h,d);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* ground */
+mesh(plane(7,90),new T.MeshBasicMaterial({map:tex(256,2048,(x,w,h)=>{x.fillStyle='#57546c';x.fillRect(0,0,w,h);for(let i=0;i<2600;i++){x.fillStyle=rnd()>.5?'#5f5c75':'#504d64';x.fillRect(rnd()*w,rnd()*h,3,3)}x.fillStyle='#cfc4b4';for(let y=0;y<h;y+=150)x.fillRect(122,y,12,70);x.globalAlpha=.16;['#f2c98f','#d99bb0','#90c2bb'].forEach((col,n)=>{for(let y=90+n*120;y<h;y+=390){x.fillStyle=col;x.fillRect(n%2?26:190,y,40,150)}})})}),0,0,-35,0,-Math.PI/2);
+for(const s of [-1,1]){mesh(box(2.4,.18,90),flat('#8e869c'),s*4.7,.09,-35);mesh(box(.14,.2,90),flat('#c9bfc4'),s*3.52,.1,-35)}
+/* shop fronts */
+const walls=['#6b6488','#7a6a84','#5c6b86','#8a7288','#647a80','#776f94'],awns=['#a96f7e','#5f8a84','#b08a62','#6d7fa6'];
+function front(col,awn){return tex(512,640,(x,w,h)=>{x.fillStyle=col;x.fillRect(0,0,w,h);x.fillStyle='rgba(30,22,50,.25)';x.fillRect(0,0,w,26);
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++){const X=46+i*152,Y=70+j*140,on=rnd()>.42;x.fillStyle='#443c5c';x.fillRect(X-8,Y-8,120,104);x.fillStyle=on?'#f1d3a0':'#8f93b4';x.fillRect(X,Y,104,88);x.fillStyle=on?'#e4b984':'#7d81a4';x.fillRect(X,Y+52,104,36);x.fillStyle='#443c5c';x.fillRect(X+49,Y,6,88)}
+ x.fillStyle='#453d5e';x.fillRect(30,392,452,248);x.fillStyle='#f3dcae';x.fillRect(48,410,416,230);for(let k=0;k<3;k++){x.fillStyle='#b58b74';x.fillRect(56,470+k*56,400,8);for(let i=0;i<22;i++){x.fillStyle=awns[(i+k)%4];x.fillRect(64+i*18,440+k*56+(i%3)*4,12,30-(i%3)*4)}}
+ x.fillStyle='#453d5e';[186,326].forEach(X=>x.fillRect(X,410,8,230));for(let i=0;i<9;i++){x.fillStyle=i%2?awn:'#e6dccb';x.beginPath();x.rect(20+i*53,352,53,48);x.fill();x.beginPath();x.arc(46.5+i*53,400,26.5,0,Math.PI);x.fill()}})}
+for(const s of [-1,1])for(let z=2,i=0;z>-58;i++){const w=4.6+rnd()*1.8,h=5+rnd()*3.4,col=walls[(i*2+(s>0?1:0))%6];mesh(box(1.5,h,w-.12),flat(col),s*6.66,h/2,z-w/2);mesh(plane(w-.12,h),new T.MeshBasicMaterial({map:front(col,awns[(i+(s>0?2:0))%4])}),s*5.9,h/2+.02,z-w/2,-s*Math.PI/2);z-=w}
+/* hanging signs that face down the street */
+function sign(text,col,x,y,z){const n=[...text].length;mesh(box(.86,n*.7+.34,.14),flat('#2f2944'),x,y,z);mesh(plane(.72,n*.7+.2),new T.MeshBasicMaterial({map:tex(128,n*124+36,(k,w,h)=>{k.fillStyle=col;k.fillRect(0,0,w,h);k.strokeStyle='#f1e8da';k.lineWidth=6;k.strokeRect(8,8,w-16,h-16);k.fillStyle='#f6efe0';k.font='700 92px sans-serif';k.textAlign='center';k.textBaseline='middle';[...text].forEach((ch,i)=>{k.save();k.translate(w/2,80+i*124);if(ch==='ー')k.rotate(Math.PI/2);k.fillText(ch,0,0);k.restore()})})}),x,y,z+.08)}
+sign('すうがく','#54708f',-5.0,4.0,-7);sign('ゲーム','#9a5f78',5.0,4.1,-10.5);
+/* the corner shop at the end of the street */
+mesh(box(12,6,1),flat('#5b5578'),0,3,-40);mesh(plane(7.4,2.7),new T.MeshBasicMaterial({fog:false,map:tex(640,234,(x,w,h)=>{x.fillStyle='#f6e2b4';x.fillRect(0,0,w,h);x.fillStyle='#453d5e';for(let i=0;i<=5;i++)x.fillRect(i*127,0,8,h);for(let i=0;i<60;i++){x.fillStyle=awns[i%4];x.fillRect(16+(i%20)*31,60+Math.floor(i/20)*58,18,34)}})}),0,1.4,-39.45);
+mesh(plane(8,1.15),new T.MeshBasicMaterial({fog:false,map:tex(720,104,(x,w,h)=>{x.fillStyle='#4f7f78';x.fillRect(0,0,w,h);x.strokeStyle='#f1e8da';x.lineWidth=6;x.strokeRect(7,7,w-14,h-14);x.fillStyle='#f6efe0';x.font='800 58px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('KUMAR MART · 24',w/2,h/2+3)})}),0,3.55,-39.4);
+/* wires, poles, lanterns */
+function wire(a,b,sag){const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push(new T.Vector3(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-Math.sin(t*Math.PI)*sag,a[2]+(b[2]-a[2])*t))}mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.022,5),flat('#322b47'),0,0,0)}
+for(const z of [-4,-14,-24]){wire([-5.8,6.3,z],[5.8,6.0,z-2],.7);for(let i=1;i<8;i++){const t=i/8,x=-5.8+11.6*t,y=6.3-.3*t-Math.sin(t*Math.PI)*.7-.27;const m=mesh(new T.SphereGeometry(.17,14,10),flat(i%2?'#efc58f':'#dc9aa2'),x,y,z-2*t);m.scale.y=1.25}}
+for(const [x,z] of [[-3.9,-12],[3.95,-22]]){mesh(new T.CylinderGeometry(.11,.14,8,8),flat('#3c3553'),x,4,z);wire([x,7.6,z],[x,7.6,z-30],.5)}
+/* drinks machine */
+mesh(box(1,2.1,.8),flat('#a25f70'),-4.35,1.23,-5.2);mesh(plane(.82,1.2),new T.MeshBasicMaterial({map:tex(128,190,(x,w,h)=>{x.fillStyle='#f4e6c8';x.fillRect(0,0,w,h);for(let j=0;j<4;j++)for(let i=0;i<5;i++){x.fillStyle=awns[(i+j)%4];x.fillRect(10+i*23,12+j*45,15,30)}})}),-4.35,1.55,-4.79);
+/* the kid, from behind */
+const loader=new T.TextureLoader();
+loader.load('behind.png',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;
+ const shadow=tex(128,64,(x,w,h)=>{const g=x.createRadialGradient(64,32,4,64,32,62);g.addColorStop(0,'rgba(30,20,48,.55)');g.addColorStop(1,'rgba(30,20,48,0)');x.setTransform(1,0,0,1,0,0);x.fillStyle=g;x.fillRect(0,0,w,h)});
+ mesh(plane(1.7,.8),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false,fog:false}),-.55,.02,.05,0,-Math.PI/2);
+ mesh(plane(1.56,2.34),new T.MeshBasicMaterial({map:t,transparent:true,fog:false,color:lin('#f3e6ee')}),-.55,1.1,0);
+ const cam=new T.PerspectiveCamera(40,1.5,.1,120);cam.position.set(.25,2.5,6.6);cam.lookAt(0,2.15,-6);r.render(scene,cam);window.done=true});
+</script>
