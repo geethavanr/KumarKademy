@@ -87,6 +87,31 @@ no crime-as-glamour. The villain makes restitution at the end.
 7. **End of act:** Pip says, "You were sure about me too." (Keep this line
    exactly.) Kai stops and agrees to check before blaming anyone.
 
+## Act 3 in detail (approved 31 Dec)
+1. **Gym 7, Goro (geometry):** distance plus travel time on the map shows Reina
+   could not have reached the shrine on three of the edit nights. One person
+   made every edit, so it is not her. That leaves Silas.
+2. **Gym 8, Nao (probability):** the city will not accuse its trusted
+   bookkeeper on that alone. The handwriting match is very unlikely to be
+   chance. It ends in a public confrontation.
+3. **The crack:** Silas panics and runs. You witness him force the seal open
+   and slip inside. The city goes dark and the crack begins closing.
+4. **Record Tower (part of the rescue):** each Elite Four floor holds a
+   **seal-pin**. All four are needed to keep the crack from closing while you
+   face Reina. Each floor **relights** as you clear it.
+5. **Shrine door:** Reina cannot leave the seal. You beat her, the title passes
+   to you and the shrine lets you in.
+6. **Theorema half-wakes** and refuses the perfect ledger: a keeper of true
+   accounts will not sign a false one. That refusal breaks Silas open. Then it
+   sleeps again; findable after the game, with Axiomos and Paradrax.
+7. **Silas (the heart of the game; keep exactly):** his perfect ledger is
+   jammed on one line: the mistake he made as a young clerk, which he never
+   forgave himself for. Writing it out of history won't work. Your Kmon stays
+   beside you while you help him correct it openly.
+8. **Ending:** he agrees to put every unit back. Kai says "Pip" and apologises
+   first, then the city does. The relighting that started in the tower spreads
+   street by street.
+
 ## Main people
 | Who | Part in the story | Look |
 |---|---|---|
@@ -107,12 +132,13 @@ no crime-as-glamour. The villain makes restitution at the end.
 | 4 | Sora | Train station | Data and averages | Totals were changed but the median was not, so the station board looked fine | Station master, cap, long navy coat |
 | 5 | Kenta | Bike workshop | Ratios and rates | The missing amounts grow by the same ratio every week — a plan, not pranks | Mechanic, overalls, goggles |
 | 6 | Yui | City library | Algebra | Solving the pattern shows one person made every edit. Only two hold keys: Silas and the Champion | Librarian, hijab, cardigan, reading glasses |
-| 7 | Goro | Old shrine carpentry | Geometry | The Champion was out of town on three edit nights | Older carpenter, work jacket, tool belt |
-| 8 | Nao | Night market | Probability | The handwriting in the edits matches Silas Vane's — and only his | Fortune teller in a wheelchair, star shawl |
+| 7 | Goro | Old shrine carpentry | Geometry | Distance and travel time show the Champion could not have made three of the edits | Older carpenter, work jacket, tool belt |
+| 8 | Nao | Night market | Probability | The handwriting matches Silas Vane's and only his. Public confrontation: he panics and runs | Fortune teller in a wheelchair, star shawl |
 
 ## Elite Four (Record Tower — one subject per floor)
 The tower is visible on the skyline all game; its floors go dark one by one
-as energy drains. Final-dungeon energy, Yakuza-style.
+as energy drains. In the final climb each floor relights as you clear it and
+gives up its seal-pin. Final-dungeon energy, Yakuza-style.
 | Subject | Name | Their test | Look |
 |---|---|---|---|
 | Maths | Professor Ito | Everything from all eight gyms | Tall, chalk on sleeves, waistcoat |
@@ -148,8 +174,8 @@ door, after the Elite Four.
 Silas's perfect ledger jams because it can't allow a single correction.
 You fix it with him watching — your partner Kmon at your side. He admits
 what he did and agrees to put every unit back. Kai apologises to Pip first,
-by name; then the whole city does. The lights come on street by street,
-tower floor by floor.
+by name; then the whole city does. The relighting that started in the tower
+spreads street by street.
 
 ## Decisions made
 1. Names: keep **Silas Vane**; Champion renamed **Aurelia -> Reina**.
