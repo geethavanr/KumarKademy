@@ -9,3 +9,5 @@
 | Cloudflare Turnstile | sign-up check, a service | Cloudflare's terms |
 
 The characters, sprites, Kmons and music are made for KumarKademy in code. No Nintendo or other game art is used.
+
+Kai and Rin's walking sprites (`art/grade8-2d/`) are cut from a sheet Geethavan made with an AI image tool; that tool's terms apply.
