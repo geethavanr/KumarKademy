@@ -11,3 +11,4 @@ Read `docs/FEATURES.md`, `docs/CODE.md`, `docs/DECISIONS.md` and `docs/TODO.md` 
 - Keep it very easy for a child and a parent to use.
 - Check changes in a browser at phone, tablet and desktop widths (`tests/`).
 - The repository is the source of truth. Make every change here, commit and push it, and show him only things that exist in the repository. Do not leave work only in a chat workspace. `site/` is built output and is committed.
+- View rule for the whole game (31 Dec), Pokémon Black overworld style: buildings are flat front walls; objects show their front plus a little of the top; the ground is top-down tiles. Never side faces, never isometric, never diagonal perspective.

@@ -10,6 +10,7 @@ import base64, json
 png = lambda n: "data:image/png;base64," + base64.b64encode((root / "art/grade8-2d/sprites" / n).read_bytes()).decode()
 street = (root / "src/street.js").read_text().replace("__STREET_SPRITES__", json.dumps({"kai": png("kai.png"), "rin": png("rin.png"), "me": png("fixer.png")}), 1)
 shutil.copytree(root / "src/voice", root / "site/voice", dirs_exist_ok=True) if (root / "src/voice").exists() else None
+shutil.copytree(root / "art/street/cut", root / "site/street", dirs_exist_ok=True)  # the street art
 for name in ("index.html", "video-room.html"):
     page = (root / "src" / name).read_text().replace("__VOICE__", voice, 1).replace("__MATH38__", (root / "src/grades38.js").read_text(), 1).replace("__ADVENTURE38__", (root / "src/adventure38.js").read_text(), 1).replace("__ACCOUNTS__", (root / "src/accounts.js").read_text(), 1).replace("__WORDS__", (root / "src/words.js").read_text(), 1).replace("__HANDART__", (root / "src/handart.js").read_text(), 1).replace("__DEX__", (root / "src/dex.js").read_text(), 1).replace("__CITY__", (root / "src/city.js").read_text(), 1).replace("__WORLD__", (root / "src/world.js").read_text(), 1).replace("__STREET__", street, 1)
     (root / "site" / name).write_text(HEAD + page)

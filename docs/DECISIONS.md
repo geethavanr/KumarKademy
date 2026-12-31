@@ -99,3 +99,6 @@
 - 31 Dec: Theorema approved for cutting. Fix the middle tally on its shell (7 strokes; a tally group is 4 plus the slash) and keep the breathing movement to 1-2 pixels.
 - 31 Dec: every character in the Grade 8 story is drawn. When cutting, give Axiomos the left half of the seal and Paradrax the right half (both were drawn wearing a whole one), and add the slight breathing movement.
 - 31 Dec, evening: sprites cut and the first neon street built (walking and talking). The player is the green-hoodie Fixer as a stand-in until the character maker draws in this style. Not published; waiting for Geethavan to see it.
+- 31 Dec, street art: shops and objects are never drawn in code. Geethavan makes picture sheets with his AI image tool; art/street/prepare.py cuts them into a backdrop (flat shop fronts with upper floors, ground tiles) and one picture per prop. This is the template for every location.
+- 31 Dec, view rule (also in CLAUDE.md): flat front walls, objects show front plus a little top, top-down ground; never side faces, isometric or diagonal.
+- 31 Dec, kept child-safe and original: painted out a love-hotel sign, suggestive neon window shapes and two arcade characters that looked like Pac-Man and Space Invaders characters.
