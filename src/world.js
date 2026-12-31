@@ -212,7 +212,7 @@ const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
-  if(!bike&&inCity()&&pal.kind!=='cat'&&pal.kind!=='dog'){const me=full({...pal});return cityWalker(me.cast?CAST[me.cast]:cityMe(me),dir,phase)}
+  if(!bike&&inCity()&&pal.kind!=='cat'&&pal.kind!=='dog'){const me=full({...pal});return cityWalker(recipeOf(me),dir,phase)}
   const o=full({...pal}),skin=o.kind==='cat'||o.kind==='dog'?o.coat||o.colour||'#e0a878':o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair=o.hair||'#2b1d16',shirt=o.shirt||'#e64980',ink=OUT,side=dir[0]!==0;
   const line=(d,w,c)=>`<path d="${d}" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const dot_=(x,y,r_,c,w=2.5)=>`<circle cx="${x}" cy="${y}" r="${r_}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
@@ -316,9 +316,9 @@ function worldPage(){
   if(!admin)grid.forEach((r,y)=>{if(M.info[y].part!=='hall'&&r[9]!=='T'&&r[8]==='T')r[9]='T'}); /* the side lane is admin's alone */
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
   function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBSKDPH':'TBwSKDPH').includes(c)&&!/[1-8]/.test(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
-  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
+  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',npc:o.kind==='girl'?'long':'short',...o};const a=walker(d,ph,false);pal=keep;return a};
   const FACES=[[0,1],[-1,0],[0,-1],[1,0]];
-  const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({cast:g===8&&(t.i===4||t.i===12)?'kai':'',skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
+  const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({npc:['short','curly','bun','locs','ponytail','long'][t.i%6],cast:g===8&&(t.i===4||t.i===12)?'kai':'',skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
   const person=t=>`<g transform="translate(${t.at[0]*W} ${t.at[1]*W})" data-folk="${t.i}"><ellipse cx="32" cy="58" rx="17" ry="5" fill="#0003"/><g class="who">${folkArt(t)}</g>${beaten(t)?'':'<g transform="translate(52 6)"><circle r="11" fill="#fff" stroke="#1b1233" stroke-width="3"/><path d="M0-6v7M0 5v1" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/></g>'}</g>`;
   const stage=el(`<div class="world${g===8?' city':''}"><svg viewBox="0 0 ${VW*W} ${VH*W}" role="application" aria-label="Map. Use the arrow keys to walk." tabindex="0"><g class="tiles"></g><g class="folk"></g><g class="hero-on"><ellipse cx="32" cy="58" rx="18" ry="6" fill="#0003"/><g class="step"></g></g></svg>
     <span class="wplace" aria-live="polite"></span><div class="wtools">${beat>=1||admin?`<button type="button" data-bike aria-pressed="${!battler.walk}" aria-label="Bike ${battler.walk?'off':'on'}">${art('bike')}<small>${battler.walk?'Off':'On'}</small></button>`:''}<button type="button" data-bag aria-label="Open your bag">${art('treat')}<small>Bag</small></button><button type="button" data-save aria-label="Save your progress">${art('save')}<small>Save</small></button><button type="button" data-map aria-label="Open the world map">${art('map')}<small>Map</small></button></div>

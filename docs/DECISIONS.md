@@ -71,3 +71,11 @@
 - He may send finished character art from Gemini later.
 - Grade 8 is a full redesign, not an outfit: its own taller characters (`src/city.js`), rival Kai, gym 1 leader Rin, a night city map, and drama-style cutscenes (wide shot, two-shot, close-ups, subtitles) modelled on the filming of a clip he shared. No models, lines or logos copied: the clip showed no licence. No cigarettes (kids' game).
 - Later the same day: grade 8 cutscenes are real low-poly 3D, early-2000s console style (`src/stage3d.js`, three.js in `vendor/`), built in the browser from the player's choices, only for cutscenes. No Kmons in 3D. Walking about is 2D handheld-era pixel sprites (`cityWalker` in `src/city.js`). The people and street are our own shapes.
+
+## 31 Dec: grade 8 step 1, one saved look
+- One saved look (`pal`) is turned into a "recipe" (`recipeOf` in `src/city.js`). The walking sprite, the dress-up preview and the 3D cutscene are all built from it.
+- No boy or girl choice any more (this replaces the 30 Dec "boy, girl or robot"): "Kid" or "Robot". Every hairstyle and outfit is open to everyone. Old saves are converted; the old value is kept as `oldKind` and not read. Inside the code a kid is still `kind:'boy'`; NPC presets may still say `girl`.
+- Sprites are 32x48 (16x32 is superseded), scaled by whole device pixels.
+- Kai and Rin stay early-20s mentors; only their styling gets friendlier. The player always reads as a kid.
+- Hearing aid added. CREDITS.md added.
+- Next, one step at a time: 2D layers and palettes, 3D mapping, polish.

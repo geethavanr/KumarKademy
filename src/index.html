@@ -285,6 +285,7 @@ select.skill{max-width:100%;min-width:0;width:100%}label:has(>select.skill){disp
 .cutframe{position:relative;width:min(100%,calc((100vh - 110px)*.8),520px);aspect-ratio:4/5;overflow:hidden}.cutframe svg,.cutframe img{width:100%;height:100%;display:block;object-fit:cover}
 .cutframe p{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,#000c);margin:0;text-align:center;color:#fff;font:700 clamp(16px,4.4vw,22px)/1.35 ui-monospace,Menlo,monospace;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
 .cut .row{justify-content:center}
+.onmap{display:flex;gap:4px;align-items:flex-end;justify-content:center;flex-wrap:wrap}.onmap span{width:100%;font-weight:800;text-align:center}.onmap svg{width:48px!important;height:72px!important;flex:none}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -646,7 +647,7 @@ function personHead(o,mood){
   const eye=x=>{if(mood==='sleepy')return shut(x);if(mood==='silly'&&x>50)return shut(x,true);if(mood==='love')return `<path d="M${x} 60c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
     const big=(mood==='surprised'||mood==='excited'?1.15:1)*(o.eyestyle==='big'?1.16:1),iris=o.eyes==='#4a2f1c'?'#6b3f22':o.eyes,d=x<50?-1:1;
     if(o.eyestyle==='smiling'&&mood==='happy')return shut(x,true);
-    if(o.eyestyle==='almond')return `<path d="M${x-7} 56q7-10 14 0q-7 7-14 0Z" fill="#fff" stroke="${pen}" stroke-width="1.5"/><circle cx="${x}" cy="55" r="${3.6*big}" fill="${iris}"/><circle cx="${x}" cy="55" r="1.9" fill="#1c100a"/><circle cx="${x+1.3}" cy="53.8" r="1.2" fill="#fff"/><path d="M${x-7} 55q7-10 14 0${o.kind==='girl'?`M${x+d*7} 55l${d*3}-3`:''}" fill="none" stroke="${pen}" stroke-width="2.6" stroke-linecap="round"/>`;
+    if(o.eyestyle==='almond')return `<path d="M${x-7} 56q7-10 14 0q-7 7-14 0Z" fill="#fff" stroke="${pen}" stroke-width="1.5"/><circle cx="${x}" cy="55" r="${3.6*big}" fill="${iris}"/><circle cx="${x}" cy="55" r="1.9" fill="#1c100a"/><circle cx="${x+1.3}" cy="53.8" r="1.2" fill="#fff"/><path d="M${x-7} 55q7-10 14 0${o.lashes==='yes'||o.kind==='girl'?`M${x+d*7} 55l${d*3}-3`:''}" fill="none" stroke="${pen}" stroke-width="2.6" stroke-linecap="round"/>`;
     return `<ellipse cx="${x}" cy="55" rx="${5.6*big}" ry="${6.4*big}" fill="#fff" stroke="${pen}" stroke-width="1.500"/><circle cx="${x-d*.6}" cy="56" r="${4*big}" fill="${iris}"/><circle cx="${x-d*.6}" cy="56" r="${2.3*big}" fill="#1c100a"/><circle cx="${x+1.5}" cy="53.500" r="${1.7*big}" fill="#fff"/><circle cx="${x-1.8}" cy="58.500" r=".8" fill="#fff"/><path d="M${x-5.8*big} ${54-2*big}q${5.8*big} ${-7*big} ${11.6*big} 0${o.kind==='girl'?`M${x+d*5.6*big} ${52}l${d*3.500}-2.500`:''}" fill="none" stroke="${pen}" stroke-width="2.600" stroke-linecap="round"/>`};
   s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
   const brow={angry:'M31 45l12 4M69 45l-12 4',sad:'M31 48l11-4M69 48l-11-4',crying:'M31 48l11-4M69 48l-11-4',surprised:'M31 44q6-4 12 0M57 44q6-4 12 0'}[mood]||{thick:'M31 46q6-4 12-1M57 45q6-3 12 1',arched:'M31 47q6-8 12-3M57 44q6-5 12 3',flat:'M31 45h11M58 45h11'}[o.brows]||'M32 46q5-3 10 0M58 46q5-3 10 0';
@@ -698,7 +699,7 @@ function outfit_(o,tone,L){
 }
 __CITY__
 function personBody(o,pose,design,head,legs,arms){
-  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
+  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),shoe=o.shoes||(girl?'#e8485a':'#e8e9ef'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
   const tone=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
   const limb=(d,w,c)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const ends=d=>d.match(/-?[\d.]+/g).map(Number);
@@ -706,7 +707,7 @@ function personBody(o,pose,design,head,legs,arms){
     const sock=limb(`M${x-(x-x1)*.22} ${y-(y-y1)*.22}L${x} ${y}`,9,'#fff');
     return (wear==='pants'?limb(d,12,jean)+`<path d="M${x1} ${y1+3}L${x-(x-x1)*.25} ${y-(y-y1)*.25}" stroke="#fff" stroke-width="1.400" stroke-dasharray="3 3" fill="none" opacity=".55"/>`
       :limb(d,9,skin)+sock+(wear==='shorts'?limb(`M${x1} ${y1}L${x1+(x-x1)*.42} ${y1+(y-y1)*.42}`,12,jean):''))
-      +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${girl?'#e8485a':'#e8e9ef'}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${girl?'#fff':'#43608f'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
+      +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${shoe}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${shoe==='#e8e9ef'?'#43608f':'#fff'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
   const arm=(d,cls)=>{const n=ends(d),[x1,y1,x2,y2]=n,[x,y]=n.slice(-2),ang=Math.atan2(y-n[n.length-3],x-n[n.length-4])*180/Math.PI-90;
     const cut=`M${x1} ${y1}L${x1+(x2-x1)*(n.length>4?1:.52)} ${y1+(y2-y1)*(n.length>4?1:.52)}`;
     return `<g class="${cls}">${limb(d,8.500,skin)}${limb(cut,11.500,top)}<g transform="translate(${x} ${y}) rotate(${ang.toFixed(0)})"><path d="M-5.500-2q-1 11 5.500 11t5.500-11q3-1 4 2.500t-2.500 4" fill="${skin}" ${L}/><path d="M-1.800 5v3.500M2 5v3.500" stroke="${INK}" stroke-width="1.200" stroke-linecap="round"/></g></g>`};
@@ -719,7 +720,7 @@ function personBody(o,pose,design,head,legs,arms){
 }
 function figure(p,extra,pose,mood){
   const o=full({...pal,...p}),k=o.kind;pose=pose||'stand';
-  if(inCity()&&k!=='cat'&&k!=='dog')return cityFigure(p.cast?CAST[p.cast]:cityMe(o),pose,mood,extra);mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
+  if(inCity()&&k!=='cat'&&k!=='dog')return cityFigure(recipeOf(o),pose,mood,extra);mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
   const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge=`stroke="${INK}" stroke-width="2.6"`,top=o.shirt;
   const torso=furry||k==='robot'?limb:top;
   const tail=k==='cat'?`<path d="M68 118q30 2 24-30" stroke="${limb}" stroke-width="9" fill="none" stroke-linecap="round"/>`:k==='dog'?`<path d="M68 112q22-2 22-20" stroke="${limb}" stroke-width="10" fill="none" stroke-linecap="round"/>`:'';
@@ -746,6 +747,9 @@ function figure(p,extra,pose,mood){
 const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Fair','#fbe0cc'],['Light','#f3d0b5'],['Peach','#e8b48f'],['Golden','#d9a066'],['Tan','#c98b62'],['Caramel','#b07548'],['Brown','#9a6240'],['Deep','#6b4028'],['Ebony','#4d2d1c']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Dark brown','#4a2a17'],['Ginger','#d9731f'],['Platinum','#eadcae'],['Grey','#9a9da4'],['Blue','#2f7fd6'],['Pink','#e66aa6'],['Purple','#7c4dce']]],shirt:['Shirt or collar',[['Teal','#2f9e8f'],['Red','#e5484d'],['Blue','#3f78d0'],['Yellow','#f0a500'],['Pink','#ec7fb0'],['Purple','#7c4dce'],['Black','#2e2a28']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
 let pal={kind:'boy',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
 if(!body[pal.kind]||pal.kind==='cat'||pal.kind==='dog'||pal.kind==='animal'){pal.kind='boy';delete pal.colour}
+/* there is no boy or girl helper any more: an older save keeps looking just as it did, with each part chosen by name */
+const oneKid=p=>{if(!p||p.kind!=='boy'&&p.kind!=='girl')return p;const was=p.kind==='girl';p.oldKind=p.kind;/* kept only as old data, nothing reads it */p.kind='boy';p.hairstyle=p.hairstyle||(was?'pigtails':'short');p.bottom=p.bottom||(was?'skirt':'pants');if(was){p.lashes=p.lashes||'yes';p.shoes=p.shoes||'#e8485a'}return p};
+if(pal.kind==='girl'||pal.name)oneKid(pal);
 const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
 let voiceTurn=0,stopWait;
 const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
@@ -801,8 +805,8 @@ addEventListener('pointerdown',()=>{try{audio()}catch(e){}if(!player.src){player
 function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(/^(Good try|That is too much)/.test(t))sfx('oops');if(pal.sound)return speak(t);hush()}
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
-const HELPERS=[['boy','Boy'],['girl','Girl'],['robot','Robot']];
-const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed'];
+const HELPERS=[['boy','Kid'],['robot','Robot']];
+const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed','lashes','shoes','hearing'];
 // breeds set several things at once; every one can still be changed afterwards
 const B=(coat,ears,earshape,mark='none',markc='#f4f1ea',more={})=>({coat,ears,earshape,mark,markc,size:'medium',fluff:'no',eyes:'#4a2f1c',...more});
 const BREEDS={
@@ -818,6 +822,9 @@ const CHOICES={
   brows:['Eyebrows',[['Soft','soft'],['Thick','thick'],['Arched','arched'],['Straight','flat']]],
   nose:['Nose',[['Button','button'],['Round','round'],['Long','long']]],
   freckles:['Freckles',[['No','no'],['Yes','yes']]],
+  lashes:['Eyelashes',[['No','no'],['Yes','yes']]],
+  hearing:['Hearing aid',[['None','none'],['Hearing aid','yes']]],
+  shoes:['Shoes',[['White','#e8e9ef'],['Red','#e8485a'],['Black','#26242e'],['Blue','#3f78d0'],['Pink','#f06595']]],
   extra:['Extras',[['None','none'],['Cap','cap'],['Beanie','beanie'],['Headphones','headphones'],['Headband','band'],['Bow','bow'],['Flower','flower'],['Earrings','earrings']]],
   bottom:['Bottoms',[['Skirt','skirt'],['Pants','pants'],['Shorts','shorts']]],
   outfit:['Outfit',[['T-shirt','tee'],['Overalls','overalls'],['Hoodie','hoodie'],['Team jersey','jersey'],['Jacket','jacket']]],
@@ -830,7 +837,7 @@ const OLDER=['hairstyle-fade','hairstyle-mohawk','hairstyle-curtains','outfit-ho
 const PREMIUM={'glasses-sun':15,'design-star':10,'design-heart':10,'design-rainbow':25,'design-gold':60};
 function tabsFor(k){
   const pet=k==='cat'||k==='dog';
-  return {...(pet?{Breed:['breed'],Colours:['coat','ears','markc','eyes'],Shape:['earshape','fluff','mark','size']}:k==='robot'?{Colours:['colour','eyes'],Shape:['size']}:{Colours:['skin','hair','eyes'],Hair:['hairstyle'],Face:['faceshape','eyestyle','brows','nose','freckles'],Extras:['extra','glasses'],Shape:['size']}),Clothes:k==='boy'||k==='girl'?['outfit','bottom','shirt','design']:['shirt','design','glasses'],Poses:['pose','mood']};
+  return {...(pet?{Breed:['breed'],Colours:['coat','ears','markc','eyes'],Shape:['earshape','fluff','mark','size']}:k==='robot'?{Colours:['colour','eyes'],Shape:['size']}:{Colours:['skin','hair','eyes'],Hair:['hairstyle'],Face:['faceshape','eyestyle','lashes','brows','nose','freckles'],Extras:['extra','glasses','hearing'],Shape:['size']}),Clothes:k==='boy'||k==='girl'?['outfit','bottom','shirt','design','shoes']:['shirt','design','glasses'],...(inCity()?{}:{Poses:['pose','mood']})};
 }
 let dressTab='',tryPose='stand',tryMood='happy';
 function setup(after){
@@ -847,7 +854,9 @@ function dress(after){
   const owned=(k,v)=>!PREMIUM[k+'-'+v]||purse.owned.includes('p-'+k+'-'+v);
   const chip=(label,on,fn,cls)=>{const c=document.createElement('button');c.type='button';c.textContent=label;c.className=cls||'word';c.setAttribute('aria-pressed',!!on);c.onclick=fn;return c};
   function draw(){
-    const o=full(pal);stage.innerHTML=figure(pal,'',tryPose,tryMood);paints.innerHTML='';bar.innerHTML='';
+    const o=full(pal);stage.innerHTML=figure(pal,'',inCity()?'stand':tryPose,tryMood);
+    if(inCity()&&(pal.kind==='boy'||pal.kind==='robot')){const me=recipeOf(o);stage.insertAdjacentHTML('beforeend',`<div class="onmap"><span>On the map</span>${['down','left','right','up'].map(v=>`<svg viewBox="0 0 48 72">${pix(spriteURL(me,v,0),72,24,70)}</svg>`).join('')}</div>`);
+      if(!window.KK3D){const here=run;load3d().then(ok=>{if(ok&&here===run&&stage.isConnected)draw()})}}paints.innerHTML='';bar.innerHTML='';
     Object.keys(tabs).forEach(t=>bar.append(chip(t,t===dressTab,()=>{dressTab=t;draw()},'tab')));
     tabs[dressTab].forEach(key=>{
       if(key==='markc'&&o.mark==='none')return;
@@ -857,9 +866,9 @@ function dress(after){
       if(key==='pose'||key==='mood'){line.innerHTML=`<b>${key==='pose'?'Try a pose':'Try a feeling'}</b>`;
         Object.entries(key==='pose'?POSES:MOODS).forEach(([v,n])=>line.append(chip(n,(key==='pose'?tryPose:tryMood)===v,()=>{if(key==='pose'){tryPose=v;tryMood=v==='sleep'?'sleepy':v==='cover'?'crying':'happy'}else tryMood=v;draw()})));return}
       if(CHOICES[key]){const [label,list]=CHOICES[key];line.innerHTML=`<b>${label}</b>`;if((pal.kind==='boy'||pal.kind==='girl')&&['hairstyle','faceshape','eyestyle','brows','nose','extra'].includes(key))line.classList.add('faces');
-        list.filter(([,v])=>gradeNow()>1||unlimited()||!OLDER.includes(key+'-'+v)||o[key]===v).filter(([,v])=>!(key==='bottom'&&v==='skirt'&&pal.kind==='boy')&&!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
+        list.filter(([,v])=>gradeNow()>1||unlimited()||!OLDER.includes(key+'-'+v)||o[key]===v).filter(([,v])=>!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
           const pictured=(pal.kind==='boy'||pal.kind==='girl')&&['hairstyle','faceshape','eyestyle','brows','nose','extra'].includes(key);
-          const c=chip(have?n:`${n} · 🪙 ${cost}`,(o[key]||(key==='bottom'&&(pal.kind==='girl'?'skirt':'pants')))===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()},pictured?'breed':'');
+          const c=chip(have?n:`${n} · 🪙 ${cost}`,(o[key]||{bottom:'pants',lashes:'no',hearing:'none',shoes:'#e8e9ef'}[key])===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()},pictured?'breed':'');
           if(pictured)c.innerHTML=`<svg viewBox="-4 -10 108 118" aria-hidden="true">${headArt({...pal,[key]:v})}</svg><span>${c.textContent}</span>`;c.disabled=!have&&!unlimited()&&purse.coins<cost;line.append(c)});
         if(key==='design'){const m=document.createElement('p');m.className='small';m.textContent=`You have ${unlimited()?'unlimited':purse.coins} coins. Earn more by getting things right.`;line.append(m)}return}
       const [label,list]=key==='mark'?['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze'],['Mask','mask'],['Calico','calico'],['Tuxedo','tuxedo'],['Saddle','saddle']]]:swatches[key];
@@ -2129,6 +2138,7 @@ function home(){
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
+Object.values(crew).forEach(oneKid);
 const looks=p=>Object.fromEntries(['kind','skin','hair','name',...LOOK_KEYS].map(k=>[k,p[k]]));
 const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
 const gradeNow=()=>{try{return Math.max(1,Math.min(TOP,+localStorage.getItem('kk-grade')||1))}catch(e){return 1}};

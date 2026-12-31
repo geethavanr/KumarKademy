@@ -285,6 +285,7 @@ select.skill{max-width:100%;min-width:0;width:100%}label:has(>select.skill){disp
 .cutframe{position:relative;width:min(100%,calc((100vh - 110px)*.8),520px);aspect-ratio:4/5;overflow:hidden}.cutframe svg,.cutframe img{width:100%;height:100%;display:block;object-fit:cover}
 .cutframe p{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,#000c);margin:0;text-align:center;color:#fff;font:700 clamp(16px,4.4vw,22px)/1.35 ui-monospace,Menlo,monospace;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
 .cut .row{justify-content:center}
+.onmap{display:flex;gap:4px;align-items:flex-end;justify-content:center;flex-wrap:wrap}.onmap span{width:100%;font-weight:800;text-align:center}.onmap svg{width:48px!important;height:72px!important;flex:none}
 </style>
 <div class="wrap">
 <header><a class="logo" href="#start" aria-label="KumarKademy home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6477"/><path d="M11 12v24M22 13 12 24l10 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12v24M39 13 29 24l10 11" stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Kumar</b>Kademy</span></a><nav><button id="backbtn" type="button" aria-label="Back" hidden>◀<span class="wide"> Back</span></button><button id="soundbtn" type="button"></button><button id="helpbtn" type="button" aria-label="Help">❓<span class="wide"> Help</span></button><a class="btn" id="grownbtn" href="#grown" aria-label="Grown-ups">👫<span class="wide"> Grown-ups</span></a></nav></header>
@@ -646,7 +647,7 @@ function personHead(o,mood){
   const eye=x=>{if(mood==='sleepy')return shut(x);if(mood==='silly'&&x>50)return shut(x,true);if(mood==='love')return `<path d="M${x} 60c-10-6-5-13 0-7 5-6 10 1 0 7Z" fill="#e03171"/>`;
     const big=(mood==='surprised'||mood==='excited'?1.15:1)*(o.eyestyle==='big'?1.16:1),iris=o.eyes==='#4a2f1c'?'#6b3f22':o.eyes,d=x<50?-1:1;
     if(o.eyestyle==='smiling'&&mood==='happy')return shut(x,true);
-    if(o.eyestyle==='almond')return `<path d="M${x-7} 56q7-10 14 0q-7 7-14 0Z" fill="#fff" stroke="${pen}" stroke-width="1.5"/><circle cx="${x}" cy="55" r="${3.6*big}" fill="${iris}"/><circle cx="${x}" cy="55" r="1.9" fill="#1c100a"/><circle cx="${x+1.3}" cy="53.8" r="1.2" fill="#fff"/><path d="M${x-7} 55q7-10 14 0${o.kind==='girl'?`M${x+d*7} 55l${d*3}-3`:''}" fill="none" stroke="${pen}" stroke-width="2.6" stroke-linecap="round"/>`;
+    if(o.eyestyle==='almond')return `<path d="M${x-7} 56q7-10 14 0q-7 7-14 0Z" fill="#fff" stroke="${pen}" stroke-width="1.5"/><circle cx="${x}" cy="55" r="${3.6*big}" fill="${iris}"/><circle cx="${x}" cy="55" r="1.9" fill="#1c100a"/><circle cx="${x+1.3}" cy="53.8" r="1.2" fill="#fff"/><path d="M${x-7} 55q7-10 14 0${o.lashes==='yes'||o.kind==='girl'?`M${x+d*7} 55l${d*3}-3`:''}" fill="none" stroke="${pen}" stroke-width="2.6" stroke-linecap="round"/>`;
     return `<ellipse cx="${x}" cy="55" rx="${5.6*big}" ry="${6.4*big}" fill="#fff" stroke="${pen}" stroke-width="1.500"/><circle cx="${x-d*.6}" cy="56" r="${4*big}" fill="${iris}"/><circle cx="${x-d*.6}" cy="56" r="${2.3*big}" fill="#1c100a"/><circle cx="${x+1.5}" cy="53.500" r="${1.7*big}" fill="#fff"/><circle cx="${x-1.8}" cy="58.500" r=".8" fill="#fff"/><path d="M${x-5.8*big} ${54-2*big}q${5.8*big} ${-7*big} ${11.6*big} 0${o.kind==='girl'?`M${x+d*5.6*big} ${52}l${d*3.500}-2.500`:''}" fill="none" stroke="${pen}" stroke-width="2.600" stroke-linecap="round"/>`};
   s+=`<g class="${mood==='happy'?'blink':''}">${eye(37)}${eye(63)}</g>`;
   const brow={angry:'M31 45l12 4M69 45l-12 4',sad:'M31 48l11-4M69 48l-11-4',crying:'M31 48l11-4M69 48l-11-4',surprised:'M31 44q6-4 12 0M57 44q6-4 12 0'}[mood]||{thick:'M31 46q6-4 12-1M57 45q6-3 12 1',arched:'M31 47q6-8 12-3M57 44q6-5 12 3',flat:'M31 45h11M58 45h11'}[o.brows]||'M32 46q5-3 10 0M58 46q5-3 10 0';
@@ -696,74 +697,171 @@ function outfit_(o,tone,L){
     jacket:`<path d="M41 85h18l-3 37H44Z" fill="#f4f1ea" ${L}/><path d="M41 85l-6 10 9 3ZM59 85l6 10-9 3Z" fill="${tone(c,45)}" ${L}/>`,
     overalls:`<path d="M38 100h24l5 22H33Z" fill="#4a6fa5" ${L}/><path d="M39 101l-4-14M61 101l4-14" stroke="#4a6fa5" stroke-width="5"/><circle cx="41" cy="103" r="2.2" fill="#ffd43b"/><circle cx="59" cy="103" r="2.2" fill="#ffd43b"/>`}[o.outfit]||'';
 }
-/* ---- grade 8, the night city: its own people. Longer proportions, cel shading and pink and blue neon light,
-   in place of the round storybook helpers that grades 1 to 7 use ---- */
+/* ---- grade 8, the night city. One saved look (the "recipe") drives everything: the pixel sprite that walks the
+   map, and the low-poly 3D model in the dress-up preview and the cutscenes. ---- */
 const inCity=()=>{try{return (arenaGrade||gradeNow())===8}catch(e){return false}};
 const CAST={
-  rin:{kind:'girl',adult:1,skin:'#e9bc9b',hair:'#211a24',cut:'long',coat:'#f5f2ee',fur:1,top:'#22202b',bottom:'denim',boots:'#f7f5f2',pop:1},
-  kai:{kind:'boy',adult:1,skin:'#d9a582',hair:'#d9dde8',cut:'spiky',coat:'#e9e6f2',top:'#e9e6f2',print:'#7c4dbc',bottom:'#2a2d3a',boots:'#1d1c24',shades:1,cross:1,pockets:1}};
-/* your own player, in the same style but thirteen: streetwear in their skin, hair and shirt colour */
-const cityMe=o=>({kind:o.kind,skin:o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair:o.hair,cut:o.kind==='girl'?'long':'spiky',coat:'#232741',fur:1,trim:o.shirt,top:'#e8e6ef',print:o.shirt,bottom:o.kind==='girl'?'#4a4f68':'#33384a',boots:'#f1eff5'});
-const NEONP='#ff4fa3',NEONB='#3fd0ff',CINK='#141022';
+  rin:{adult:1,skin:'#e9bc9b',hair:'#211a24',style:'long',eyes:'#4a2f1c',eyeshape:'almond',lashes:'yes',brows:'soft',outfit:'jacket',coat:'#f5f2ee',fur:1,top:'#22202b',shirt:'#fffdf8',bottom:'skirt',legs:'#5d83bd',shoes:'#f7f5f2',boots:1,pop:1},
+  kai:{adult:1,skin:'#d9a582',hair:'#d9dde8',style:'spiky',eyes:'#5a3320',eyeshape:'round',brows:'soft',outfit:'jacket',coat:'#e9e6f2',top:'#f4f2fa',shirt:'#e9e6f2',design:'star',print:'#7c4dbc',bottom:'pants',legs:'#2a2d3a',shoes:'#1d1c24',extra:'shades',cross:1}};
+/* everything a child chose, and nothing decided by boy or girl. People in the street only carry a few colours. */
+function recipeOf(o){
+  if(o.cast)return CAST[o.cast];
+  const robot=o.kind==='robot',npc=o.npc,v=(k,d)=>npc?d:o[k]||d,outfit=v('outfit','tee'),bottom=v('bottom','pants'),shirt=o.shirt||'#2f9e8f',jacket=outfit==='jacket';
+  return {robot:robot?1:0,skin:robot?o.colour||'#9fb4c8':o.skin,hair:o.hair,style:robot?'bald':npc?(typeof npc==='string'?npc:'short'):o.hairstyle||'short',eyes:v('eyes','#4a2f1c'),
+    face:v('faceshape','oval'),eyeshape:v('eyestyle','round'),brows:v('brows','soft'),nose:v('nose','button'),freckles:v('freckles','no'),lashes:v('lashes','no'),
+    extra:v('extra','none'),glasses:v('glasses','none'),hearing:v('hearing','none'),size:v('size','medium'),
+    outfit,shirt,design:v('design','plain'),coat:jacket?'#232741':shirt,top:jacket?'#e8e6ef':shirt,print:jacket?shirt:'#ffffff',
+    bottom,legs:outfit==='overalls'?'#4a6fa5':bottom==='skirt'?'#4a4f68':'#33384a',shoes:v('shoes','#e8e9ef')};
+}
+const tint_=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
+/* ---- the sprite: 32 by 48, built in layers, three steps in each direction, a one-pixel dark outline ---- */
+function drawSprite(c,view,frame){
+  const W=32,Hh=48,g=Array(W*Hh).fill(null);
+  const set=(x,y,col)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<Hh)g[y*W+x]=col};
+  const R=(x,y,w,h,col)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,col)};
+  const E=(cx,cy,rx,ry,col,keep)=>{for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++)if(((x+.5-cx)/rx)**2+((y+.5-cy)/ry)**2<=1&&(!keep||keep(x,y)))set(x,y,col)};
+  const ink='#14101f',side=view==='side',up=view==='up',down=view==='down';
+  const skin=c.skin,sk=tint_(skin,-38),hc=c.style==='hijab'||c.style==='patka'?tint_(c.shirt,-14):c.hair,hd=tint_(hc,-28),hl=tint_(hc,58);
+  const leg=c.size==='small'?9:c.size==='big'?13:11,feet=46,hip=feet-leg,neck=hip-10,cy=neck-8,cx=16;
+  const st=c.style,hat=c.extra==='cap'||c.extra==='beanie';
+  /* hair that hangs behind the head */
+  const back=()=>{
+    const fall=(to,half,wavy)=>{for(let y=cy;y<=to;y++){const w=half+(wavy?(y%4<2?1:0):0)-(y>to-2?1:0);R(side?cx:cx-w,y,side?w:w*2,1,y%5===4?hd:hc)}};
+    if(st==='long')fall(neck+8,10);if(st==='waves')fall(neck+6,10,1);if(st==='bob')fall(neck-1,11);
+    if(st==='afro')E(cx+(side?1:0),cy-2,13,12,hc);
+    if(st==='hijab'){E(cx,cy,11.5,12,hc);R(side?cx-6:cx-9,neck-2,side?15:18,9,hc)}
+    if(st==='ponytail'){const x=side?cx+9:cx+10;E(x,cy+1,3.5,4,hc);R(x-1,cy+3,4,10,hc);R(x,cy+13,2,3,hd)}
+  };
+  /* legs, shoes, then the top */
+  const lift=i=>!side&&frame===i+1?2:0;
+  const legs=()=>{
+    const bare=c.bottom!=='pants'&&c.outfit!=='overalls';
+    if(side){const spread=frame?4:0;[[1,spread],[0,-spread]].forEach(([far,dx])=>{for(let y=hip;y<feet-2;y++){const k=(y-hip)/(leg-2),x=cx-2+Math.round(dx*k);R(x,y,4,1,bare&&(c.bottom==='skirt'||k>.45)?(far?sk:skin):far?tint_(c.legs,-20):c.legs)}
+      const fx=cx-2+dx;R(fx-2,feet-2,6,3,far?tint_(c.shoes,-30):c.shoes);R(fx-2,feet,6,1,tint_(c.shoes,-55))})}
+    else [0,1].forEach(i=>{const x=i?cx+1:cx-5,end=feet-lift(i);for(let y=hip;y<end-2;y++)R(x,y,4,1,bare&&(c.bottom==='skirt'||y>hip+leg*.42)?(i?sk:skin):i?tint_(c.legs,-14):c.legs);
+      R(i?x:x-1,end-2,5,3,c.shoes);R(i?x:x-1,end,5,1,tint_(c.shoes,-55));if(c.boots)R(x,end-6,4,4,c.shoes)});
+    if(c.bottom==='skirt'){for(let y=0;y<5;y++){const w=(side?4:6)+Math.round(y*.6);R(cx-w,hip+y,w*2,1,y===4?tint_(c.legs,-25):c.legs)}}
+    else R(side?cx-3:cx-5,hip,side?7:10,2,c.outfit==='overalls'?c.legs:tint_(c.legs,-18));
+  };
+  const chest=(x,y,w)=>{const d=c.design,m=c.print;
+    if(c.outfit==='jersey'){R(cx-2,y+2,4,1,'#fff');R(cx,y+3,1,4,'#fff');R(cx-1,y+4,1,1,'#fff')}
+    if(d==='stripes'){R(x,y+2,w,1,'#fff');R(x,y+5,w,1,'#fff')}
+    else if(d==='star'){R(cx-1,y+2,2,6,m==='#ffffff'?'#ffd43b':m);R(cx-3,y+4,6,2,m==='#ffffff'?'#ffd43b':m)}
+    else if(d==='heart'){const h='#ff4f79';R(cx-3,y+3,2,2,h);R(cx+1,y+3,2,2,h);R(cx-3,y+4,6,2,h);R(cx-2,y+6,4,1,h);R(cx-1,y+7,2,1,h)}
+    else if(d==='rainbow')['#ff6b6b','#ffd43b','#69db7c','#74c0fc'].forEach((k,i)=>R(x,y+2+i,w,1,k))};
+  const torso=()=>{
+    const long=c.outfit==='hoodie'||c.outfit==='jacket',gold=c.design==='gold',main=gold?'#f5c518':c.coat,dk=tint_(main,-30),swing=frame?(frame===1?1:-1):0;
+    if(side){R(cx-4,neck,8,10,main);R(cx+2,neck,2,10,dk);if(c.outfit==='jacket')R(cx-4,neck+1,2,9,c.top);
+      const ax=cx-1+swing*2;R(ax,neck+1,3,long?8:4,dk);if(!long)R(ax,neck+5,3,4,skin);R(ax,neck+9,3,2,skin)}
+    else{R(cx-6,neck,12,hip-neck,main);R(cx+3,neck,3,hip-neck,dk);
+      [[cx-9,swing],[cx+6,-swing]].forEach(([ax,s],i)=>{R(ax,neck+1,3,long?8+s:4,i?dk:main);if(!long)R(ax,neck+5,3,4+s,i?sk:skin);R(ax,neck+9+s,3,2,skin)});
+      if(c.outfit==='jacket'&&down){R(cx-3,neck,6,hip-neck,gold?'#ffd43b':c.top);R(cx-4,neck,1,hip-neck,tint_(c.shirt,0));R(cx+3,neck,1,hip-neck,c.shirt)}
+      if(down)chest(c.outfit==='jacket'?cx-3:cx-6,neck,c.outfit==='jacket'?6:12);
+      if(c.outfit==='hoodie'){R(cx-6,neck,12,2,dk);if(down){R(cx-4,hip-3,8,2,dk);R(cx-2,neck+1,1,4,'#fff');R(cx+1,neck+1,1,4,'#fff')}if(up)E(cx,neck+3,5,4,dk)}
+      if(c.outfit==='jersey')R(cx-3,neck,6,1,'#fff');
+      if(c.outfit==='overalls'){const b='#4a6fa5';R(cx-4,neck,2,5,b);R(cx+2,neck,2,5,b);R(cx-4,neck+5,8,hip-neck-5,b);if(down){set(cx-3,neck+5,'#ffd43b');set(cx+2,neck+5,'#ffd43b')}}}
+    if(c.fur){R(cx-(side?4:7),neck-1,side?9:14,3,c.shirt==='#fffdf8'?c.shirt:tint_(c.shirt,30))}
+    if(c.cross&&down){R(cx,neck+2,1,5,'#dfe4f2');R(cx-1,neck+3,3,1,'#dfe4f2')}
+  };
+  const head=()=>{
+    R(cx-2,neck-2,4,3,sk);
+    const rx=c.face==='round'?9.5:c.face==='pointed'?8.2:8.8,ry=c.face==='round'?8.6:9;
+    E(cx,cy,rx,ry,skin);
+    if(c.face==='square')R(cx-8,cy+1,16,6,skin);
+    if(c.face==='pointed')E(cx,cy+6,4,4.6,skin);
+    if(!side){R(cx-10,cy,2,4,skin);R(cx+8,cy,2,4,sk)}else E(cx+1,cy+2,2,2.5,sk);
+  };
+  const face=()=>{
+    if(up)return;
+    const eyeAt=x=>{const y=cy+1;
+      if(c.eyeshape==='smiling'){set(x-1,y+1,ink);set(x,y,ink);set(x+1,y+1,ink);return}
+      const tall=c.eyeshape==='big'?4:c.eyeshape==='almond'?2:3,wide=c.eyeshape==='almond'?3:2,ex=c.eyeshape==='almond'&&x<cx?x-1:x;
+      R(ex,y,wide,tall,c.robot?'#16273a':c.eyes);R(ex,y,wide,1,ink);set(ex,y+1,'#fff')};
+    const brow=(x,m)=>{const y=cy-2,col=tint_(c.hair,-12),b=c.brows;
+      if(b==='thick'){R(x-1,y-1,4,2,col)}else if(b==='arched'){set(x-1,y,col);set(x,y-1,col);set(x+1,y-1,col);set(x+2*(m>0?1:0),y,col)}else R(x-1,y,b==='flat'?4:3,1,col)};
+    const xs=side?[cx-6]:[cx-5,cx+3];
+    xs.forEach((x,i)=>{brow(x,i?1:-1);eyeAt(x);if(c.lashes==='yes')set(i||side&&0?x+(c.eyeshape==='almond'?3:2):x-(c.eyeshape==='almond'&&x<cx?2:1),cy+1,ink)});
+    if(side){set(cx-9,cy+4,skin);set(cx-9,cy+5,sk);R(cx-7,cy+7,3,1,'#8c3b44')}
+    else{if(c.nose==='long')R(cx,cy+2,1,4,sk);else if(c.nose==='round')R(cx-1,cy+5,2,1,sk);else set(cx,cy+5,sk);
+      R(cx-2,cy+7,4,1,'#8c3b44');set(cx-3,cy+6,'#8c3b44');set(cx+2,cy+6,'#8c3b44')}
+    if(c.freckles==='yes')(side?[[-6,4],[-4,5]]:[[-6,5],[-4,6],[3,6],[5,5]]).forEach(([x,y])=>set(cx+x,cy+y,tint_(skin,-70)));
+  };
+  const hair=()=>{
+    if(st==='bald'){if(!up)R(cx-4,cy-7,3,1,tint_(skin,40));return}
+    const top=cy-9,line=cy-4,cap=(rx=9.6,ry=9.8,to=line,lift=0)=>E(cx,cy-1-lift,rx,ry,hc,(x,y)=>up?y<=cy+4:side?y<=to||x>=cx+1&&y<=cy+4:y<=to||Math.abs(x+.5-cx)>7.4&&y<=cy+2);
+    const bumps=(pts,r)=>pts.forEach(([x,y])=>E(cx+x,cy+y,r,r,hc));
+    if(st==='hijab'){E(cx,cy-1,11,11,hc,(x,y)=>up||y<line||(side?x>cx-2:Math.abs(x+.5-cx)>7.6));if(!up)R(side?cx-7:cx-6,cy+8,side?14:12,3,hc);return}
+    if(st==='patka'){cap(9.8,9.8,line);E(cx,cy-10,3.5,3,hc);R(cx-9,line-1,18,1,hd);return}
+    if(st==='buzz'){E(cx,cy-.5,9,9.2,hd,(x,y)=>(up?y<=cy+3:y<=line-1||side&&x>cx+1&&y<=cy+2)&&(x+y)%2===0);E(cx,cy-.5,9,9.2,hc,(x,y)=>y<=line-3);return}
+    if(st==='fade'){E(cx,cy-1,9,9.4,hd,(x,y)=>(y<=cy+(up?3:0))&&(x+y)%2===0&&(up||y<=line||Math.abs(x+.5-cx)>6.5||side&&x>cx+1));R(cx-6,top-1,12,6,hc);return}
+    if(st==='mohawk'){E(cx,cy-.5,9,9.2,hd,(x,y)=>(up?y<=cy+3:y<=line)&&(x+y)%3===0);if(side)E(cx+1,cy-9,8,4,hc);else R(cx-2,top-3,4,up?18:8,hc);return}
+    if(st==='cornrows'){cap(9,9.4,line);for(let x=cx-8;x<=cx+8;x+=3)for(let y=top;y<=(up?cy+4:line);y++)if(g[y*W+x]===hc)set(x,y,hd);return}
+    cap();
+    if(st==='spiky'){[[-8,-5,-12,-9],[-5,-8,-7,-14],[0,-9,0,-15],[5,-8,8,-14],[8,-5,12,-9],[side?9:-9,0,side?13:-12,0]].forEach(([x,y,tx,ty])=>{for(let k=0;k<=6;k++){const f=k/6,w=Math.round((1-f)*3)+1;R(Math.round(cx+x+(tx-x)*f-w/2),Math.round(cy+y+(ty-y)*f),w,1,hc)}});if(!up)[-5,-1,3].forEach(x=>R(cx+x,line+1,2,2,hc))}
+    if(st==='short'&&!up)R(side?cx-9:cx-6,line,side?6:12,1,hc);
+    if(st==='side'&&!up)for(let i=0;i<13;i++)R(cx-9+i,line-1,1,Math.max(1,4-Math.floor(i/3)),hc);
+    if(st==='curtains'&&!up){[0,1,2,3,4].forEach(i=>{R(cx-9,line+i,Math.max(2,6-i),1,hc);R(cx+9-Math.max(2,6-i),line+i,Math.max(2,6-i),1,hc)});R(cx,top+1,1,6,hd)}
+    if(st==='curly')bumps([[-9,-2],[-8,-6],[-4,-9],[0,-10],[4,-9],[8,-6],[9,-2],[-9,2],[9,2]],2.8);
+    if(st==='afro')E(cx+(side?1:0),cy-6,12,7.5,hc,(x,y)=>up||y<line);
+    if(st==='puffs')bumps(side?[[5,-9]]:[[-8,-9],[8,-9]],4.6);
+    if(st==='bun'){const [bx,by]=hat?[side?9:0,up?4:0]:[side?4:0,-11];if(!hat||side||up){E(cx+bx,cy+by,4,3.6,hc);R(cx+bx-3,cy+by+3,6,1,hd)}}
+    if(st==='ponytail'){R(side?cx+7:cx+8,cy-4,3,3,'#ff6fa5');if(up){R(cx-2,cy,4,14,hc);R(cx-2,cy-1,4,1,'#ff6fa5')}}
+    if(st==='pigtails')(side?[[9,3]]:[[-12,4],[12,4]]).forEach(([x,y])=>{E(cx+x,cy+y,3.6,5.5,hc);R(cx+x-1,cy+y-5,3,1,'#ff6fa5')});
+    if(st==='braids')(side?[5]:up?[-7,-2,3,7]:[-10,8]).forEach(x=>{for(let y=cy;y<=neck+7;y++)R(cx+x+(y%3===0?1:0),y,2,1,y%3===2?hd:hc);R(cx+x,neck+8,3,2,'#ffd43b')});
+    if(st==='locs')(side?[1,4,7]:up?[-9,-6,-3,0,3,6]:[-11,-9,7,9]).forEach((x,i)=>{const to=neck+2+(i%2)*3;for(let y=cy-4;y<=to;y++)R(cx+x,y,2,1,y%3===0?hl:hc)});
+    if(st==='long'||st==='waves'||st==='bob'){if(!up&&!side){const to=st==='bob'?neck-1:neck+4;R(cx-10,cy-3,3,to-cy+3,hc);R(cx+7,cy-3,3,to-cy+3,hc)}else if(up){for(let y=cy;y<=(st==='bob'?neck:neck+7);y++)R(cx-9-(st==='waves'&&y%4<2?1:0),y,18+(st==='waves'&&y%4<2?2:0),1,y%5===4?hd:hc)}if(!up)R(side?cx-9:cx-7,line,side?5:8,1,hc)}
+    R(cx-5,top+2,3,1,hl);
+  };
+  const wear=()=>{
+    const e=c.extra,col=tint_(c.shirt,8),dk=tint_(c.shirt,-30),top=cy-10;
+    if(hat&&c.style!=='hijab')for(let y=0;y<top+3;y++)for(let x=0;x<W;x++)g[y*W+x]=null; /* a hat presses tall hair flat */
+    if(e==='cap'){E(cx,cy-4,9.6,7,col,(x,y)=>y<=cy-5);R(cx-9,cy-5,18,1,dk);if(down)R(cx-7,cy-4,14,2,dk);else if(side)R(cx-14,cy-5,7,2,dk);else R(cx-2,cy-7,4,2,dk)}
+    if(e==='beanie'){E(cx,cy-4,9.8,8,col,(x,y)=>y<=cy-5);R(cx-10,cy-6,20,3,dk);E(cx,cy-12,2,2,'#fff')}
+    if(e==='band')R(cx-9,cy-7,18,2,'#ffd43b');
+    if(e==='bow'){const x=cx+(side?3:5),y=cy-9;R(x-4,y-2,3,5,'#ff5c9d');R(x+2,y-2,3,5,'#ff5c9d');R(x-1,y-1,3,3,'#ff9cc4')}
+    if(e==='flower'){const x=cx+(side?3:7),y=cy-6;E(x,y,3.4,3.4,'#fff');R(x-1,y-1,2,2,'#ffc21a')}
+    if(e==='headphones'){const cup='#ff5c5c';if(side){R(cx+2,top,2,cy-top,'#c3ccd8');E(cx+3,cy+1,2.4,3.2,cup)}else{for(let x=-10;x<=9;x++)set(cx+x,Math.round(cy-11+((x+.5)/10)**2*8),'#c3ccd8'),set(cx+x,Math.round(cy-10+((x+.5)/10)**2*8),'#8793a8');R(cx-12,cy-1,4,7,cup);R(cx+8,cy-1,4,7,cup)}}
+    if(e==='earrings'){if(side)R(cx+1,cy+5,2,3,'#ffc21a');else{R(cx-10,cy+4,2,3,'#ffc21a');R(cx+8,cy+4,2,3,'#ffc21a')}}
+    if(e==='shades'){R(cx-7,cy-7,side?4:5,3,'#6b32a8');if(down){R(cx+2,cy-7,5,3,'#6b32a8');R(cx-2,cy-6,4,1,'#d8c27a')}}
+    if(c.glasses!=='none'&&c.glasses&&!up){const fr='#2b3a55';(side?[cx-7]:[cx-6,cx+2]).forEach(x=>{const y=cy;
+      if(c.glasses==='sun'){R(x,y,5,4,'#1b1f2a');set(x+1,y+1,'#5a6b8c')}else{R(x,y,5,1,fr);R(x,y+4,5,1,fr);R(x,y+1,1,3,fr);R(x+4,y+1,1,3,fr);if(c.glasses==='round')[[0,0],[4,0],[0,4],[4,4]].forEach(([a,b])=>set(x+a,y+b,skin))}});
+      if(!side)R(cx-1,cy+1,3,1,fr);else R(cx-2,cy+1,4,1,fr)}
+    if(c.hearing==='yes')(side?[[e==='headphones'?cx+6:cx+2,cy-1]]:[[cx-11,cy-1],[cx+9,cy-1]]).forEach(([x,y])=>{R(x,y,2,4,'#18c5d6');set(x,y+4,'#f1d3b8')});
+    if(c.robot){R(cx,top-3,1,4,'#8793a8');R(cx-1,top-5,3,2,'#ff5c5c')}
+    if(c.pop&&down){R(cx+3,cy+7,3,1,'#fff');R(cx+6,cy+5,3,3,'#ff4fa3')}
+  };
+  back();legs();torso();head();face();hair();wear();
+  /* one dark pixel around the whole figure */
+  const out=g.slice();
+  for(let y=0;y<Hh;y++)for(let x=0;x<W;x++)if(!g[y*W+x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>x+a>=0&&x+a<W&&y+b>=0&&y+b<Hh&&g[(y+b)*W+x+a]))out[y*W+x]=ink;
+  return out;
+}
+const sheets=new Map();
+function spriteURL(c,view,frame){
+  const key=JSON.stringify(c)+view+frame;let url=sheets.get(key);if(url)return url;
+  const px=drawSprite(c,view==='right'?'side':view==='left'?'side':view,frame),cv=document.createElement('canvas');cv.width=32;cv.height=48;const x2=cv.getContext('2d');
+  px.forEach((col,i)=>{if(col){x2.fillStyle=col;x2.fillRect(view==='right'?31-i%32:i%32,i/32|0,1,1)}});
+  url=cv.toDataURL();sheets.set(key,url);if(sheets.size>600)sheets.delete(sheets.keys().next().value);return url;
+}
+/* every sprite pixel covers a whole number of screen pixels, however big the drawing around it is */
+const pix=(url,tall,midX,feetY)=>`<image href="${url}" data-tall="${tall}" data-mid="${midX}" data-feet="${feetY}" x="${midX-tall/3}" y="${feetY-tall*47/48}" width="${tall*2/3}" height="${tall}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`;
+function snapPix(){
+  const dpr=devicePixelRatio||1;
+  document.querySelectorAll('image[data-tall]').forEach(im=>{const m=im.getScreenCTM();if(!m)return;const per=Math.hypot(m.a,m.b)*dpr;if(!per)return;
+    const tall=+im.dataset.tall,n=Math.max(1,Math.round(tall*per/48)),h=48*n/per,w=h*2/3;if(Math.abs(+im.getAttribute('height')-h)<.001)return;
+    im.setAttribute('width',w);im.setAttribute('height',h);im.setAttribute('x',+im.dataset.mid-w/2);im.setAttribute('y',+im.dataset.feet-h*47/48)});
+}
+let snapDue=0;const snapSoon=()=>{if(!snapDue)snapDue=requestAnimationFrame(()=>{snapDue=0;snapPix()})};
+new MutationObserver(snapSoon).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',snapSoon);
+function cityWalker(c,dir,phase){
+  const view=dir[0]?(dir[0]>0?'right':'left'):dir[1]<0?'up':'down',step=Math.sin(phase*Math.PI*2),frame=Math.abs(step)<.5?0:step>0?1:2;
+  return pix(spriteURL(c,view,frame),72,32,61);
+}
+/* a standing person: the 3D model once it is loaded, the sprite until then (or if 3D will not run) */
 function cityFigure(c,pose,mood,extra){
-  pose=pose||'stand';mood=mood||'happy';
-  const tone=(col,d)=>/^#[0-9a-f]{6}$/i.test(col)?shade(col,d):col,adult=!!c.adult;
-  const S=adult?30:40,H=adult?68:78,hy=adult?10:19,hr=adult?11.5:14;
-  const P=(d,fill,w=1.5)=>`<path d="${d}" fill="${fill}" stroke="${CINK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const F=(d,fill,op=1)=>`<path d="${d}" fill="${fill}" opacity="${op}"/>`;
-  const L=(d,col,w,op=1)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
-  /* legs */
-  const feet={jump:[[31,128],[70,126]],dance:[[33,134],[68,136]],walk1:[[35,135],[67,131]],walk2:[[42,131],[64,136]],sit:[[20,128],[80,128]]}[pose]||[[38,135],[63,135]];
-  const leg=i=>{const m=i?1:-1,x=50+m*7,[fx,fy]=feet[i],kx=(x+fx)/2+m*.5,ky=(H+fy)/2,bare=c.bottom==='denim',col=bare?c.skin:c.bottom;
-    const shape=`M${x-7} ${H}L${x+7} ${H}L${kx+4.6} ${ky}L${fx+3.6} ${fy-4}L${fx-3.6} ${fy-4}L${kx-4.6} ${ky}Z`;
-    const boot=`M${fx-4.6} ${fy-(bare?24:13)}h9.2L${fx+5} ${fy-3}q${m*6} 0 ${m*6} 4H${fx-5}Z`;
-    return P(shape,col)+F(`M${x+2} ${H}L${x+7} ${H}L${kx+4.6} ${ky}L${fx+3.6} ${fy-4}L${fx+1} ${fy-4}L${kx+1} ${ky}Z`,CINK,.22)
-      +(bare?'':L(`M${kx-3} ${ky-2}l5 3`,CINK,1,.5))+P(boot,c.boots)+F(`M${fx+1} ${fy-(bare?24:13)}h3.6L${fx+5} ${fy-3}h-3Z`,CINK,.16)
-      +P(`M${fx-5.5} ${fy+1}h${11+(i?5:0)}v3.5h${-11-(i?5:0)}Z`,tone(c.boots,-45))+L(`M${x-5} ${H+4}L${kx-3} ${ky}L${fx-2.5} ${fy-(bare?26:14)}`,NEONB,1.3,.8)};
-  /* arms: shoulder, elbow, hand */
-  const sl=[36,S+4],sr=[64,S+4],A={
-    stand:[[sl,[29,S+23],[58,S+19]],[sr,[71,S+25],[43,S+23]]],wave:[[sl,[29,S+22],[30,H+6]],[sr,[81,S+4],[84,S-19]]],
-    up:[[sl,[20,S-6],[18,S-28]],[sr,[80,S-6],[82,S-28]]],jump:[[sl,[20,S-2],[14,S-20]],[sr,[80,S-2],[86,S-20]]],
-    cover:[[sl,[30,S+22],[43,hy+5]],[sr,[70,S+22],[57,hy+5]]],shrug:[[sl,[24,S+20],[17,S+6]],[sr,[76,S+20],[83,S+6]]],
-    dance:[[sl,[20,S+8],[14,S-10]],[sr,[78,S+18],[86,H]]],walk1:[[sl,[26,S+20],[24,H]],[sr,[70,S+22],[76,H-6]]],walk2:[[sl,[30,S+22],[24,H-6]],[sr,[74,S+20],[76,H]]]};
-  let arms=A[pose]||[[sl,[29,S+22],[30,H+6]],[sr,[71,S+22],[70,H+6]]];
-  if(pose==='stand'&&c.pockets)arms=[[sl,[24,S+22],[40,H-1]],[sr,[76,S+22],[60,H-1]]];
-  if(pose==='stand'&&c.pop)arms=[[sl,[29,S+23],[58,S+21]],[sr,[72,S+20],[59,S-3]]];
-  const arm=([a,e,h],cls)=>{const up=`M${a}L${e}`,low=`M${e}L${h}`,bare=c.bottom==='denim'&&0;
-    return `<g class="${cls}">${L(up+'L'+h,CINK,11.6)}${L(up+'L'+h,c.coat,9)}${L(`M${a[0]+2} ${a[1]+2}L${e[0]+2} ${e[1]+1.5}L${h[0]+1} ${h[1]+2}`,CINK,2.6,.22)}${L(`M${a[0]-2.6} ${a[1]}L${e[0]-2.8} ${e[1]}`,NEONP,1.3,.85)}
-      ${c.fur?`<circle cx="${h[0]+(e[0]-h[0])*.14}" cy="${h[1]+(e[1]-h[1])*.14}" r="5.6" fill="${c.trim||'#fffdf8'}" stroke="${CINK}" stroke-width="1.3"/>`:''}
-      <ellipse cx="${h[0]}" cy="${h[1]}" rx="3.9" ry="4.4" fill="${c.skin}" stroke="${CINK}" stroke-width="1.4"/></g>`};
-  /* body: top, open cropped jacket, then skirt or belt */
-  const W=H-(adult?9:6),torso=`M40 ${S-3}Q50 ${S-6} 60 ${S-3}L63 ${S+9}L58 ${W}L61 ${H+2}H39L42 ${W}L37 ${S+9}Z`;
-  const side=m=>{const x=v=>50+m*v;return `M${x(5)} ${S-4}L${x(13)} ${S-2}Q${x(19)} ${S} ${x(18)} ${S+10}L${x(14)} ${W+1}L${x(8)} ${W+2}L${x(7)} ${S+14}Z`};
-  const fur=m=>[0,1,2,3,4].map(i=>`<circle cx="${50+m*(6+i*3.1)}" cy="${S-3+i*i*.55}" r="${4.3-i*.2}" fill="${c.trim?tone(c.trim,35):'#fffdf8'}" stroke="${CINK}" stroke-width="1.1"/>`).join('');
-  const body=P(torso,c.top)+F(`M55 ${S}L63 ${S+9}L58 ${W}L61 ${H+2}H53Z`,CINK,.24)
-    +(c.print?F(`M44 ${S+12}l12-2-2 9-11 3Z`,c.print)+L(`M45 ${S+24}h10M47 ${S+28}h7`,c.print,1.8):'')
-    +(c.bottom==='denim'?P(`M39 ${H-3}H61L65 ${H+17}H35Z`,'#5d83bd')+F(`M54 ${H-3}H61L65 ${H+17}H56Z`,CINK,.25)+L(`M39 ${H+1}h22M50 ${H+1}v15M42 ${H+4}l4 5`,'#dbe6ff',.9,.8):P(`M40 ${H-4}H60L60.5 ${H+2}H39.5Z`,CINK)+L(`M47 ${H-1}h6`,'#d8c27a',2.4))
-    +[-1,1].map(m=>P(side(m),c.coat)+(m>0?F(side(m),CINK,.14):'')+L(`M${50+m*17.5} ${S+3}L${50+m*14} ${W}`,m<0?NEONP:NEONB,1.5,.9)).join('')
-    +(c.fur?fur(-1)+fur(1):P(`M44 ${S-4}L50 ${S+2}L56 ${S-4}L54 ${S+4}L50 ${S+1}L46 ${S+4}Z`,c.coat,1.1))
-    +(c.cross?L(`M45 ${S-2}L50 ${S+8}L55 ${S-2}`,'#cfd3dd',1)+P(`M49 ${S+7}h2v3h3v2h-3v5h-2v-5h-3v-2h3Z`,'#dfe3ee',.8):'');
-  /* head */
-  const K=hr/11.5,at=s=>`<g transform="translate(50 ${hy}) scale(${K})">${s}</g>`;
-  const hc=c.hair,hs=tone(hc,-30),hl=tone(hc,60);
-  const back=c.cut==='long'?P('M-12 -5Q-17 14 -16 40Q-9 45 -5 38L-4 8L5 8L6 38Q10 45 16 40Q17 14 12 -5Z',hc)+F('M8 4Q11 22 9 36Q14 42 16 40Q17 14 12 -4Z',CINK,.25)+L('M-12 4Q-14 20 -13 34',NEONP,1.2,.8):P('M-13 2L-15 -7L-10 -6L-12 -15L-5 -12L-2 -20L3 -13L10 -18L10 -10L16 -10L12 -3L14 5Z',hs);
-  const front=c.cut==='long'?P('M-11 -2Q-12 -14 1 -14.5Q13 -13 11.5 2L9 -5Q3 -6 1 -11Q-3 -4 -9 -3L-10.5 10Z',hc)+L('M-6 -10Q0 -13 6 -10',hl,1.6,.85)
-    :P('M-11.5 0L-13 -8L-8 -9L-9 -15L-2 -13L1 -18L5 -13L11 -15L10 -9L14 -7L11 1L9 -5L5 -2L4 -8L0 -3L-2 -8L-6 -2L-7 -7Z',hc)+L('M-7 -11l4 2M2 -13l3 3M7 -10l4 1',hl,1.3,.9);
-  const shut=mood==='sleepy',wide=mood==='surprised'||mood==='excited';
-  const eye=m=>shut?L(`M${m*2.2} 1.5q${m*2.3} 1.4 ${m*4.6} 0`,CINK,1.3):F(`M${m*2} 1Q${m*4.6} ${wide?-2.6:-1.4} ${m*7.4} .2Q${m*4.8} ${wide?4.4:3.2} ${m*2} 1Z`,'#fff')+`<ellipse cx="${m*4.5}" cy="1" rx="1.5" ry="${wide?2:1.6}" fill="#3a2418"/><circle cx="${m*4.5-.6}" cy=".4" r=".55" fill="#fff"/>`+L(`M${m*1.8} .9Q${m*4.6} ${wide?-2.8:-1.8} ${m*7.8} 0`,CINK,1.35);
-  const bin=mood==='angry'?2:mood==='sad'||mood==='crying'?-1.8:.9,brow=m=>L(`M${m*2} ${-3.6+bin}L${m*7.6} ${-3.9-bin*.4}`,hc==='#d9dde8'?'#8a90a5':hc,1.7);
-  const mouth=mood==='surprised'?`<ellipse cx="0" cy="8" rx="1.8" ry="2.4" fill="#7a2b35" stroke="${CINK}" stroke-width=".8"/>`:mood==='excited'||mood==='silly'?P('M-4 6.6Q0 8 4 6.2Q1 11.6 -4 6.6Z','#7a2b35',.8):mood==='sad'||mood==='crying'?L('M-3 8.6Q0 6.6 3 8.6',CINK,1.2):L('M-2.8 7.6Q.6 8.6 3.6 6.6',CINK,1.25);
-  const head=P('M-10.5 -4Q-10.5 -13 0 -13T10.5 -4Q10.8 4 6.5 9Q2.5 13 0 13T-6.5 9Q-10.8 4 -10.5 -4Z',c.skin)+F('M5 -11Q10.5 -8 10.5 -4Q10.8 4 6.5 9Q3 12.6 0 13Q6 7 6 0Z',tone(c.skin,-45),.55)+L('M-9.6 1Q-9 7 -5 10',NEONP,1,.8)
-    +eye(-1)+eye(1)+brow(-1)+brow(1)+L('M.6 2.5l1 2.6-1.6.5',tone(c.skin,-55),.9)+mouth
-    +(c.kind==='girl'?L('M-7.6 0l-1.2-1M7.6 0l1.2-1',CINK,1)+L('M-2 7.8Q.6 9.2 3 7','#c0475c',1.3,.8):'')
-    +(mood==='crying'?F('M5 3q3 5 0 7q-3-2 0-7Z','#7cc8ff'):'');
-  const shades=c.shades?P('M-10 -11h8.5l-1 4.4q-4 2-6.500-.4ZM1.5 -11h8.5l-1 4q-2.500 2.400-6.500 .4Z','#15121f',1)+L('M-1.5 -10h3M-10 -10.500l-2 3M10 -10.500l2 3','#d8c27a',1)+L('M-8 -9.500l3 0M3 -9.500l3 0',NEONB,1,.9):'';
-  const pop=c.pop&&pose==='stand'?L(`M59 ${S-3}L${50+3.2*K} ${hy+7.6*K}`,'#f4f1ea',1.4)+`<circle cx="${50+2.6*K}" cy="${hy+7.8*K}" r="2.4" fill="${NEONP}" stroke="${CINK}" stroke-width=".8"/>`:'';
-  const neck=P(`M46.500 ${hy+hr*.7}h7V${S}q-3.500 3-7 0Z`,tone(c.skin,-22),1.2);
-  let art=at(back)+leg(0)+leg(1)+neck+body+at(head+front+shades)+arm(arms[0],'arm')+pop+arm(arms[1],'arm two')+(extra?`<g transform="translate(${50-50*.34*K} ${hy-50*.34*K}) scale(${.34*K})">${extra}</g>`:'');
-  const lying=pose==='lie'||pose==='sleep';
-  if(lying)art=`<g transform="rotate(-90 54 65)">${art}</g>`;else art=`<ellipse cx="51" cy="139" rx="30" ry="5" fill="${NEONB}" opacity=".28"/><ellipse cx="50" cy="138" rx="22" ry="4" fill="#000" opacity=".35"/>`+art;
-  return `<svg class="figure city" viewBox="${lying?'-27 5 162 120':'-4 -14 116 158'}" aria-hidden="true">${art}</svg>`;
+  let shot=null;try{shot=window.KK3D&&KK3D.portrait(c)}catch(e){}
+  const lying=pose==='lie'||pose==='sleep',body=shot?`<image href="${shot}" x="-4" y="-14" width="116" height="158" preserveAspectRatio="xMidYMax meet"/>`:pix(spriteURL(c,'down',0),144,54,140);
+  return `<svg class="figure city" viewBox="${lying?'-27 5 162 120':'-4 -14 116 158'}" aria-hidden="true">${lying?`<g transform="rotate(-90 54 65)">${body}</g>`:body}${extra?`<g transform="translate(37 -16) scale(.34)">${extra}</g>`:''}</svg>`;
 }
 /* ---- grade 8 cutscenes, filmed like an anime drama: a wide shot of the street, two-shots, close-ups that cut to whoever is talking, and subtitles ---- */
 const SCENES={
@@ -787,7 +885,7 @@ function load3d(){
   const get=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
   return stage3d=get('three.min.js').then(()=>get('stage3d.js')).then(()=>true).catch(()=>{stage3d=null;return false});
 }
-const cast3d=()=>{const me=cityMe(full({...pal}));return {me:{...me,pose:'cross'},rin:{...CAST.rin,pose:'lolly'},kai:{...CAST.kai,pose:'hips'}}};
+const cast3d=()=>{const me=recipeOf(full({...pal}));return {me:{...me,pose:'cross'},rin:{...CAST.rin,pose:'lolly'},kai:{...CAST.kai,pose:'hips'}}};
 const film=()=>{try{return window.KK3D?KK3D(cast3d()):null}catch(e){return null}};
 function cutscene(key,done){
   const shots=SCENES[key];if(!shots){done();return}
@@ -818,38 +916,9 @@ function cutscene(key,done){
   line.textContent='Setting the stage…';next.disabled=true;
   load3d().then(()=>{if(closed)return;shot=film();try{shot&&shot('wide','','kai',false)}catch(e){shot=null}next.disabled=false;show()});
 }
-/* ---- walking about in grade 8: handheld-era pixel sprites, 16 by 24, three steps in each direction ----
-   K outline, S skin, z skin in shade, H hair, h hair shine, J coat, j coat in shade, C collar, T top, M print, P legs, B boots, E eye */
-const PIX={
-  down:{spiky:['......K..K......','...K.KHK.HK.K...','...KHKHHKHHKHK..','..KHHHHHHHHHHHK.','...KHhhHHHHHHK..','..KHHhHHHHHHHHK.','..KHHKHHKHHKHHK.','...KHSSKSSKSHK..','...KSSESSSSESK..','...KSSESSSSESK..','....KSSSzzSSK...','.....KSSSSSK....'],
-        long:['................','................','.....KKKKKK.....','....KHHHHHHK....','...KHhhHHHHHK...','..KHHhHHHHHHHK..','..KHHHKHHHHHHK..','..KHHSSKKHSSHK..','..KHSSESSSSESK..','..KHSSESSSSESK..','..KHHSSSzzSSHK..','..KHHKSSSSSKHK..']},
-  up:{spiky:['......K..K......','...K.KHK.HK.K...','...KHKHHKHHKHK..','..KHHHHHHHHHHHK.','...KHhhHHHHHHK..','..KHHhHHHHHHHHK.','..KHHHHHHHHHHHK.','...KHHHHHHHHHK..','...KHHHHHHHHHK..','...KSHHHHHHHSK..','....KHHHHHHHK...','.....KSSSSSK....'],
-      long:['................','................','.....KKKKKK.....','....KHHHHHHK....','...KHhhHHHHHK...','..KHHhHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..']},
-  side:{spiky:['.......KK.K.....','....K.KHHKHK....','...KHKHHHHHHKK..','..KHHHHHHHHHHHK.','...KHHhhHHHHHHK.','..KKHHHHHHHHHK..','.....KHHKHHHHHK.','....KSSSKHHHHHK.','....KESSSSHHHK..','....KESSSzSHHK..','.....KSSSSSKHK..','......KSSSSK....'],
-        long:['................','................','......KKKKK.....','....KKHHHHHK....','...KHHhhHHHHK...','...KHHhHHHHHHK..','...KHHHKHHHHHK..','...KSSSKHHHHHK..','...KESSSSHHHHK..','...KESSSzSHHHK..','....KSSSSKHHHK..','.....KSSSKHHHK..']}};
-const BODY={
-  down:['...KCCKTTKCCK...','..KJJCTTTTCJJK..','.KJJKJTMMTJKJJK.','.KJjKJTTTTJKjJK.','.KSSKJjTTjJKSSK.','..KK.KJJJJK.KK..','.....KPPPPK.....'],
-  up:['...KCCCCCCCCK...','..KJJJCCCCJJJK..','.KJJKJJJJJJKJJK.','.KJjKJJJJJJKjJK.','.KSSKJjJJjJKSSK.','..KK.KJJJJK.KK..','.....KPPPPK.....'],
-  side:['.....KCCCCK.....','.....KTJJJJK....','.....KTJjJJK....','.....KTJjJJK....','.....KTJSSJK....','.....KJJSSK.....','.....KPPPPK.....']};
-const LEGS={
-  down:[['.....KPPPPK.....','.....KPKKPK.....','.....KPKKPK.....','....KBBK.KBBK...','....KKKK.KKKK...'],['.....KPPPPK.....','.....KPKKBBK....','.....KPKKKKK....','....KBBK........','....KKKK........'],['.....KPPPPK.....','....KBBKKPK.....','....KKKKKPK.....','........KBBK....','........KKKK....']],
-  side:[['......KPPK......','......KPPK......','......KPPK......','....KBBBPK......','....KKKKKK......'],['.....KPPPPK.....','....KPPKKPPK....','...KPPK..KPPK...','.KBBBK....KBBK..','.KKKKK....KKKK..'],['......KPPPK.....','.....KPPPPK.....','....KPPKKPPK....','..KBBBK..KBBK...','..KKKKK..KKKK...']]};
-const sprites={};
-function cityWalker(c,dir,phase){
-  const view=dir[0]?'side':dir[1]<0?'up':'down',step=Math.sin(phase*Math.PI*2),frame=Math.abs(step)<.5?0:step>0?1:2,flip=dir[0]>0;
-  const key=[JSON.stringify(c),view,frame,flip].join();if(sprites[key])return sprites[key];
-  const tone=(col,d)=>/^#[0-9a-f]{6}$/i.test(col)?shade(col,d):col;
-  const ink={K:'#14101f',S:c.skin,z:tone(c.skin,-35),H:c.hair,h:tone(c.hair,55),J:c.coat,j:tone(c.coat,-30),C:c.trim?tone(c.trim,25):'#fffdf8',T:c.top,M:c.print||c.top,P:c.bottom==='denim'?'#4d719f':c.bottom,B:c.boots,E:'#14101f'};
-  if(c.hair==='#d9dde8')ink.K='#232036';
-  const rows=[...PIX[view][c.cut==='long'?'long':'spiky'],...BODY[view],...LEGS[view==='side'?'side':'down'][frame]];
-  if(c.bottom==='denim')for(let y=21;y<23;y++)rows[y]=rows[y].replace(/P/g,'S'); /* a skirt, bare legs below */
-  let s='';rows.forEach((row,y)=>{for(let x=0;x<16;){const ch=row[x];let n=1;while(row[x+n]===ch)n++;if(ink[ch])s+=`<rect x="${x}" y="${y}" width="${n}.04" height="1.04" fill="${ink[ch]}"/>`;x+=n}});
-  if(c.shades&&view!=='up')s+=`<rect x="${view==='side'?4:4}" y="5" width="${view==='side'?3:3}" height="1" fill="#6b32a8"/>${view==='down'?'<rect x="9" y="5" width="3" height="1" fill="#6b32a8"/>':''}`;
-  return sprites[key]=`<g shape-rendering="crispEdges" transform="translate(${flip?52:12} ${frame?-1:0}) scale(${flip?-2.5:2.5} 2.5)">${s}</g>`;
-}
 
 function personBody(o,pose,design,head,legs,arms){
-  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
+  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),shoe=o.shoes||(girl?'#e8485a':'#e8e9ef'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
   const tone=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
   const limb=(d,w,c)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const ends=d=>d.match(/-?[\d.]+/g).map(Number);
@@ -857,7 +926,7 @@ function personBody(o,pose,design,head,legs,arms){
     const sock=limb(`M${x-(x-x1)*.22} ${y-(y-y1)*.22}L${x} ${y}`,9,'#fff');
     return (wear==='pants'?limb(d,12,jean)+`<path d="M${x1} ${y1+3}L${x-(x-x1)*.25} ${y-(y-y1)*.25}" stroke="#fff" stroke-width="1.400" stroke-dasharray="3 3" fill="none" opacity=".55"/>`
       :limb(d,9,skin)+sock+(wear==='shorts'?limb(`M${x1} ${y1}L${x1+(x-x1)*.42} ${y1+(y-y1)*.42}`,12,jean):''))
-      +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${girl?'#e8485a':'#e8e9ef'}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${girl?'#fff':'#43608f'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
+      +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${shoe}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${shoe==='#e8e9ef'?'#43608f':'#fff'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
   const arm=(d,cls)=>{const n=ends(d),[x1,y1,x2,y2]=n,[x,y]=n.slice(-2),ang=Math.atan2(y-n[n.length-3],x-n[n.length-4])*180/Math.PI-90;
     const cut=`M${x1} ${y1}L${x1+(x2-x1)*(n.length>4?1:.52)} ${y1+(y2-y1)*(n.length>4?1:.52)}`;
     return `<g class="${cls}">${limb(d,8.500,skin)}${limb(cut,11.500,top)}<g transform="translate(${x} ${y}) rotate(${ang.toFixed(0)})"><path d="M-5.500-2q-1 11 5.500 11t5.500-11q3-1 4 2.500t-2.500 4" fill="${skin}" ${L}/><path d="M-1.800 5v3.500M2 5v3.500" stroke="${INK}" stroke-width="1.200" stroke-linecap="round"/></g></g>`};
@@ -870,7 +939,7 @@ function personBody(o,pose,design,head,legs,arms){
 }
 function figure(p,extra,pose,mood){
   const o=full({...pal,...p}),k=o.kind;pose=pose||'stand';
-  if(inCity()&&k!=='cat'&&k!=='dog')return cityFigure(p.cast?CAST[p.cast]:cityMe(o),pose,mood,extra);mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
+  if(inCity()&&k!=='cat'&&k!=='dog')return cityFigure(recipeOf(o),pose,mood,extra);mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
   const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge=`stroke="${INK}" stroke-width="2.6"`,top=o.shirt;
   const torso=furry||k==='robot'?limb:top;
   const tail=k==='cat'?`<path d="M68 118q30 2 24-30" stroke="${limb}" stroke-width="9" fill="none" stroke-linecap="round"/>`:k==='dog'?`<path d="M68 112q22-2 22-20" stroke="${limb}" stroke-width="10" fill="none" stroke-linecap="round"/>`:'';
@@ -897,6 +966,9 @@ function figure(p,extra,pose,mood){
 const swatches={coat:['Fur',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],ears:['Ears',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21'],['Pink','#f2a7b5']]],mark:['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze']]],markc:['Marking colour',[['Black','#2e2a28'],['Dark grey','#5f6066'],['Grey','#a2a5ac'],['White','#f4f1ea'],['Cream','#ead8b4'],['Golden','#e0a85a'],['Orange','#f5a623'],['Tan','#c9904f'],['Brown','#8a5a2b'],['Chocolate','#5c3a21']]],eyes:['Eyes',[['Brown','#4a2f1c'],['Amber','#d8901c'],['Green','#4e9a4a'],['Blue','#3f86d0'],['Black','#1a1a1a']]],skin:['Skin',[['Fair','#fbe0cc'],['Light','#f3d0b5'],['Peach','#e8b48f'],['Golden','#d9a066'],['Tan','#c98b62'],['Caramel','#b07548'],['Brown','#9a6240'],['Deep','#6b4028'],['Ebony','#4d2d1c']]],hair:['Hair',[['Black','#2b1d16'],['Brown','#7a4a22'],['Blond','#e3b448'],['Red','#b8431f'],['Dark brown','#4a2a17'],['Ginger','#d9731f'],['Platinum','#eadcae'],['Grey','#9a9da4'],['Blue','#2f7fd6'],['Pink','#e66aa6'],['Purple','#7c4dce']]],shirt:['Shirt or collar',[['Teal','#2f9e8f'],['Red','#e5484d'],['Blue','#3f78d0'],['Yellow','#f0a500'],['Pink','#ec7fb0'],['Purple','#7c4dce'],['Black','#2e2a28']]],colour:['Colour',[['Orange','#f5a623'],['Blue','#5b9bd5'],['Green','#4caf6d'],['Pink','#ec7fb0'],['Purple','#9775e8']]]};
 let pal={kind:'boy',skin:'#c98b62',hair:'#2b1d16',colour:'',name:'',wins:0,sound:true};try{Object.assign(pal,JSON.parse(localStorage.getItem('kk-pal')||'{}'))}catch(e){}
 if(!body[pal.kind]||pal.kind==='cat'||pal.kind==='dog'||pal.kind==='animal'){pal.kind='boy';delete pal.colour}
+/* there is no boy or girl helper any more: an older save keeps looking just as it did, with each part chosen by name */
+const oneKid=p=>{if(!p||p.kind!=='boy'&&p.kind!=='girl')return p;const was=p.kind==='girl';p.oldKind=p.kind;/* kept only as old data, nothing reads it */p.kind='boy';p.hairstyle=p.hairstyle||(was?'pigtails':'short');p.bottom=p.bottom||(was?'skirt':'pants');if(was){p.lashes=p.lashes||'yes';p.shoes=p.shoes||'#e8485a'}return p};
+if(pal.kind==='girl'||pal.name)oneKid(pal);
 const keep=()=>{try{localStorage.setItem('kk-pal',JSON.stringify(pal))}catch(e){}};
 let voiceTurn=0,stopWait;
 const hush=()=>{voiceTurn++;if(stopWait)stopWait();try{player.onplaying=player.onended=player.onerror=null;player.pause()}catch(e){}};
@@ -1751,8 +1823,8 @@ addEventListener('pointerdown',()=>{try{audio()}catch(e){}if(!player.src){player
 function say(t){const c=document.getElementById('sub');if(c)c.textContent=t;cheer(t);if(/^(Good try|That is too much)/.test(t))sfx('oops');if(pal.sound)return speak(t);hush()}
 let run=0;
 // no helper until someone sets one up (a name is only saved by the setup form)
-const HELPERS=[['boy','Boy'],['girl','Girl'],['robot','Robot']];
-const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed'];
+const HELPERS=[['boy','Kid'],['robot','Robot']];
+const LOOK_KEYS=['faceshape','eyestyle','brows','nose','freckles','extra','outfit','bottom','coat','ears','mark','markc','eyes','colour','shirt','earshape','fluff','hairstyle','design','glasses','size','breed','lashes','shoes','hearing'];
 // breeds set several things at once; every one can still be changed afterwards
 const B=(coat,ears,earshape,mark='none',markc='#f4f1ea',more={})=>({coat,ears,earshape,mark,markc,size:'medium',fluff:'no',eyes:'#4a2f1c',...more});
 const BREEDS={
@@ -1768,6 +1840,9 @@ const CHOICES={
   brows:['Eyebrows',[['Soft','soft'],['Thick','thick'],['Arched','arched'],['Straight','flat']]],
   nose:['Nose',[['Button','button'],['Round','round'],['Long','long']]],
   freckles:['Freckles',[['No','no'],['Yes','yes']]],
+  lashes:['Eyelashes',[['No','no'],['Yes','yes']]],
+  hearing:['Hearing aid',[['None','none'],['Hearing aid','yes']]],
+  shoes:['Shoes',[['White','#e8e9ef'],['Red','#e8485a'],['Black','#26242e'],['Blue','#3f78d0'],['Pink','#f06595']]],
   extra:['Extras',[['None','none'],['Cap','cap'],['Beanie','beanie'],['Headphones','headphones'],['Headband','band'],['Bow','bow'],['Flower','flower'],['Earrings','earrings']]],
   bottom:['Bottoms',[['Skirt','skirt'],['Pants','pants'],['Shorts','shorts']]],
   outfit:['Outfit',[['T-shirt','tee'],['Overalls','overalls'],['Hoodie','hoodie'],['Team jersey','jersey'],['Jacket','jacket']]],
@@ -1780,7 +1855,7 @@ const OLDER=['hairstyle-fade','hairstyle-mohawk','hairstyle-curtains','outfit-ho
 const PREMIUM={'glasses-sun':15,'design-star':10,'design-heart':10,'design-rainbow':25,'design-gold':60};
 function tabsFor(k){
   const pet=k==='cat'||k==='dog';
-  return {...(pet?{Breed:['breed'],Colours:['coat','ears','markc','eyes'],Shape:['earshape','fluff','mark','size']}:k==='robot'?{Colours:['colour','eyes'],Shape:['size']}:{Colours:['skin','hair','eyes'],Hair:['hairstyle'],Face:['faceshape','eyestyle','brows','nose','freckles'],Extras:['extra','glasses'],Shape:['size']}),Clothes:k==='boy'||k==='girl'?['outfit','bottom','shirt','design']:['shirt','design','glasses'],Poses:['pose','mood']};
+  return {...(pet?{Breed:['breed'],Colours:['coat','ears','markc','eyes'],Shape:['earshape','fluff','mark','size']}:k==='robot'?{Colours:['colour','eyes'],Shape:['size']}:{Colours:['skin','hair','eyes'],Hair:['hairstyle'],Face:['faceshape','eyestyle','lashes','brows','nose','freckles'],Extras:['extra','glasses','hearing'],Shape:['size']}),Clothes:k==='boy'||k==='girl'?['outfit','bottom','shirt','design','shoes']:['shirt','design','glasses'],...(inCity()?{}:{Poses:['pose','mood']})};
 }
 let dressTab='',tryPose='stand',tryMood='happy';
 function setup(after){
@@ -1797,7 +1872,9 @@ function dress(after){
   const owned=(k,v)=>!PREMIUM[k+'-'+v]||purse.owned.includes('p-'+k+'-'+v);
   const chip=(label,on,fn,cls)=>{const c=document.createElement('button');c.type='button';c.textContent=label;c.className=cls||'word';c.setAttribute('aria-pressed',!!on);c.onclick=fn;return c};
   function draw(){
-    const o=full(pal);stage.innerHTML=figure(pal,'',tryPose,tryMood);paints.innerHTML='';bar.innerHTML='';
+    const o=full(pal);stage.innerHTML=figure(pal,'',inCity()?'stand':tryPose,tryMood);
+    if(inCity()&&(pal.kind==='boy'||pal.kind==='robot')){const me=recipeOf(o);stage.insertAdjacentHTML('beforeend',`<div class="onmap"><span>On the map</span>${['down','left','right','up'].map(v=>`<svg viewBox="0 0 48 72">${pix(spriteURL(me,v,0),72,24,70)}</svg>`).join('')}</div>`);
+      if(!window.KK3D){const here=run;load3d().then(ok=>{if(ok&&here===run&&stage.isConnected)draw()})}}paints.innerHTML='';bar.innerHTML='';
     Object.keys(tabs).forEach(t=>bar.append(chip(t,t===dressTab,()=>{dressTab=t;draw()},'tab')));
     tabs[dressTab].forEach(key=>{
       if(key==='markc'&&o.mark==='none')return;
@@ -1807,9 +1884,9 @@ function dress(after){
       if(key==='pose'||key==='mood'){line.innerHTML=`<b>${key==='pose'?'Try a pose':'Try a feeling'}</b>`;
         Object.entries(key==='pose'?POSES:MOODS).forEach(([v,n])=>line.append(chip(n,(key==='pose'?tryPose:tryMood)===v,()=>{if(key==='pose'){tryPose=v;tryMood=v==='sleep'?'sleepy':v==='cover'?'crying':'happy'}else tryMood=v;draw()})));return}
       if(CHOICES[key]){const [label,list]=CHOICES[key];line.innerHTML=`<b>${label}</b>`;if((pal.kind==='boy'||pal.kind==='girl')&&['hairstyle','faceshape','eyestyle','brows','nose','extra'].includes(key))line.classList.add('faces');
-        list.filter(([,v])=>gradeNow()>1||unlimited()||!OLDER.includes(key+'-'+v)||o[key]===v).filter(([,v])=>!(key==='bottom'&&v==='skirt'&&pal.kind==='boy')&&!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
+        list.filter(([,v])=>gradeNow()>1||unlimited()||!OLDER.includes(key+'-'+v)||o[key]===v).filter(([,v])=>!(key==='earshape'&&v==='floppy'&&pal.kind==='cat')&&!(key==='earshape'&&v==='tufted'&&pal.kind==='dog')).forEach(([n,v])=>{const have=owned(key,v),cost=PREMIUM[key+'-'+v];
           const pictured=(pal.kind==='boy'||pal.kind==='girl')&&['hairstyle','faceshape','eyestyle','brows','nose','extra'].includes(key);
-          const c=chip(have?n:`${n} · 🪙 ${cost}`,(o[key]||(key==='bottom'&&(pal.kind==='girl'?'skirt':'pants')))===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()},pictured?'breed':'');
+          const c=chip(have?n:`${n} · 🪙 ${cost}`,(o[key]||{bottom:'pants',lashes:'no',hearing:'none',shoes:'#e8e9ef'}[key])===v,()=>{if(!owned(key,v)){if(!unlimited())purse.coins-=cost;purse.owned.push('p-'+key+'-'+v);keepPurse()}pal[key]=v;draw()},pictured?'breed':'');
           if(pictured)c.innerHTML=`<svg viewBox="-4 -10 108 118" aria-hidden="true">${headArt({...pal,[key]:v})}</svg><span>${c.textContent}</span>`;c.disabled=!have&&!unlimited()&&purse.coins<cost;line.append(c)});
         if(key==='design'){const m=document.createElement('p');m.className='small';m.textContent=`You have ${unlimited()?'unlimited':purse.coins} coins. Earn more by getting things right.`;line.append(m)}return}
       const [label,list]=key==='mark'?['Markings',[['None','none'],['Eye patch','patch'],['Stripes','stripes'],['Spots','spots'],['Face stripe','blaze'],['Mask','mask'],['Calico','calico'],['Tuxedo','tuxedo'],['Saddle','saddle']]]:swatches[key];
@@ -3446,7 +3523,7 @@ const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
-  if(!bike&&inCity()&&pal.kind!=='cat'&&pal.kind!=='dog'){const me=full({...pal});return cityWalker(me.cast?CAST[me.cast]:cityMe(me),dir,phase)}
+  if(!bike&&inCity()&&pal.kind!=='cat'&&pal.kind!=='dog'){const me=full({...pal});return cityWalker(recipeOf(me),dir,phase)}
   const o=full({...pal}),skin=o.kind==='cat'||o.kind==='dog'?o.coat||o.colour||'#e0a878':o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair=o.hair||'#2b1d16',shirt=o.shirt||'#e64980',ink=OUT,side=dir[0]!==0;
   const line=(d,w,c)=>`<path d="${d}" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const dot_=(x,y,r_,c,w=2.5)=>`<circle cx="${x}" cy="${y}" r="${r_}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
@@ -3550,9 +3627,9 @@ function worldPage(){
   if(!admin)grid.forEach((r,y)=>{if(M.info[y].part!=='hall'&&r[9]!=='T'&&r[8]==='T')r[9]='T'}); /* the side lane is admin's alone */
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
   function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBSKDPH':'TBwSKDPH').includes(c)&&!/[1-8]/.test(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
-  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
+  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',npc:o.kind==='girl'?'long':'short',...o};const a=walker(d,ph,false);pal=keep;return a};
   const FACES=[[0,1],[-1,0],[0,-1],[1,0]];
-  const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({cast:g===8&&(t.i===4||t.i===12)?'kai':'',skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
+  const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({npc:['short','curly','bun','locs','ponytail','long'][t.i%6],cast:g===8&&(t.i===4||t.i===12)?'kai':'',skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
   const person=t=>`<g transform="translate(${t.at[0]*W} ${t.at[1]*W})" data-folk="${t.i}"><ellipse cx="32" cy="58" rx="17" ry="5" fill="#0003"/><g class="who">${folkArt(t)}</g>${beaten(t)?'':'<g transform="translate(52 6)"><circle r="11" fill="#fff" stroke="#1b1233" stroke-width="3"/><path d="M0-6v7M0 5v1" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/></g>'}</g>`;
   const stage=el(`<div class="world${g===8?' city':''}"><svg viewBox="0 0 ${VW*W} ${VH*W}" role="application" aria-label="Map. Use the arrow keys to walk." tabindex="0"><g class="tiles"></g><g class="folk"></g><g class="hero-on"><ellipse cx="32" cy="58" rx="18" ry="6" fill="#0003"/><g class="step"></g></g></svg>
     <span class="wplace" aria-live="polite"></span><div class="wtools">${beat>=1||admin?`<button type="button" data-bike aria-pressed="${!battler.walk}" aria-label="Bike ${battler.walk?'off':'on'}">${art('bike')}<small>${battler.walk?'Off':'On'}</small></button>`:''}<button type="button" data-bag aria-label="Open your bag">${art('treat')}<small>Bag</small></button><button type="button" data-save aria-label="Save your progress">${art('save')}<small>Save</small></button><button type="button" data-map aria-label="Open the world map">${art('map')}<small>Map</small></button></div>
@@ -4067,6 +4144,7 @@ function home(){
 }
 /* one helper per grade; graduates come to sit in the restaurant */
 let crew={};try{crew=JSON.parse(localStorage.getItem('kk-crew')||'{}')}catch(e){}
+Object.values(crew).forEach(oneKid);
 const looks=p=>Object.fromEntries(['kind','skin','hair','name',...LOOK_KEYS].map(k=>[k,p[k]]));
 const keepCrew=()=>{try{localStorage.setItem('kk-crew',JSON.stringify(crew))}catch(e){}};
 const gradeNow=()=>{try{return Math.max(1,Math.min(TOP,+localStorage.getItem('kk-grade')||1))}catch(e){return 1}};
