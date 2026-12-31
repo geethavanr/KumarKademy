@@ -4,10 +4,10 @@ from PIL import Image, ImageDraw
 OUT = pathlib.Path(__file__).parent
 # saturated night palette
 C = dict(ink='#170f28', pink='#e2529a', pinkL='#ff8cc3', pinkD='#a52f7c', pinkX='#6e2163',
-         skin='#8c5238', skinL='#ad6c49', skinD='#66341f', skinX='#46211a', white='#f6efe8', iris='#4a2414',
-         frame='#1d1b3a', frameL='#8d9be0', lip='#b4545c', hood='#359451', hoodL='#5cc46d', hoodD='#216a47', hoodX='#14463d',
+         skin='#924522', skinL='#b35c30', skinD='#6e3018', skinX='#491b0f', white='#f6efe8', iris='#4a2414',
+         frame='#1d1b3a', frameL='#8d9be0', lip='#b4545c', hood='#4c9d3a', hoodL='#74c24e', hoodD='#31742d', hoodX='#1b4a23',
          cream='#efe6cf', jean='#2f3763', jeanL='#4a5590', jeanD='#1f2345', shoe='#eeeaf6', shoeD='#a7a3c8',
-         rimP='#ff5fb8', rimB='#62c8ff', tie='#62c8ff')
+         rimP='#ff5fb8', rimB='#62c8ff', tie='#62c8ff', hair='#2e2444', hairL='#4a3d66', hairD='#201a32')
 def rgb(n): return tuple(int(C[n][i:i+2], 16) for i in (1,3,5)) + (255,)
 K = dict(o='ink', p='pink', P='pinkL', q='pinkD', s='skin', S='skinL', d='skinD', w='white', e='iris',
          g='frame', l='lip', G='hood', H='hoodL', D='hoodD', c='cream', j='jean', J='jeanL', k='jeanD', x='shoe', X='shoeD')
@@ -204,12 +204,12 @@ def portrait():
                     a_, b_ = im.getpixel((x,y)), rgb('lip'); im.putpixel((x,y), tuple((a_[i]*3+b_[i])//4 for i in range(3))+(255,))
     # hair on the head, parted in the middle, soft baby hairs at the edge
     hm = mask(lambda d: d.polygon([(29,52),(28,36),(32,26),(39,20),(48,18),(57,20),(64,26),(68,36),(67,52),(64,45),(63,38),(58,34),(52,34),(48,30),(44,34),(38,34),(33,38),(32,45)], 1))
-    layer(im, hm, 'pink', 'pinkD', 'pinkL', sd=(-6,-2), ld=(3,3))
-    d.line((48,19,48,30), fill=rgb('pinkX'))
+    layer(im, hm, 'hair', 'hairD', 'hairL', sd=(-6,-2), ld=(3,3))
+    d.line((48,19,48,30), fill=rgb('ink'))
     for pts in ([(46,21),(40,25),(33,33)], [(46,26),(41,30),(35,34)], [(50,21),(57,25),(63,33)], [(50,27),(55,31),(61,35)], [(44,20),(36,24),(31,32)]):
-        d.line(pts, fill=rgb('pinkL' if pts[1][0] < 48 else 'pinkD'))
+        d.line(pts, fill=rgb('hairL' if pts[1][0] < 48 else 'ink'))
     for pts in ([(34,37),(33,40),(35,42),(34,44)], [(62,37),(63,40),(61,42),(62,44)], [(41,34),(40,36),(41,37)], [(55,34),(56,36),(55,37)]):
-        d.line(pts, fill=rgb('pinkD'))
+        d.line(pts, fill=rgb('hairD'))
     for x in (34, 53):                                     # hair ties
         layer(im, mask(lambda d: d.polygon([(x,27),(x+3,23),(x+8,21),(x+9,24),(x+4,26),(x+2,29)] if x < 48 else [(x,21),(x+5,23),(x+9,27),(x+7,29),(x+5,26),(x,24)], 1)), 'tie')
     key = dict(o='ink', w='white', i='iris', k='ink', h='white', s='skinD', x='skinX', l='skinL', m='lip', t='white', b='skinX')
@@ -232,15 +232,5 @@ def portrait():
 
 # ---------------- the creator screen mock-up (HTML, then photographed) ----------------
 def build():
-    portrait().save(OUT/'portrait.png'); f = frames()
-    sheet = Image.new('RGBA', (96, 192))
-    for r, k in enumerate(('down','up','left','right')):
-        for c, im in enumerate(f[k]): sheet.paste(im, (c*32, r*48))
-    sheet.save(OUT/'sprite_sheet.png')
-    for k in f:
-        seq = [f[k][1], f[k][0], f[k][2], f[k][0]]
-        big = []
-        for im in seq:
-            bg = Image.new('RGBA', (32,48), (27,21,56,255)); bg.alpha_composite(im); big.append(bg.resize((128,192), Image.NEAREST).convert('RGB'))
-        big[0].save(OUT/f'walk_{k}.gif', save_all=True, append_images=big[1:], duration=170, loop=0)
+    portrait().save(OUT/'portrait.png')     # the walking sprites come from sprites.py
 if __name__ == '__main__': build()

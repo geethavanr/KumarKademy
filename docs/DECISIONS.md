@@ -90,3 +90,4 @@
 - Target: his preview sheet and prompt. Flat top-down tile map with grid movement in four directions (no isometric, no perspective city); DS-era pixel sprites, 3 frames by 4 directions; pixel bust portraits with teen proportions; Gen 5 style animated battles; rainy neon night, kid-safe. Original art only: no Pokémon labels, balls, or other company's assets.
 - Order, one approval at a time: (1) creator with one character, (2) walkable street with Kai and Rin, (3) a dialogue scene, (4) one maths substory stop. He approves the look at step 1 before other options are drawn.
 - Step 1 mock-up is in `art/grade8-2d/` (`make.py`, `creator.html`). The game does not use it yet.
+- 31 Dec, 5 p.m.: sprites should look like the ones in his preview picture: black hair with textured pink puffs, big black glasses, chunky hoodie, dark thick outline. Redrawn at 48x70 in `art/grade8-2d/sprites.py` (bigger than 32x48, to match the picture).
