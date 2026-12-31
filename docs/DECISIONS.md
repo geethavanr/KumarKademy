@@ -64,3 +64,8 @@
 - 30 Dec, later: story per grade with the legend shown sealed at the start and the villain holding the key; routes and cities are separate areas with checkpoints; houses are real buildings with a button to go in and funny "nobody's home" lines; trainers only see the way they face; Save button; Bag with treats and repel bought with winnings; grade 1-2 battle questions short and easy; water Kmons only in water.
 - Then built: Cozy Cafe (nap, one free snack per right answer, berries heal in battle) replaces the Kmon Centre; helper is boy, girl or robot with matching parents; home has mum and dad and decorating bought with coins, and a new journey starts inside it; a rival in every story; gym interiors; a faster foe strikes first.
 - Still to build: more rooms at home (kitchen), moving the shop into home, the rest of the hand-drawn Kmons.
+
+## 31 Dec: grade 8 look
+- Grade 8 is the Japan theme: night city, anime crime-drama mood, cel-shaded. Grades 1–7 stay as they are.
+- The grade 8 player wears a dark bomber jacket (trimmed in their chosen colour), school shirt and tie, and stands arms crossed. Tough poses are fine; no weapons or tattoos.
+- He may send finished character art from Gemini later.

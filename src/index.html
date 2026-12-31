@@ -689,8 +689,13 @@ function outfit_(o,tone,L){
     jacket:`<path d="M41 85h18l-3 37H44Z" fill="#f4f1ea" ${L}/><path d="M41 85l-6 10 9 3ZM59 85l6 10-9 3Z" fill="${tone(c,45)}" ${L}/>`,
     overalls:`<path d="M38 100h24l5 22H33Z" fill="#4a6fa5" ${L}/><path d="M39 101l-4-14M61 101l4-14" stroke="#4a6fa5" stroke-width="5"/><circle cx="41" cy="103" r="2.2" fill="#ffd43b"/><circle cx="59" cy="103" r="2.2" fill="#ffd43b"/>`}[o.outfit]||'';
 }
+/* grade 8 is the night-time Japan city: the player wears a bomber jacket over a school shirt and stands arms crossed */
+const inCity=()=>{try{return (arenaGrade||gradeNow())===8}catch(e){return false}};
+const BOMBER='#23263f';
+const bomber=(c,L)=>`<path d="M42 84h16l-2 36H44Z" fill="#f4f1ea" ${L}/><path d="M47 87h6l-2 5 3 17-4 5-4-5 3-17Z" fill="#b02a37" ${L}/><path d="M42 85l-3 35M58 85l3 35" stroke="${c}" stroke-width="3" fill="none"/><path d="M38 83q-5 4-2 10l9-7ZM62 83q5 4 2 10l-9-7Z" fill="${c}" ${L}/><path d="M31 114h11M58 114h11" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
 function personBody(o,pose,design,head,legs,arms){
-  const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
+  if(o.city&&pose==='stand')arms=['M33 95 26 110 61 104','M67 95 74 111 40 111'];
+  const skin=o.skin,trim=o.shirt,top=o.city?BOMBER:o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl&&!o.city?'skirt':'pants'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
   const tone=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
   const limb=(d,w,c)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const ends=d=>d.match(/-?[\d.]+/g).map(Number);
@@ -700,16 +705,17 @@ function personBody(o,pose,design,head,legs,arms){
       :limb(d,9,skin)+sock+(wear==='shorts'?limb(`M${x1} ${y1}L${x1+(x-x1)*.42} ${y1+(y-y1)*.42}`,12,jean):''))
       +`<g transform="translate(${x+m*2} ${y+3})"><path d="M-10 3q-1-10 9-10t12 8q1 6-3 6h-15q-3 0-3-4Z" transform="scale(${m} 1)" fill="${girl?'#e8485a':'#e8e9ef'}" ${L}/><path d="M-10 4h20q1 4-3 4h-14q-4 0-3-4Z" fill="#fff" ${L}/><path d="M${-3} -4l5 3M${-1} -6l5 3" stroke="${girl?'#fff':'#43608f'}" stroke-width="1.600" stroke-linecap="round"/></g>`};
   const arm=(d,cls)=>{const n=ends(d),[x1,y1,x2,y2]=n,[x,y]=n.slice(-2),ang=Math.atan2(y-n[n.length-3],x-n[n.length-4])*180/Math.PI-90;
-    const cut=`M${x1} ${y1}L${x1+(x2-x1)*(n.length>4?1:.52)} ${y1+(y2-y1)*(n.length>4?1:.52)}`;
+    const cut=o.city?d:`M${x1} ${y1}L${x1+(x2-x1)*(n.length>4?1:.52)} ${y1+(y2-y1)*(n.length>4?1:.52)}`; /* a jacket has long sleeves */
     return `<g class="${cls}">${limb(d,8.500,skin)}${limb(cut,11.500,top)}<g transform="translate(${x} ${y}) rotate(${ang.toFixed(0)})"><path d="M-5.500-2q-1 11 5.500 11t5.500-11q3-1 4 2.500t-2.500 4" fill="${skin}" ${L}/><path d="M-1.800 5v3.500M2 5v3.500" stroke="${INK}" stroke-width="1.200" stroke-linecap="round"/></g></g>`};
   const body=skirt?'M38 85Q50 80 62 85Q71 90 70 100L77 123Q50 133 23 123L30 100Q29 90 38 85Z':'M37 85Q50 80 63 85Q72 90 71 101L69 119Q50 125 31 119L29 101Q28 90 37 85Z';
   return `${leg(legs[0],0)}${leg(legs[1],1)}${skirt?'':`<path d="M33 110h34l1 12q-9 5-17-1h-2q-8 6-17 1Z" fill="${jean}" ${L}/>`}<path d="M43 76h14v11q-7 6-14 0Z" fill="${skin}" ${L}/>
     <path d="${body}" fill="${top}" ${L}/><path d="M63 87q9 4 7 14l${skirt?'6 21q-5 3-10 4':'-2 18q-4 2-8 2'}q4-22 0-41Z" fill="#000" opacity=".14"/><path d="M34 96q0-6 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
     ${skirt?`<path d="M27 111q23 9 46 0l2 6q-25 10-50 0Z" fill="${tone(top,45)}" ${L}/><path d="M37 120l-3 7M50 121v9M63 120l3 7" stroke="#000" stroke-width="1.600" stroke-linecap="round" opacity=".25"/>`:`<path d="M31 113q19 6 38 0v6q-19 6-38 0Z" fill="${tone(top,-30)}" ${L}/><path d="M50 118v7" stroke="${INK}" stroke-width="1.600"/><circle cx="50" cy="119" r="2.300" fill="#ffd43b" ${L}/>`}
-    ${outfit_(o,tone,L)}${design}${!o.outfit||o.outfit==='tee'?`<path d="M40 85q10 12 20 0l-4-2q-6 6-12 0Z" fill="#fff" ${L}/>`:''}
+    ${o.city?bomber(trim,L):outfit_(o,tone,L)+design}${!o.city&&(!o.outfit||o.outfit==='tee')?`<path d="M40 85q10 12 20 0l-4-2q-6 6-12 0Z" fill="#fff" ${L}/>`:''}
     ${pose==='cover'?head+arm(arms[0],'arm')+arm(arms[1],'arm two'):arm(arms[0],'arm')+arm(arms[1],'arm two')+head}`;
 }
 function figure(p,extra,pose,mood){
+  if(p===pal&&inCity())p={...p,city:1};
   const o=full({...pal,...p}),k=o.kind;pose=pose||'stand';mood=mood||(pose==='sleep'?'sleepy':pose==='cover'?'crying':'happy');
   const furry=k==='cat'||k==='dog',limb=furry?o.coat||o.colour:k==='robot'?o.colour:o.skin,edge=`stroke="${INK}" stroke-width="2.6"`,top=o.shirt;
   const torso=furry||k==='robot'?limb:top;

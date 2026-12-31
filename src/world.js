@@ -212,7 +212,8 @@ const SIGNS=['Type tip: Water beats Fire, Fire beats Leaf, Leaf beats Water.','A
 const placeName=(g,y,info)=>{const {area,part,n}=info[y];return part==='home'?'Hometown':part==='hall'?"Champion's Hall":part==='city'?`${BIOMES[area].name} City · Gym ${n+1}`:`Route ${n+1} · ${BIOMES[area].name}`};
 /* the walker: a little trainer seen from the front, back or side, with two steps; or on a bike, legs going round */
 function walker(dir,phase,bike){
-  const o=full({...pal}),skin=o.kind==='cat'||o.kind==='dog'?o.coat||o.colour||'#e0a878':o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair=o.hair||'#2b1d16',shirt=o.shirt||'#e64980',ink=OUT,side=dir[0]!==0;
+  const o=full({...pal}),skin=o.kind==='cat'||o.kind==='dog'?o.coat||o.colour||'#e0a878':o.kind==='robot'?o.colour||'#9fb4c8':o.skin,hair=o.hair||'#2b1d16',cool=!o.npc&&inCity(),shirt=cool?BOMBER:o.shirt||'#e64980',ink=OUT,side=dir[0]!==0,sleeve=cool?BOMBER:skin;
+  const collar=cool?`<path d="M27 23h10l-2 19h-6Z" fill="#f4f1ea"/><path d="M31 24h2l2 11-3 5-3-5Z" fill="#b02a37"/><path d="M27 23l2 20M37 23l-2 20" stroke="${o.shirt||'#e64980'}" stroke-width="2.5" fill="none"/>`:'';
   const line=(d,w,c)=>`<path d="${d}" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   const dot_=(x,y,r_,c,w=2.5)=>`<circle cx="${x}" cy="${y}" r="${r_}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
   const step=Math.sin(phase*Math.PI*2),bob=bike?0:-Math.abs(Math.cos(phase*Math.PI*2))*2.5;
@@ -226,14 +227,14 @@ function walker(dir,phase,bike){
     if(side){const f=dir[0],a=phase*Math.PI*2,pedal=k=>[32+Math.cos(a+k)*7,50+Math.sin(a+k)*7];
       const wheel=x=>`<circle cx="${x}" cy="50" r="12" fill="#fff" fill-opacity=".6" stroke="${ink}" stroke-width="4"/>`+[0,1,2].map(k=>{const b=a*1.5+k*Math.PI/3;return `<path d="M${x-Math.cos(b)*10} ${50-Math.sin(b)*10}L${x+Math.cos(b)*10} ${50+Math.sin(b)*10}" stroke="#868e96" stroke-width="1.5"/>`}).join('');
       const leg=(k,c)=>{const [px,py]=pedal(k),kx=(32-f*4+px)/2+f*9,ky=(36+py)/2-3;return line(`M${32-f*4} 36L${kx} ${ky}L${px} ${py}`,5,c)+line(`M${px-3} ${py}h6`,3,'#495057')};
-      return `<g transform="scale(${f} 1) ${f<0?'translate(-64 0)':''}"></g>`+leg(Math.PI,'#2b3553')+wheel(32-f*18)+wheel(32+f*18)+line(`M${32-f*18} 50L${32-f*6} 37L${32+f*10} 37L32 50L${32-f*6} 37M32 50L${32-f*18} 50M${32+f*18} 50L${32+f*9} 32h${f*6}`,3.5,'#e03131')+line(`M${32-f*10} 35h${f*9}`,4,'#343a40')+line(`M${32-f*4} 34Q${32} 22 ${32+f*3} 20`,12,shirt)+leg(0,'#3b4a63')+line(`M${32+f*1} 24L${32+f*14} 32`,4.5,skin)+head(32+f*5,8+Math.abs(step))}
+      return `<g transform="scale(${f} 1) ${f<0?'translate(-64 0)':''}"></g>`+leg(Math.PI,'#2b3553')+wheel(32-f*18)+wheel(32+f*18)+line(`M${32-f*18} 50L${32-f*6} 37L${32+f*10} 37L32 50L${32-f*6} 37M32 50L${32-f*18} 50M${32+f*18} 50L${32+f*9} 32h${f*6}`,3.5,'#e03131')+line(`M${32-f*10} 35h${f*9}`,4,'#343a40')+line(`M${32-f*4} 34Q${32} 22 ${32+f*3} 20`,12,shirt)+leg(0,'#3b4a63')+line(`M${32+f*1} 24L${32+f*14} 32`,4.5,sleeve)+head(32+f*5,8+Math.abs(step))}
     const up=dir[1]<0,l=Math.max(0,step)*7,r=Math.max(0,-step)*7,tyre=`<rect x="28" y="38" width="8" height="24" rx="4" fill="#495057" stroke="${ink}" stroke-width="2.5"/>`;
-    return tyre+line(`M25 36L22 ${54-l}`,6,'#3b4a63')+line(`M39 36L42 ${54-r}`,6,'#3b4a63')+line('M32 40V28',5,'#e03131')+`<path d="M22 24h20l2 16H20Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+line('M23 26L15 32',4.5,skin)+line('M41 26L49 32',4.5,skin)+line('M13 32h38',3,'#343a40')+head(32,13);
+    return tyre+line(`M25 36L22 ${54-l}`,6,'#3b4a63')+line(`M39 36L42 ${54-r}`,6,'#3b4a63')+line('M32 40V28',5,'#e03131')+`<path d="M22 24h20l2 16H20Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+line('M23 26L15 32',4.5,sleeve)+line('M41 26L49 32',4.5,sleeve)+line('M13 32h38',3,'#343a40')+head(32,13);
   }
   if(side){const f=dir[0],legs=line(`M32 40L${32-step*11} 56h${f*4}`,7,'#2b3553')+line(`M32 40L${32+step*11} 56h${f*4}`,7,'#3b4a63');
-    return `<g transform="translate(0 ${bob})">`+line(`M32 27L${32+step*10} 41`,4.5,skin)+legs+`<path d="M23 24Q32 20 41 24L40 43H24Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${32-f*14-4}" y="25" width="9" height="15" rx="4" fill="#f59f00" stroke="${ink}" stroke-width="2.5"/>`+line(`M32 27L${32-step*10} 41`,4.5,skin)+head(32,13)+'</g>'}
+    return `<g transform="translate(0 ${bob})">`+line(`M32 27L${32+step*10} 41`,4.5,sleeve)+legs+`<path d="M23 24Q32 20 41 24L40 43H24Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${32-f*14-4}" y="25" width="9" height="15" rx="4" fill="#f59f00" stroke="${ink}" stroke-width="2.5"/>`+line(`M32 27L${32-step*10} 41`,4.5,sleeve)+head(32,13)+'</g>'}
   const a=Math.max(0,step)*7,b=Math.max(0,-step)*7;
-  return `<g transform="translate(0 ${bob})">`+line(`M26 40V${56-a}`,7,'#3b4a63')+line(`M38 40V${56-b}`,7,'#3b4a63')+line(`M22 27L17 ${41-b+a*.3}`,4.5,skin)+line(`M42 27L47 ${41-a+b*.3}`,4.5,skin)+`<path d="M21 24Q32 20 43 24L42 43H22Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+(dir[1]<0?'<rect x="24" y="26" width="16" height="15" rx="5" fill="#f59f00" stroke="#1b1233" stroke-width="2.5"/>':'')+head(32,13)+'</g>';
+  return `<g transform="translate(0 ${bob})">`+line(`M26 40V${56-a}`,7,'#3b4a63')+line(`M38 40V${56-b}`,7,'#3b4a63')+line(`M22 27L17 ${41-b+a*.3}`,4.5,sleeve)+line(`M42 27L47 ${41-a+b*.3}`,4.5,sleeve)+`<path d="M21 24Q32 20 43 24L42 43H22Z" fill="${shirt}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`+(dir[1]>0?collar:'')+(dir[1]<0?'<rect x="24" y="26" width="16" height="15" rx="5" fill="#f59f00" stroke="#1b1233" stroke-width="2.5"/>':'')+head(32,13)+'</g>';
 }
 const chevron=a=>`<svg viewBox="-12 -12 24 24" width="30" height="30" aria-hidden="true"><path d="M-8 4L0-5L8 4" transform="rotate(${a})" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const bag=()=>battler.bag||(battler.bag={treat:5,repel:0});
@@ -315,7 +316,7 @@ function worldPage(){
   if(!admin)grid.forEach((r,y)=>{if(M.info[y].part!=='hall'&&r[9]!=='T'&&r[8]==='T')r[9]='T'}); /* the side lane is admin's alone */
   const gateOpen=y=>admin||beat>=M.info[y].n+1;
   function open_(x,y){const c=grid[y]&&grid[y][x];if(!c)return false;if(c==='G')return gateOpen(y);return !(swim?'TBSKDPH':'TBwSKDPH').includes(c)&&!/[1-8]/.test(c)&&!folk.some(t=>{const p=t.now||t.at;return p[0]===x&&p[1]===y})}
-  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',...o};const a=walker(d,ph,false);pal=keep;return a};
+  const looks=(o,d,ph)=>{const keep=pal;pal={...keep,kind:'boy',npc:1,...o};const a=walker(d,ph,false);pal=keep;return a};
   const FACES=[[0,1],[-1,0],[0,-1],[1,0]];
   const folkArt=(t,d=FACES[t.turn],ph=.25)=>looks({skin:['#c98b62','#8d5a3b','#f1c9a5'][t.i%3],hair:t.hair,shirt:t.shirt},d,ph);
   const person=t=>`<g transform="translate(${t.at[0]*W} ${t.at[1]*W})" data-folk="${t.i}"><ellipse cx="32" cy="58" rx="17" ry="5" fill="#0003"/><g class="who">${folkArt(t)}</g>${beaten(t)?'':'<g transform="translate(52 6)"><circle r="11" fill="#fff" stroke="#1b1233" stroke-width="3"/><path d="M0-6v7M0 5v1" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/></g>'}</g>`;
