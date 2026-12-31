@@ -94,3 +94,5 @@
 - 31 Dec, 5:07 p.m.: overworld sprites are Gen 5 DS type, about 32x40, big head and short body, not tall adults. Kai: spiky silver hair, purple suit jacket. Rin: dark messy updo, white top, open dark jacket. Both now cut from the sheet he sent (`cut.py`). The player sprite still needs to be redone at this size to match.
 - 31 Dec, 5:17 p.m.: story only for now, no building. The revised story is in `GRADE8_STORY.md`. A first try at the neon street is parked on branch `parked-neon-street`, not reviewed and not published.
 - 31 Dec: Ledger Ring armbands are teal with a small gold ring (the white and black one looked like a wartime uniform). Recolour `ledger-ring-sheet.webp` when cutting; do not regenerate it.
+- 31 Dec: when cutting, the street musician's scarf becomes dark red (the mustard scarf is Pip's alone) and the jogger's tracksuit becomes purple.
+- 31 Dec: after the creatures, talk about cutting the sheets and making the first street walkable, before drawing more.
