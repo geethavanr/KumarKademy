@@ -49,7 +49,7 @@ redraw them; draw only the new characters listed.
   of old keys. Dignified and watchful; looks mysterious but is good.
 
 ## Group 4: people around town
-- **Ledger Ring clerks** (two or three variants): grey coats, armbands,
+- **Ledger Ring clerks** (two or three variants): grey coats, teal armbands with a small gold ring,
   clipboards, and every one carries a silver pen. Fussy, not scary.
 - **Student:** school uniform, backpack.
 - **Delivery rider:** helmet, insulated bag.

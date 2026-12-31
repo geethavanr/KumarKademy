@@ -121,7 +121,7 @@ no crime-as-glamour. The villain makes restitution at the end.
 | **Mum and Dad** | Home base. Worried, proud, packing snacks | Apron; work uniform |
 | **The Muddler** | Blamed at first, becomes your helper. Real name: **Pip** (learned in Act 1; the city using his name at the end IS the apology) | Small, messy, oversized scarf |
 | **Silas Vane** | Villain. Kind and helpful until the end. A perfectionist: one public mistake as a young clerk, never forgiven himself | Neat grey suit, round glasses, silver pen |
-| **The Ledger Ring** | Silas's clerks. They think they are "fixing mistakes". ALL of them carry silver pens — it's their uniform | Matching grey coats, armbands, clipboards, silver pens |
+| **The Ledger Ring** | Silas's clerks. They think they are "fixing mistakes". ALL of them carry silver pens — it's their uniform | Matching grey coats, teal armbands with a small gold ring, clipboards, silver pens |
 
 ## Gyms (clue after each badge)
 | # | Leader | Place | Maths | Clue | Look |
