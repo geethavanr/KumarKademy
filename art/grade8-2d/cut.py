@@ -12,7 +12,7 @@ COLS = [(395,565),(625,785),(850,1010)]
 def cell(r, c):
     """one figure, full size, with the background made clear (only what touches the edge, so dark clothes survive)"""
     y0, y1 = int((ROWS[r][0]-3)*K), int((ROWS[r][1]+3)*K); x0, x1 = int(COLS[c][0]*K), int(COLS[c][1]*K)
-    a = src[y0:y1, x0:x1]; near = np.abs(a-BG).sum(2) < 30; h, w = near.shape
+    a = src[y0:y1, x0:x1]; near = np.abs(a-BG).sum(2) < 17; h, w = near.shape
     out = np.zeros((h,w), bool); q = deque((y,x) for y in range(h) for x in range(w) if (y in (0,h-1) or x in (0,w-1)) and near[y,x])
     for y,x in q: out[y,x] = True
     while q:
