@@ -10,4 +10,4 @@
 
 The characters, sprites, Kmons and music are made for KumarKademy in code. No Nintendo or other game art is used.
 
-Kai and Rin's walking sprites (`art/grade8-2d/`) are cut from a sheet Geethavan made with an AI image tool; that tool's terms apply.
+The Grade 8 character and creature sprites (`art/grade8-2d/`) are cut from sheets Geethavan made with an AI image tool; that tool's terms apply.

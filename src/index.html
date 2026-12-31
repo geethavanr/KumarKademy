@@ -285,6 +285,11 @@ select.skill{max-width:100%;min-width:0;width:100%}label:has(>select.skill){disp
 .cutframe{position:relative;width:min(100%,calc((100vh - 110px)*.8),520px);aspect-ratio:4/5;overflow:hidden}.cutframe svg,.cutframe img{width:100%;height:100%;display:block;object-fit:cover}
 .cutframe p{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,#000c);margin:0;text-align:center;color:#fff;font:700 clamp(16px,4.4vw,22px)/1.35 ui-monospace,Menlo,monospace;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
 .cut .row{justify-content:center}
+.street{display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;touch-action:manipulation}.st-frame{position:relative;max-width:100%;border:3px solid #cfc8ff;border-radius:6px;box-sizing:content-box;background:#171233;overflow:hidden}.st-frame canvas{display:block;image-rendering:pixelated}
+.st-box{position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;left:6px;right:6px;bottom:6px;min-height:84px;text-align:left;background:#14102c;color:#fff;border:3px double #cfc8ff;border-radius:6px;padding:20px 26px 10px 12px;font:700 16px/1.35 ui-monospace,monospace;cursor:pointer}.st-box[hidden]{display:none}.st-box b{position:absolute;left:8px;top:-12px;background:#14102c;border:2px solid #ff5fb8;border-radius:4px;padding:0 10px}.st-box span{display:block}.st-box i{position:absolute;right:10px;bottom:6px;font-style:normal}
+.st-goal{margin:0;font-weight:800;text-align:center}.st-keys{display:none;margin:0;font-size:.9rem}@media (hover:hover) and (pointer:fine){.st-keys{display:block}}.st-pad{display:flex;gap:28px;align-items:center;justify-content:center;width:100%}.st-cross{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,48px);gap:4px}.st-pad button{font:800 20px var(--body,inherit);border:2px solid currentColor;border-radius:12px;background:transparent;color:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.st-cross [data-d=up]{grid-area:1/2}.st-cross [data-d=left]{grid-area:2/1}.st-cross [data-d=right]{grid-area:2/3}.st-cross [data-d=down]{grid-area:3/2}.st-talk{width:80px;height:80px;border-radius:50%!important}
+.st-pad [data-d] svg{display:block;margin:auto}.st-pad [data-d=left] svg{transform:rotate(-90deg)}.st-pad [data-d=right] svg{transform:rotate(90deg)}.st-pad [data-d=down] svg{transform:rotate(180deg)}
 .onmap{display:flex;gap:4px;align-items:flex-end;justify-content:center;flex-wrap:wrap}.onmap span{width:100%;font-weight:800;text-align:center}.onmap svg{width:48px!important;height:72px!important;flex:none}
 </style>
 <div class="wrap">
@@ -698,6 +703,7 @@ function outfit_(o,tone,L){
     overalls:`<path d="M38 100h24l5 22H33Z" fill="#4a6fa5" ${L}/><path d="M39 101l-4-14M61 101l4-14" stroke="#4a6fa5" stroke-width="5"/><circle cx="41" cy="103" r="2.2" fill="#ffd43b"/><circle cx="59" cy="103" r="2.2" fill="#ffd43b"/>`}[o.outfit]||'';
 }
 __CITY__
+__STREET__
 function personBody(o,pose,design,head,legs,arms){
   const skin=o.skin,top=o.shirt,girl=o.kind==='girl',jean='#43608f',wear=o.bottom||(girl?'skirt':'pants'),shoe=o.shoes||(girl?'#e8485a':'#e8e9ef'),skirt=wear==='skirt',L=`stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"`;
   const tone=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?shade(c,d):c;
@@ -3240,6 +3246,8 @@ function render(){
     kstrips();
   }else if(h==='howto'){
     howtoPage();
+  }else if(h==='street'){
+    if(gradeNow()===8||arenaGrade===8||isAdmin())streetPage();else location.hash='world';
   }else if(h==='world'){
     worldPage();
   }else if(h==='kteam'){

@@ -98,3 +98,4 @@
 - 31 Dec: after the creatures, talk about cutting the sheets and making the first street walkable, before drawing more.
 - 31 Dec: Theorema approved for cutting. Fix the middle tally on its shell (7 strokes; a tally group is 4 plus the slash) and keep the breathing movement to 1-2 pixels.
 - 31 Dec: every character in the Grade 8 story is drawn. When cutting, give Axiomos the left half of the seal and Paradrax the right half (both were drawn wearing a whole one), and add the slight breathing movement.
+- 31 Dec, evening: sprites cut and the first neon street built (walking and talking). The player is the green-hoodie Fixer as a stand-in until the character maker draws in this style. Not published; waiting for Geethavan to see it.
