@@ -79,3 +79,8 @@
 - Music: research free/open sources first; route, home, hometown and house loops. (Our own victory loop is in.)
 - Gyms/Elite Four by subject (30 Dec, 16:05): before the champion, four elites, each after a few trainers: 1 Math (all math units), 2 English (sounds, rhymes, then a whole story to read and answer), 3 Social Studies, 4 Science.
 - Starters: final form designed first, then work back; rich shapes, not circles with eyes; storybook style inspired by Studio Ghibli (original designs only).
+
+## Grade 8 (31 Dec)
+- Pixel tiles and buildings for the grade 8 map (only the people are pixel art so far).
+- 64x64 pixel battle sprites for Kai, Rin and the player.
+- More 3D cutscenes (more gyms, clue reveals), movement in shots, rounder hair and hands.

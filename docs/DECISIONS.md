@@ -70,3 +70,4 @@
 - (replaced the same day, see below) The grade 8 player wears a dark bomber jacket (trimmed in their chosen colour), school shirt and tie, and stands arms crossed. Tough poses are fine; no weapons or tattoos.
 - He may send finished character art from Gemini later.
 - Grade 8 is a full redesign, not an outfit: its own taller characters (`src/city.js`), rival Kai, gym 1 leader Rin, a night city map, and drama-style cutscenes (wide shot, two-shot, close-ups, subtitles) modelled on the filming of a clip he shared. No models, lines or logos copied: the clip showed no licence. No cigarettes (kids' game).
+- Later the same day: grade 8 cutscenes are real low-poly 3D, early-2000s console style (`src/stage3d.js`, three.js in `vendor/`), built in the browser from the player's choices, only for cutscenes. No Kmons in 3D. Walking about is 2D handheld-era pixel sprites (`cityWalker` in `src/city.js`). The people and street are our own shapes.

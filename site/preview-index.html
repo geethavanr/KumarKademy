@@ -282,7 +282,7 @@ select.skill{max-width:100%;min-width:0;width:100%}label:has(>select.skill){disp
 .world.city .tiles{filter:brightness(.5) saturate(1.25) hue-rotate(18deg)}.world.city{background:#14102a}
 .world.city svg[role=application]{box-shadow:inset 0 0 60px #3fd0ff}.world.city:after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;border-radius:inherit;background:radial-gradient(60% 45% at 12% 8%,#ff4fa355,transparent 70%),radial-gradient(55% 45% at 90% 85%,#3fd0ff4d,transparent 70%)}
 .cut{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
-.cutframe{position:relative;width:min(100%,calc((100vh - 110px)*.8),520px);aspect-ratio:4/5;overflow:hidden}.cutframe svg{width:100%;height:100%;display:block}
+.cutframe{position:relative;width:min(100%,calc((100vh - 110px)*.8),520px);aspect-ratio:4/5;overflow:hidden}.cutframe svg,.cutframe img{width:100%;height:100%;display:block;object-fit:cover}
 .cutframe p{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,#000c);margin:0;text-align:center;color:#fff;font:700 clamp(16px,4.4vw,22px)/1.35 ui-monospace,Menlo,monospace;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
 .cut .row{justify-content:center}
 </style>
@@ -765,21 +765,6 @@ function cityFigure(c,pose,mood,extra){
   if(lying)art=`<g transform="rotate(-90 54 65)">${art}</g>`;else art=`<ellipse cx="51" cy="139" rx="30" ry="5" fill="${NEONB}" opacity=".28"/><ellipse cx="50" cy="138" rx="22" ry="4" fill="#000" opacity=".35"/>`+art;
   return `<svg class="figure city" viewBox="${lying?'-27 5 162 120':'-4 -14 116 158'}" aria-hidden="true">${art}</svg>`;
 }
-/* on the map: the same people small, slim and tall, seen from the front, back or side */
-function cityWalker(c,dir,phase){
-  const side=dir[0],back=dir[1]<0,a=phase*Math.PI*2,step=Math.sin(a),bob=-Math.abs(Math.cos(a))*1.6;
-  const l=(d,col,w)=>`<path d="${d}" fill="none" stroke="${CINK}" stroke-width="${w+2.6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const p=(d,col)=>`<path d="${d}" fill="${col}" stroke="${CINK}" stroke-width="2" stroke-linejoin="round"/>`;
-  const legs=side?l(`M32 37L${32-step*10} 56h${side*4}`,c.bottom==='denim'?c.skin:c.bottom,5.500)+l(`M32 37L${32+step*10} 56h${side*4}`,c.bottom==='denim'?c.skin:c.bottom,5.500)
-    :l(`M28.500 37V${56-Math.max(0,step)*6}`,c.bottom==='denim'?c.skin:c.bottom,5.500)+l(`M35.500 37V${56-Math.max(0,-step)*6}`,c.bottom==='denim'?c.skin:c.bottom,5.500);
-  const armz=side?l(`M32 20L${32+step*9} 37`,c.coat,4.500):l(`M24 20L20 ${36+step*2}`,c.coat,4.500)+l(`M40 20L44 ${36-step*2}`,c.coat,4.500);
-  const torso=p(side?'M27 17Q32 14 37 17L36 38H28Z':'M23 17Q32 13 41 17L37 39H27Z',c.coat)+(!side&&!back?`<path d="M29 17h6l-1 18h-4Z" fill="${c.top}"/><path d="M30 23h4v5h-4Z" fill="${c.print||c.top}"/>`:'')
-    +(c.bottom==='denim'?p('M27 35h10l3 9H24Z','#5d83bd'):'')+(c.fur?`<path d="M24 17q8 6 16 0" fill="none" stroke="${c.trim?c.trim:'#fffdf8'}" stroke-width="4.500" stroke-linecap="round"/>`:'')+`<path d="M24 19L27 36" fill="none" stroke="${NEONP}" stroke-width="1.4"/>`;
-  const long=c.cut==='long',hair=long?p(back?'M23 6Q24 -5 32 -5T41 6L42 30H22Z':side?`M${32-side*9} 2Q${32} -7 ${32+side*8} 1L${32-side*2} 4L${32-side*4} 28H${32-side*11}Z`:'M23 6Q23 -5 32 -5T41 6L42 28L38 27L38 3Q33 4 31 0Q29 5 26 5L26 27L22 28Z',c.hair)
-    :p(back?'M23 8L21 0L26 0L26 -6L31 -3L35 -8L37 -2L43 -3L41 4L41 8Q32 16 23 8Z':'M23 5L21 -1L26 -1L26 -7L31 -4L35 -9L37 -3L43 -4L40 3L41 7L37 1L34 4L32 0L29 4L27 1L24 7Z',c.hair);
-  const face=`<ellipse cx="32" cy="6" rx="8.500" ry="9.500" fill="${c.skin}" stroke="${CINK}" stroke-width="2"/>`+(back?'':side?`<path d="M${32+side*3} 5.500h${side*3}" stroke="${CINK}" stroke-width="2" stroke-linecap="round"/>`:`<path d="M27 6h3.500M33.500 6h3.500" stroke="${CINK}" stroke-width="2" stroke-linecap="round"/><path d="M30 11q2 1 4 0" stroke="${CINK}" stroke-width="1.200" fill="none"/>`);
-  return `<g transform="translate(0 ${bob})">${long&&!back&&!side?hair:''}${legs}${torso}${armz}${face}${long&&!back&&!side?`<path d="M23.500 4Q25 -5 32 -5T40.500 4Q34 3 31 -1Q29 3 23.500 4Z" fill="${c.hair}" stroke="${CINK}" stroke-width="1.600"/>`:hair}${c.shades?`<path d="M25 -1h6v3h-6ZM33 -1h6v3h-6Z" fill="#15121f"/>`:''}</g>`;
-}
 /* ---- grade 8 cutscenes, filmed like an anime drama: a wide shot of the street, two-shots, close-ups that cut to whoever is talking, and subtitles ---- */
 const SCENES={
   open:[['wide','','Summit City. 11:58 at night.'],['two','kai','So you’re the Fixer they sent. You’re… shorter than I pictured.'],['me','me','And you’re standing in front of the only shop still open.'],['kai','kai','Number Energy is vanishing from the city’s books. Always after midnight.'],['rin','rin','He means he lost count and wants someone to blame.'],['kai','kai','I did not lose count!'],['me','me','Then show me the numbers. Numbers don’t lie.'],['two','rin','Gym 1 is mine. Beat me and I’ll tell you what I saw.']],
@@ -795,31 +780,72 @@ function cityStreet(){
     ${sign(16,70,34,160,'#1864ab','すうがく')}${sign(352,50,34,130,'#c2255c','ゲーム')}${machine(4,'#c92a2a')}${machine(338,'#1c5aa8')}
     <rect y="382" width="400" height="118" fill="#171433"/>${[[20,'#1c7ed6'],[60,'#ff4fa3'],[110,'#fff3d6'],[180,'#fff3d6'],[260,'#fff3d6'],[330,'#3fd0ff'],[368,'#ff4fa3']].map(([x,c],i)=>`<rect x="${x}" y="386" width="${i>1&&i<5?34:14}" height="${70+i*9%40}" fill="${c}" opacity=".17"/>`).join('')}<path d="M10 420h70M150 450h120M300 410h60" stroke="#fff" stroke-width="1.5" opacity=".18"/>`;
 }
+/* the 3D stage is fetched and set up only when grade 8 needs it, from whatever the player chose to look like */
+let stage3d=null;
+function load3d(){
+  if(stage3d)return stage3d;
+  const get=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+  return stage3d=get('three.min.js').then(()=>get('stage3d.js')).then(()=>true).catch(()=>{stage3d=null;return false});
+}
+const cast3d=()=>{const me=cityMe(full({...pal}));return {me:{...me,pose:'cross'},rin:{...CAST.rin,pose:'lolly'},kai:{...CAST.kai,pose:'hips'}}};
+const film=()=>{try{return window.KK3D?KK3D(cast3d()):null}catch(e){return null}};
 function cutscene(key,done){
   const shots=SCENES[key];if(!shots){done();return}
   document.querySelectorAll('.cut').forEach(x=>x.remove());
   const box=document.createElement('div');box.className='cut';box.setAttribute('role','dialog');box.setAttribute('aria-label','Story scene');
-  box.innerHTML=`<div class="cutframe"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><p aria-live="polite"></p></div><div class="row"><button type="button" class="solid">Next ▶</button><button type="button">Skip</button></div>`;
+  box.innerHTML=`<div class="cutframe"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img alt="" hidden><p aria-live="polite"></p></div><div class="row"><button type="button" class="solid">Next ▶</button><button type="button">Skip</button></div>`;
   document.body.append(box);
+  const img=box.querySelector('img');let shot=null,closed=false;
   const svg=box.querySelector('svg'),line=box.querySelector('p'),next=box.querySelector('.solid');let i=-1,talk=0;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const person=(k,x,mood,flip)=>{const f=figure(k==='me'?{}:{cast:k},'','stand',mood).replace('<svg ',`<svg x="${x}" y="150" width="220" height="300" overflow="visible" `);return flip?`<g transform="translate(${2*(x+110)} 0) scale(-1 1)">${f}</g>`:f};
-  const end=()=>{clearInterval(talk);box.remove();removeEventListener('hashchange',gone)},gone=()=>end();addEventListener('hashchange',gone);
+  const end=()=>{closed=true;clearInterval(talk);box.remove();removeEventListener('hashchange',gone)},gone=()=>end();addEventListener('hashchange',gone);
   const show=()=>{
     const [cam,who,text]=shots[++i],other=who==='rin'||cam==='rin'?'rin':'kai',close=cam!=='wide'&&cam!=='two';
     const mood=k=>k==='rin'?'angry':'happy';
     /* me on the left, whoever I am talking to on the right */
     const draw=m=>{svg.innerHTML=`<g style="${close?'filter:blur(3.5px)':''}">${cityStreet()}</g>${person('me',-8,who==='me'?m:mood('me'))}${person(other,188,who===other?m:mood(other))}`};
-    draw(who?mood(who):'happy');
-    const x=cam==='me'?102:290;svg.setAttribute('viewBox',close?`${x-66} 146 132 165`:cam==='two'?'24 118 352 440':'0 0 400 500');
-    if(!still&&svg.animate)svg.animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:900,easing:'ease-out'});
+    const paintShot=open=>{if(shot){img.src=shot(cam==='wide'||cam==='two'?cam:cam==='me'?'me':'them',who,other,open);img.hidden=false;svg.style.display='none'}else draw(open?'excited':who?mood(who):'happy')};
+    paintShot(false);
+    const x=cam==='me'?102:290;if(!shot)svg.setAttribute('viewBox',close?`${x-66} 146 132 165`:cam==='two'?'24 118 352 440':'0 0 400 500');
+    if(!still&&img.animate)(shot?img:svg).animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:900,easing:'ease-out'});
     line.textContent=(who?WHO[who]()+': ':'')+text;
-    clearInterval(talk);let n=0;if(who&&!still)talk=setInterval(()=>{n++;draw(n%2?'excited':mood(who));if(n>9){clearInterval(talk);draw(mood(who))}},170);
+    clearInterval(talk);let n=0;if(who&&!still)talk=setInterval(()=>{n++;paintShot(!!(n%2));if(n>9){clearInterval(talk);paintShot(false)}},170);
     next.textContent=i===shots.length-1?'Done ✓':'Next ▶';next.focus();
   };
   next.onclick=()=>{if(i<shots.length-1)show();else{end();done()}};
   box.querySelector('button:not(.solid)').onclick=()=>{end();done()};
-  show();
+  line.textContent='Setting the stage…';next.disabled=true;
+  load3d().then(()=>{if(closed)return;shot=film();try{shot&&shot('wide','','kai',false)}catch(e){shot=null}next.disabled=false;show()});
+}
+/* ---- walking about in grade 8: handheld-era pixel sprites, 16 by 24, three steps in each direction ----
+   K outline, S skin, z skin in shade, H hair, h hair shine, J coat, j coat in shade, C collar, T top, M print, P legs, B boots, E eye */
+const PIX={
+  down:{spiky:['......K..K......','...K.KHK.HK.K...','...KHKHHKHHKHK..','..KHHHHHHHHHHHK.','...KHhhHHHHHHK..','..KHHhHHHHHHHHK.','..KHHKHHKHHKHHK.','...KHSSKSSKSHK..','...KSSESSSSESK..','...KSSESSSSESK..','....KSSSzzSSK...','.....KSSSSSK....'],
+        long:['................','................','.....KKKKKK.....','....KHHHHHHK....','...KHhhHHHHHK...','..KHHhHHHHHHHK..','..KHHHKHHHHHHK..','..KHHSSKKHSSHK..','..KHSSESSSSESK..','..KHSSESSSSESK..','..KHHSSSzzSSHK..','..KHHKSSSSSKHK..']},
+  up:{spiky:['......K..K......','...K.KHK.HK.K...','...KHKHHKHHKHK..','..KHHHHHHHHHHHK.','...KHhhHHHHHHK..','..KHHhHHHHHHHHK.','..KHHHHHHHHHHHK.','...KHHHHHHHHHK..','...KHHHHHHHHHK..','...KSHHHHHHHSK..','....KHHHHHHHK...','.....KSSSSSK....'],
+      long:['................','................','.....KKKKKK.....','....KHHHHHHK....','...KHhhHHHHHK...','..KHHhHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..','..KHHHHHHHHHHK..']},
+  side:{spiky:['.......KK.K.....','....K.KHHKHK....','...KHKHHHHHHKK..','..KHHHHHHHHHHHK.','...KHHhhHHHHHHK.','..KKHHHHHHHHHK..','.....KHHKHHHHHK.','....KSSSKHHHHHK.','....KESSSSHHHK..','....KESSSzSHHK..','.....KSSSSSKHK..','......KSSSSK....'],
+        long:['................','................','......KKKKK.....','....KKHHHHHK....','...KHHhhHHHHK...','...KHHhHHHHHHK..','...KHHHKHHHHHK..','...KSSSKHHHHHK..','...KESSSSHHHHK..','...KESSSzSHHHK..','....KSSSSKHHHK..','.....KSSSKHHHK..']}};
+const BODY={
+  down:['...KCCKTTKCCK...','..KJJCTTTTCJJK..','.KJJKJTMMTJKJJK.','.KJjKJTTTTJKjJK.','.KSSKJjTTjJKSSK.','..KK.KJJJJK.KK..','.....KPPPPK.....'],
+  up:['...KCCCCCCCCK...','..KJJJCCCCJJJK..','.KJJKJJJJJJKJJK.','.KJjKJJJJJJKjJK.','.KSSKJjJJjJKSSK.','..KK.KJJJJK.KK..','.....KPPPPK.....'],
+  side:['.....KCCCCK.....','.....KTJJJJK....','.....KTJjJJK....','.....KTJjJJK....','.....KTJSSJK....','.....KJJSSK.....','.....KPPPPK.....']};
+const LEGS={
+  down:[['.....KPPPPK.....','.....KPKKPK.....','.....KPKKPK.....','....KBBK.KBBK...','....KKKK.KKKK...'],['.....KPPPPK.....','.....KPKKBBK....','.....KPKKKKK....','....KBBK........','....KKKK........'],['.....KPPPPK.....','....KBBKKPK.....','....KKKKKPK.....','........KBBK....','........KKKK....']],
+  side:[['......KPPK......','......KPPK......','......KPPK......','....KBBBPK......','....KKKKKK......'],['.....KPPPPK.....','....KPPKKPPK....','...KPPK..KPPK...','.KBBBK....KBBK..','.KKKKK....KKKK..'],['......KPPPK.....','.....KPPPPK.....','....KPPKKPPK....','..KBBBK..KBBK...','..KKKKK..KKKK...']]};
+const sprites={};
+function cityWalker(c,dir,phase){
+  const view=dir[0]?'side':dir[1]<0?'up':'down',step=Math.sin(phase*Math.PI*2),frame=Math.abs(step)<.5?0:step>0?1:2,flip=dir[0]>0;
+  const key=[JSON.stringify(c),view,frame,flip].join();if(sprites[key])return sprites[key];
+  const tone=(col,d)=>/^#[0-9a-f]{6}$/i.test(col)?shade(col,d):col;
+  const ink={K:'#14101f',S:c.skin,z:tone(c.skin,-35),H:c.hair,h:tone(c.hair,55),J:c.coat,j:tone(c.coat,-30),C:c.trim?tone(c.trim,25):'#fffdf8',T:c.top,M:c.print||c.top,P:c.bottom==='denim'?'#4d719f':c.bottom,B:c.boots,E:'#14101f'};
+  if(c.hair==='#d9dde8')ink.K='#232036';
+  const rows=[...PIX[view][c.cut==='long'?'long':'spiky'],...BODY[view],...LEGS[view==='side'?'side':'down'][frame]];
+  if(c.bottom==='denim')for(let y=21;y<23;y++)rows[y]=rows[y].replace(/P/g,'S'); /* a skirt, bare legs below */
+  let s='';rows.forEach((row,y)=>{for(let x=0;x<16;){const ch=row[x];let n=1;while(row[x+n]===ch)n++;if(ink[ch])s+=`<rect x="${x}" y="${y}" width="${n}.04" height="1.04" fill="${ink[ch]}"/>`;x+=n}});
+  if(c.shades&&view!=='up')s+=`<rect x="${view==='side'?4:4}" y="5" width="${view==='side'?3:3}" height="1" fill="#6b32a8"/>${view==='down'?'<rect x="9" y="5" width="3" height="1" fill="#6b32a8"/>':''}`;
+  return sprites[key]=`<g shape-rendering="crispEdges" transform="translate(${flip?52:12} ${frame?-1:0}) scale(${flip?-2.5:2.5} 2.5)">${s}</g>`;
 }
 
 function personBody(o,pose,design,head,legs,arms){
@@ -3451,7 +3477,7 @@ let worldAt={},walkHeld=null,fromMap=false,calmSteps=0;const fled=new Set();
 function worldPage(){
   if(!battler.partner){location.hash='battle';return}
   const g=arenaGrade&&ladderOpen(arenaGrade)?arenaGrade:gradeNow(),beat=battler.beat[g]||0,W=64,R=REGION[g],VW=7,VH=7,admin=isAdmin();
-  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');
+  const [land]=REGIONS[g];el(`<h1>${land}</h1>`);kmonNav('world');if(g===8)load3d();
   /* a new region brings new starters */
   if(!admin&&!R.starters.some(id=>team().includes(id))){
     el(`<section class="card story"><p>${storyNow(g,0)}</p></section>`);el('<h2>Choose your starter for this region</h2>');
