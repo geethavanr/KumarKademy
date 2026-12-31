@@ -30,8 +30,8 @@ no crime-as-glamour. The villain makes restitution at the end.
 3. **The last page** (gyms 7–8, Elite Four, Champion, shrine). The Champion
    is cleared. Silas uses the missing Number Energy to force the seal open a
    crack and slips into the shrine. You climb the Record Tower against the
-   clock, battle Reina for the title so the shrine will recognise you, and go
-   in after him.
+   clock, clear the Elite Four, battle Reina **at the shrine door** for the
+   title so the shrine will recognise you, and go in after him.
 
 ## The shrine and the seal
 - Silas feeds the seal **all game**, not just at the end. The crack grows as
@@ -43,6 +43,28 @@ no crime-as-glamour. The villain makes restitution at the end.
 - The crack is unstable and closing. Silas got in but cannot get the perfect
   ledger out, and if it seals with him inside, the energy is trapped with him.
   That is the timer for the tower climb.
+
+## Act 1 in detail (approved 31 Dec)
+1. **Opening:** earlier that evening you see Pip returning a lost Kmon,
+   nowhere near the ramen shop, as it goes dark. He gets home late and is
+   grounded for the week. Kai says it's the Muddler and the street agrees.
+   You know better.
+2. **Meet Silas:** he kindly helps your family check their page of the ledger.
+   His silver pen is in plain sight and nobody thinks twice.
+3. **Gym 1, Rin (integers, negative numbers):** the maths is the clue. The
+   ledger's energy drops below zero after midnight, which should be
+   impossible. You use negative numbers to prove when the edits happened:
+   every night that week, while Pip was grounded at home.
+4. **His name:** the alibi clears him and his mum lifts the grounding: one
+   adult believes the evidence. Rin quietly asks him his name. "Pip." You and
+   Rin use it; Kai still says "the Muddler".
+5. **Gym 2, Daigo (fractions, decimals):** missing amounts are always rounded
+   down. Kai goes quiet at talk of fudged numbers.
+6. **Gym 3, Mika (percent):** someone saw a silver pen. Every Ledger Ring
+   clerk carries one, so suspicion moves from Pip to the Ring.
+7. **End of act:** you tell the city and most people still blame Pip. That
+   night a whole street goes dark while he is standing beside you, and a
+   hairline crack shows on the shrine seal.
 
 ## Main people
 | Who | Part in the story | Look |
@@ -58,7 +80,7 @@ no crime-as-glamour. The villain makes restitution at the end.
 ## Gyms (clue after each badge)
 | # | Leader | Place | Maths | Clue | Look |
 |---|---|---|---|---|---|
-| 1 | Rin | Kumar Mart 24 rooftop | Integers | Every edit is after midnight — when Pip was home, grounded, with his mum confirming it. He couldn't have done it | As above |
+| 1 | Rin | Kumar Mart 24 rooftop | Integers | Energy drops below zero after midnight. Negative numbers show the edits happened every night that week, while Pip was grounded at home | As above |
 | 2 | Daigo | Ramen shop | Fractions and decimals | Missing amounts are always rounded down — someone careful, not someone messy | Big, cheerful chef, headband, apron |
 | 3 | Mika | Arcade | Percent | A player saw a silver pen. But every Ledger Ring clerk carries one — so it was the Ring, not Pip | Teen champion, headphones, bright bomber jacket |
 | 4 | Sora | Train station | Data and averages | Totals were changed, but not the averages — the editor understands numbers deeply | Station master, cap, long navy coat |
@@ -83,7 +105,8 @@ his name — the outsider who doesn't belong to the place he's "fixing").
 Keeper of the ledger, partner Kmon **Cosmarch**. Looks like a suspect in
 Act 2; turns out she has been quietly protecting the books. Long white coat,
 gold trim, a ring of old keys. While Silas is inside, she holds the seal from
-outside (see The shrine and the seal).
+outside (see The shrine and the seal). Your battle with her is at the shrine
+door, after the Elite Four.
 
 ## Legends
 - **Theorema** (mythical): keeper of true accounts, asleep in the shrine by
