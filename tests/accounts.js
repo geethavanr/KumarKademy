@@ -13,4 +13,8 @@ for(const who of [null,'parent','teacher','admin']){const p=await b.newPage({vie
   if(!t.toLowerCase().includes(want.toLowerCase()))bad.push(who+' missing '+want);
   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))bad.push(who+' overflow');
   await p.screenshot({path:path.join(out,'login-'+who+'.png'),fullPage:true});await p.close()}
+/* progress saved by someone else must never become page code on this device */
+{const p=await b.newPage();p.on('pageerror',x=>errors.push(x.message));await p.goto(u+'#home');
+  const got=await p.evaluate(()=>{const bad='<img src=x onerror="window.pwned=1">';return [cleanSaved(JSON.stringify({name:bad,list:[bad]})),cleanSaved(bad),cleanSaved('3')]});
+  if(got.slice(0,2).some(t=>/[<>]|onerror="/.test(t))||got[2]!=='3')bad.push('saved progress not cleaned: '+got);await p.close()}
 console.log('problems:',bad,'errors:',errors);await b.close();process.exit(bad.length||errors.length?1:0)})();

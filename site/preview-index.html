@@ -3009,10 +3009,11 @@ function inEnglish(text){const b=document.createElement('button');b.type='button
    Only public keys go here. Who may see what is enforced by the database rules in supabase/schema.sql. ---- */
 const ACCOUNTS={url:'',key:'',captcha:''};
 const accountsOn=()=>!!(ACCOUNTS.url&&ACCOUNTS.key);
-const script_=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+/* a fingerprint makes the browser refuse the file if it is ever changed on the way */
+const script_=(src,print)=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');if(print){s.integrity=print;s.crossOrigin='anonymous'}s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
 let cloud=null;
 async function connect(){
-  if(!cloud){await script_('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');cloud=window.supabase.createClient(ACCOUNTS.url,ACCOUNTS.key)}
+  if(!cloud){if(!window.supabase)await script_('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js','sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p');cloud=window.supabase.createClient(ACCOUNTS.url,ACCOUNTS.key)}
   return cloud;
 }
 /* what travels with a child: their learning, never the grown-up's settings */
@@ -3029,9 +3030,12 @@ async function classRules(id){
   try{const db=await connect(),{data,error}=await db.rpc('my_games',{child:id});if(error)return;data?localStorage.setItem('kk-allowed',JSON.stringify(data)):localStorage.removeItem('kk-allowed')}catch(e){}
 }
 if(accountsOn()&&childNow())classRules(childNow());
+/* saved progress comes from the database, where a signed-in student can write anything: swap the characters that could turn into page code for look-alikes */
+const lookAlike=v=>typeof v==='string'?v.replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”'):Array.isArray(v)?v.map(lookAlike):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[lookAlike(k),lookAlike(x)])):v;
+const cleanSaved=text=>{try{return JSON.stringify(lookAlike(JSON.parse(text)))}catch(e){return lookAlike(String(text))}};
 async function useChild(c){
   localStorage.removeItem('kk-allowed');await classRules(c.id);
-  SAVED.forEach(k=>localStorage.removeItem(k));Object.entries(c.progress||{}).forEach(([k,v])=>{if(SAVED.includes(k))localStorage.setItem(k,v)});
+  SAVED.forEach(k=>localStorage.removeItem(k));Object.entries(c.progress||{}).forEach(([k,v])=>{if(SAVED.includes(k))localStorage.setItem(k,cleanSaved(v))});
   localStorage.setItem('kk-grade',c.grade);localStorage.setItem('kk-child',c.id);location.hash='home';location.reload();
 }
 /* a pupil's progress in a few plain words, for teachers and parents */
